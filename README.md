@@ -111,7 +111,7 @@ Die Vorschläge gelten für Text. PDF-Seiten deckt die Lehrperson von Hand ab.
 Beim Start und danach jede Stunde fragt ArtGrader bei GitHub nach, ob es eine neue Version gibt. Gibt es eine, erscheint oben ein Hinweis:
 
 - **Jetzt aktualisieren** lädt die passende Version für Windows oder Mac (Apple-Chip oder Intel) herunter, prüft die
-  Datei, ersetzt ArtGrader und startet es neu. ArtGrader öffnet sich danach in einem neuen Tab.
+  Datei, ersetzt ArtGrader und startet es neu. Der offene Tab lädt danach von selbst neu.
 - **Später** blendet den Hinweis bis zum nächsten Start aus. Erscheint vorher eine noch neuere Version, zeigt
   ArtGrader den Hinweis wieder.
 - **Diese Version überspringen** blendet den Hinweis aus, bis eine noch neuere Version erscheint.
