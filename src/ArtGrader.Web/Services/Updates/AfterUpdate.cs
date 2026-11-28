@@ -5,13 +5,31 @@ namespace ArtGrader.Web.Services.Updates;
 
 /// <summary>
 /// The old ArtGrader starts the new one with "--after-update &lt;process id&gt;" once its web server has stopped. The new
-/// one waits until the old process has ended, so that it can remove the old files.
+/// one waits until the old process has ended, so that it can remove the old files. The open tab reloads itself when the
+/// new version answers (artGrader.reloadAfterUpdate in artgrader.js), so the new version opens a browser tab only when no
+/// tab comes back within <see cref="TabWait"/>.
 /// </summary>
 public static class AfterUpdate
 {
     public const string Argument = "--after-update";
 
     private static readonly TimeSpan MaximumWait = TimeSpan.FromSeconds(30);
+
+    public static readonly TimeSpan TabWait = TimeSpan.FromSeconds(15);
+
+    public static async Task<bool> WaitForTabAsync(Func<bool> tabOpen, TimeProvider clock, CancellationToken cancellationToken)
+    {
+        var deadline = clock.GetUtcNow() + TabWait;
+        using var timer = new PeriodicTimer(TimeSpan.FromMilliseconds(500), clock);
+        while (!tabOpen())
+        {
+            if (clock.GetUtcNow() >= deadline || !await timer.WaitForNextTickAsync(cancellationToken))
+            {
+                return false;
+            }
+        }
+        return true;
+    }
 
     public static int? PreviousProcessId(IReadOnlyList<string> args)
     {

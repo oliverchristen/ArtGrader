@@ -79,6 +79,9 @@ builder.Services.AddSingleton(sp => new Updater(
     sp.GetRequiredService<IUpdateLauncher>()));
 builder.Services.AddHostedService<PeriodicUpdateCheck>();
 builder.Services.AddHostedService<MacSetUp>();
+// The open browser tab holds its connection until the host gives up waiting. The default of 30 seconds delayed each
+// quit and each update restart. Assessments that are still running stop anyway and can be started again.
+builder.Services.Configure<HostOptions>(options => options.ShutdownTimeout = TimeSpan.FromSeconds(3));
 
 builder.Services.AddMudServices();
 builder.Services.AddRazorComponents()
@@ -237,7 +240,21 @@ app.Lifetime.ApplicationStarted.Register(() =>
     }
     else if (Environment.GetEnvironmentVariable("ARTGRADER_NO_BROWSER") is null)
     {
-        BrowserLauncher.Open(AccessGate.Link(url, gate.NewTicket()), logger);
+        if (AfterUpdate.PreviousProcessId(args) is null)
+        {
+            BrowserLauncher.Open(AccessGate.Link(url, gate.NewTicket()), logger);
+        }
+        else
+        {
+            var tabs = app.Services.GetRequiredService<ActiveTabs>();
+            _ = Task.Run(async () =>
+            {
+                if (!await AfterUpdate.WaitForTabAsync(() => tabs.Count > 0, TimeProvider.System, app.Lifetime.ApplicationStopping))
+                {
+                    BrowserLauncher.Open(AccessGate.Link(url, gate.NewTicket()), logger);
+                }
+            });
+        }
     }
 });
 

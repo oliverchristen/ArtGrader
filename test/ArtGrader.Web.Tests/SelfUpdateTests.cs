@@ -1,4 +1,5 @@
 using ArtGrader.Web.Services.Updates;
+using Microsoft.Extensions.Time.Testing;
 
 namespace ArtGrader.Web.Tests;
 
@@ -145,6 +146,31 @@ public sealed class SelfUpdateTests : IDisposable
 
         Assert.Same(wait, await Task.WhenAny(wait, Task.Delay(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken)));
         await wait;
+    }
+
+    [Fact]
+    public async Task After_an_update_no_new_tab_opens_when_the_old_tab_comes_back()
+    {
+        var clock = new FakeTimeProvider();
+        var tabs = 0;
+
+        var wait = AfterUpdate.WaitForTabAsync(() => tabs > 0, clock, TestContext.Current.CancellationToken);
+        clock.Advance(TimeSpan.FromSeconds(3));
+        tabs = 1;
+        clock.Advance(TimeSpan.FromSeconds(1));
+
+        Assert.True(await wait);
+    }
+
+    [Fact]
+    public async Task After_an_update_a_new_tab_opens_when_no_tab_comes_back()
+    {
+        var clock = new FakeTimeProvider();
+
+        var wait = AfterUpdate.WaitForTabAsync(() => false, clock, TestContext.Current.CancellationToken);
+        clock.Advance(AfterUpdate.TabWait);
+
+        Assert.False(await wait);
     }
 
     [Fact]

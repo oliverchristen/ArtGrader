@@ -5,7 +5,7 @@
   "Later": "Plus tard",
   "Skip this version": "Ignorer cette version",
   "Downloading … {0} %": "Téléchargement … {0} %",
-  "ArtGrader restarts and opens again in a new tab.": "ArtGrader redémarre et s’ouvre dans un nouvel onglet.",
+  "ArtGrader restarts. This page reloads by itself.": "ArtGrader redémarre. Cette page se recharge ensuite d’elle-même.",
   "ArtGrader may not change its own folder. Download the new version and install it as described in the instructions.": "ArtGrader ne peut pas modifier son propre dossier. Téléchargez la nouvelle version et installez-la comme décrit dans les instructions.",
   "The download is damaged and was not installed. Try again later.": "Le téléchargement est endommagé et n’a pas été installé. Réessayez plus tard.",
   "The download failed. Check the internet connection and try again.": "Le téléchargement a échoué. Vérifiez la connexion Internet et réessayez.",

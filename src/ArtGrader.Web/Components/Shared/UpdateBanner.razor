@@ -2,6 +2,7 @@
 @inject Updater Updates
 @inject GradingQueue Queue
 @inject IDialogService Dialogs
+@inject IJSRuntime JS
 @implements IDisposable
 
 @if (Updates.Offer is { } offer)
@@ -41,7 +42,7 @@
     private string StatusText() => (Updates.State, Updates.Failure) switch
     {
         (UpdateState.Downloading, _) => T("Downloading … {0} %", Updates.Percent),
-        (UpdateState.Installing, _) => T("ArtGrader restarts and opens again in a new tab."),
+        (UpdateState.Installing, _) => T("ArtGrader restarts. This page reloads by itself."),
         (UpdateState.Failed, UpdateFailure.NoWriteAccess) => T("ArtGrader may not change its own folder. Download the new version and install it as described in the instructions."),
         (UpdateState.Failed, UpdateFailure.Replace) => T("The new version could not be installed. ArtGrader keeps running the old version. Try again later."),
         (UpdateState.Failed, UpdateFailure.Damaged) => T("The download is damaged and was not installed. Try again later."),
@@ -70,7 +71,24 @@
 
     protected override void OnInitialized() => Updates.Changed += OnChanged;
 
-    private void OnChanged() => InvokeAsync(StateHasChanged);
+    private bool reloading;
+
+    private void OnChanged() => InvokeAsync(async () =>
+    {
+        StateHasChanged();
+        if (Updates.State == UpdateState.Installing && !reloading)
+        {
+            reloading = true;
+            try
+            {
+                await JS.InvokeVoidAsync("artGrader.reloadAfterUpdate");
+            }
+            catch (Exception ex) when (ex is JSDisconnectedException or TaskCanceledException)
+            {
+                // The tab is gone or the server stops: the new version then opens a new tab.
+            }
+        }
+    });
 
     public void Dispose() => Updates.Changed -= OnChanged;
 }
