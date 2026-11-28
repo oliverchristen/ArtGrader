@@ -1,6 +1,5 @@
 using System.Diagnostics;
 using System.Globalization;
-using ArtGrader.Core.Storage;
 
 namespace ArtGrader.Web.Services.Updates;
 
@@ -15,7 +14,6 @@ public interface IUpdateLauncher
 /// a second start. It gets "--after-update" with this process id and waits until this process has ended.
 /// </summary>
 public sealed class UpdateLauncher(
-    AppPaths paths,
     IHostApplicationLifetime lifetime,
     ILogger<UpdateLauncher> logger) : IUpdateLauncher
 {
@@ -25,9 +23,6 @@ public sealed class UpdateLauncher(
         if (OperatingSystem.IsMacOS())
         {
             AppReplacer.ReplaceBundle(update.NewContent, update.InstallPath);
-            var mac = MacIntegration.ForThisComputer();
-            mac.LinkIntoApplications(update.InstallPath, "/Applications");
-            mac.AddToDockOnce(update.InstallPath, paths.Root);
             program = Path.Combine(update.InstallPath, "Contents", "Resources", "app", "ArtGrader");
         }
         else

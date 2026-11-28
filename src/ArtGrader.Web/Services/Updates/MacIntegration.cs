@@ -4,13 +4,17 @@ namespace ArtGrader.Web.Services.Updates;
 
 /// <summary>
 /// Makes ArtGrader easy to find on the Mac, as build/install.sh does: a link in the general Applications folder, when the
-/// user may write there, and a Dock entry. ArtGrader adds the Dock entry only once (marker file dock-entry in the data
-/// folder), so an entry that the user removed stays removed. <paramref name="run"/> runs a command and returns its
-/// output, or null when it fails.
+/// user may write there, and a Dock entry. ArtGrader does this at each start (see <see cref="MacSetUp"/>), but adds the
+/// Dock entry only once (marker file dock-added in the data folder), so an entry that the user removed stays removed.
+/// <paramref name="run"/> runs a command and returns its output, or null when it fails.
 /// </summary>
 public sealed class MacIntegration(Func<IReadOnlyList<string>, string?> run)
 {
-    public const string DockMarker = "dock-entry";
+    /// <summary>
+    /// Up to 0.4.0 the marker was "dock-entry". It could exist without an entry in the Dock, so 0.4.1 tries once more with
+    /// a new marker.
+    /// </summary>
+    public const string DockMarker = "dock-added";
 
     public static MacIntegration ForThisComputer() => new(RunTool);
 

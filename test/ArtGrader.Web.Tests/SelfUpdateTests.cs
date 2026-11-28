@@ -177,6 +177,38 @@ public sealed class SelfUpdateTests : IDisposable
     }
 
     [Fact]
+    public void The_marker_of_version_0_4_0_and_before_does_not_stop_the_dock_entry()
+    {
+        var dock = new List<string>();
+        var mac = new MacIntegration(command => (command[0], command[1]) switch
+        {
+            ("defaults", "read") => string.Join("\n", dock),
+            ("defaults", "write") => Add(dock, command[^1]),
+            _ => "",
+        });
+        var data = Path.Combine(folder, "data");
+        Write(data, "dock-entry", "");
+
+        Assert.True(mac.AddToDockOnce(Path.Combine(folder, "ArtGrader.app"), data));
+        Assert.Single(dock);
+    }
+
+    [Fact]
+    public void A_bundle_started_through_the_link_is_found_at_its_real_place()
+    {
+        if (OperatingSystem.IsWindows())
+        {
+            Assert.Skip("Symbolic links need extra rights on Windows; the link is for the Mac.");
+        }
+        var bundle = Bundle(Path.Combine(folder, "home", "Applications", "ArtGrader.app"), "1");
+        var link = Path.Combine(folder, "Applications", "ArtGrader.app");
+        Directory.CreateDirectory(Path.GetDirectoryName(link)!);
+        Directory.CreateSymbolicLink(link, bundle);
+
+        Assert.Equal(bundle, UpdateTarget.AppBundleOf(Path.Combine(link, "Contents", "Resources", "app") + "/"));
+    }
+
+    [Fact]
     public void An_entry_that_is_already_in_the_dock_is_not_added_twice()
     {
         var writes = 0;
@@ -191,7 +223,7 @@ public sealed class SelfUpdateTests : IDisposable
 
         Assert.False(mac.AddToDockOnce(Path.Combine(folder, "ArtGrader.app"), data));
         Assert.Equal(0, writes);
-        Assert.True(File.Exists(Path.Combine(data, "dock-entry")));
+        Assert.True(File.Exists(Path.Combine(data, MacIntegration.DockMarker)));
     }
 
     [Fact]
@@ -202,7 +234,7 @@ public sealed class SelfUpdateTests : IDisposable
         Directory.CreateDirectory(data);
 
         Assert.False(mac.AddToDockOnce(Path.Combine(folder, "ArtGrader.app"), data));
-        Assert.False(File.Exists(Path.Combine(data, "dock-entry")));
+        Assert.False(File.Exists(Path.Combine(data, MacIntegration.DockMarker)));
     }
 
     [Fact]

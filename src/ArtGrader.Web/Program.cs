@@ -78,6 +78,7 @@ builder.Services.AddSingleton(sp => new Updater(
     sp.GetRequiredService<ILogger<Updater>>(),
     sp.GetRequiredService<IUpdateLauncher>()));
 builder.Services.AddHostedService<PeriodicUpdateCheck>();
+builder.Services.AddHostedService<MacSetUp>();
 
 builder.Services.AddMudServices();
 builder.Services.AddRazorComponents()

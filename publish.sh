@@ -15,6 +15,7 @@ for rid in ${runtimes[@]}; do
         dotnet publish "$root/src/ArtGrader.Web/ArtGrader.Web.csproj" -c Release -r "$rid" -o "$app/Resources/app"
         mkdir -p "$app/MacOS"
         cp "$root/build/mac/Info.plist" "$app/"
+        cp "$root/build/mac/AppIcon.icns" "$app/Resources/"
         cp "$root/build/mac/ArtGrader" "$app/MacOS/"
         cp "$root/build/install.sh" "$out/"
         chmod +x "$app/MacOS/ArtGrader" "$app/Resources/app/ArtGrader" "$out/install.sh"

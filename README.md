@@ -220,9 +220,13 @@ dotnet run --project src/ArtGrader.Web            # http://localhost:5080
   zu `*.old` und die neue hineinkopiert; auf dem Mac wird `ArtGrader.app` zu `ArtGrader.app.old` und das neue Bundle
   rückt nach. Schlägt ein Schritt fehl, stellt ArtGrader die alte Version wieder her und läuft weiter. Erst wenn der
   Webserver gestoppt ist, startet ArtGrader die neue Version mit `--after-update <pid>`; sie wartet, bis der alte
-  Prozess beendet ist, und löscht beim Start die `*.old`-Reste. Auf dem Mac legt ArtGrader wie `build/install.sh`
-  einen Verweis in `/Applications` (wenn schreibbar) und einmalig einen Dock-Eintrag an (Marker `dock-entry` im
-  Datenordner, `MacIntegration`). Aus der IDE (`dotnet run`) bietet der Hinweis nur den Download an.
+  Prozess beendet ist, und löscht beim Start die `*.old`-Reste. Auf dem Mac legt ArtGrader bei jedem Start wie
+  `build/install.sh` einen Verweis in `/Applications` an (wenn schreibbar) und einmalig einen Dock-Eintrag (Marker
+  `dock-added` im Datenordner, `MacSetUp` und `MacIntegration`). Aus der IDE (`dotnet run`) bietet der Hinweis nur den
+  Download an.
+- App-Icon für den Mac: `build/mac/AppIcon.icns`, erstellt aus `build/mac/AppIcon.svg` (die Palette von
+  `favicon.svg` mit dem Rand von Mac-Icons). Nach einer Änderung am SVG das PNG in 1024 × 1024 Pixel rendern und mit
+  Pillow speichern: `Image.open("icon.png").save("AppIcon.icns")`.
 - Release: Ein Tag `v0.3` baut die Pakete und hängt sie an das GitHub-Release `v0.3` (Job `release` in
   `build.yml`). Der Tag muss zu `<Version>` in `ArtGrader.Web.csproj` passen, sonst bricht der Job ab. Die Version in
   `build/mac/Info.plist` von Hand mitziehen.

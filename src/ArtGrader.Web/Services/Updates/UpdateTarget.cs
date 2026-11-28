@@ -28,14 +28,17 @@ public sealed record UpdateTarget(Version Current, string? RuntimeId, string? In
             _ => null,
         };
 
-    /// <summary>The ArtGrader.app around Contents/Resources/app, where the Mac package puts the program.</summary>
+    /// <summary>
+    /// The ArtGrader.app around Contents/Resources/app, where the Mac package puts the program. When ArtGrader was started
+    /// through the link in /Applications, this is the real app in the home folder, which the update replaces.
+    /// </summary>
     public static string? AppBundleOf(string baseDirectory)
     {
         var app = new DirectoryInfo(Path.TrimEndingDirectorySeparator(baseDirectory));
         var bundle = app.Parent?.Parent?.Parent;
         return app.Name == "app" && app.Parent?.Name == "Resources" && app.Parent.Parent?.Name == "Contents"
             && bundle is not null && bundle.Name.EndsWith(".app", StringComparison.Ordinal)
-            ? bundle.FullName
+            ? (bundle.LinkTarget is null ? bundle.FullName : bundle.ResolveLinkTarget(returnFinalTarget: true)?.FullName ?? bundle.FullName)
             : null;
     }
 
