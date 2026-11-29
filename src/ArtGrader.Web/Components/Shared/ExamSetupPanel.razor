@@ -6,6 +6,7 @@
 @inject ISnackbar Snackbar
 @inject IDialogService Dialogs
 @inject SettingsStore Settings
+@inject IJSRuntime JS
 @implements IAsyncDisposable
 
 <div class="flow">
@@ -42,7 +43,7 @@
                      DropText="@T("Drag PowerPoint, PDF or Word here")" TextLabel="@T("Text from the teaching material")" Rows="8"
                      Changed="OnDocumentChanged" />
 
-    <DocumentSection Exam="Exam" Kind="DocumentKind.Beurteilung" Title="@T("Assessment sheet")"
+    <DocumentSection Exam="Exam" Kind="DocumentKind.Beurteilung" Title="@T("Assessment sheet")" AnchorId="rubric-sheet"
                      Sub="@T("Upload, check and redact. Then the AI reads the criteria from it.")"
                      DropText="@T("Drag the assessment sheet here")" TextLabel="@T("Text of the assessment sheet")" Changed="OnDocumentChanged">
         <Footer>
@@ -52,13 +53,63 @@
         </Footer>
     </DocumentSection>
 
-    <section class="sheet">
+    <section class="sheet" id="criteria">
         <h2 class="sheet-title">@T("Assessment criteria")</h2>
-        <p class="sheet-sub">@T("Read them from the assessment sheet or enter them yourself. You can adjust everything afterwards.")</p>
 
         @if (categories.Count == 0)
         {
-            <p class="faint mt-4">@T("No criteria yet.")</p>
+            <p class="sheet-sub">@T("Choose how to start. Whatever you choose, you can adjust all criteria afterwards.")</p>
+            <div class="criteria-options">
+                <div class="criteria-option recommended">
+                    <div class="option-title"><MudIcon Icon="@Icons.Material.Filled.AutoAwesome" Size="Size.Small" /> @T("Criteria from the AI")</div>
+                    <p>@T("The AI proposes criteria that fit the task.")</p>
+                    @if (generating)
+                    {
+                        <div class="d-flex align-center gap-2"><MudProgressCircular Indeterminate="true" Size="Size.Small" /> @T("The AI is writing criteria …")</div>
+                    }
+                    else if (!HasTask)
+                    {
+                        <p class="faint">@T("First upload the task above or type it in.")</p>
+                    }
+                    else
+                    {
+                        @if (!Settings.RunsLocally(grading))
+                        {
+                            <p class="faint">@T("The task goes to Claude. Black out the school's name in it first.")</p>
+                        }
+                        <MudButton Class="btn-ink" StartIcon="@Icons.Material.Filled.AutoAwesome" Disabled="@importing" OnClick="() => GenerateAsync()">@T("Propose criteria")</MudButton>
+                    }
+                </div>
+                <div class="criteria-option">
+                    <div class="option-title"><MudIcon Icon="@Icons.Material.Outlined.UploadFile" Size="Size.Small" /> @T("Upload assessment sheet")</div>
+                    <p>@T("Upload your sheet above under «Assessment sheet». The AI reads the criteria from it.")</p>
+                    @if (HasRubricSource)
+                    {
+                        <MudButton Class="btn-soft" StartIcon="@Icons.Material.Filled.AutoAwesome" Disabled="@(importing || generating)" OnClick="ImportRubricAsync">
+                            @(importing ? T("The AI is reading …") : T("Read criteria"))
+                        </MudButton>
+                    }
+                    else
+                    {
+                        <MudButton Class="btn-soft" StartIcon="@Icons.Material.Outlined.ArrowUpward" OnClick="ShowRubricSheetAsync">@T("Go to the assessment sheet")</MudButton>
+                    }
+                </div>
+                <div class="criteria-option">
+                    <div class="option-title"><MudIcon Icon="@Icons.Material.Outlined.Edit" Size="Size.Small" /> @T("Enter yourself")</div>
+                    <p>@T("Start with an empty category and write the criteria yourself.")</p>
+                    <MudButton Class="btn-soft" StartIcon="@Icons.Material.Outlined.PlaylistAdd" Disabled="@generating" OnClick="AddCategory">@T("Category")</MudButton>
+                </div>
+            </div>
+        }
+        else
+        {
+            <p class="sheet-sub">@T("Read them from the assessment sheet or enter them yourself. You can adjust everything afterwards.")</p>
+            @if (HasTask)
+            {
+                <MudButton Class="btn-quiet mb-2" Size="Size.Small" StartIcon="@Icons.Material.Filled.AutoAwesome" Disabled="@(generating || importing)" OnClick="() => GenerateAsync()">
+                    @(generating ? T("The AI is writing criteria …") : T("Have the AI propose new criteria"))
+                </MudButton>
+            }
         }
 
         @foreach (var category in categories)
@@ -107,7 +158,10 @@
             </div>
         }
 
-        <MudButton Class="btn-soft mt-5" StartIcon="@Icons.Material.Outlined.PlaylistAdd" OnClick="AddCategory">@T("Category")</MudButton>
+        @if (categories.Count > 0)
+        {
+            <MudButton Class="btn-soft mt-5" StartIcon="@Icons.Material.Outlined.PlaylistAdd" OnClick="AddCategory">@T("Category")</MudButton>
+        }
     </section>
 
     <div class="next-step">
@@ -208,6 +262,91 @@
     }
 
     private bool HasRubricSource => !string.IsNullOrWhiteSpace(Exam.RubricText) || Exam.PagesOf(DocumentKind.Beurteilung).Any();
+
+    private bool HasTask => !string.IsNullOrWhiteSpace(Exam.ExerciseText) || Exam.PagesOf(DocumentKind.Aufgabe).Any();
+
+    private bool generating;
+    private bool proposedByItself;
+
+    // With the local model nothing leaves the computer, so the AI proposes criteria by itself as soon as a task file
+    // or photos are there. Not for typed text, which would start the AI after the first words, and not with Claude:
+    // the teacher first blacks out the school's name in the task.
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        var uploaded = Exam.ExerciseFile is not null || Exam.PagesOf(DocumentKind.Aufgabe).Any();
+        if (proposedByItself || generating || importing || categories.Count > 0 || !uploaded
+            || !Settings.RunsLocally(grading) || !Settings.CanGrade(grading))
+        {
+            return;
+        }
+        proposedByItself = true;
+        await GenerateAsync(byItself: true);
+    }
+
+    private async Task GenerateAsync(bool byItself = false)
+    {
+        if (!Settings.CanGrade(grading))
+        {
+            Snackbar.Add(grading.LocalOnly
+                ? RoutingModelGateway.LocalOnlyWithoutModel
+                : T("Please first set up Claude or a local model under ‘Settings’."), Severity.Warning);
+            return;
+        }
+        if (!byItself && (categories.Count > 0 || Exam.Submissions.Any(s => s.GradedAt is not null)))
+        {
+            var confirmed = await Dialogs.ShowMessageBoxAsync(
+                T("Replace criteria?"),
+                T("The current criteria will be replaced by the ones the AI proposes. Works already assessed will then need to be assessed again."),
+                yesText: T("Replace"),
+                cancelText: T("Cancel"));
+            if (confirmed != true)
+            {
+                return;
+            }
+        }
+
+        await rubricSaver.FlushAsync();
+        generating = true;
+        StateHasChanged();
+        try
+        {
+            var pages = new List<byte[]>();
+            foreach (var page in Exam.PagesOf(DocumentKind.Aufgabe))
+            {
+                pages.Add(ImageCover.Apply(await Files.ReadAsync(page.RelativePath), page.Covers, page.Crop));
+            }
+            var proposed = await RubricImport.GenerateAsync(Exam.ExerciseText, pages, Exam.LessonText, grading.LocalOnly, CancellationToken.None);
+            // The teacher may have started on criteria of their own while the AI was writing.
+            if (byItself && categories.Count > 0)
+            {
+                return;
+            }
+            await Repository.SaveRubricAsync(Exam.Id, proposed);
+            categories = CopyOf(proposed);
+            Snackbar.Add(T("The AI proposed {0} criteria from the task. Please check and adjust them.", categories.Sum(c => c.Criteria.Count)), Severity.Success);
+            await Changed.InvokeAsync();
+        }
+        catch (ModelException ex)
+        {
+            Snackbar.Add(ex.Message, Severity.Error);
+        }
+        finally
+        {
+            generating = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task ShowRubricSheetAsync()
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("artGrader.scrollToId", "rubric-sheet");
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException)
+        {
+        }
+    }
 
     private Task OnDocumentChanged() => Changed.InvokeAsync();
 

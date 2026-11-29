@@ -3,6 +3,7 @@ window.artGrader = {
         const rect = element.getBoundingClientRect();
         return [rect.width, rect.height];
     },
+    scrollToId: id => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
     quit: () => {
         const form = document.createElement('form');
         form.method = 'post';

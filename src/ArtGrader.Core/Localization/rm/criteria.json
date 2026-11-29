@@ -1,0 +1,18 @@
+{
+  "Choose how to start. Whatever you choose, you can adjust all criteria afterwards.": "Tscherna co ti cumenzas. Tge che ti tschernas: Tut ils criteris sa laschan adattar suenter.",
+  "Criteria from the AI": "Criteris da la IA",
+  "Enter yourself": "Endatar sez",
+  "First upload the task above or type it in.": "Chargia l'emprim survart l'incumbensa u tippa ella.",
+  "Go to the assessment sheet": "Al fegl da valitaziun",
+  "Have the AI propose new criteria": "Laschar proponer novs criteris da la IA",
+  "Propose criteria": "Proponer criteris",
+  "Start with an empty category and write the criteria yourself.": "Cumenza cun ina categoria vida e scriva sez ils criteris.",
+  "The AI is writing criteria …": "La IA scriva criteris …",
+  "The AI proposed {0} criteria from the task. Please check and adjust them.": "La IA ha proponì {0} criteris ord l'incumbensa. Controllescha ed adattescha els.",
+  "The AI proposes criteria that fit the task.": "La IA propona criteris che correspundan a l'incumbensa.",
+  "The current criteria will be replaced by the ones the AI proposes. Works already assessed will then need to be assessed again.": "Ils criteris actuals vegnan remplazzads tras las propostas da la IA. Lavurs gia valitadas ston lura vegnir valitadas da nov.",
+  "The task goes to Claude. Black out the school's name in it first.": "L'incumbensa va a Claude. Stgira l'emprim il num da la scola.",
+  "Upload assessment sheet": "Chargiar si il fegl da valitaziun",
+  "Upload your sheet above under «Assessment sheet». The AI reads the criteria from it.": "Chargia si tes fegl survart sut «Fegl da valitaziun». La IA legia ora ils criteris.",
+  "The task is empty.": "L'incumbensa è vida."
+}

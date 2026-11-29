@@ -42,6 +42,50 @@ public sealed class RubricImportService(IModelGateway claude)
         return Parse(response.Json);
     }
 
+    /// <summary>
+    /// Proposes criteria from the task when there is no assessment sheet. The teacher adjusts them afterwards.
+    /// </summary>
+    public async Task<List<RubricCategory>> GenerateAsync(
+        string exerciseText,
+        IReadOnlyList<byte[]> exercisePages,
+        string? lessonText,
+        bool localOnly,
+        CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(exerciseText) && exercisePages.Count == 0)
+        {
+            throw new ModelException(T("The task is empty."));
+        }
+        var shared = new List<ContentPart>();
+        for (var i = 0; i < exercisePages.Count; i++)
+        {
+            shared.Add(new TextPart($"Aufgabenstellung, Seite {i + 1} von {exercisePages.Count}:"));
+            shared.Add(new ImagePart(exercisePages[i]));
+        }
+        if (!string.IsNullOrWhiteSpace(exerciseText))
+        {
+            shared.Add(new TextPart("<aufgabe>\n" + exerciseText.Trim() + "\n</aufgabe>"));
+        }
+        if (!string.IsNullOrWhiteSpace(lessonText))
+        {
+            var lesson = lessonText.Trim();
+            shared.Add(new TextPart("<unterrichtsmaterial>\n"
+                + (lesson.Length > GradingContext.MaxLessonCharacters ? lesson[..GradingContext.MaxLessonCharacters] : lesson)
+                + "\n</unterrichtsmaterial>"));
+        }
+
+        var response = await claude.CompleteJsonAsync(
+            new ModelJsonRequest(
+                Prompts.RubricGenerateSystem,
+                shared,
+                [new TextPart("Schlage Beurteilungskriterien für diese Aufgabe vor, in der verlangten JSON-Struktur.")],
+                Schemas.Rubric(),
+                LocalOnly: localOnly),
+            cancellationToken);
+
+        return Parse(response.Json);
+    }
+
     public static List<RubricCategory> Parse(string json)
     {
         RubricDto? dto;

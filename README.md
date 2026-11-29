@@ -30,8 +30,15 @@ gehen, warum die Lehrperson entscheidet und was die Schule klären sollte. Sie �
    - ArtGrader zeigt jedes Dokument so, wie die KI es liest. Was auf die Schule hinweist (Schulhaus, Ort, Namen von
      Lehrpersonen, Logo), lässt sich entfernen: im Text direkt löschen, PDF-Seiten zuschneiden oder mit Balken
      abdecken. ArtGrader schlägt Stellen vor, siehe «Schwärzen» unten.
-   - Beurteilungsbogen hochladen, prüfen und schwärzen, dann «Kriterien auslesen». Die KI überträgt Kategorien und
-     Kriterien. Kriterien, die man auf einem Foto nicht sehen kann (z. B. «Prozess und Engagement»), werden als «nur
+   - Für die Beurteilungskriterien gibt es drei Wege, solange noch keine da sind:
+     - **Kriterien von der KI:** Die KI schlägt Kriterien vor, die zur Aufgabenstellung passen. Mit dem lokalen Modell
+       beginnt sie von selbst, sobald eine Aufgabenstellung als Datei oder Foto da ist. Mit Claude startet ein Klick
+       die KI, nachdem die Lehrperson die Aufgabenstellung geprüft und geschwärzt hat.
+     - **Beurteilungsbogen hochladen:** prüfen und schwärzen, dann «Kriterien auslesen». Die KI überträgt Kategorien
+       und Kriterien.
+     - **Selbst erfassen:** mit einer leeren Kategorie beginnen.
+
+     Kriterien, die man auf einem Foto nicht sehen kann (z. B. «Prozess und Engagement»), werden als «nur
      Lehrperson» markiert. Alles lässt sich anpassen: Wortlaut, Reihenfolge, Gewicht.
    - «Nur lokal bewerten» legt fest, dass für diese Prüfung nichts in die Cloud geht.
 
@@ -111,6 +118,9 @@ sich eine Seite von ArtGrader, ohne App und ohne Anmeldung.
 - «Foto aufnehmen» oder «Aus Fotos wählen». Ist eine Arbeit fertig: «Nächste Arbeit». Alle Fotos bis dahin werden
   eine Arbeit. Die Fotos erscheinen nach wenigen Sekunden auf dem Computer.
 - «Beenden» auf dem Computer schliesst den Zugang. Nach 30 Minuten ohne Foto schliesst ArtGrader ihn selbst.
+- Das geht auch für Aufgabenstellung, Unterrichtsmaterial und Beurteilungsbogen: Jedes Foto wird eine Seite, das
+  erste Foto ersetzt das bisherige Dokument. Die Seiten lassen sich wie bei einem PDF zuschneiden und schwärzen.
+  Und für die Klassenliste, wenn ein lokales Modell da ist: Es liest die Namen, das Foto wird nicht gespeichert.
 - Handy und Computer müssen im selben WLAN sein. In Schulnetzen geht das oft nicht: Manche WLANs verbinden Geräte
   nicht miteinander. Zu Hause oder im eigenen Netz klappt es in der Regel.
 - **Windows** sperrt eingehende Verbindungen, und auf vielen Computern fragt es nicht einmal. ArtGrader prüft deshalb

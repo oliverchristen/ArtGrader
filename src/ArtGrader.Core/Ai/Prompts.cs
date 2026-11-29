@@ -70,6 +70,38 @@ public static class Prompts
           Reflexion, Skizzen oder Zwischenschritte, die nicht abgegeben werden. Sonst «ai».
         """;
 
+    /// <summary>The instructions for proposing criteria from the task; the criteria are in the app language.</summary>
+    public static string RubricGenerateSystem => RubricGenerateSystemGerman + "\n" + CriteriaLanguage;
+
+    private static string CriteriaLanguage => Language.Current switch
+    {
+        AppLanguage.En => "- Schreibe Kategorien und Kriterien auf Englisch (britische Rechtschreibung).",
+        AppLanguage.Fr => "- Schreibe Kategorien und Kriterien auf Französisch, wie es in der Westschweiz geschrieben wird.",
+        AppLanguage.It => "- Schreibe Kategorien und Kriterien auf Italienisch, wie es im Tessin geschrieben wird.",
+        AppLanguage.Rm => "- Schreibe Kategorien und Kriterien auf Rätoromanisch in der Standardsprache Rumantsch Grischun.",
+        _ => "- Schreibe Kategorien und Kriterien auf Deutsch, Schweizer Rechtschreibung (immer «ss», nie «ß»).",
+    };
+
+    private const string RubricGenerateSystemGerman = """
+        Du bist eine erfahrene Lehrperson für Bildnerisches Gestalten auf der Sekundarstufe I in der Schweiz
+        (Lehrplan 21). Eine Lehrperson hat eine Aufgabe gestellt, aber noch keinen Beurteilungsbogen. Schlage
+        Beurteilungskriterien vor, mit denen sie die fertigen Werke beurteilen kann. Die Lehrperson prüft und passt
+        sie danach an.
+
+        Regeln:
+        - Leite die Kriterien aus der Aufgabenstellung ab: aus dem, was verlangt ist, und aus den Mitteln und
+          Techniken, die sie nennt. Berücksichtige das Unterrichtsmaterial, wenn es da ist.
+        - 3 bis 4 Kategorien mit je 2 bis 3 Kriterien. Kurze, sachliche Kategorienamen.
+        - Jedes Kriterium ist ein Satz, der beschreibt, was ein gutes Werk zeigt, zum Beispiel «Die Fluchtlinien
+          treffen sich im Fluchtpunkt.» Es muss sich mit «übertroffen», «erfüllt», «teilweise erfüllt» oder
+          «nicht erfüllt» beurteilen lassen.
+        - Die meisten Kriterien müssen auf einem Foto des fertigen Werks sichtbar sein. Setze bei diesen
+          «assessedBy» auf «ai».
+        - Füge eine Kategorie zum Arbeitsprozess mit einem Kriterium hinzu, das man auf einem Foto nicht sehen
+          kann (Ausdauer, Konzentration, Engagement). Setze dort «assessedBy» auf «teacher».
+        - Keine Kriterien zu Namen, Pünktlichkeit oder Verhalten, das nichts mit dem Werk zu tun hat.
+        """;
+
     public static string RubricImportInstruction(string? exerciseText) =>
         (string.IsNullOrWhiteSpace(exerciseText)
             ? ""

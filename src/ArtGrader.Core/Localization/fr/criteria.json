@@ -1,0 +1,18 @@
+{
+  "Choose how to start. Whatever you choose, you can adjust all criteria afterwards.": "Choisissez comment commencer. Quel que soit votre choix, vous pourrez ensuite adapter tous les critères.",
+  "Criteria from the AI": "Critères proposés par l'IA",
+  "Enter yourself": "Saisir soi-même",
+  "First upload the task above or type it in.": "Téléversez d'abord la consigne ci-dessus ou saisissez-la.",
+  "Go to the assessment sheet": "Aller à la grille d'évaluation",
+  "Have the AI propose new criteria": "Faire proposer de nouveaux critères par l'IA",
+  "Propose criteria": "Proposer des critères",
+  "Start with an empty category and write the criteria yourself.": "Commencez avec une catégorie vide et rédigez vous-même les critères.",
+  "The AI is writing criteria …": "L'IA rédige des critères …",
+  "The AI proposed {0} criteria from the task. Please check and adjust them.": "L'IA a proposé {0} critères à partir de la consigne. Veuillez les vérifier et les adapter.",
+  "The AI proposes criteria that fit the task.": "L'IA propose des critères adaptés à la consigne.",
+  "The current criteria will be replaced by the ones the AI proposes. Works already assessed will then need to be assessed again.": "Les critères actuels seront remplacés par ceux que propose l'IA. Les travaux déjà évalués devront alors être réévalués.",
+  "The task goes to Claude. Black out the school's name in it first.": "La consigne est envoyée à Claude. Masquez d'abord le nom de l'école.",
+  "Upload assessment sheet": "Téléverser la grille d'évaluation",
+  "Upload your sheet above under «Assessment sheet». The AI reads the criteria from it.": "Téléversez votre grille ci-dessus sous « Grille d'évaluation ». L'IA en extrait les critères.",
+  "The task is empty.": "La consigne est vide."
+}
