@@ -52,7 +52,14 @@ public static class Prompts
         """;
 
     /// <summary>The rubric import instructions; only the name of a default category depends on the app language.</summary>
-    public static string RubricImportSystem => RubricImportSystemTemplate.Replace("{0}", Texts.T("Criteria"), StringComparison.Ordinal);
+    public static string RubricImportSystem =>
+        RubricImportSystemTemplate.Replace("{0}", Texts.T("Criteria"), StringComparison.Ordinal) + "\n" + CompetenceRule;
+
+    // The AI names the Lehrplan 21 competence of each criterion; the schema allows only these codes.
+    private static string CompetenceRule =>
+        "- Ordne jedem Kriterium im Feld «competence» die Kompetenz aus dem Lehrplan 21 zu, zu der es am besten passt.\n"
+        + "  Wähle genau einen Code aus dieser Liste (Bildnerisches Gestalten):\n"
+        + ArtGrader.Core.Domain.Lehrplan21.ForPrompt;
 
     private const string RubricImportSystemTemplate = """
         Du hilfst einer Lehrperson für Bildnerisches Gestalten (Sekundarstufe I, Schweiz), ihren
@@ -71,7 +78,7 @@ public static class Prompts
         """;
 
     /// <summary>The instructions for proposing criteria from the task; the criteria are in the app language.</summary>
-    public static string RubricGenerateSystem => RubricGenerateSystemGerman + "\n" + CriteriaLanguage;
+    public static string RubricGenerateSystem => RubricGenerateSystemGerman + "\n" + CompetenceRule + "\n" + CriteriaLanguage;
 
     private static string CriteriaLanguage => Language.Current switch
     {

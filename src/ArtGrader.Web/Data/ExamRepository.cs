@@ -149,6 +149,7 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
                 criterion.Text = sourceCriterion.Text.Trim();
                 criterion.Weight = sourceCriterion.Weight;
                 criterion.AssessedBy = sourceCriterion.AssessedBy;
+                criterion.Competence = sourceCriterion.Competence;
                 criterion.Order = j;
             }
         }

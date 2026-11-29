@@ -13,6 +13,10 @@
     <PackageReference Include="SkiaSharp" Version="4.158.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="ArtGrader.Core.Tests" />
+  </ItemGroup>
+
   <!-- Translations (de, fr, it, rm), one JSON file per area; keys are the English texts used in the code. -->
   <ItemGroup>
     <EmbeddedResource Include="Localization\*\*.json" />

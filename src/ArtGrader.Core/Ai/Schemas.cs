@@ -1,4 +1,5 @@
 using System.Text.Json.Nodes;
+using ArtGrader.Core.Domain;
 
 namespace ArtGrader.Core.Ai;
 
@@ -19,6 +20,7 @@ internal static class Schemas
                                     {
                                         ["text"] = Str(),
                                         ["assessedBy"] = Enum("ai", "teacher"),
+                                        ["competence"] = Enum([.. Lehrplan21.Competences.Select(c => c.Code)]),
                                     })),
                         })),
             });
