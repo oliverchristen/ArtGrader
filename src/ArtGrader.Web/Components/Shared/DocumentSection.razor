@@ -5,6 +5,18 @@
 @inject SettingsStore Settings
 @inject ArtGrader.Core.Ai.LocalRedactionFinder RedactionFinder
 
+@if (Collapsible && !open && !HasContent)
+{
+    @* Optional and empty: one line, so that the teacher goes on to the criteria. *@
+    <button type="button" class="sheet sheet-collapsed" id="@AnchorId" @onclick="() => open = true">
+        <MudIcon Icon="@Icons.Material.Outlined.Add" />
+        <span class="sheet-title">@T("Add {0}", Title)</span>
+        <span class="tag">@T("optional")</span>
+        <span class="muted">@Sub</span>
+    </button>
+}
+else
+{
 <section class="sheet" id="@AnchorId">
     <div class="d-flex align-center justify-space-between gap-2">
         <h2 class="sheet-title">@Title</h2>
@@ -80,6 +92,7 @@
         @Footer
     </div>
 </section>
+}
 
 @code {
     private const long MaxDocumentBytes = 40 * 1024 * 1024;
@@ -95,6 +108,13 @@
     [Parameter] public int Rows { get; set; } = 10;
     [Parameter] public bool Optional { get; set; }
     [Parameter] public string? AnchorId { get; set; }
+
+    /// <summary>For an optional document: while empty, only one line that opens it.</summary>
+    [Parameter] public bool Collapsible { get; set; }
+
+    private bool open;
+
+    private bool HasContent => File is not null || pages.Count > 0 || !string.IsNullOrWhiteSpace(Text);
     [Parameter] public RenderFragment? Footer { get; set; }
     [Parameter] public EventCallback Changed { get; set; }
 

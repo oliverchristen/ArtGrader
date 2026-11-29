@@ -481,6 +481,45 @@ html:has(.exam-head.compact) {
     margin-top: 20px;
 }
 
+/* An optional document that is still empty: one line that opens it. */
+.sheet.sheet-collapsed {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px 12px;
+    width: 100%;
+    padding: 16px 26px;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    border-style: dashed;
+    cursor: pointer;
+}
+
+.sheet.sheet-collapsed:hover,
+.sheet.sheet-collapsed:focus-visible {
+    border-style: solid;
+    background-color: var(--ochre-wash);
+}
+
+.sheet.sheet-collapsed .sheet-title {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.sheet.sheet-collapsed .muted {
+    flex-basis: 100%;
+    font-size: .9rem;
+}
+
+/* The assessment sheet inside the criteria section. */
+.sheet .sheet {
+    margin-top: 18px;
+    padding: 20px;
+    border-width: 1.5px;
+}
+
 .sheet-title {
     font-family: var(--sans);
     font-size: 1.35rem;
@@ -624,6 +663,12 @@ html:has(.exam-head.compact) {
 }
 
 /* ---------- Photos from the phone ---------- */
+
+/* Buttons that start a tool (phone, class list) sit between an upload field and a hint bar, often side by side,
+   so they keep the same space on all sides. */
+.btn-soft.mud-button-root.tool-start {
+    margin: 4px 8px 16px 0;
+}
 
 .phone-panel {
     display: flex;
@@ -1010,6 +1055,13 @@ html:has(.exam-head.compact) {
     align-items: center;
     gap: 10px;
     flex-wrap: wrap;
+}
+
+/* The Lehrplan 21 competence of a criterion: code and aspect in the field, the full label in the list. */
+.criterion-tools .competence {
+    flex: 0 1 300px;
+    min-width: 200px;
+    margin: 0;
 }
 
 .seg {

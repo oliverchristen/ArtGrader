@@ -3,7 +3,6 @@
   "Criteria from the AI": "Criteri dall'IA",
   "Enter yourself": "Inserire da sé",
   "First upload the task above or type it in.": "Carica prima la consegna qui sopra o digitala.",
-  "Go to the assessment sheet": "Vai alla griglia di valutazione",
   "Have the AI propose new criteria": "Fai proporre nuovi criteri all'IA",
   "Propose criteria": "Proponi criteri",
   "Start with an empty category and write the criteria yourself.": "Inizia con una categoria vuota e scrivi tu i criteri.",
@@ -13,6 +12,10 @@
   "The current criteria will be replaced by the ones the AI proposes. Works already assessed will then need to be assessed again.": "I criteri attuali saranno sostituiti da quelli proposti dall'IA. I lavori già valutati dovranno poi essere rivalutati.",
   "The task goes to Claude. Black out the school's name in it first.": "La consegna va a Claude. Oscura prima il nome della scuola.",
   "Upload assessment sheet": "Carica la griglia di valutazione",
-  "Upload your sheet above under «Assessment sheet». The AI reads the criteria from it.": "Carica la tua griglia qui sopra in «Griglia di valutazione». L'IA ne estrae i criteri.",
-  "The task is empty.": "La consegna è vuota."
+  "The task is empty.": "La consegna è vuota.",
+  "Add {0}": "Aggiungi: {0}",
+  "Lehrplan 21 competence": "Competenza Lehrplan 21",
+  "Propose again": "Proponi di nuovo",
+  "The AI proposed these criteria before the teaching material was there.": "L'IA ha proposto questi criteri prima che il materiale didattico fosse disponibile.",
+  "Upload your own sheet. The AI reads the criteria from it.": "Carica la tua griglia. L'IA ne estrae i criteri."
 }

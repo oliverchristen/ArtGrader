@@ -3,7 +3,6 @@
   "Criteria from the AI": "Criteris da la IA",
   "Enter yourself": "Endatar sez",
   "First upload the task above or type it in.": "Chargia l'emprim survart l'incumbensa u tippa ella.",
-  "Go to the assessment sheet": "Al fegl da valitaziun",
   "Have the AI propose new criteria": "Laschar proponer novs criteris da la IA",
   "Propose criteria": "Proponer criteris",
   "Start with an empty category and write the criteria yourself.": "Cumenza cun ina categoria vida e scriva sez ils criteris.",
@@ -13,6 +12,10 @@
   "The current criteria will be replaced by the ones the AI proposes. Works already assessed will then need to be assessed again.": "Ils criteris actuals vegnan remplazzads tras las propostas da la IA. Lavurs gia valitadas ston lura vegnir valitadas da nov.",
   "The task goes to Claude. Black out the school's name in it first.": "L'incumbensa va a Claude. Stgira l'emprim il num da la scola.",
   "Upload assessment sheet": "Chargiar si il fegl da valitaziun",
-  "Upload your sheet above under «Assessment sheet». The AI reads the criteria from it.": "Chargia si tes fegl survart sut «Fegl da valitaziun». La IA legia ora ils criteris.",
-  "The task is empty.": "L'incumbensa è vida."
+  "The task is empty.": "L'incumbensa è vida.",
+  "Add {0}": "Agiuntar: {0}",
+  "Lehrplan 21 competence": "Cumpetenza Lehrplan 21",
+  "Propose again": "Proponer da nov",
+  "The AI proposed these criteria before the teaching material was there.": "La IA ha proponì quests criteris avant ch'il material d'instrucziun era avant maun.",
+  "Upload your own sheet. The AI reads the criteria from it.": "Chargia si tes agen fegl. La IA legia ora ils criteris."
 }

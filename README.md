@@ -26,7 +26,8 @@ gehen, warum die Lehrperson entscheidet und was die Schule klären sollte. Sie �
 1. **Prüfung erstellen** – Titel, Klasse, Datum.
 2. **Aufgabe & Kriterien**
    - Aufgabenblatt hochladen (Word, PowerPoint, PDF oder Text) oder eintippen. Optional das Unterrichtsmaterial
-     dazu, zum Beispiel die PowerPoint-Präsentation zum Thema; so weiss die KI, was behandelt wurde.
+     dazu, zum Beispiel die PowerPoint-Präsentation zum Thema; so weiss die KI, was behandelt wurde. Solange es leer
+     ist, steht es als eine Zeile «Unterrichtsmaterial hinzufügen» da, damit es direkt zu den Kriterien weitergeht.
    - ArtGrader zeigt jedes Dokument so, wie die KI es liest. Was auf die Schule hinweist (Schulhaus, Ort, Namen von
      Lehrpersonen, Logo), lässt sich entfernen: im Text direkt löschen, PDF-Seiten zuschneiden oder mit Balken
      abdecken. ArtGrader schlägt Stellen vor, siehe «Schwärzen» unten.
@@ -34,12 +35,16 @@ gehen, warum die Lehrperson entscheidet und was die Schule klären sollte. Sie �
      - **Kriterien von der KI:** Die KI schlägt Kriterien vor, die zur Aufgabenstellung passen. Mit dem lokalen Modell
        beginnt sie von selbst, sobald eine Aufgabenstellung als Datei oder Foto da ist. Mit Claude startet ein Klick
        die KI, nachdem die Lehrperson die Aufgabenstellung geprüft und geschwärzt hat.
-     - **Beurteilungsbogen hochladen:** prüfen und schwärzen, dann «Kriterien auslesen». Die KI überträgt Kategorien
-       und Kriterien.
+     - **Beurteilungsbogen hochladen:** Der Bogen öffnet sich direkt bei den Kriterien. Prüfen und schwärzen, dann
+       «Kriterien auslesen». Die KI überträgt Kategorien und Kriterien.
      - **Selbst erfassen:** mit einer leeren Kategorie beginnen.
 
      Kriterien, die man auf einem Foto nicht sehen kann (z. B. «Prozess und Engagement»), werden als «nur
-     Lehrperson» markiert. Alles lässt sich anpassen: Wortlaut, Reihenfolge, Gewicht.
+     Lehrperson» markiert. Zu jedem Kriterium nennt die KI die passende Kompetenz aus dem **Lehrplan 21**
+     (Bildnerisches Gestalten, zum Beispiel «BG.2.B.1 Bildnerische Grundelemente»). Sie wählt nur aus den
+     12 Kompetenzen des Fachs und kann keinen Code erfinden. Alles lässt sich anpassen: Wortlaut, Reihenfolge,
+     Gewicht, Kompetenz. Kommt das Unterrichtsmaterial erst nach den KI-Kriterien dazu, bietet ArtGrader an, sie neu
+     vorschlagen zu lassen.
    - «Nur lokal bewerten» legt fest, dass für diese Prüfung nichts in die Cloud geht.
 
    ![Kriterien aus dem Beurteilungsbogen, je mit «KI schlägt vor» oder «nur Lehrperson» und Gewicht](docs/screenshots/kriterien.webp)

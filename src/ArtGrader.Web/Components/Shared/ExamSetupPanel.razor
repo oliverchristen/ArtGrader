@@ -38,20 +38,10 @@
                      DropText="@T("Drag Word, PDF or text here")" TextLabel="@T("Text of the task")"
                      Placeholder="@T("Upload the task or type it here")" Changed="OnDocumentChanged" />
 
-    <DocumentSection Exam="Exam" Kind="DocumentKind.Unterricht" Title="@T("Teaching material")" Optional="true"
+    <DocumentSection Exam="Exam" Kind="DocumentKind.Unterricht" Title="@T("Teaching material")" Optional="true" Collapsible="true"
                      Sub="@T("For example the PowerPoint presentation on the topic. This tells the AI what was covered in class.")"
                      DropText="@T("Drag PowerPoint, PDF or Word here")" TextLabel="@T("Text from the teaching material")" Rows="8"
                      Changed="OnDocumentChanged" />
-
-    <DocumentSection Exam="Exam" Kind="DocumentKind.Beurteilung" Title="@T("Assessment sheet")" AnchorId="rubric-sheet"
-                     Sub="@T("Upload, check and redact. Then the AI reads the criteria from it.")"
-                     DropText="@T("Drag the assessment sheet here")" TextLabel="@T("Text of the assessment sheet")" Changed="OnDocumentChanged">
-        <Footer>
-            <MudButton Class="btn-ink" StartIcon="@Icons.Material.Filled.AutoAwesome" Disabled="@(importing || !HasRubricSource)" OnClick="ImportRubricAsync">
-                @(importing ? T("The AI is reading …") : T("Read criteria"))
-            </MudButton>
-        </Footer>
-    </DocumentSection>
 
     <section class="sheet" id="criteria">
         <h2 class="sheet-title">@T("Assessment criteria")</h2>
@@ -82,7 +72,7 @@
                 </div>
                 <div class="criteria-option">
                     <div class="option-title"><MudIcon Icon="@Icons.Material.Outlined.UploadFile" Size="Size.Small" /> @T("Upload assessment sheet")</div>
-                    <p>@T("Upload your sheet above under «Assessment sheet». The AI reads the criteria from it.")</p>
+                    <p>@T("Upload your own sheet. The AI reads the criteria from it.")</p>
                     @if (HasRubricSource)
                     {
                         <MudButton Class="btn-soft" StartIcon="@Icons.Material.Filled.AutoAwesome" Disabled="@(importing || generating)" OnClick="ImportRubricAsync">
@@ -91,7 +81,7 @@
                     }
                     else
                     {
-                        <MudButton Class="btn-soft" StartIcon="@Icons.Material.Outlined.ArrowUpward" OnClick="ShowRubricSheetAsync">@T("Go to the assessment sheet")</MudButton>
+                        <MudButton Class="btn-soft" StartIcon="@Icons.Material.Outlined.UploadFile" OnClick="ShowRubricSheet">@T("Upload assessment sheet")</MudButton>
                     }
                 </div>
                 <div class="criteria-option">
@@ -104,13 +94,28 @@
         else
         {
             <p class="sheet-sub">@T("Read them from the assessment sheet or enter them yourself. You can adjust everything afterwards.")</p>
-            @if (HasTask)
+            <div class="d-flex flex-wrap gap-2 mb-2">
+                @if (HasTask)
+                {
+                    <MudButton Class="btn-quiet" Size="Size.Small" StartIcon="@Icons.Material.Filled.AutoAwesome" Disabled="@(generating || importing)" OnClick="() => GenerateAsync()">
+                        @(generating ? T("The AI is writing criteria …") : T("Have the AI propose new criteria"))
+                    </MudButton>
+                }
+                @if (!showRubric)
+                {
+                    <MudButton Class="btn-quiet" Size="Size.Small" StartIcon="@Icons.Material.Outlined.UploadFile" OnClick="ShowRubricSheet">@T("Upload assessment sheet")</MudButton>
+                }
+            </div>
+            @if (LessonIsNewerThanProposal)
             {
-                <MudButton Class="btn-quiet mb-2" Size="Size.Small" StartIcon="@Icons.Material.Filled.AutoAwesome" Disabled="@(generating || importing)" OnClick="() => GenerateAsync()">
-                    @(generating ? T("The AI is writing criteria …") : T("Have the AI propose new criteria"))
-                </MudButton>
+                <div class="banner info mb-3">
+                    <MudIcon Icon="@Icons.Material.Outlined.Info" />
+                    <span>@T("The AI proposed these criteria before the teaching material was there.")</span>
+                    <MudButton Class="btn-quiet" Size="Size.Small" Disabled="@generating" OnClick="() => GenerateAsync()">@T("Propose again")</MudButton>
+                </div>
             }
         }
+
 
         @foreach (var category in categories)
         {
@@ -148,6 +153,15 @@
                                 <b>@criterion.Weight.ToString("0.#")×</b>
                                 <button type="button" @onclick="() => ChangeWeight(criterion, 0.5m)" aria-label="@T("Increase weight")">+</button>
                             </span>
+                            <MudSelect T="string" Value="criterion.Competence" ValueChanged="@(v => { criterion.Competence = v; RubricChanged(); })"
+                                       ToStringFunc="CompetenceText" Clearable="true" Dense="true" Variant="Variant.Text" Margin="Margin.Dense"
+                                       Placeholder="@T("Lehrplan 21 competence")" Class="competence" aria-label="@T("Lehrplan 21 competence")"
+                                       title="@Lehrplan21.Find(criterion.Competence)?.Label">
+                                @foreach (var competence in Lehrplan21.Competences)
+                                {
+                                    <MudSelectItem Value="@competence.Code">@competence.Label</MudSelectItem>
+                                }
+                            </MudSelect>
                             <span class="topbar-spacer"></span>
                             <MudIconButton Icon="@Icons.Material.Outlined.Close" Size="Size.Small" aria-label="@T("Remove criterion")"
                                            OnClick="() => { category.Criteria.Remove(criterion); RubricChanged(); }" />
@@ -161,6 +175,19 @@
         @if (categories.Count > 0)
         {
             <MudButton Class="btn-soft mt-5" StartIcon="@Icons.Material.Outlined.PlaylistAdd" OnClick="AddCategory">@T("Category")</MudButton>
+        }
+
+        @if (showRubric || (categories.Count == 0 && (HasRubricSource || Exam.RubricFile is not null)))
+        {
+            <DocumentSection Exam="Exam" Kind="DocumentKind.Beurteilung" Title="@T("Assessment sheet")" AnchorId="rubric-sheet"
+                             Sub="@T("Upload, check and redact. Then the AI reads the criteria from it.")"
+                             DropText="@T("Drag the assessment sheet here")" TextLabel="@T("Text of the assessment sheet")" Changed="OnDocumentChanged">
+                <Footer>
+                    <MudButton Class="btn-ink" StartIcon="@Icons.Material.Filled.AutoAwesome" Disabled="@(importing || generating || !HasRubricSource)" OnClick="ImportRubricAsync">
+                        @(importing ? T("The AI is reading …") : T("Read criteria"))
+                    </MudButton>
+                </Footer>
+            </DocumentSection>
         }
     </section>
 
@@ -215,10 +242,14 @@
                     Text = k.Text,
                     Weight = k.Weight,
                     AssessedBy = k.AssessedBy,
+                    Competence = k.Competence,
                     Order = k.Order,
                 }).ToList(),
             })
             .ToList();
+
+    private static string CompetenceText(string? code) =>
+        Lehrplan21.Find(code) is { } competence ? $"{competence.Code} · {competence.Aspect}" : "";
 
     private void SetAssessor(RubricCriterion criterion, AssessedBy assessedBy)
     {
@@ -267,12 +298,34 @@
 
     private bool generating;
     private bool proposedByItself;
+    private bool showRubric;
+    private bool scrollToRubric;
+
+    // What the teaching material was when the AI proposed the criteria. Material added later is unknown to the AI.
+    private string? lessonAtProposal;
+
+    private string LessonState => $"{Exam.LessonFile?.RelativePath}|{Exam.LessonText.Length}|{Exam.PagesOf(DocumentKind.Unterricht).Count()}";
+
+    private bool HasLesson => Exam.LessonFile is not null || !string.IsNullOrWhiteSpace(Exam.LessonText) || Exam.PagesOf(DocumentKind.Unterricht).Any();
+
+    private bool LessonIsNewerThanProposal => categories.Count > 0 && HasLesson && lessonAtProposal is not null && lessonAtProposal != LessonState;
 
     // With the local model nothing leaves the computer, so the AI proposes criteria by itself as soon as a task file
     // or photos are there. Not for typed text, which would start the AI after the first words, and not with Claude:
     // the teacher first blacks out the school's name in the task.
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
+        if (scrollToRubric)
+        {
+            scrollToRubric = false;
+            try
+            {
+                await JS.InvokeVoidAsync("artGrader.scrollToId", "rubric-sheet");
+            }
+            catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException)
+            {
+            }
+        }
         var uploaded = Exam.ExerciseFile is not null || Exam.PagesOf(DocumentKind.Aufgabe).Any();
         if (proposedByItself || generating || importing || categories.Count > 0 || !uploaded
             || !Settings.RunsLocally(grading) || !Settings.CanGrade(grading))
@@ -323,6 +376,7 @@
             }
             await Repository.SaveRubricAsync(Exam.Id, proposed);
             categories = CopyOf(proposed);
+            lessonAtProposal = LessonState;
             Snackbar.Add(T("The AI proposed {0} criteria from the task. Please check and adjust them.", categories.Sum(c => c.Criteria.Count)), Severity.Success);
             await Changed.InvokeAsync();
         }
@@ -337,15 +391,10 @@
         }
     }
 
-    private async Task ShowRubricSheetAsync()
+    private void ShowRubricSheet()
     {
-        try
-        {
-            await JS.InvokeVoidAsync("artGrader.scrollToId", "rubric-sheet");
-        }
-        catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException)
-        {
-        }
+        showRubric = true;
+        scrollToRubric = true;
     }
 
     private Task OnDocumentChanged() => Changed.InvokeAsync();

@@ -32,7 +32,7 @@
 }
 else if (session is null)
 {
-    <MudButton Class="btn-soft mt-2" StartIcon="@Icons.Material.Outlined.PhoneIphone" Disabled="@opening" OnClick="OpenAsync">
+    <MudButton Class="btn-soft tool-start" StartIcon="@Icons.Material.Outlined.PhoneIphone" Disabled="@opening" OnClick="OpenAsync">
         @(opening ? T("Checking the firewall …") : T("Take photos with the phone"))
     </MudButton>
 }

@@ -3,7 +3,6 @@
   "Criteria from the AI": "Kriterien von der KI",
   "Enter yourself": "Selbst erfassen",
   "First upload the task above or type it in.": "Lade zuerst oben die Aufgabenstellung hoch oder tippe sie ein.",
-  "Go to the assessment sheet": "Zum Beurteilungsbogen",
   "Have the AI propose new criteria": "Neue Kriterien von der KI vorschlagen lassen",
   "Propose criteria": "Kriterien vorschlagen",
   "Start with an empty category and write the criteria yourself.": "Beginne mit einer leeren Kategorie und schreibe die Kriterien selbst.",
@@ -13,6 +12,10 @@
   "The current criteria will be replaced by the ones the AI proposes. Works already assessed will then need to be assessed again.": "Die bisherigen Kriterien werden durch die Vorschläge der KI ersetzt. Bereits bewertete Arbeiten müssen danach neu bewertet werden.",
   "The task goes to Claude. Black out the school's name in it first.": "Die Aufgabenstellung geht an Claude. Schwärze darin zuerst den Namen der Schule.",
   "Upload assessment sheet": "Beurteilungsbogen hochladen",
-  "Upload your sheet above under «Assessment sheet». The AI reads the criteria from it.": "Lade deinen Bogen oben unter «Beurteilungsbogen» hoch. Die KI liest die Kriterien daraus aus.",
-  "The task is empty.": "Die Aufgabenstellung ist leer."
+  "The task is empty.": "Die Aufgabenstellung ist leer.",
+  "Add {0}": "{0} hinzufügen",
+  "Lehrplan 21 competence": "Kompetenz Lehrplan 21",
+  "Propose again": "Neu vorschlagen",
+  "The AI proposed these criteria before the teaching material was there.": "Die KI hat diese Kriterien vorgeschlagen, bevor das Unterrichtsmaterial da war.",
+  "Upload your own sheet. The AI reads the criteria from it.": "Lade deinen eigenen Bogen hoch. Die KI liest die Kriterien daraus aus."
 }
