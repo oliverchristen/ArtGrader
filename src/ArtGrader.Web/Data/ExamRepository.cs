@@ -413,6 +413,27 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
         return replaced;
     }
 
+    /// <summary>
+    /// After a change of the app language: gives the random names the words of the new language, so that one class does
+    /// not mix «Fuchs Indigo» with «Indigo Fox». A name that is already taken in the assignment gets a new random name.
+    /// </summary>
+    public async Task TranslatePlaceholderNamesAsync()
+    {
+        await using var db = await factory.CreateDbContextAsync();
+        var submissions = await db.Submissions.ToListAsync();
+        foreach (var exam in submissions.GroupBy(s => s.ExamId))
+        {
+            var taken = exam.Where(s => !s.HasPlaceholderName).Select(s => s.StudentName).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            foreach (var submission in exam.Where(s => s.HasPlaceholderName).OrderBy(s => s.CreatedAt))
+            {
+                var translated = Pseudonyms.Translate(submission.StudentName, ArtGrader.Core.Localization.Language.Current);
+                submission.StudentName = translated is not null && !taken.Contains(translated) ? translated : Pseudonyms.Next(taken);
+                taken.Add(submission.StudentName);
+            }
+        }
+        await db.SaveChangesAsync();
+    }
+
     private static async Task ApplyNameAsync(AppDbContext db, Submission submission, string? name)
     {
         if (!string.IsNullOrWhiteSpace(name))

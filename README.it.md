@@ -70,20 +70,22 @@ docente e che cosa la scuola dovrebbe chiarire. Si apre in ArtGrader in
 4. **Valuta lavori** – con «Valuta … lavori» l'IA propone per ogni criterio un livello con una motivazione (Claude:
    circa 30–60 s per lavoro, tre alla volta). Poi controlla ogni lavoro: foto a sinistra, criteri a destra. Tutto ciò
    che viene dall'IA è segnato in blu con «✦ IA», riempito di colore = vale. Un clic sostituisce la proposta. Le
-   valutazioni incerte sono segnate in giallo. «Concludi e avanti» passa al prossimo lavoro aperto. Sotto la proposta
+   valutazioni incerte sono segnate in giallo. Il pulsante principale dice cosa fa: «Accetta 5 livelli dell'IA e avanti» conclude il lavoro e accetta così ogni
+   livello dell'IA che non hai modificato, poi passa al prossimo lavoro aperto; finché un criterio è aperto si
+   chiama «Valuta il criterio aperto» e porta lì. Tasti: 1–4 impostano il livello, ↑ ↓ scelgono il criterio, ← →
+   il lavoro, Invio conclude. Le motivazioni lunghe dell'IA sono ridotte a due righe. Sotto la proposta
    c'è scritto quale modello l'ha fatta e se era Claude (cloud) o un modello locale. Se i lavori di una prova sono
-   stati valutati da modelli diversi, ArtGrader avvisa durante la valutazione, nelle note e nella panoramica; per note
+   stati valutati da modelli diversi, ArtGrader avvisa durante la valutazione, e nelle note; per note
    confrontabili, valuta di nuovo i lavori con un solo modello. Se Claude è sovraccarico, Anthropic può rispondere con
    un altro modello Claude; anche questo lo mostra l'avviso.
-5. **Note** – tutti i lavori con la loro nota in un colpo d'occhio. In alto il calcolo delle note: punti per livello e
-   arrotondamento; ogni modifica vale subito per tutte le note.
+5. **Note ed esportazione** – risultati, distribuzione ed elenco delle note con tutti i criteri. Ogni livello ha un
+   colore e un segno (++, +, −, −−), così si riconosce anche senza vedere i colori. Sotto, il calcolo delle note: punti
+   per livello e arrotondamento; ogni modifica vale subito per tutte le note. Esportazione: elenco delle note in Excel,
+   griglie di valutazione in PDF con una foto del lavoro, nota e feedback (una per una o per tutta la classe). Se non
+   hai scritto un feedback, il PDF mostra quello dell'IA; ArtGrader non lo copia nel tuo feedback. Il PDF indica che
+   la valutazione è stata fatta con il supporto dell'IA, con quale modello, e se il/la docente l'ha conclusa.
 
-   ![Note: in alto il calcolo delle note, sotto tutti i lavori con una nota definitiva o provvisoria](docs/screenshots/it/grades.webp)
-6. **Panoramica ed esportazione** – elenco delle note in Excel, griglie di valutazione in PDF con una foto del lavoro,
-   nota e feedback (una per una o per tutta la classe). Il PDF indica che la valutazione è stata fatta con il supporto
-   dell'IA, con quale modello, e se il/la docente l'ha conclusa.
-
-   ![Panoramica: media, distribuzione, elenco delle note con tutti i criteri ed esportazione](docs/screenshots/it/overview.webp)
+   ![Note ed esportazione: risultati, elenco delle note con un segno per livello e il calcolo delle note](docs/screenshots/it/grades.webp)
 
 ArtGrader è disponibile in tedesco, francese, italiano, romancio (Rumantsch Grischun) e inglese (**Impostazioni →
 Lingua**). La lingua vale anche per le griglie di valutazione e per i testi che scrive l'IA. Date e numeri compaiono

@@ -1,4 +1,5 @@
 using ArtGrader.Core.Domain;
+using ArtGrader.Core.Localization;
 
 namespace ArtGrader.Core.Tests;
 
@@ -32,6 +33,27 @@ public class PseudonymsTests
         var name = Pseudonyms.Next(Pseudonyms.All.ToList(), new Random(1));
 
         Assert.Matches(@"^\S+ \S+ 2$", name);
+    }
+
+    [Theory]
+    [InlineData("Fuchs Indigo", AppLanguage.Fr, "Renard Indigo")]
+    [InlineData("Fuchs Indigo", AppLanguage.En, "Indigo Fox")]
+    [InlineData("Ochre Penguin", AppLanguage.Fr, "Pingouin Ocre")]
+    [InlineData("Martre Pourpre", AppLanguage.De, "Marder Purpur")]
+    [InlineData("Fuchs Indigo 2", AppLanguage.It, "Volpe Indaco 2")]
+    [InlineData("Renard Indigo", AppLanguage.Fr, "Renard Indigo")]
+    public void A_random_name_is_translated_into_the_app_language(string name, AppLanguage to, string expected)
+    {
+        Assert.Equal(expected, Pseudonyms.Translate(name, to));
+    }
+
+    [Theory]
+    [InlineData("Lena Muster")]
+    [InlineData("Fuchs")]
+    [InlineData("")]
+    public void A_real_name_is_not_translated(string name)
+    {
+        Assert.Null(Pseudonyms.Translate(name, AppLanguage.Fr));
     }
 
     [Theory]

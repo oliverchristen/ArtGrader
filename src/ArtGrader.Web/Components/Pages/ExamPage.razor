@@ -1,4 +1,4 @@
-@page "/pruefung/{Id:guid}"
+﻿@page "/pruefung/{Id:guid}"
 @inject ExamRepository Repository
 @inject GradingEvents Events
 @inject NavigationManager Navigation
@@ -33,11 +33,8 @@ else
         case 2:
             <SubmissionsPanel Exam="exam" Changed="ReloadAsync" Grading="true" ShowStep="GoToTabAsync" Next="() => GoToTabAsync(3)" />
             break;
-        case 3:
-            <GradesPanel Exam="exam" Changed="ReloadAsync" ShowStep="GoToTabAsync" Next="() => GoToTabAsync(4)" />
-            break;
         default:
-            <OverviewPanel Exam="exam" />
+            <OverviewPanel Exam="exam" Changed="ReloadAsync" ShowStep="GoToTabAsync" />
             break;
     }
 }
@@ -68,7 +65,7 @@ else
         await ReloadAsync();
         if (exam is not null)
         {
-            activeTab = Current.LastStep(Id) ?? (exam.Categories.Count == 0 ? 0 : exam.Submissions.Count == 0 ? 1 : 2);
+            activeTab = Math.Min(3, Current.LastStep(Id) ?? (exam.Categories.Count == 0 ? 0 : exam.Submissions.Count == 0 ? 1 : 2));
         }
     }
 

@@ -52,15 +52,18 @@ else
                     }
                 </MudSelect>
             }
-            <p class="phone-count">@T("{0} photos received", session.PhotoCount)</p>
-            <p class="muted phone-hint">
-                @T("On the phone the browser shows «Not secure» because the connection is local. The photos are encrypted anyway. This may not work in school networks: some WLANs do not connect devices with each other.")
-                @(" " + T("If the page does not load on the phone, try another browser. Some browsers send pages through their own VPN, for example Edge with «Secure network»."))
-                @if (OperatingSystem.IsMacOS())
-                {
-                    @(" " + T("If the Mac asks whether ArtGrader may accept incoming connections, click «Allow». If the Mac blocks all incoming connections, turn that off in System Settings › Network › Firewall › Options."))
-                }
-            </p>
+            <p class="phone-count">@(session.PhotoCount == 1 ? T("1 photo received") : T("{0} photos received", session.PhotoCount))</p>
+            <details class="phone-help">
+                <summary>@T("Not working?")</summary>
+                <p class="muted phone-hint">
+                    @T("On the phone the browser shows «Not secure» because the connection is local. The photos are encrypted anyway. This may not work in school networks: some WLANs do not connect devices with each other.")
+                    @(" " + T("If the page does not load on the phone, try another browser. Some browsers send pages through their own VPN, for example Edge with «Secure network»."))
+                    @if (OperatingSystem.IsMacOS())
+                    {
+                        @(" " + T("If the Mac asks whether ArtGrader may accept incoming connections, click «Allow». If the Mac blocks all incoming connections, turn that off in System Settings › Network › Firewall › Options."))
+                    }
+                </p>
+            </details>
             <MudButton Class="btn-ink" StartIcon="@Icons.Material.Filled.Check" OnClick="CloseAsync">@T("Finish")</MudButton>
         </div>
     </div>

@@ -49,7 +49,6 @@
   "Task & criteria": "Consigne & critères",
   "Add works": "Ajouter les travaux",
   "Assess works": "Évaluer les travaux",
-  "Overview & export": "Aperçu & export",
   "Delete assignment?": "Supprimer l'épreuve ?",
   "‘{0}’ and all its {1} works, photos and assessments will be permanently deleted.": "« {0} » sera supprimée définitivement avec ses {1} travaux, photos et évaluations.",
   "Delete": "Supprimer",
@@ -150,5 +149,6 @@
   "Bright colours on white paper.": "Couleurs vives sur papier blanc.",
   "Black spray lines on grey concrete, in homage to the Sprayer of Zurich.": "Lignes noires à la bombe sur béton gris, en hommage au Sprayer de Zurich.",
   "Marker": "Marqueurs",
-  "Pastel markers on brushed steel.": "Marqueurs pastel sur acier brossé."
+  "Pastel markers on brushed steel.": "Marqueurs pastel sur acier brossé.",
+  "Grades & export": "Notes & export"
 }

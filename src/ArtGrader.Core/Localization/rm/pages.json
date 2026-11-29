@@ -49,7 +49,6 @@
   "Task & criteria": "Incumbensa & criteris",
   "Add works": "Registrar lavurs",
   "Assess works": "Valitar lavurs",
-  "Overview & export": "Survista & export",
   "Delete assignment?": "Stizzar la prova?",
   "‘{0}’ and all its {1} works, photos and assessments will be permanently deleted.": "«{0}» vegn stizzada definitivamain cun tut las {1} lavurs, fotos e valitaziuns.",
   "Delete": "Stizzar",
@@ -150,5 +149,6 @@
   "Bright colours on white paper.": "Colurs vivas sin palpiri alv.",
   "Black spray lines on grey concrete, in homage to the Sprayer of Zurich.": "Lingias nairas spraiadas sin betun grisch, en undrament al Sprayer da Turitg.",
   "Marker": "Marcaturs",
-  "Pastel markers on brushed steel.": "Marcaturs pastel sin atschal sfruscha."
+  "Pastel markers on brushed steel.": "Marcaturs pastel sin atschal sfruscha.",
+  "Grades & export": "Notas & export"
 }

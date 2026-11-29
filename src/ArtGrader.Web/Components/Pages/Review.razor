@@ -9,7 +9,8 @@
 @inject SettingsStore Settings
 @inject NavigationManager Navigation
 @inject CurrentExam Current
-@implements IDisposable
+@inject IJSRuntime JS
+@implements IAsyncDisposable
 
 <PageTitle>@(submission?.StudentName ?? T("Work")) · ArtGrader</PageTitle>
 
@@ -64,8 +65,8 @@ else
                 }
                 else
                 {
-                    <MudButton Class="btn-ink" StartIcon="@Icons.Material.Filled.Check" Disabled="@(grade is null || busy)" OnClick="CompleteAsync">
-                        @(nextOpen is null ? T("Complete & continue to Grades") : T("Complete & next"))
+                    <MudButton Class="btn-ink" StartIcon="@(grade is null ? Icons.Material.Outlined.ArrowDownward : Icons.Material.Filled.Check)" Disabled="@busy" OnClick="PrimaryAsync">
+                        @PrimaryLabel(grade, result, nextOpen)
                     </MudButton>
                 }
             </div>
@@ -78,9 +79,10 @@ else
             {
                 var current = submission.Images[Math.Min(imageIndex, submission.Images.Count - 1)];
                 @* Shows the photo as the AI sees it; covering and cropping happen in step 2. *@
-                <div class="@($"frame {(zoomed ? "zoomed" : "")}")">
-                    <img src="@ImageUrls.Covered(current)" alt="@T("Photo {0} of the work", imageIndex + 1)" @onclick="() => zoomed = !zoomed" />
-                </div>
+                <button type="button" class="@($"frame {(zoomed ? "zoomed" : "")}")" aria-pressed="@(zoomed ? "true" : "false")"
+                        title="@(zoomed ? T("Zoom out") : T("Zoom in"))" @onclick="() => zoomed = !zoomed">
+                    <img src="@ImageUrls.Covered(current)" alt="@T("Photo {0} of the work", imageIndex + 1)" />
+                </button>
             }
             @if (submission.Images.Count > 1)
             {
@@ -88,7 +90,9 @@ else
                     @for (var i = 0; i < submission.Images.Count; i++)
                     {
                         var n = i;
-                        <img src="@ImageUrls.Covered(submission.Images[n])" class="@(n == imageIndex ? "current" : "")" alt="@T("Photo {0}", n + 1)" @onclick="() => imageIndex = n" />
+                        <button type="button" class="@(n == imageIndex ? "current" : "")" aria-current="@(n == imageIndex ? "true" : null)" @onclick="() => imageIndex = n">
+                            <img src="@ImageUrls.Covered(submission.Images[n])" alt="@T("Photo {0}", n + 1)" />
+                        </button>
                     }
                 </div>
             }
@@ -122,7 +126,7 @@ else
                     <div class="muted">
                         @if (result.MissingCount > 0)
                         {
-                            <text>@T("{0} criterion/criteria still open for you.", result.MissingCount)</text>
+                            <text>@OpenText(result.MissingCount)</text>
                         }
                         else if (submission.FinalGradeOverride is not null && result.Grade is not null)
                         {
@@ -145,10 +149,10 @@ else
                     {
                         <div class="banner error mt-3">@submission.ErrorMessage</div>
                     }
+                    <MudNumericField T="decimal?" Value="submission.FinalGradeOverride" ValueChanged="SetOverrideAsync" Label="@T("Set grade yourself")"
+                                     Variant="Variant.Outlined" Margin="Margin.Dense" Min="1" Max="6" Step="0.25m" Clearable="true"
+                                     HideSpinButtons="true" Placeholder="@T("e.g. 4.75")" Class="grade-override mt-3" />
                 </div>
-                <MudNumericField T="decimal?" Value="submission.FinalGradeOverride" ValueChanged="SetOverrideAsync" Label="@T("Set grade yourself")"
-                                 Variant="Variant.Outlined" Margin="Margin.Dense" Min="1" Max="6" Step="0.25m" Clearable="true"
-                                 HideSpinButtons="true" Placeholder="@T("e.g. 4.75")" Style="width: 230px; flex: none" />
             </section>
 
             <section class="sheet">
@@ -158,6 +162,7 @@ else
                 </div>
                 <div class="d-flex justify-space-between align-center flex-wrap gap-2 mb-2">
                     <span class="faint" style="font-size:.8rem">@T("The AI's justifications only appear in the PDF if you include them when exporting.")</span>
+                    <span class="key-hint" aria-hidden="true">@T("Keys: 1–4 level · ↑ ↓ criterion · ← → work · Enter complete")</span>
                 </div>
                 @foreach (var category in exam.Categories)
                 {
@@ -166,7 +171,8 @@ else
                     {
                         var assessment = submission.AssessmentFor(criterion.Id);
                         var teacherOnly = criterion.AssessedBy == AssessedBy.Teacher;
-                        <div class="crit">
+                        var isCurrent = criterion.Id == currentCriterion;
+                        <div class="@($"crit {(isCurrent ? "current" : "")}")" id="@($"crit-{criterion.Id}")" @key="criterion.Id">
                             <div class="crit-head">
                                 <div class="crit-text">@criterion.Text</div>
                                 @if (teacherOnly)
@@ -179,24 +185,37 @@ else
                                 }
                             </div>
                             <div class="levels" role="radiogroup" aria-label="@criterion.Text">
-                                @foreach (var level in LevelText.AllDescending)
+                                @foreach (var (level, key) in LevelText.AllDescending.Select((l, i) => (l, i + 1)))
                                 {
                                     var chosen = assessment.EffectiveLevel == level;
                                     var ai = assessment.AiLevel == level;
                                     <button type="button" role="radio" aria-checked="@(chosen ? "true" : "false")"
+                                            aria-keyshortcuts="@(isCurrent ? key.ToString() : null)"
                                             class="@($"lv-{(int)level} {(chosen ? "chosen" : "")} {(ai ? "ai" : "")}")"
-                                            @onclick="() => SetLevelAsync(assessment, level)">
+                                            @onclick="() => ClickLevelAsync(criterion, assessment, level)">
                                         <span class="swatch" style="@($"background:var(--level-{(int)level})")"></span>
                                         <span class="l">@LevelText.Label(level)</span>
                                         <span class="s">@LevelText.Short(level)</span>
+                                        @if (isCurrent)
+                                        {
+                                            <kbd class="level-key" aria-hidden="true">@key</kbd>
+                                        }
                                     </button>
                                 }
                             </div>
                             @if (!string.IsNullOrWhiteSpace(assessment.AiJustification))
                             {
+                                var long_ = assessment.AiJustification.Length > FoldedLength;
+                                var unfolded = !long_ || expanded.Contains(criterion.Id);
                                 <div class="ai-box why">
                                     <div class="ai-label"><span class="ai-mark">@T("✦ AI")</span> @(assessment.AiLevel is { } aiLevel ? T("AI's justification for ‘{0}’", LevelText.Label(aiLevel)) : T("AI's justification"))</div>
-                                    <p>@assessment.AiJustification</p>
+                                    <p class="@(unfolded ? "" : "folded")">@assessment.AiJustification</p>
+                                    @if (long_)
+                                    {
+                                        <button type="button" class="fold-toggle" aria-expanded="@(unfolded ? "true" : "false")" @onclick="() => ToggleFold(criterion.Id)">
+                                            @(unfolded ? T("Show less") : T("Show more"))
+                                        </button>
+                                    }
                                 </div>
                             }
                             @if (assessment.TeacherLevel is not null && assessment.AiLevel is not null && assessment.TeacherLevel != assessment.AiLevel)
@@ -260,10 +279,14 @@ else
                 {
                     @if (grade is null && !busy && result.MissingCount > 0)
                     {
-                        <span class="muted">@T("{0} criterion/criteria still open for you.", result.MissingCount)</span>
+                        <span class="muted">@OpenText(result.MissingCount)</span>
                     }
-                    <MudButton Class="btn-ink" Size="Size.Large" StartIcon="@Icons.Material.Filled.Check" Disabled="@(grade is null || busy)" OnClick="CompleteAsync">
-                        @(nextOpen is null ? T("Complete & continue to Grades") : T("Complete & next"))
+                    else if (AiOnlyCount() > 0)
+                    {
+                        <span class="muted">@T("Levels you leave unchanged count as accepted by you.")</span>
+                    }
+                    <MudButton Class="btn-ink" Size="Size.Large" StartIcon="@(grade is null ? Icons.Material.Outlined.ArrowUpward : Icons.Material.Filled.Check)" Disabled="@busy" OnClick="PrimaryAsync">
+                        @PrimaryLabel(grade, result, nextOpen)
                     </MudButton>
                 }
             </div>
@@ -281,6 +304,13 @@ else
     private bool saved;
     private int imageIndex;
     private bool zoomed;
+    private Guid? currentCriterion;
+    private readonly HashSet<Guid> expanded = [];
+    private DotNetObjectReference<Review>? keys;
+    private IJSObjectReference? keyListener;
+
+    /// <summary>AI justifications longer than this start folded to two lines.</summary>
+    private const int FoldedLength = 160;
 
     protected override void OnInitialized() => Events.SubmissionChanged += OnSubmissionChanged;
 
@@ -288,7 +318,24 @@ else
     {
         imageIndex = 0;
         saved = false;
+        expanded.Clear();
         await LoadAsync();
+        currentCriterion = FirstOpenCriterion()?.Id ?? exam?.OrderedCriteria().FirstOrDefault()?.Id;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            keys = DotNetObjectReference.Create(this);
+            try
+            {
+                keyListener = await JS.InvokeAsync<IJSObjectReference>("artGrader.listenToReviewKeys", keys);
+            }
+            catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException)
+            {
+            }
+        }
     }
 
     private async Task LoadAsync()
@@ -320,8 +367,152 @@ else
     private int AiOnlyCount() =>
         exam!.OrderedCriteria().Count(c => submission!.Assessments.FirstOrDefault(a => a.CriterionId == c.Id) is { TeacherLevel: null, AiLevel: not null });
 
-    private async Task SetLevelAsync(CriterionAssessment assessment, Level? level)
+    private RubricCriterion? FirstOpenCriterion() =>
+        exam is null || submission is null
+            ? null
+            : exam.OrderedCriteria().FirstOrDefault(c => c.Weight > 0 && submission.Assessments.FirstOrDefault(a => a.CriterionId == c.Id)?.EffectiveLevel is null);
+
+    private string OpenText(int count) =>
+        count == 1 ? T("1 criterion still open for you.") : T("{0} criteria still open for you.", count);
+
+    /// <summary>
+    /// The main action names what it does: rate what is still open, or complete and so accept every level the AI
+    /// suggested and the teacher did not change.
+    /// </summary>
+    private string PrimaryLabel(decimal? grade, GradeResult result, Submission? nextOpen)
     {
+        if (grade is null && result.MissingCount > 0)
+        {
+            return result.MissingCount == 1 ? T("Rate the open criterion") : T("Rate {0} open criteria", result.MissingCount);
+        }
+        var aiOnly = AiOnlyCount();
+        return (aiOnly, nextOpen) switch
+        {
+            (0, null) => T("Complete & continue to Grades"),
+            (0, _) => T("Complete & next"),
+            (1, null) => T("Accept 1 AI level & continue to Grades"),
+            (1, _) => T("Accept 1 AI level & next"),
+            (_, null) => T("Accept {0} AI levels & continue to Grades", aiOnly),
+            _ => T("Accept {0} AI levels & next", aiOnly),
+        };
+    }
+
+    private async Task PrimaryAsync()
+    {
+        var result = GradeCalculator.Calculate(exam!, submission!);
+        if ((submission!.FinalGradeOverride ?? result.Grade) is null)
+        {
+            if (FirstOpenCriterion() is { } open)
+            {
+                currentCriterion = open.Id;
+                await RevealAsync(open.Id);
+            }
+            return;
+        }
+        await CompleteAsync();
+    }
+
+    private void ToggleFold(Guid criterionId)
+    {
+        if (!expanded.Remove(criterionId))
+        {
+            expanded.Add(criterionId);
+        }
+    }
+
+    private async Task ClickLevelAsync(RubricCriterion criterion, CriterionAssessment assessment, Level level)
+    {
+        currentCriterion = criterion.Id;
+        await SetLevelAsync(assessment, level);
+    }
+
+    /// <summary>
+    /// Keys on this page: 1–4 set the level of the marked criterion (in the order of the buttons) and move on to the next
+    /// one, ↑ and ↓ move the mark, ← and → open the previous or next work, Enter runs the main action.
+    /// </summary>
+    [JSInvokable]
+    public async Task OnKeyAsync(string key)
+    {
+        if (exam is null || submission is null)
+        {
+            return;
+        }
+        var criteria = exam.OrderedCriteria().ToList();
+        var index = criteria.FindIndex(c => c.Id == currentCriterion);
+        var busy = submission.Status is SubmissionStatus.InWarteschlange or SubmissionStatus.WirdBewertet;
+        switch (key)
+        {
+            case "1" or "2" or "3" or "4" when index >= 0 && !busy:
+                var level = LevelText.AllDescending[int.Parse(key, System.Globalization.CultureInfo.InvariantCulture) - 1];
+                await SetLevelAsync(submission.AssessmentFor(criteria[index].Id), level, keepAi: true);
+                if (index < criteria.Count - 1)
+                {
+                    await MarkAsync(criteria[index + 1]);
+                }
+                break;
+            case "ArrowDown" when index < criteria.Count - 1:
+                await MarkAsync(criteria[index + 1]);
+                break;
+            case "ArrowUp" when index > 0:
+                await MarkAsync(criteria[index - 1]);
+                break;
+            case "ArrowLeft" or "ArrowRight":
+                var position = exam.Submissions.FindIndex(s => s.Id == submission.Id) + (key == "ArrowLeft" ? -1 : 1);
+                if (position >= 0 && position < exam.Submissions.Count)
+                {
+                    Navigation.NavigateTo(Url(exam.Submissions[position]));
+                }
+                break;
+            case "Enter" when !busy:
+                if (submission.Status == SubmissionStatus.Abgeschlossen)
+                {
+                    var next = exam.Submissions.SkipWhile(s => s.Id != submission.Id).Skip(1).FirstOrDefault();
+                    if (next is null)
+                    {
+                        GoToGrades();
+                    }
+                    else
+                    {
+                        Navigation.NavigateTo(Url(next));
+                    }
+                }
+                else
+                {
+                    await PrimaryAsync();
+                }
+                break;
+        }
+        StateHasChanged();
+    }
+
+    private async Task MarkAsync(RubricCriterion criterion)
+    {
+        currentCriterion = criterion.Id;
+        await RevealAsync(criterion.Id);
+    }
+
+    private async Task RevealAsync(Guid criterionId)
+    {
+        StateHasChanged();
+        try
+        {
+            await JS.InvokeVoidAsync("artGrader.reveal", $"crit-{criterionId}");
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException)
+        {
+        }
+    }
+
+    /// <summary>
+    /// A click on the AI's level takes the teacher's own level back. A key press for the level that already applies
+    /// changes nothing, so that pressing the same key twice does not undo it.
+    /// </summary>
+    private async Task SetLevelAsync(CriterionAssessment assessment, Level? level, bool keepAi = false)
+    {
+        if (keepAi && assessment.EffectiveLevel == level)
+        {
+            return;
+        }
         assessment.TeacherLevel = level is not null && level == assessment.AiLevel ? null : level;
         await SaveAsync(complete: submission!.Status == SubmissionStatus.Abgeschlossen);
     }
@@ -353,14 +544,14 @@ else
         Events.Raise(ExamId, SubmissionId);
     }
 
+    /// <summary>
+    /// The AI's feedback is not copied into the teacher's feedback: as long as that stays empty, the PDF shows the AI's
+    /// text, and ArtGrader still knows where the text came from.
+    /// </summary>
     private async Task CompleteAsync()
     {
-        if (string.IsNullOrWhiteSpace(submission!.TeacherComment) && !string.IsNullOrWhiteSpace(submission.AiOverallComment))
-        {
-            submission.TeacherComment = submission.AiOverallComment;
-        }
         await SaveAsync(complete: true);
-        Snackbar.Add(T("‘{0}’ completed.", submission.StudentName), Severity.Success);
+        Snackbar.Add(T("‘{0}’ completed.", submission!.StudentName), Severity.Success);
         if (NextOpen() is { } next)
         {
             Navigation.NavigateTo(Url(next));
@@ -379,7 +570,7 @@ else
             .FirstOrDefault(s => s.Status != SubmissionStatus.Abgeschlossen);
     }
 
-    /// <summary>All works are done: open the exam at step 4, «Noten».</summary>
+    /// <summary>All works are done: open the exam at step 4, «Grades & export».</summary>
     private void GoToGrades()
     {
         Current.RememberStep(ExamId, 3);
@@ -392,9 +583,21 @@ else
         submission!.Status = SubmissionStatus.InWarteschlange;
     }
 
-    public void Dispose()
+    public async ValueTask DisposeAsync()
     {
         Events.SubmissionChanged -= OnSubmissionChanged;
         Current.Clear(ExamId);
+        if (keyListener is not null)
+        {
+            try
+            {
+                await keyListener.InvokeVoidAsync("dispose");
+                await keyListener.DisposeAsync();
+            }
+            catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException)
+            {
+            }
+        }
+        keys?.Dispose();
     }
 }

@@ -66,7 +66,9 @@ else
                 @for (var i = 0; i < submission.Images.Count; i++)
                 {
                     var n = i;
-                    <img src="@ImageUrls.Covered(submission.Images[n])" class="@(n == imageIndex ? "current" : "")" alt="@T("Photo {0}", n + 1)" @onclick="() => imageIndex = n" />
+                    <button type="button" class="@(n == imageIndex ? "current" : "")" aria-current="@(n == imageIndex ? "true" : null)" @onclick="() => imageIndex = n">
+                        <img src="@ImageUrls.Covered(submission.Images[n])" alt="@T("Photo {0}", n + 1)" />
+                    </button>
                 }
                 <label class="add-photo" title="@T("Another photo (detail, back …)")">
                     <InputFile OnChange="AddPhotosAsync" multiple accept=".jpg,.jpeg,.png,.webp,.gif,.bmp,.heic" aria-label="@T("Add photo")" />

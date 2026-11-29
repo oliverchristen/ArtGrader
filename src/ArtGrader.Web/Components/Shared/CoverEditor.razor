@@ -32,7 +32,11 @@
 
 <div class="@($"frame {(zoomed && mode == Mode.View ? "zoomed" : "")} {FrameClass}")">
     <div class="@($"cover-box {(mode == Mode.View ? "" : "editing")}")">
-        <img src="@Src" alt="@Alt" @onclick="() => zoomed = mode == Mode.View && !zoomed" />
+        <img src="@Src" alt="@Alt" @onclick="() => zoomed = mode == Mode.View && !zoomed"
+             role="@(mode == Mode.View ? "button" : null)" tabindex="@(mode == Mode.View ? "0" : null)"
+             aria-pressed="@(mode == Mode.View ? (zoomed ? "true" : "false") : null)"
+             title="@(mode == Mode.View ? (zoomed ? T("Zoom out") : T("Zoom in")) : null)"
+             @onkeydown="ZoomKey" />
         @foreach (var cover in Covers)
         {
             <span class="cover" style="@Style(cover)"></span>
@@ -83,6 +87,14 @@
             zoomed = false;
             start = null;
             draft = null;
+        }
+    }
+
+    private void ZoomKey(KeyboardEventArgs e)
+    {
+        if (mode == Mode.View && e.Key is "Enter" or " ")
+        {
+            zoomed = !zoomed;
         }
     }
 

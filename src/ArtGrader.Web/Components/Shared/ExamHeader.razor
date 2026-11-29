@@ -1,4 +1,4 @@
-@* The sticky exam header: breadcrumb, class, date, title and the five steps. Shown on the exam page and on the pages
+﻿@* The sticky exam header: breadcrumb, class, date, title and the four steps. Shown on the exam page and on the pages
    of a single work, so the teacher always sees which assignment and which step they are in. *@
 @inject ExamRepository Repository
 @inject CurrentExam Current
@@ -37,7 +37,11 @@
         </div>
         @if (DeleteRequested.HasDelegate)
         {
-            <MudButton Class="btn-quiet" Color="Color.Secondary" StartIcon="@Icons.Material.Outlined.Delete" OnClick="() => DeleteRequested.InvokeAsync()">@T("Delete assignment")</MudButton>
+            @* Kept in a menu: deleting is rare and cannot be undone, so it does not sit next to the title on every step. *@
+            <MudMenu Icon="@Icons.Material.Outlined.MoreVert" AriaLabel="@T("More")" Class="exam-menu"
+                     AnchorOrigin="Origin.BottomRight" TransformOrigin="Origin.TopRight">
+                <MudMenuItem Icon="@Icons.Material.Outlined.Delete" Class="danger" OnClick="() => DeleteRequested.InvokeAsync()">@T("Delete assignment")</MudMenuItem>
+            </MudMenu>
         }
     </div>
     }
@@ -62,7 +66,7 @@
 @code {
     [Parameter, EditorRequired] public Exam Exam { get; set; } = null!;
 
-    /// <summary>The highlighted step, 0 to 4.</summary>
+    /// <summary>The highlighted step, 0 to 3.</summary>
     [Parameter] public int ActiveStep { get; set; }
 
     /// <summary>On the exam page: switch the step in place. Elsewhere unset: open the exam page at that step.</summary>
@@ -101,8 +105,7 @@
         yield return (0, T("Task & criteria"), Exam.OrderedCriteria().Any());
         yield return (1, T("Add works"), works > 0);
         yield return (2, T("Assess works"), works > 0 && Exam.Submissions.All(s => s.GradedAt is not null));
-        yield return (3, T("Grades"), works > 0 && Exam.Submissions.All(s => GradeCalculator.FinalGrade(Exam, s) is not null));
-        yield return (4, T("Overview & export"), works > 0 && Exam.Submissions.All(s => s.Status == SubmissionStatus.Abgeschlossen));
+        yield return (3, T("Grades & export"), works > 0 && Exam.Submissions.All(s => s.Status == SubmissionStatus.Abgeschlossen));
     }
 
     private async Task SelectAsync(int step)

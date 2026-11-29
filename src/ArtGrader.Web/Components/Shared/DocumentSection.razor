@@ -182,9 +182,12 @@ else
                 Files.Delete(old);
             }
             Files.Delete(previous);
-            Snackbar.Add(content.Pages.Count > 0
-                ? T("{0} page(s) added. Please check them and redact anything that points to the school.", content.Pages.Count)
-                : T("Text added. Please check it and redact anything that points to the school."), Severity.Success);
+            Snackbar.Add(content.Pages.Count switch
+                {
+                    0 => T("Text added. Please check it and redact anything that points to the school."),
+                    1 => T("1 page added. Please check it and redact anything that points to the school."),
+                    _ => T("{0} pages added. Please check them and redact anything that points to the school.", content.Pages.Count),
+                }, Severity.Success);
             await Changed.InvokeAsync();
         }
         catch (UnsupportedDocumentException ex)

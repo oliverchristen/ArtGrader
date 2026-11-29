@@ -73,20 +73,24 @@ persuna d'instrucziun decida e tge che la scola duess sclerir. Ella s'avra en Ar
 4. **Valitar lavurs** – cun «Valitar … lavurs» propona l'IA per mintga criteri in nivel cun motivaziun (Claude: circa
    30–60 s per lavur, trais a la giada). Lura controllar mintga lavur: foto a sanestra, criteris a dretga. Tut quai che
    vegn da l'IA è marcà blau cun «✦ IA», emplenì cun colur = vala. In clic remplazza la proposta. Valitaziuns
-   malseguras èn marcadas mellen. «Terminar & vinavant» siglia a la proxima lavur averta. Sut la proposta stat tge
+   malseguras èn marcadas mellen. Il buttun principal di tge ch'el fa:
+   «Acceptar 5 nivels da l'IA & vinavant» termina la lavur ed accepta uschia mintga nivel da l'IA che ti n'has betg
+   midà, lura siglia el a la proxima lavur averta; uschè ditg ch'in criteri è avert, ha el num «Valitar il criteri
+   avert» e maina là. Tastas: 1–4 fixeschan il nivel, ↑ ↓ tschernan il criteri, ← → la lavur, Enter termina.
+   Motivaziuns lungas da l'IA èn scursanidas sin duas lingias. Sut la proposta stat tge
    model che l'ha fatga e sch'i era Claude (cloud) u in model local. Sche las lavurs d'ina prova èn vegnidas valitadas
-   da differents models, avertescha ArtGrader tar la valitaziun, tar las notas ed en la survista; per notas
+   da differents models, avertescha ArtGrader tar la valitaziun e tar las notas; per notas
    cumparegliablas valitar danovamain las lavurs cun in model. Sche Claude è surchargià, po Anthropic respunder cun in
    auter model da Claude; er quai mussa l'avertiment.
-5. **Notas** – tut las lavurs cun lur nota en in sguard. Survart la calculaziun da la nota: puncts per nivel ed
-   arrundaziun; mintga midada vala immediatamain per tut las notas.
+5. **Notas & export** – resultats, distribuziun e glista da notas cun tut ils criteris. Mintga nivel ha ina colur ed
+   in segn (++, +, −, −−), uschia è el er renconuschibel senza vesair las colurs. Sutvart la calculaziun da la nota:
+   puncts per nivel ed arrundaziun; mintga midada vala immediatamain per tut las notas. Export: glista da notas sco
+   Excel, fegls da valitaziun sco PDF cun foto da la lavur, nota e feedback (singulamain u per l'entira classa). Sche
+   ti n'has scrit nagin feedback, mussa il PDF il feedback da l'IA; ArtGrader na copiescha betg quel en tes feedback.
+   Il PDF nota che la valitaziun è vegnida fatga cun il sustegn d'in'IA, cun tge model e sche la persuna
+   d'instrucziun l'ha terminada.
 
-   ![Notas: survart la calculaziun da la nota, sutvart tut las lavurs cun nota definitiva u provisorica](docs/screenshots/rm/grades.webp)
-6. **Survista & export** – glista da notas sco Excel, fegls da valitaziun sco PDF cun foto da la lavur, nota e
-   feedback (singulamain u per l'entira classa). Il PDF nota che la valitaziun è vegnida fatga cun il sustegn d'in'IA,
-   cun tge model e sche la persuna d'instrucziun l'ha terminada.
-
-   ![Survista: media, distribuziun, glista da notas cun tut ils criteris ed export](docs/screenshots/rm/overview.webp)
+   ![Notas & export: resultats, glista da notas cun in segn per nivel e la calculaziun da la nota](docs/screenshots/rm/grades.webp)
 
 ArtGrader exista per tudestg, franzos, talian, rumantsch (Rumantsch Grischun) ed englais (**Parameters → Lingua**). La
 lingua vala er per ils fegls da valitaziun e per ils texts che l'IA scriva. Datas e cifras cumparan en il format

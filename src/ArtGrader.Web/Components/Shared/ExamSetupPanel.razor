@@ -152,7 +152,7 @@
                     <MudIconButton Icon="@Icons.Material.Outlined.ArrowDownward" Size="Size.Small" Disabled="@(categories.IndexOf(category) == categories.Count - 1)"
                                    OnClick="() => Move(categories, category, 1)" aria-label="@T("Move category down")" />
                     <MudIconButton Icon="@Icons.Material.Outlined.Delete" Size="Size.Small"
-                                   OnClick="() => { categories.Remove(category); RubricChanged(); }" aria-label="@T("Delete category")" />
+                                   OnClick="() => RemoveCategoryAsync(category)" aria-label="@T("Delete category")" />
                 </div>
                 @foreach (var criterion in category.Criteria)
                 {
@@ -171,7 +171,7 @@
                             <MudMenuItem Icon="@Icons.Material.Outlined.ArrowDownward" Disabled="@(index == category.Criteria.Count - 1)"
                                          OnClick="() => Move(category.Criteria, criterion, 1)">@T("Move down")</MudMenuItem>
                             <MudMenuItem Icon="@Icons.Material.Outlined.Delete" Class="danger"
-                                         OnClick="() => RemoveCriterion(category, criterion)">@T("Remove criterion")</MudMenuItem>
+                                         OnClick="() => RemoveCriterionAsync(category, criterion)">@T("Remove criterion")</MudMenuItem>
                         </MudMenu>
                         <div class="criterion-tools">
                             <span class="seg" role="radiogroup" aria-label="@T("Who assesses")">
@@ -344,12 +344,74 @@
         RubricChanged();
     }
 
-    private void RemoveCriterion(RubricCategory category, RubricCriterion criterion)
+    private async Task RemoveCategoryAsync(RubricCategory category)
     {
+        if (!await MayLoseLevelsAsync(category.Criteria.Select(k => k.Id)))
+        {
+            return;
+        }
+        var index = categories.IndexOf(category);
+        categories.Remove(category);
+        RubricChanged();
+        OfferUndo(
+            string.IsNullOrWhiteSpace(category.Name) ? T("Category deleted.") : T("Category ‘{0}’ deleted.", category.Name),
+            () => categories.Insert(Math.Min(index, categories.Count), category));
+    }
+
+    private async Task RemoveCriterionAsync(RubricCategory category, RubricCriterion criterion)
+    {
+        if (!await MayLoseLevelsAsync([criterion.Id]))
+        {
+            return;
+        }
+        var index = category.Criteria.IndexOf(criterion);
         category.Criteria.Remove(criterion);
         competencePanels.Remove(criterion.Id);
         RubricChanged();
+        OfferUndo(T("Criterion removed."), () =>
+        {
+            if (categories.Contains(category))
+            {
+                category.Criteria.Insert(Math.Min(index, category.Criteria.Count), criterion);
+            }
+        });
     }
+
+    /// <summary>
+    /// Deleting criteria also deletes the levels of the works for them, and «Undo» cannot bring those back. So ask first
+    /// when a work already has a level for one of them.
+    /// </summary>
+    private async Task<bool> MayLoseLevelsAsync(IEnumerable<Guid> criterionIds)
+    {
+        var ids = criterionIds.ToHashSet();
+        var works = Exam.Submissions.Count(s => s.Assessments.Any(a => ids.Contains(a.CriterionId) && (a.AiLevel is not null || a.TeacherLevel is not null)));
+        if (works == 0)
+        {
+            return true;
+        }
+        var confirmed = await Dialogs.ShowMessageBoxAsync(
+            T("Delete with the levels?"),
+            works == 1
+                ? T("1 work already has a level for it. The level is deleted too and cannot be restored.")
+                : T("{0} works already have a level for it. The levels are deleted too and cannot be restored.", works),
+            yesText: T("Delete"),
+            cancelText: T("Cancel"));
+        return confirmed == true;
+    }
+
+    /// <summary>A deletion takes effect at once; the message offers to take it back.</summary>
+    private void OfferUndo(string message, Action restore) =>
+        Snackbar.Add(message, Severity.Normal, config =>
+        {
+            config.Action = T("Undo");
+            config.ActionColor = Color.Primary;
+            config.OnClick = _ => InvokeAsync(() =>
+            {
+                restore();
+                RubricChanged();
+                StateHasChanged();
+            });
+        });
 
     private void SetAssessor(RubricCriterion criterion, AssessedBy assessedBy)
     {

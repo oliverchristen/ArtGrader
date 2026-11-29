@@ -75,6 +75,12 @@ h1:focus {
     outline: none;
 }
 
+/* A clear mark for keyboard users on everything that can be clicked. */
+:where(button, a, summary, [role="button"], [tabindex="0"]):focus-visible {
+    outline: 3px solid var(--ultramarine);
+    outline-offset: 2px;
+}
+
 /* ---------- Layout ---------- */
 
 /* Reserve room for the scrollbar, so the page does not shift when a step is longer or shorter than the window. */
@@ -318,15 +324,6 @@ html:has(.exam-head.compact) {
     margin-bottom: 8px;
 }
 
-.exam-meta-edit::before {
-    content: "";
-    width: 22px;
-    height: 10px;
-    border-radius: 999px;
-    background: var(--terracotta);
-    flex: none;
-}
-
 .meta-field {
     display: inline-flex;
     align-items: center;
@@ -337,6 +334,13 @@ html:has(.exam-head.compact) {
     font: inherit;
     letter-spacing: inherit;
     text-transform: inherit;
+    field-sizing: content;
+    min-width: 3ch;
+}
+
+/* A date field does not size to its content; this fits «29.11.2026» and the calendar button in every language. */
+.meta-field input[type="date"] {
+    width: 17ch;
 }
 
 .meta-field input,
@@ -1149,14 +1153,14 @@ html:has(.exam-head.compact) {
     background: color-mix(in srgb, var(--mud-palette-primary) 12%, transparent);
 }
 
-.criterion .mud-menu-item.danger {
+.mud-menu-item.danger {
     color: var(--mud-palette-error);
 }
 
 .seg {
     display: inline-flex;
     height: 30px;
-    border: 1.5px solid var(--stroke);
+    border: 1.5px solid var(--line-strong);
     border-radius: 999px;
     overflow: hidden;
     background: #fff;
@@ -1173,13 +1177,16 @@ html:has(.exam-head.compact) {
     cursor: pointer;
 }
 
+/* The choice is set once per criterion and rarely changed, so it stays quiet next to the criterion text. */
 .seg button.on {
-    background: var(--ink);
-    color: #fff;
+    background: var(--paper-deep);
+    color: var(--ink);
+    font-weight: 700;
 }
 
 .seg button.on.teacher {
-    background: var(--terracotta);
+    background: var(--terracotta-wash);
+    color: var(--terracotta);
 }
 
 .weight {
@@ -1350,11 +1357,11 @@ html:has(.exam-head.compact) {
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    opacity: 0;
+    opacity: .7;
     transition: opacity .15s;
 }
 
-.work:hover .work-select, .work.selected .work-select, .wall.selecting .work-select {
+.work:hover .work-select, .work-select:focus-visible, .work.selected .work-select, .wall.selecting .work-select {
     opacity: 1;
 }
 
@@ -1440,12 +1447,12 @@ html:has(.exam-head.compact) {
     color: var(--ink-soft) !important;
 }
 
+/* Quiet on purpose: one banner above the works counts the random names, so the wall is not full of warnings. */
 .name-hint {
     display: block;
-    font-size: .72rem;
-    letter-spacing: .04em;
-    text-transform: uppercase;
-    color: var(--terracotta);
+    font-size: .75rem;
+    font-style: italic;
+    color: var(--ink-faint);
     margin-top: 2px;
 }
 
@@ -1633,6 +1640,16 @@ html:has(.exam-head.compact) {
     justify-content: center;
 }
 
+button.frame {
+    width: 100%;
+    font: inherit;
+    cursor: zoom-in;
+}
+
+button.frame.zoomed {
+    cursor: zoom-out;
+}
+
 .cover-box {
     position: relative;
     max-width: 100%;
@@ -1736,17 +1753,26 @@ html:has(.exam-head.compact) {
     align-items: center;
 }
 
+.thumbs button {
+    flex: none;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    line-height: 0;
+    border-radius: 4px;
+}
+
 .thumbs img {
     width: 54px;
     height: 72px;
     object-fit: cover;
     border: 2px solid var(--stroke);
     border-radius: 4px;
-    cursor: pointer;
     opacity: .55;
 }
 
-.thumbs img.current {
+.thumbs button.current img {
     opacity: 1;
     outline: 3px solid var(--ochre);
     outline-offset: 1px;
@@ -2050,6 +2076,73 @@ html:has(.exam-head.compact) {
     margin-top: 10px;
 }
 
+/* Long justifications start at two lines; «Show more» opens them. */
+.why p.folded {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+}
+
+.fold-toggle {
+    margin-top: 4px;
+    padding: 0;
+    background: none;
+    border: none;
+    font-family: var(--sans);
+    font-size: .8rem;
+    font-weight: 700;
+    color: var(--ultramarine);
+    cursor: pointer;
+}
+
+/* The criterion that the keys 1–4 set. */
+.crit {
+    position: relative;
+}
+
+.crit.current::before {
+    content: "";
+    position: absolute;
+    left: -14px;
+    top: 14px;
+    bottom: 14px;
+    width: 4px;
+    border-radius: 999px;
+    background: var(--accent);
+}
+
+.level-key {
+    position: absolute;
+    top: 4px;
+    left: 6px;
+    min-width: 16px;
+    padding: 0 4px;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    font-family: var(--sans);
+    font-size: .62rem;
+    font-weight: 700;
+    line-height: 14px;
+    opacity: .6;
+}
+
+.key-hint {
+    font-size: .75rem;
+    color: var(--ink-faint);
+}
+
+@media (hover: none) {
+    .key-hint, .level-key {
+        display: none;
+    }
+}
+
+.grade-override {
+    max-width: 230px;
+}
+
 .revert {
     margin-top: 6px;
     background: none;
@@ -2132,19 +2225,88 @@ table.grades td.name a {
     text-decoration: none;
 }
 
+/* Each level has a sign as well as a colour, so the levels can be told apart without colour vision. */
 .lv-dot {
-    display: inline-block;
-    width: 14px;
-    height: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
     border-radius: 50%;
     vertical-align: middle;
+    font-family: var(--sans);
+    font-size: .7rem;
+    font-weight: 800;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: -0.08em;
 }
 
-.lv-dot.lv-3 { background: var(--level-3); }
-.lv-dot.lv-2 { background: var(--level-2); }
-.lv-dot.lv-1 { background: var(--level-1); }
-.lv-dot.lv-0 { background: var(--level-0); }
+.lv-dot.lv-3 { background: var(--level-3); color: #fff; }
+.lv-dot.lv-2 { background: var(--level-2); color: var(--ink); }
+.lv-dot.lv-1 { background: var(--level-1); color: var(--ink); }
+.lv-dot.lv-0 { background: var(--level-0); color: #fff; }
+.lv-dot.lv-3::after { content: "++"; }
+.lv-dot.lv-2::after { content: "+"; }
+.lv-dot.lv-1::after { content: "−"; }
+.lv-dot.lv-0::after { content: "−−"; }
 .lv-dot.none { background: transparent; border: 1.5px dashed var(--line-strong); }
+
+.crit-head-label {
+    cursor: help;
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+}
+
+.criteria-key {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line-strong);
+    display: grid;
+    gap: 4px;
+    font-size: .88rem;
+    color: var(--ink-soft);
+}
+
+.criteria-key b {
+    color: var(--ink);
+}
+
+/* The grade calculation is set once per assignment: closed, it shows the settings in one line. */
+details.grade-calc > summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 14px;
+    cursor: pointer;
+    list-style: none;
+}
+
+details.grade-calc > summary::-webkit-details-marker {
+    display: none;
+}
+
+details.grade-calc > summary::before {
+    content: "▸";
+    align-self: center;
+    transition: transform .15s;
+}
+
+details.grade-calc[open] > summary::before {
+    transform: rotate(90deg);
+}
+
+details.grade-calc > summary .sheet-title {
+    margin: 0;
+}
+
+details.grade-calc > summary .muted {
+    font-size: .9rem;
+}
+
+.mud-select.rounding {
+    max-width: 320px;
+}
 
 .grade-cell {
     font-family: var(--sans);
@@ -3034,4 +3196,20 @@ code {
 
 :root[data-theme="marker"] .brush-progress span {
     background: var(--ultramarine);
+}
+
+/* The help for a phone that cannot connect: closed, so that the steps that work stay in front. */
+.phone-help {
+    margin: 4px 0 10px;
+}
+
+.phone-help > summary {
+    cursor: pointer;
+    font-size: .88rem;
+    font-weight: 700;
+    color: var(--ink-soft);
+}
+
+.phone-help .phone-hint {
+    margin-top: 6px;
 }

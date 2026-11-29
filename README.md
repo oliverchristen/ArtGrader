@@ -68,20 +68,22 @@ which data goes where, why the teacher decides and what the school should clarif
 4. **Assess works** – with «Assess … works» the AI suggests a level with a reason for each criterion (Claude: about
    30–60 s per work, three at a time). Then check each work: photo on the left, criteria on the right. Everything
    from the AI is marked blue with «✦ AI», filled with colour = counts. A click overrides the suggestion. Uncertain
-   assessments are marked yellow. «Complete & next» jumps to the next open work. Below the suggestion it says which
+   assessments are marked yellow. The main button says what it does: «Accept 5 AI levels & next» completes the work and so accepts every AI
+   level you did not change, then jumps to the next open work; while a criterion is still open, it reads «Rate the
+   open criterion» and leads there. Keys: 1–4 set the level, ↑ ↓ choose the criterion, ← → the work, Enter
+   completes. Long AI justifications are folded to two lines. Below the suggestion it says which
    model made it and whether it was Claude (cloud) or a local model. If the works of an assignment were assessed by
-   different models, ArtGrader warns when assessing, in the grades and in the overview; for comparable grades,
+   different models, ArtGrader warns when assessing, and in the grades; for comparable grades,
    assess the works again with one model. If Claude is busy, Anthropic may answer with another Claude model; the
    warning shows that too.
-5. **Grades** – all works with their grade at a glance. At the top, the grade calculation: points per level and
-   rounding; every change applies to all grades at once.
+5. **Grades & export** – results, distribution and the grade list with all criteria. Each level has a colour and a
+   sign (++, +, −, −−), so it can be told apart without colour vision. Below, the grade calculation: points per level
+   and rounding; every change applies to all grades at once. Export: grade list as Excel, assessment sheets as PDF with
+   a photo of the work, grade and feedback (one by one or for the whole class). If you did not write any feedback, the
+   PDF shows the AI's feedback; ArtGrader does not copy it into your feedback. The PDF notes that the assessment was
+   made with AI support, with which model, and whether the teacher finished it.
 
-   ![Grades: the grade calculation at the top, below all works with a final or provisional grade](docs/screenshots/en/grades.webp)
-6. **Overview & export** – grade list as Excel, assessment sheets as PDF with a photo of the work, grade and feedback
-   (one by one or for the whole class). The PDF notes that the assessment was made with AI support, with which
-   model, and whether the teacher finished it.
-
-   ![Overview: average, distribution, grade list with all criteria and export](docs/screenshots/en/overview.webp)
+   ![Grades & export: results, the grade list with a sign per level, and the grade calculation](docs/screenshots/en/grades.webp)
 
 ArtGrader is available in German, French, Italian, Romansh (Rumantsch Grischun) and English (**Settings →
 Language**). The language also applies to the assessment sheets and to the texts the AI writes. Dates and numbers

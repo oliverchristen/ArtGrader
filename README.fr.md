@@ -73,21 +73,24 @@ décide et ce que l'école devrait clarifier. Il s'ouvre dans ArtGrader sous
 4. **Évaluer les travaux** – avec « Évaluer … travaux », l'IA propose pour chaque critère un niveau avec une
    justification (Claude : environ 30–60 s par travail, trois à la fois). Vérifiez ensuite chaque travail : photo à
    gauche, critères à droite. Tout ce qui vient de l'IA est marqué en bleu avec « ✦ IA », rempli de couleur = compte.
-   Un clic remplace la proposition. Les évaluations incertaines sont marquées en jaune. « Terminer & suivant » passe
-   au prochain travail ouvert. Sous la proposition figure le modèle qui l'a faite et s'il s'agissait de Claude (cloud)
+   Un clic remplace la proposition. Les évaluations incertaines sont marquées en jaune. Le bouton principal dit ce
+   qu'il fait : « Accepter 5 niveaux de l'IA & suivant » termine le travail et accepte ainsi chaque niveau de l'IA
+   que vous n'avez pas modifié, puis passe au prochain travail ouvert ; tant qu'un critère est ouvert, il s'appelle
+   « Évaluer le critère ouvert » et y mène. Touches : 1–4 fixent le niveau, ↑ ↓ choisissent le critère, ← → le
+   travail, Entrée termine. Les longues justifications de l'IA sont réduites à deux lignes. Sous la proposition figure le modèle qui l'a faite et s'il s'agissait de Claude (cloud)
    ou d'un modèle local. Si les travaux d'une épreuve ont été évalués par des modèles différents, ArtGrader avertit
-   lors de l'évaluation, dans les notes et dans l'aperçu ; pour des notes comparables, évaluez à nouveau les travaux
+   lors de l'évaluation, et dans les notes ; pour des notes comparables, évaluez à nouveau les travaux
    avec un seul modèle. Si Claude est surchargé, Anthropic peut répondre avec un autre modèle Claude ; l'avertissement
    le montre aussi.
-5. **Notes** – tous les travaux avec leur note en un coup d'œil. En haut, le calcul de la note : points par niveau et
-   arrondi ; chaque modification s'applique immédiatement à toutes les notes.
+5. **Notes & export** – résultats, répartition et liste de notes avec tous les critères. Chaque niveau a une couleur
+   et un signe (++, +, −, −−), on le reconnaît donc aussi sans voir les couleurs. En dessous, le calcul de la note :
+   points par niveau et arrondi ; chaque modification s'applique immédiatement à toutes les notes. Export : liste de
+   notes en Excel, grilles d'évaluation en PDF avec une photo du travail, la note et un retour (une par une ou pour
+   toute la classe). Si vous n'avez pas écrit de retour, le PDF montre celui de l'IA ; ArtGrader ne le copie pas dans
+   votre retour. Le PDF indique que l'évaluation a été faite avec l'aide de l'IA, avec quel modèle, et si
+   l'enseignant·e l'a terminée.
 
-   ![Notes : le calcul de la note en haut, en dessous tous les travaux avec une note définitive ou provisoire](docs/screenshots/fr/grades.webp)
-6. **Aperçu & export** – liste de notes en Excel, grilles d'évaluation en PDF avec une photo du travail, la note et un
-   retour (une par une ou pour toute la classe). Le PDF indique que l'évaluation a été faite avec l'aide de l'IA, avec
-   quel modèle, et si l'enseignant·e l'a terminée.
-
-   ![Aperçu : moyenne, répartition, liste de notes avec tous les critères et export](docs/screenshots/fr/overview.webp)
+   ![Notes & export : résultats, liste de notes avec un signe par niveau et le calcul de la note](docs/screenshots/fr/grades.webp)
 
 ArtGrader existe en allemand, français, italien, romanche (Rumantsch Grischun) et anglais (**Paramètres →
 Langue**). La langue s'applique aussi aux grilles d'évaluation et aux textes que l'IA écrit. Les dates et les nombres

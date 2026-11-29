@@ -1,151 +1,205 @@
+@* Step 4, «Grades & export»: the results, the grade list, how levels become grades, and the export. *@
+@inject ExamRepository Repository
+@implements IAsyncDisposable
+
 @if (Exam.Submissions.Count == 0)
 {
-    <div class="sheet empty-state">
-        <img src="@Assets["favicon.svg"]" alt="" />
-        <p class="muted mt-3">@T("No works yet.")</p>
+    <div class="banner mb-5">
+        <MudIcon Icon="@Icons.Material.Outlined.Info" />
+        <span>@T("No works yet.") <a href="javascript:void(0)" @onclick="() => ShowStep.InvokeAsync(1)">@T("Go to step 2")</a></span>
     </div>
-    return;
 }
+else
+{
+    <ModelMixWarning Exam="Exam" Class="mb-4" />
 
-<ModelMixWarning Exam="Exam" Class="mb-4" />
-
-<section class="sheet">
-    <h2 class="sheet-title">@T("Results")</h2>
-<div class="stats stats-inline">
-    <div class="stat">
-        <div class="k">@T("Average")</div>
-        <div class="v">@(average?.ToString("0.00") ?? "–")</div>
-        <div class="faint" style="font-size:.8rem">@(provisionalOnly ? T("provisional") : T("{0} final grades", finalCount))</div>
-    </div>
-    <div class="stat">
-        <div class="k">@T("Range")</div>
-        <div class="v">@(min is null ? "–" : $"{min:0.0#} – {max:0.0#}")</div>
-    </div>
-    <div class="stat">
-        <div class="k">@T("Completed")</div>
-        <div class="v">@Exam.Submissions.Count(s => s.Status == SubmissionStatus.Abgeschlossen)<span class="faint" style="font-size:1rem"> / @Exam.Submissions.Count</span></div>
-    </div>
-    <div class="stat">
-        <div class="k">@T("Distribution")</div>
-        <div class="histogram" aria-label="@T("Grade distribution")">
-            @foreach (var (grade, count) in histogram)
-            {
-                <div title="@T("{0}× grade {1}", count, grade)">
-                    <i style="@($"height:{(histogramMax == 0 ? 0 : 100 * count / histogramMax)}%")"></i>
-                    <span>@grade</span>
-                </div>
-            }
-        </div>
-    </div>
-</div>
-
-</section>
-
-<section class="sheet">
-    <h2 class="sheet-title mb-4">@T("Grade list")</h2>
-    <div class="table-wrap">
-        <table class="grades">
-            <thead>
-                <tr>
-                    <th>@T("Name")</th>
-                    @foreach (var (criterion, number) in criteria.Select((c, i) => (c, i + 1)))
+    <section class="sheet">
+        <h2 class="sheet-title">@T("Results")</h2>
+        <div class="stats stats-inline">
+            <div class="stat">
+                <div class="k">@T("Average")</div>
+                <div class="v">@(average?.ToString("0.00") ?? "–")</div>
+                <div class="faint" style="font-size:.8rem">@(provisionalOnly ? T("provisional") : T("{0} final grades", finalCount))</div>
+            </div>
+            <div class="stat">
+                <div class="k">@T("Range")</div>
+                <div class="v">@(min is null ? "–" : $"{min:0.0#} – {max:0.0#}")</div>
+            </div>
+            <div class="stat">
+                <div class="k">@T("Completed")</div>
+                <div class="v">@Exam.Submissions.Count(s => s.Status == SubmissionStatus.Abgeschlossen)<span class="faint" style="font-size:1rem"> / @Exam.Submissions.Count</span></div>
+            </div>
+            <div class="stat">
+                <div class="k">@T("Distribution")</div>
+                <div class="histogram" aria-label="@T("Grade distribution")">
+                    @foreach (var (grade, count) in histogram)
                     {
-                        <th title="@criterion.Text">@T("C{0}", number)@(criterion.AssessedBy == AssessedBy.Teacher ? "*" : "")</th>
+                        <div title="@T("{0}× grade {1}", count, grade)">
+                            <i style="@($"height:{(histogramMax == 0 ? 0 : 100 * count / histogramMax)}%")"></i>
+                            <span>@grade</span>
+                        </div>
                     }
-                    <th>@T("Points")</th>
-                    <th>@T("Grade")</th>
-                    <th>@T("Status")</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var submission in Exam.Submissions)
-                {
-                    var result = GradeCalculator.Calculate(Exam, submission);
-                    var grade = GradeCalculator.FinalGrade(Exam, submission);
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sheet">
+        <h2 class="sheet-title mb-4">@T("Grade list")</h2>
+        <div class="table-wrap">
+            <table class="grades">
+                <thead>
                     <tr>
-                        <td class="name"><a href="@($"/pruefung/{Exam.Id}/arbeit/{submission.Id}")">@submission.StudentName</a></td>
-                        @foreach (var criterion in criteria)
+                        <th>@T("Name")</th>
+                        @foreach (var (criterion, number) in criteria.Select((c, i) => (c, i + 1)))
                         {
-                            var level = submission.Assessments.FirstOrDefault(a => a.CriterionId == criterion.Id)?.EffectiveLevel;
-                            <td>
-                                @if (level is not null)
+                            <th>
+                                <MudTooltip Text="@criterion.Text" Placement="Placement.Top">
+                                    <span class="crit-head-label" tabindex="0" aria-label="@($"{T("C{0}", number)}: {criterion.Text}")">@T("C{0}", number)@(criterion.AssessedBy == AssessedBy.Teacher ? "*" : "")</span>
+                                </MudTooltip>
+                            </th>
+                        }
+                        <th>@T("Points")</th>
+                        <th>@T("Grade")</th>
+                        <th>@T("Status")</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var submission in Exam.Submissions)
+                    {
+                        var result = GradeCalculator.Calculate(shown, submission);
+                        var grade = GradeCalculator.FinalGrade(shown, submission);
+                        <tr>
+                            <td class="name">
+                                <a href="@($"/pruefung/{Exam.Id}/arbeit/{submission.Id}")">@submission.StudentName</a>
+                                @if (submission.HasPlaceholderName)
                                 {
-                                    <span class="@($"lv-dot lv-{(int)level.Value}")" title="@LevelText.Label(level.Value)"></span>
+                                    <span class="name-hint">@T("random name")</span>
+                                }
+                            </td>
+                            @foreach (var criterion in criteria)
+                            {
+                                var level = submission.Assessments.FirstOrDefault(a => a.CriterionId == criterion.Id)?.EffectiveLevel;
+                                <td>
+                                    @if (level is not null)
+                                    {
+                                        <span class="@($"lv-dot lv-{(int)level.Value}")" role="img" aria-label="@LevelText.Label(level.Value)" title="@LevelText.Label(level.Value)"></span>
+                                    }
+                                    else
+                                    {
+                                        <span class="lv-dot none" role="img" aria-label="@T("open")" title="@T("open")"></span>
+                                    }
+                                </td>
+                            }
+                            <td class="muted">@result.Points.ToString("0.##") / @result.MaxPoints.ToString("0.##")</td>
+                            <td class="grade-cell">
+                                @if (grade is not null)
+                                {
+                                    @grade.Value.ToString("0.0#")@(submission.FinalGradeOverride is not null ? " ✎" : "")
+                                }
+                                else if (result.Provisional is not null)
+                                {
+                                    <span class="faint" title="@T("provisional")">≈ @result.Provisional.Value.ToString("0.0#")</span>
                                 }
                                 else
                                 {
-                                    <span class="lv-dot none" title="@T("open")"></span>
+                                    <span class="faint">–</span>
                                 }
                             </td>
-                        }
-                        <td class="muted">@result.Points.ToString("0.##") / @result.MaxPoints.ToString("0.##")</td>
-                        <td class="grade-cell">
-                            @if (grade is not null)
-                            {
-                                @grade.Value.ToString("0.0#")@(submission.FinalGradeOverride is not null ? " ✎" : "")
-                            }
-                            else if (result.Provisional is not null)
-                            {
-                                <span class="faint" title="@T("provisional")">≈ @result.Provisional.Value.ToString("0.0#")</span>
-                            }
-                            else
-                            {
-                                <span class="faint">–</span>
-                            }
-                        </td>
-                        <td><span class="@($"status s-{submission.Status}")"><span class="dot"></span>@LevelText.Label(submission.Status)</span></td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </div>
-    <div class="legend">
-        @foreach (var level in LevelText.AllDescending)
-        {
-            <span><i class="@($"lv-dot lv-{(int)level}")"></i>@LevelText.Label(level)</span>
-        }
-        <span><i class="lv-dot none"></i>@T("open")</span>
-        <span>✎ @T("grade set by you")</span>
-        <span>≈ @T("provisional")</span>
-    </div>
-</section>
-
-<section class="sheet">
-    <h2 class="sheet-title">@T("Criteria")</h2>
-    @foreach (var (criterion, number) in criteria.Select((c, i) => (c, i + 1)))
-    {
-        <div class="muted" style="font-size:.92rem;margin-top:6px">
-            <b style="color:var(--ink)">@T("C{0}", number)</b> @criterion.Text
-            @if (criterion.AssessedBy == AssessedBy.Teacher)
+                            <td><span class="@($"status s-{submission.Status}")"><span class="dot"></span>@LevelText.Label(submission.Status)</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="legend">
+            @foreach (var level in LevelText.AllDescending)
             {
-                <span class="tag teacher ml-1">@T("Teacher")</span>
+                <span><i class="@($"lv-dot lv-{(int)level}")"></i>@LevelText.Label(level)</span>
+            }
+            <span><i class="lv-dot none"></i>@T("open")</span>
+            <span>✎ @T("grade set by you")</span>
+            <span>≈ @T("provisional")</span>
+        </div>
+        <div class="criteria-key">
+            @foreach (var (criterion, number) in criteria.Select((c, i) => (c, i + 1)))
+            {
+                <div>
+                    <b>@T("C{0}", number)</b> @criterion.Text
+                    @if (criterion.AssessedBy == AssessedBy.Teacher)
+                    {
+                        <span class="tag teacher ml-1">@T("Teacher")</span>
+                    }
+                </div>
             }
         </div>
-    }
-</section>
+    </section>
+}
 
-<section class="sheet export-step">
-    <h2 class="sheet-title">@T("Export")</h2>
-    <p class="sheet-sub">@T("The grade list for your records and the assessment sheets for the class. Both stay on this computer.")</p>
-    @if (Exam.Submissions.Any(s => s.Status != SubmissionStatus.Abgeschlossen))
-    {
-        <p class="muted mb-3">@T("Not all works are completed yet. Open works appear with a provisional grade.")</p>
-    }
-    <MudSwitch @bind-Value="withJustifications" Color="Color.Primary" Label="@T("Include the AI's justifications in the assessment sheets")" />
-    <p class="faint" style="font-size:.85rem">
-        @T("Always on the assessment sheet: photo, levels, grade and your feedback. If you have not written any, the AI's feedback is shown instead. Justifications only appear for criteria where you accepted the AI's level.")
-    </p>
-    <div class="next-step">
-        <MudButton Class="btn-soft" Size="Size.Large" StartIcon="@Icons.Material.Outlined.GridOn" Href="@($"/export/{Exam.Id}/noten.xlsx")" Target="_blank">@T("Grade list (Excel)")</MudButton>
-        <MudButton Class="btn-ink" Size="Size.Large" StartIcon="@Icons.Material.Outlined.PictureAsPdf" Target="_blank"
-                   Href="@($"/export/{Exam.Id}/beurteilungen.pdf?begruendungen={withJustifications.ToString().ToLowerInvariant()}")">
-            @T("Assessment sheets (PDF)")
-        </MudButton>
+<details class="sheet grade-calc">
+    <summary>
+        <span class="sheet-title">@T("Grade calculation")</span>
+        <span class="muted">@CalculationSummary()</span>
+    </summary>
+    <p class="sheet-sub mt-3">@T("This is how the levels become a grade. Changes apply straight away to all grades on this page.")</p>
+    <div class="points-grid">
+        <div class="point-swatch"><span class="sw" style="background:var(--level-3)"></span><MudNumericField @bind-Value="settings.PointsUebertroffen" @bind-Value:after="SettingsChanged" Immediate="true" Error="@(!settings.HasDescendingPoints)" Label="@T("Exceeded")" Variant="Variant.Text" Min="0" Max="10" /></div>
+        <div class="point-swatch"><span class="sw" style="background:var(--level-2)"></span><MudNumericField @bind-Value="settings.PointsErfuellt" @bind-Value:after="SettingsChanged" Immediate="true" Error="@(!settings.HasDescendingPoints)" Label="@T("Met")" Variant="Variant.Text" Min="0" Max="10" /></div>
+        <div class="point-swatch"><span class="sw" style="background:var(--level-1)"></span><MudNumericField @bind-Value="settings.PointsTeilweise" @bind-Value:after="SettingsChanged" Immediate="true" Error="@(!settings.HasDescendingPoints)" Label="@T("Partly")" Variant="Variant.Text" Min="0" Max="10" /></div>
+        <div class="point-swatch"><span class="sw" style="background:var(--level-0)"></span><MudNumericField @bind-Value="settings.PointsNicht" @bind-Value:after="SettingsChanged" Immediate="true" Error="@(!settings.HasDescendingPoints)" Label="@T("Not met")" Variant="Variant.Text" Min="0" Max="10" /></div>
     </div>
-</section>
+    @if (!settings.HasDescendingPoints)
+    {
+        <div class="banner error mt-3">
+            <MudIcon Icon="@Icons.Material.Outlined.ErrorOutline" />
+            <span>@T("Points must decrease from left to right: Exceeded more than Met, Met more than Partly met, Partly met more than Not met. Nothing is saved like this; the grades use the last valid points.")</span>
+        </div>
+    }
+    <MudSelect T="decimal" @bind-Value="settings.RoundingStep" @bind-Value:after="SettingsChanged" Label="@T("Round to")" Variant="Variant.Outlined" Class="mt-4 rounding">
+        <MudSelectItem T="decimal" Value="0.5m">@T("Half grades (4.5)")</MudSelectItem>
+        <MudSelectItem T="decimal" Value="0.25m">@T("Quarter grades (4.25)")</MudSelectItem>
+        <MudSelectItem T="decimal" Value="0.1m">@T("Tenths (4.3)")</MudSelectItem>
+    </MudSelect>
+    <div class="formula">@T("Grade = points ÷ maximum × 5 + 1") &nbsp;·&nbsp; <span class="muted" style="font-style:normal">@Example()</span></div>
+</details>
+
+@if (Exam.Submissions.Count > 0)
+{
+    <section class="sheet export-step">
+        <h2 class="sheet-title">@T("Export")</h2>
+        <p class="sheet-sub">@T("The grade list for your records and the assessment sheets for the class. Both stay on this computer.")</p>
+        @if (Exam.Submissions.Any(s => s.Status != SubmissionStatus.Abgeschlossen))
+        {
+            <p class="muted mb-3">@T("Not all works are completed yet. Open works appear with a provisional grade.")</p>
+        }
+        <MudSwitch @bind-Value="withJustifications" Color="Color.Primary" Label="@T("Include the AI's justifications in the assessment sheets")" />
+        <p class="faint" style="font-size:.85rem">
+            @T("Always on the assessment sheet: photo, levels, grade and your feedback. If you have not written any, the AI's feedback is shown instead. Justifications only appear for criteria where you accepted the AI's level.")
+        </p>
+        <div class="next-step">
+            <MudButton Class="btn-soft" Size="Size.Large" StartIcon="@Icons.Material.Outlined.GridOn" Href="@($"/export/{Exam.Id}/noten.xlsx")" Target="_blank">@T("Grade list (Excel)")</MudButton>
+            <MudButton Class="btn-ink" Size="Size.Large" StartIcon="@Icons.Material.Outlined.PictureAsPdf" Target="_blank"
+                       Href="@($"/export/{Exam.Id}/beurteilungen.pdf?begruendungen={withJustifications.ToString().ToLowerInvariant()}")">
+                @T("Assessment sheets (PDF)")
+            </MudButton>
+        </div>
+    </section>
+}
 
 @code {
     [Parameter, EditorRequired] public Exam Exam { get; set; } = null!;
+    [Parameter] public EventCallback Changed { get; set; }
+    [Parameter] public EventCallback<int> ShowStep { get; set; }
+
+    private readonly Debouncer saver = new();
+    private GradingSettings settings = new();
+
+    /// <summary>The last points in a valid order; saved and used for the grades while the input is not valid.</summary>
+    private GradingSettings lastValid = new();
+    private Guid loadedFor;
+
+    /// <summary>The exam with the settings as currently edited, so the grades follow each change at once.</summary>
+    private Exam shown = new();
 
     private List<RubricCriterion> criteria = [];
     private bool withJustifications;
@@ -159,19 +213,95 @@
 
     protected override void OnParametersSet()
     {
-        criteria = Exam.OrderedCriteria().ToList();
-        var finals = Exam.Submissions.Select(s => GradeCalculator.FinalGrade(Exam, s)).OfType<decimal>().ToList();
-        finalCount = finals.Count;
-        var shown = finals.Count > 0
-            ? finals
-            : Exam.Submissions.Select(s => GradeCalculator.Calculate(Exam, s).Provisional).OfType<decimal>().ToList();
-        provisionalOnly = finals.Count == 0 && shown.Count > 0;
-        average = shown.Count == 0 ? null : shown.Average();
-        min = shown.Count == 0 ? null : shown.Min();
-        max = shown.Count == 0 ? null : shown.Max();
-        histogram = Enumerable.Range(1, 6)
-            .Select(g => (g.ToString(), shown.Count(x => Math.Round(x, MidpointRounding.AwayFromZero) == g)))
-            .ToList();
-        histogramMax = histogram.Count == 0 ? 0 : histogram.Max(h => h.Count);
+        if (loadedFor != Exam.Id)
+        {
+            loadedFor = Exam.Id;
+            settings = Copy(Exam.Settings);
+            lastValid = Copy(Exam.Settings);
+        }
+        Recalculate();
     }
+
+    private void Recalculate()
+    {
+        shown = new Exam
+        {
+            Id = Exam.Id,
+            Settings = settings.HasDescendingPoints ? settings : lastValid,
+            Categories = Exam.Categories,
+            Submissions = Exam.Submissions,
+        };
+        criteria = shown.OrderedCriteria().ToList();
+        var finals = shown.Submissions.Select(s => GradeCalculator.FinalGrade(shown, s)).OfType<decimal>().ToList();
+        finalCount = finals.Count;
+        var grades = finals.Count > 0
+            ? finals
+            : shown.Submissions.Select(s => GradeCalculator.Calculate(shown, s).Provisional).OfType<decimal>().ToList();
+        provisionalOnly = finals.Count == 0 && grades.Count > 0;
+        average = grades.Count == 0 ? null : grades.Average();
+        min = grades.Count == 0 ? null : grades.Min();
+        max = grades.Count == 0 ? null : grades.Max();
+        histogram = Enumerable.Range(1, 6)
+            .Select(g => (g.ToString(), grades.Count(x => Math.Round(x, MidpointRounding.AwayFromZero) == g)))
+            .ToList();
+        histogramMax = histogram.Max(h => h.Count);
+    }
+
+    private static GradingSettings Copy(GradingSettings source) => new()
+    {
+        PointsUebertroffen = source.PointsUebertroffen,
+        PointsErfuellt = source.PointsErfuellt,
+        PointsTeilweise = source.PointsTeilweise,
+        PointsNicht = source.PointsNicht,
+        RoundingStep = source.RoundingStep,
+        MinGrade = source.MinGrade,
+        MaxGrade = source.MaxGrade,
+    };
+
+    /// <summary>The settings in one line, shown while the grade calculation is closed.</summary>
+    private string CalculationSummary()
+    {
+        var used = settings.HasDescendingPoints ? settings : lastValid;
+        var rounding = used.RoundingStep switch
+        {
+            0.5m => T("Half grades (4.5)"),
+            0.25m => T("Quarter grades (4.25)"),
+            _ => T("Tenths (4.3)"),
+        };
+        return T("{0} / {1} / {2} / {3} points · {4}", used.PointsUebertroffen, used.PointsErfuellt, used.PointsTeilweise, used.PointsNicht, rounding);
+    }
+
+    private string Example()
+    {
+        var count = Math.Max(1, Exam.Categories.Sum(c => c.Criteria.Count(k => k.Weight > 0)));
+        var used = settings.HasDescendingPoints ? settings : lastValid;
+        var maxPoints = count * used.MaxLevelPoints;
+        if (maxPoints == 0)
+        {
+            return "";
+        }
+        var points = count * used.PointsErfuellt;
+        var grade = GradeCalculator.ToGrade(points, maxPoints, used);
+        return T("everything ‘met’ = {0}/{1} points → {2:0.0#}", points, maxPoints, grade);
+    }
+
+    private void SettingsChanged()
+    {
+        // Typing «10» passes «1» first: an invalid order is shown but not saved until it is valid again.
+        Recalculate();
+        if (!settings.HasDescendingPoints)
+        {
+            return;
+        }
+        lastValid = Copy(settings);
+        saver.Schedule(() => InvokeAsync(SaveAsync));
+    }
+
+    private async Task SaveAsync()
+    {
+        await Repository.UpdateGradingSettingsAsync(Exam.Id, lastValid);
+        await Changed.InvokeAsync();
+    }
+
+    public ValueTask DisposeAsync() => saver.DisposeAsync();
 }

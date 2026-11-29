@@ -78,6 +78,51 @@ public static partial class Pseudonyms
     private static IEnumerable<string> Combine(string[] animals, string[] pigments) =>
         animals.SelectMany(a => pigments.Select(p => $"{a} {p}"));
 
+    private static (string[] Animals, string[] Pigments) WordsOf(AppLanguage language) => language switch
+    {
+        AppLanguage.En => (EnglishAnimals, EnglishPigments),
+        AppLanguage.Fr => (FrenchAnimals, FrenchPigments),
+        AppLanguage.It => (ItalianAnimals, ItalianPigments),
+        AppLanguage.Rm => (RomanshAnimals, RomanshPigments),
+        _ => (Animals, Pigments),
+    };
+
+    private static string NameOf(AppLanguage language, int animal, int pigment)
+    {
+        var (animals, pigments) = WordsOf(language);
+        return language == AppLanguage.En ? $"{pigments[pigment]} {animals[animal]}" : $"{animals[animal]} {pigments[pigment]}";
+    }
+
+    /// <summary>
+    /// The same random name in another language: «Fuchs Indigo» becomes «Renard Indigo» in French. A number after the
+    /// name stays. Null if the name is not a random name of any language.
+    /// </summary>
+    public static string? Translate(string name, AppLanguage to)
+    {
+        var match = NumberSuffix().Match(name.Trim());
+        var bare = match.Groups["name"].Value;
+        var number = match.Groups["number"].Value;
+        foreach (var (from, _) in Language.All)
+        {
+            var (animals, pigments) = WordsOf(from);
+            for (var a = 0; a < animals.Length; a++)
+            {
+                for (var p = 0; p < pigments.Length; p++)
+                {
+                    if (NameOf(from, a, p) == bare)
+                    {
+                        var translated = NameOf(to, a, p);
+                        return number.Length == 0 ? translated : $"{translated} {number}";
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
+    [GeneratedRegex(@"^(?<name>.+?)(?: (?<number>\d+))?$")]
+    private static partial Regex NumberSuffix();
+
     public static string Next(IEnumerable<string> taken, Random? random = null)
     {
         random ??= Random.Shared;
