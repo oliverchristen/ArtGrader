@@ -38,14 +38,31 @@ public class ImagePreprocessorTests
     }
 
     [Fact]
-    public async Task Real_phone_photo_stays_portrait()
+    public async Task Phone_photo_held_upright_stays_portrait()
     {
-        var photo = Path.Combine(AppContext.BaseDirectory, "Fixtures", "foto-stadt-von-oben.jpeg");
+        // Phones store the sensor's landscape pixels and an EXIF tag that says «turn by 90°».
+        var photo = WithExifOrientation(Image(400, 300, SKEncodedImageFormat.Jpeg), orientation: 6);
 
-        var jpeg = await ImagePreprocessor.ToJpegAsync(File.OpenRead(photo), ImagePreprocessor.ModelMaxSide, TestContext.Current.CancellationToken);
+        var jpeg = await ImagePreprocessor.ToJpegAsync(new MemoryStream(photo), ImagePreprocessor.ModelMaxSide, TestContext.Current.CancellationToken);
 
         using var codec = SKCodec.Create(new MemoryStream(jpeg));
-        Assert.True(codec.Info.Height > codec.Info.Width);
+        Assert.Equal(300, codec.Info.Width);
+        Assert.Equal(400, codec.Info.Height);
+    }
+
+    /// <summary>Puts a minimal EXIF block with only the orientation tag right after the JPEG start marker.</summary>
+    private static byte[] WithExifOrientation(byte[] jpeg, ushort orientation)
+    {
+        byte[] tiff =
+        [
+            (byte)'I', (byte)'I', 42, 0, 8, 0, 0, 0, // little endian, first IFD at offset 8
+            1, 0, // one entry
+            0x12, 0x01, 3, 0, 1, 0, 0, 0, (byte)orientation, 0, 0, 0, // tag 0x0112, SHORT, count 1, value
+            0, 0, 0, 0, // no next IFD
+        ];
+        byte[] exif = [.. "Exif\0\0"u8, .. tiff];
+        var length = exif.Length + 2;
+        return [jpeg[0], jpeg[1], 0xFF, 0xE1, (byte)(length >> 8), (byte)length, .. exif, .. jpeg[2..]];
     }
 
     [Fact]

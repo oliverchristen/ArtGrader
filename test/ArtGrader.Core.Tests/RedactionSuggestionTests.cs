@@ -10,7 +10,7 @@ public class RedactionSuggestionTests
 {
     private const string Exercise = "Aufgabe Zentralperspektive   BG // S. Beispiel // Lindengut Musterwil // 2024\n"
         + "Fragen an s.beispiel@schule-musterwil.ch oder 062 311 22 33, Infos auf www.lindengut.ch.\n"
-        + "Zeichne eine Stadt von oben. Holtenbach ist kein Treffer.";
+        + "Zeichne eine Stadt von oben. Altmusterwilbach ist kein Treffer.";
 
     [Fact]
     public void Terms_from_the_list_are_found_as_whole_words_ignoring_case()
@@ -47,35 +47,7 @@ public class RedactionSuggestionTests
         var text = RedactionSuggestions.Apply(Exercise, RedactionSuggestions.Find(Exercise, ["Musterwil", "Lindengut", "S. Beispiel"]));
 
         Assert.Empty(RedactionSuggestions.Find(text, ["Musterwil", "Lindengut", "S. Beispiel"]));
-        Assert.DoesNotContain("Musterwil", text.Replace("Holtenbach", ""));
-    }
-
-    private sealed class FakeOllama(string content) : HttpMessageHandler
-    {
-        public JsonObject? Request { get; private set; }
-
-        public bool Reachable { get; init; } = true;
-
-        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
-        {
-            if (!Reachable)
-            {
-                throw new HttpRequestException("connection refused");
-            }
-            if (request.RequestUri!.AbsolutePath == "/api/tags")
-            {
-                const string tags = """{"models":[{"name":"gemma4:31b-cloud","size":0},{"name":"llama3:8b","size":4000000000},{"name":"qwen3.8:27b","size":17700000000}]}""";
-                return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(tags, Encoding.UTF8, "application/json") };
-            }
-            Request = JsonNode.Parse(await request.Content!.ReadAsStringAsync(cancellationToken))!.AsObject();
-            var body = new JsonObject
-            {
-                ["model"] = "qwen3.8:27b",
-                ["message"] = new JsonObject { ["role"] = "assistant", ["content"] = content },
-                ["done_reason"] = "stop",
-            };
-            return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(body.ToJsonString(), Encoding.UTF8, "application/json") };
-        }
+        Assert.DoesNotContain("Musterwil", text.Replace("Altmusterwilbach", ""));
     }
 
     private sealed class ClaudeSelected : IAiSettingsSource
