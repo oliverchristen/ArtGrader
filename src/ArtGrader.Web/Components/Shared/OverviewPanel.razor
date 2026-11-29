@@ -72,7 +72,7 @@ else
                         var grade = GradeCalculator.FinalGrade(shown, submission);
                         <tr>
                             <td class="name">
-                                <a href="@($"/pruefung/{Exam.Id}/arbeit/{submission.Id}")">@submission.StudentName</a>
+                                <a href="@($"/assignments/{Exam.Id}/works/{submission.Id}")">@submission.StudentName</a>
                                 @if (submission.HasPlaceholderName)
                                 {
                                     <span class="name-hint">@T("random name")</span>
@@ -179,9 +179,9 @@ else
             @T("Always on the assessment sheet: photo, levels, grade and your feedback. If you have not written any, the AI's feedback is shown instead. Justifications only appear for criteria where you accepted the AI's level.")
         </p>
         <div class="next-step">
-            <MudButton Class="btn-soft" Size="Size.Large" StartIcon="@Icons.Material.Outlined.GridOn" Href="@($"/export/{Exam.Id}/noten.xlsx")" Target="_blank">@T("Grade list (Excel)")</MudButton>
+            <MudButton Class="btn-soft" Size="Size.Large" StartIcon="@Icons.Material.Outlined.GridOn" Href="@($"/export/{Exam.Id}/grades.xlsx")" Target="_blank">@T("Grade list (Excel)")</MudButton>
             <MudButton Class="btn-ink" Size="Size.Large" StartIcon="@Icons.Material.Outlined.PictureAsPdf" Target="_blank"
-                       Href="@($"/export/{Exam.Id}/beurteilungen.pdf?begruendungen={withJustifications.ToString().ToLowerInvariant()}&punkte={withPoints.ToString().ToLowerInvariant()}")">
+                       Href="@($"/export/{Exam.Id}/assessments.pdf?justifications={withJustifications.ToString().ToLowerInvariant()}&points={withPoints.ToString().ToLowerInvariant()}")">
                 @T("Assessment sheets (PDF)")
             </MudButton>
         </div>

@@ -121,7 +121,7 @@ else
             <MudIcon Icon="@Icons.Material.Outlined.Lightbulb" />
             <span>
                 @(Exam.LocalOnly ? RoutingModelGateway.LocalOnlyWithoutModel : T("Before the AI can read along, choose Claude or a local model."))
-                <a href="/einstellungen">@T("Go to Settings")</a>
+                <a href="/settings">@T("Go to Settings")</a>
             </span>
         </div>
     }
@@ -268,9 +268,9 @@ else
     private Submission? NextToReview() =>
         Exam.Submissions.FirstOrDefault(s => s.Status is SubmissionStatus.Vorschlag);
 
-    private string ReviewUrl(Submission submission) => $"/pruefung/{Exam.Id}/arbeit/{submission.Id}";
+    private string ReviewUrl(Submission submission) => $"/assignments/{Exam.Id}/works/{submission.Id}";
 
-    private string EditUrl(Submission submission) => $"/pruefung/{Exam.Id}/arbeit/{submission.Id}/bearbeiten";
+    private string EditUrl(Submission submission) => $"/assignments/{Exam.Id}/works/{submission.Id}/edit";
 
     private int PlaceholderCount => Exam.Submissions.Count(s => s.HasPlaceholderName);
 

@@ -74,7 +74,7 @@
   "Runs only on this computer. This can take up to a minute.": "Läuft nur auf diesem Computer. Das kann bis zu einer Minute dauern.",
   "Redact": "Schwärzen",
   "Nothing found. Please read through it yourself anyway.": "Keine Stellen gefunden. Bitte trotzdem selbst durchlesen.",
-  "Tip: under <a href=\"/einstellungen\">Settings</a>, enter your school building, town and your name in ‘Always redact’. ArtGrader will then suggest them here.": "Tipp: Unter <a href=\"/einstellungen\">Einstellungen</a> bei «Immer schwärzen» Schulhaus, Ort und deinen Namen eintragen. Dann schlägt ArtGrader sie hier vor.",
+  "Tip: under <a href=\"/settings\">Settings</a>, enter your school building, town and your name in ‘Always redact’. ArtGrader will then suggest them here.": "Tipp: Unter <a href=\"/settings\">Einstellungen</a> bei «Immer schwärzen» Schulhaus, Ort und deinen Namen eintragen. Dann schlägt ArtGrader sie hier vor.",
   "No terms from your list found.": "Keine Begriffe aus deiner Liste gefunden.",
   "Drag a rectangle over the area that should be blacked out.": "Rechteck über die Stelle ziehen, die schwarz werden soll.",
   "Remove last bar": "Letzten Balken entfernen",

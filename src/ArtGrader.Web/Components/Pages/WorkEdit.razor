@@ -1,4 +1,4 @@
-﻿@page "/pruefung/{ExamId:guid}/arbeit/{SubmissionId:guid}/bearbeiten"
+﻿@page "/assignments/{ExamId:guid}/works/{SubmissionId:guid}/edit"
 @using ArtGrader.Core.Images
 @inject ExamRepository Repository
 @inject GradingEvents Events
@@ -114,9 +114,9 @@ else
     private bool loaded;
     private int imageIndex;
 
-    private string ExamUrl => $"/pruefung/{ExamId}";
+    private string ExamUrl => $"/assignments/{ExamId}";
 
-    private string EditUrl(Submission s) => $"/pruefung/{ExamId}/arbeit/{s.Id}/bearbeiten";
+    private string EditUrl(Submission s) => $"/assignments/{ExamId}/works/{s.Id}/edit";
 
     protected override async Task OnParametersSetAsync()
     {

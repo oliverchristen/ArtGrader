@@ -201,7 +201,7 @@ public static class PhonePage
                 for (let attempt = 0; ; attempt++) {
                     let answer;
                     try {
-                        answer = await fetch(`/m/${config.session}/foto?work=${work}`, {
+                        answer = await fetch(`/m/${config.session}/photo?work=${work}`, {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/octet-stream' },
                             body,

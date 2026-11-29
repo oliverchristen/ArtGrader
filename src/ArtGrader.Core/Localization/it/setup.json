@@ -74,7 +74,7 @@
   "Runs only on this computer. This can take up to a minute.": "Funziona solo su questo computer. Può richiedere fino a un minuto.",
   "Redact": "Oscura",
   "Nothing found. Please read through it yourself anyway.": "Non è stato trovato nulla. Rileggi comunque il testo.",
-  "Tip: under <a href=\"/einstellungen\">Settings</a>, enter your school building, town and your name in ‘Always redact’. ArtGrader will then suggest them here.": "Suggerimento: in <a href=\"/einstellungen\">Impostazioni</a>, alla voce «Oscura sempre», inserisci la tua sede scolastica, la località e il tuo nome. ArtGrader te li proporrà qui.",
+  "Tip: under <a href=\"/settings\">Settings</a>, enter your school building, town and your name in ‘Always redact’. ArtGrader will then suggest them here.": "Suggerimento: in <a href=\"/settings\">Impostazioni</a>, alla voce «Oscura sempre», inserisci la tua sede scolastica, la località e il tuo nome. ArtGrader te li proporrà qui.",
   "No terms from your list found.": "Nessun termine del tuo elenco trovato.",
   "Drag a rectangle over the area that should be blacked out.": "Trascina un rettangolo sull'area da oscurare.",
   "Remove last bar": "Rimuovi l'ultima barra",

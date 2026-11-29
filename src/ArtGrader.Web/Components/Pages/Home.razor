@@ -64,7 +64,7 @@
                 @foreach (var exam in exams)
                 {
                     var share = exam.SubmissionCount == 0 ? 0 : 100.0 * exam.CompletedCount / exam.SubmissionCount;
-                    <a class="exam-card" href="@($"/pruefung/{exam.Id}")">
+                    <a class="exam-card" href="@($"/assignments/{exam.Id}")">
                         <div class="exam-cover">
                             @if (exam.Covers.Count == 0)
                             {
@@ -110,7 +110,7 @@
 
 @code {
     private static System.Globalization.CultureInfo culture => Language.Culture;
-    private static string SettingsLink => $"<a href=\"/einstellungen\">{T("Settings")}</a>";
+    private static string SettingsLink => $"<a href=\"/settings\">{T("Settings")}</a>";
     private List<ExamSummary>? exams;
     private string title = "";
     private string schoolClass = "";
@@ -157,6 +157,6 @@
     private async Task CreateAsync()
     {
         var exam = await Repository.CreateAsync(title, schoolClass, DateOnly.FromDateTime(date ?? DateTime.Today));
-        Navigation.NavigateTo($"/pruefung/{exam.Id}");
+        Navigation.NavigateTo($"/assignments/{exam.Id}");
     }
 }

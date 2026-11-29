@@ -38,9 +38,9 @@ public class AccessGateTests
     [Theory]
     [InlineData("GET", "/")]
     [InlineData("GET", "/files/abc/arbeiten/1.jpg")]
-    [InlineData("GET", "/export/5b0c7f0e-0000-0000-0000-000000000000/noten.xlsx")]
+    [InlineData("GET", "/export/5b0c7f0e-0000-0000-0000-000000000000/grades.xlsx")]
     [InlineData("GET", "/_blazor")]
-    [InlineData("POST", "/beenden")]
+    [InlineData("POST", "/quit")]
     [InlineData("POST", "/api/ticket")]
     public async Task Without_the_key_nothing_is_served(string method, string path)
     {
@@ -56,7 +56,7 @@ public class AccessGateTests
         var gate = new AccessGate(Key, new Clock());
 
         var (_, withCookie) = await SendAsync(gate, "GET", "/", r => WithCookie(r, Key[..^1] + "0"));
-        var (_, withHeader) = await SendAsync(gate, "POST", "/beenden", r => r.Headers[AccessGate.HeaderName] = "nope");
+        var (_, withHeader) = await SendAsync(gate, "POST", "/quit", r => r.Headers[AccessGate.HeaderName] = "nope");
 
         Assert.False(withCookie);
         Assert.False(withHeader);
@@ -76,7 +76,7 @@ public class AccessGateTests
         var gate = new AccessGate(Key, new Clock());
 
         var (_, withCookie) = await SendAsync(gate, "GET", "/files/abc/arbeiten/1.jpg", r => WithCookie(r, Key));
-        var (_, withHeader) = await SendAsync(gate, "POST", "/beenden", r => r.Headers[AccessGate.HeaderName] = Key);
+        var (_, withHeader) = await SendAsync(gate, "POST", "/quit", r => r.Headers[AccessGate.HeaderName] = Key);
 
         Assert.True(withCookie);
         Assert.True(withHeader);
@@ -130,7 +130,7 @@ public class AccessGateTests
         var gate = new AccessGate(Key, new Clock());
 
         var (madeUp, _) = await SendAsync(gate, "GET", $"/?{AccessGate.TicketParameter}=ABCDEF");
-        var (posted, reached) = await SendAsync(gate, "POST", $"/beenden?{AccessGate.TicketParameter}={gate.NewTicket()}");
+        var (posted, reached) = await SendAsync(gate, "POST", $"/quit?{AccessGate.TicketParameter}={gate.NewTicket()}");
 
         Assert.Equal(StatusCodes.Status403Forbidden, madeUp.Response.StatusCode);
         Assert.Equal(StatusCodes.Status403Forbidden, posted.Response.StatusCode);

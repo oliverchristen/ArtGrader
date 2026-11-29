@@ -1,4 +1,4 @@
-﻿@page "/pruefung/{ExamId:guid}/arbeit/{SubmissionId:guid}"
+﻿@page "/assignments/{ExamId:guid}/works/{SubmissionId:guid}"
 @using ArtGrader.Core.Images
 @using ArtGrader.Core.Ai
 @inject ExamRepository Repository
@@ -18,7 +18,7 @@
 {
     @if (loaded)
     {
-        <div class="banner error">@T("This work no longer exists.") <a href="@($"/pruefung/{ExamId}")">@T("Back to the assignment")</a></div>
+        <div class="banner error">@T("This work no longer exists.") <a href="@($"/assignments/{ExamId}")">@T("Back to the assignment")</a></div>
     }
     else
     {
@@ -58,7 +58,7 @@ else
                     @(submission.GradedAt is null ? T("Get AI suggestion") : T("Reassess"))
                 </MudButton>
                 <MudButton Class="btn-soft" StartIcon="@Icons.Material.Outlined.PictureAsPdf" Target="_blank"
-                           Href="@($"/export/{exam.Id}/beurteilungen.pdf?submission={submission.Id}&begruendungen={Settings.ExportJustifications.ToString().ToLowerInvariant()}&punkte={Settings.ExportPoints.ToString().ToLowerInvariant()}")">PDF</MudButton>
+                           Href="@($"/export/{exam.Id}/assessments.pdf?submission={submission.Id}&justifications={Settings.ExportJustifications.ToString().ToLowerInvariant()}&points={Settings.ExportPoints.ToString().ToLowerInvariant()}")">PDF</MudButton>
                 @if (submission.Status == SubmissionStatus.Abgeschlossen)
                 {
                     <MudButton Class="btn-quiet" OnClick="() => SaveAsync(complete: false)" StartIcon="@Icons.Material.Outlined.LockOpen">@T("Reopen")</MudButton>
@@ -96,7 +96,7 @@ else
                     }
                 </div>
             }
-            <MudButton Class="btn-quiet mt-2" Size="Size.Small" StartIcon="@Icons.Material.Outlined.Edit" Href="@($"/pruefung/{ExamId}/arbeit/{SubmissionId}/bearbeiten")">
+            <MudButton Class="btn-quiet mt-2" Size="Size.Small" StartIcon="@Icons.Material.Outlined.Edit" Href="@($"/assignments/{ExamId}/works/{SubmissionId}/edit")">
                 @T("Edit photos")
             </MudButton>
             @if (!string.IsNullOrWhiteSpace(submission.AiDescription))
@@ -346,7 +346,7 @@ else
         Current.Set(exam);
     }
 
-    private string Url(Submission s) => $"/pruefung/{ExamId}/arbeit/{s.Id}";
+    private string Url(Submission s) => $"/assignments/{ExamId}/works/{s.Id}";
 
     private static IEnumerable<string> Lines(string text) =>
         text.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
@@ -574,7 +574,7 @@ else
     private void GoToGrades()
     {
         Current.RememberStep(ExamId, 3);
-        Navigation.NavigateTo($"/pruefung/{ExamId}");
+        Navigation.NavigateTo($"/assignments/{ExamId}");
     }
 
     private async Task RegradeAsync()

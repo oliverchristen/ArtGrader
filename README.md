@@ -306,7 +306,7 @@ dotnet run --project src/ArtGrader.Web            # http://localhost:5080
 - The Windows version is a Windows app without a console window (`WinExe`). The Mac version is an app bundle without
   a Dock icon (`LSUIElement`): `Contents/MacOS/ArtGrader` is a start script that starts the program from
   `Contents/Resources/app` in the background. If ArtGrader is already running (`/api/ping`), a second start only
-  opens the browser. Quit with `POST /beenden`.
+  opens the browser. Quit with `POST /quit`.
 - Access: ArtGrader has no login, but only lets in a browser that it opened itself (`AccessGate`). The access key is
   in `access-key` in the data folder, which only your own user account can read. At the start, ArtGrader opens the
   browser with a ticket (valid once, for one minute); in return the browser gets a cookie. Everything except
@@ -321,7 +321,7 @@ dotnet run --project src/ArtGrader.Web            # http://localhost:5080
 - Photos from the phone (`PhoneUpload`): `PhoneUploadServer` starts a second Kestrel server only when the teacher
   chooses «Take photos with the phone» (port `ArtGrader:PhonePort`, default 5081, otherwise a free one;
   `ArtGrader:PhoneListenAddress`, default `0.0.0.0`, for tests `127.0.0.1`, then no firewall asks). In Development
-  the link for the phone is in the console. It only knows `GET /m/{id}` (the page) and `POST /m/{id}/foto?work=…`
+  the link for the phone is in the console. It only knows `GET /m/{id}` (the page) and `POST /m/{id}/photo?work=…`
   and runs without `AccessGate`, without configuration files and without the routes of the app. The page encrypts
   each photo with ChaCha20-Poly1305 (`phone-crypto.js`, an implementation of our own, because `crypto.subtle` is
   missing over HTTP; checked with the test vectors from RFC 8439 and against Node). The server decrypts with

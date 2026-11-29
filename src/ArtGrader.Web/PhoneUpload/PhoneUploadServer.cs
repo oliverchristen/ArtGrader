@@ -157,7 +157,7 @@ public sealed class PhoneUploadServer(
         builder.Services.AddRoutingCore();
         var server = builder.Build();
         server.MapGet("/m/{id}", (HttpContext context, string id) => PageAsync(context, id));
-        server.MapPost("/m/{id}/foto", (HttpContext context, string id) => ReceiveAsync(context, id));
+        server.MapPost("/m/{id}/photo", (HttpContext context, string id) => ReceiveAsync(context, id));
         try
         {
             await server.StartAsync(cancellationToken);

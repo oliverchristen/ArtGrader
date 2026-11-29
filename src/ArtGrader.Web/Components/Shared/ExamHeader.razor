@@ -17,7 +17,7 @@
         }
         else
         {
-            <a href="@($"/pruefung/{Exam.Id}")">@Exam.Title</a><span>/</span><span>@Work</span>
+            <a href="@($"/assignments/{Exam.Id}")">@Exam.Title</a><span>/</span><span>@Work</span>
         }
     </nav>
     @* On the pages of a single work the title is in the breadcrumb; class, date and title are edited on the exam page. *@
@@ -121,7 +121,7 @@
             return;
         }
         Current.RememberStep(Exam.Id, step);
-        Navigation.NavigateTo($"/pruefung/{Exam.Id}");
+        Navigation.NavigateTo($"/assignments/{Exam.Id}");
     }
 
     private void OnTitleInput(ChangeEventArgs e)

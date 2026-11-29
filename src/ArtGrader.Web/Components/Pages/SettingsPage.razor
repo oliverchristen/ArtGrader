@@ -1,4 +1,4 @@
-﻿@page "/einstellungen"
+﻿@page "/settings"
 @using ArtGrader.Core.Ai
 @using ArtGrader.Core.Storage
 @inject SettingsStore Settings
@@ -261,7 +261,7 @@
                 @T("With the local model, nothing leaves the computer.")
             </p>
             <p class="faint" style="font-size:.88rem">@T("No names should be visible on the photos. Check with your school leadership before using ArtGrader.")</p>
-            <MudButton Href="schulleitung.html" Target="_blank" Variant="Variant.Outlined" StartIcon="@Icons.Material.Outlined.Description" Class="mt-2">
+            <MudButton Href="school-management.html" Target="_blank" Variant="Variant.Outlined" StartIcon="@Icons.Material.Outlined.Description" Class="mt-2">
                 @T("Overview for school leadership")
             </MudButton>
         </section>

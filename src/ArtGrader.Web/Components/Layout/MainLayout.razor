@@ -22,7 +22,7 @@
             </span>
         </a>
         <span class="topbar-spacer"></span>
-        <a href="/einstellungen" class="@($"provider-pill {(Ready ? "" : "warn")} {(LocalOnly ? "local-only" : "")}")" title="@(LocalOnly ? T("This assignment is assessed locally only") : T("Settings"))">
+        <a href="/settings" class="@($"provider-pill {(Ready ? "" : "warn")} {(LocalOnly ? "local-only" : "")}")" title="@(LocalOnly ? T("This assignment is assessed locally only") : T("Settings"))">
             <span class="dot"></span>
             <span class="label">@ProviderLabel()</span>
             <MudIcon Icon="@Icons.Material.Outlined.Tune" Size="Size.Small" />

@@ -77,7 +77,7 @@ window.artGrader = {
     quit: () => {
         const form = document.createElement('form');
         form.method = 'post';
-        form.action = '/beenden';
+        form.action = '/quit';
         document.body.appendChild(form);
         form.submit();
     },

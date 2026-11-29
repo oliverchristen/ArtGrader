@@ -94,7 +94,7 @@ public sealed class PhoneUploadServerTests : IAsyncLifetime
             PhoneUploadCrypto.AssociatedData(session.Id, work));
         using var content = new ByteArrayContent(envelope);
         content.Headers.ContentType = new MediaTypeHeaderValue("application/octet-stream");
-        return await http.PostAsync($"{BaseUrl}/m/{session.Id}/foto?work={work}", content);
+        return await http.PostAsync($"{BaseUrl}/m/{session.Id}/photo?work={work}", content);
     }
 
     private static byte[] KeyOf(PhoneSession session)

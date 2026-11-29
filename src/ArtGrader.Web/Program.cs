@@ -149,10 +149,10 @@ app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
 app.MapGet(SingleInstance.PingPath, () => SingleInstance.PingAnswer);
 
 // The overview for school management (docs/schulleitung.html), built into the app.
-app.MapGet("/schulleitung.html", () =>
+app.MapGet("/school-management.html", () =>
     Results.Stream(typeof(Program).Assembly.GetManifestResourceStream("schulleitung.html")!, "text/html; charset=utf-8"));
 
-app.MapPost("/beenden", (HttpContext context, IHostApplicationLifetime lifetime, SettingsStore settings) =>
+app.MapPost("/quit", (HttpContext context, IHostApplicationLifetime lifetime, SettingsStore settings) =>
 {
     var site = context.Request.Headers["Sec-Fetch-Site"].ToString();
     if (site.Length > 0 && site is not ("same-origin" or "none"))
@@ -184,7 +184,7 @@ app.MapGet("/files/{**path}", (string path, FileStore files) =>
     return Results.File(full, contentType, enableRangeProcessing: true);
 });
 
-app.MapGet("/bild/{imageId:guid}", async (Guid imageId, ExamRepository repository, FileStore files, CancellationToken ct) =>
+app.MapGet("/image/{imageId:guid}", async (Guid imageId, ExamRepository repository, FileStore files, CancellationToken ct) =>
 {
     var image = await repository.GetImageAsync(imageId);
     if (image is null || files.TryResolveExisting(image.RelativePath) is null)
@@ -195,7 +195,7 @@ app.MapGet("/bild/{imageId:guid}", async (Guid imageId, ExamRepository repositor
     return Results.File(ArtGrader.Core.Images.ImageCover.Apply(bytes, image.Covers, image.Crop), "image/jpeg");
 });
 
-app.MapGet("/seite/{pageId:guid}", async (Guid pageId, ExamRepository repository, FileStore files, CancellationToken ct) =>
+app.MapGet("/page/{pageId:guid}", async (Guid pageId, ExamRepository repository, FileStore files, CancellationToken ct) =>
 {
     var page = await repository.GetPageAsync(pageId);
     if (page is null || files.TryResolveExisting(page.RelativePath) is null)
@@ -206,7 +206,7 @@ app.MapGet("/seite/{pageId:guid}", async (Guid pageId, ExamRepository repository
     return Results.File(ArtGrader.Core.Images.ImageCover.Apply(bytes, page.Covers, page.Crop), "image/jpeg");
 });
 
-app.MapGet("/export/{examId:guid}/noten.xlsx", async (Guid examId, ExamRepository repository) =>
+app.MapGet("/export/{examId:guid}/grades.xlsx", async (Guid examId, ExamRepository repository) =>
 {
     var exam = await repository.GetAsync(examId);
     return exam is null
@@ -218,8 +218,8 @@ app.MapGet("/export/{examId:guid}/noten.xlsx", async (Guid examId, ExamRepositor
 });
 
 app.MapGet(
-    "/export/{examId:guid}/beurteilungen.pdf",
-    async (Guid examId, bool? begruendungen, bool? punkte, Guid? submission, ExamRepository repository, FileStore files, SettingsStore settings, CancellationToken ct) =>
+    "/export/{examId:guid}/assessments.pdf",
+    async (Guid examId, bool? justifications, bool? points, Guid? submission, ExamRepository repository, FileStore files, SettingsStore settings, CancellationToken ct) =>
     {
         var exam = await repository.GetAsync(examId);
         if (exam is null)
@@ -243,7 +243,7 @@ app.MapGet(
         }
         var name = submission is null ? T("Assessments") : selected[0].StudentName;
         return Results.File(
-            FeedbackPdf.Create(exam, selected, begruendungen ?? false, images, punkte ?? true, PdfColors.For(settings.Theme)),
+            FeedbackPdf.Create(exam, selected, justifications ?? false, images, points ?? true, PdfColors.For(settings.Theme)),
             "application/pdf",
             FileName(exam.Title, name, "pdf"));
     });

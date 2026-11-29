@@ -74,7 +74,7 @@
   "Runs only on this computer. This can take up to a minute.": "S'exécute uniquement sur cet ordinateur. Cela peut prendre jusqu'à une minute.",
   "Redact": "Noircir",
   "Nothing found. Please read through it yourself anyway.": "Rien trouvé. Veuillez tout de même relire vous-même.",
-  "Tip: under <a href=\"/einstellungen\">Settings</a>, enter your school building, town and your name in ‘Always redact’. ArtGrader will then suggest them here.": "Astuce : dans <a href=\"/einstellungen\">Paramètres</a>, saisissez votre bâtiment scolaire, votre localité et votre nom sous « Toujours noircir ». ArtGrader vous les proposera alors ici.",
+  "Tip: under <a href=\"/settings\">Settings</a>, enter your school building, town and your name in ‘Always redact’. ArtGrader will then suggest them here.": "Astuce : dans <a href=\"/settings\">Paramètres</a>, saisissez votre bâtiment scolaire, votre localité et votre nom sous « Toujours noircir ». ArtGrader vous les proposera alors ici.",
   "No terms from your list found.": "Aucun terme de votre liste trouvé.",
   "Drag a rectangle over the area that should be blacked out.": "Tracez un rectangle sur la zone à noircir.",
   "Remove last bar": "Retirer la dernière barre",
