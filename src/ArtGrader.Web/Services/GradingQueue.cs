@@ -138,7 +138,12 @@ public sealed class GradingQueue(
     private async Task StoreAsync(Guid submissionId, GradingSuggestion suggestion)
     {
         await using var db = await dbFactory.CreateDbContextAsync();
-        var submission = await db.Submissions.Include(s => s.Assessments).FirstAsync(s => s.Id == submissionId);
+        var submission = await db.Submissions.Include(s => s.Assessments).FirstOrDefaultAsync(s => s.Id == submissionId);
+        if (submission?.Status != SubmissionStatus.WirdBewertet)
+        {
+            // Deleted, or reset because the criteria were replaced while the AI was assessing: the result is for the old criteria.
+            return;
+        }
         foreach (var item in suggestion.Criteria)
         {
             var assessment = submission.Assessments.FirstOrDefault(a => a.CriterionId == item.CriterionId);

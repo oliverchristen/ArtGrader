@@ -9,7 +9,7 @@
   "The AI is writing criteria …": "La IA scriva criteris …",
   "The AI proposed {0} criteria from the task. Please check and adjust them.": "La IA ha proponì {0} criteris ord l'incumbensa. Controllescha ed adattescha els.",
   "The AI proposes criteria that fit the task.": "La IA propona criteris che correspundan a l'incumbensa.",
-  "The current criteria will be replaced by the ones the AI proposes. Works already assessed will then need to be assessed again.": "Ils criteris actuals vegnan remplazzads tras las propostas da la IA. Lavurs gia valitadas ston lura vegnir valitadas da nov.",
+  "The current criteria will be replaced by the ones the AI proposes. All assessments of this exam are reset: levels, comments and grades are deleted, the photos stay. The works must then be assessed again.": "Ils criteris actuals vegnan remplazzads tras las propostas da la IA. Tut las valitaziuns da quest examen vegnan resettadas: nivels, commentaris e notas vegnan stizzads, las fotografias restan. Las lavurs ston lura vegnir valitadas da nov.",
   "The task goes to Claude. Black out the school's name in it first.": "L'incumbensa va a Claude. Stgira l'emprim il num da la scola.",
   "Upload assessment sheet": "Chargiar si il fegl da valitaziun",
   "The task is empty.": "L'incumbensa è vida.",
@@ -17,5 +17,11 @@
   "Lehrplan 21 competence": "Cumpetenza Lehrplan 21",
   "Propose again": "Proponer da nov",
   "The AI proposed these criteria before the teaching material was there.": "La IA ha proponì quests criteris avant ch'il material d'instrucziun era avant maun.",
-  "Upload your own sheet. The AI reads the criteria from it.": "Chargia si tes agen fegl. La IA legia ora ils criteris."
+  "Upload your own sheet. The AI reads the criteria from it.": "Chargia si tes agen fegl. La IA legia ora ils criteris.",
+  "What does this competence mean?": "Tge munta questa cumpetenza?",
+  "Read the official text in Lehrplan 21": "Leger il text uffizial en il Lehrplan 21",
+  "More": "Dapli",
+  "Competence": "Cumpetenza",
+  "Choose another competence": "Tscherner in'autra cumpetenza",
+  "Remove": "Allontanar"
 }

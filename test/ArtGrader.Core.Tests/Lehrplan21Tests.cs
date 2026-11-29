@@ -63,6 +63,30 @@ public partial class Lehrplan21Tests
         Assert.Equal(["BG.2.B.1", null], criteria.Select(k => k.Competence));
     }
 
+    [Theory]
+    [InlineData("BG.1.A.1", "a|7|1|1|1|1")]
+    [InlineData("BG.2.B.1", "a|7|1|2|2|1")]
+    [InlineData("BG.2.D.1", "a|7|1|2|4|1")]
+    [InlineData("BG.3.B.1", "a|7|1|3|2|1")]
+    public void Each_competence_links_to_its_page_in_the_lehrplan_21(string code, string page)
+    {
+        var url = Lehrplan21.Find(code)!.Url;
+
+        Assert.Equal("https://v-fe.lehrplan.ch/index.php?code=" + page, Uri.UnescapeDataString(url.AbsoluteUri));
+    }
+
+    [Fact]
+    public void Each_competence_has_a_description_of_its_own()
+    {
+        Assert.All(Lehrplan21.Competences, c =>
+        {
+            Assert.InRange(c.Description.Length, 120, 500);
+            Assert.EndsWith(".", c.Description, StringComparison.Ordinal);
+            // Own words, not the official wording, which starts every competence with this phrase.
+            Assert.DoesNotContain("Die Schülerinnen und Schüler können", c.Description, StringComparison.Ordinal);
+        });
+    }
+
     [GeneratedRegex(@"^BG\.[1-3]\.[A-D]\.[1-9]$")]
     private static partial Regex Code();
 }

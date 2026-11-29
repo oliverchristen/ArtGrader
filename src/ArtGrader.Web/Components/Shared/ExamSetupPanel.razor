@@ -12,25 +12,49 @@
 <div class="flow">
     <section class="sheet">
         <h2 class="sheet-title">@T("Data protection")</h2>
-        <div class="@($"privacy-choice {(grading.LocalOnly ? "on" : "")}")">
-            <MudSwitch T="bool" Value="grading.LocalOnly" ValueChanged="SetLocalOnlyAsync" Color="Color.Success" Label="@T("Assess locally only")" />
-            <p>
-                @if (grading.LocalOnly)
-                {
+        @if (Settings.Provider == AiProvider.Ollama)
+        {
+            @* With the local model in Settings every assignment stays local; the switch only matters after a change to Claude. *@
+            <div class="privacy-choice on">
+                <div class="privacy-local">
+                    <MudIcon Icon="@Icons.Material.Outlined.Lock" Size="Size.Small" />
+                    <b>@T("Assessed locally")</b>
+                </div>
+                <p>
                     @(string.IsNullOrWhiteSpace(Settings.OllamaModel)
-                        ? T("Documents, photos and criteria of this assignment never go online. Works are assessed with the local model.")
-                        : T("Documents, photos and criteria of this assignment never go online. Works are assessed with the local model ‘{0}’.", Settings.OllamaModel))
-                }
-                else
+                        ? T("A local model is selected in Settings, so nothing from this assignment goes to the cloud.")
+                        : T("The local model ‘{0}’ is selected in Settings, so nothing from this assignment goes to the cloud.", Settings.OllamaModel))
+                </p>
+                <MudCheckBox T="bool" Value="grading.LocalOnly" ValueChanged="SetLocalOnlyAsync" Color="Color.Success" Size="Size.Small" Dense="true"
+                             Label="@T("Stay local even if Claude is chosen later")" Class="privacy-keep" />
+                @if (string.IsNullOrWhiteSpace(Settings.OllamaModel))
                 {
-                    @T("Turn on if nothing from this assignment may go to the cloud. The local model is slower and a little less accurate.")
+                    <div class="banner mt-2">@T("No local model has been set up yet.") <a href="/einstellungen">@T("Go to Settings")</a></div>
                 }
-            </p>
-            @if (grading.LocalOnly && string.IsNullOrWhiteSpace(Settings.OllamaModel))
-            {
-                <div class="banner mt-2">@T("No local model has been set up yet.") <a href="/einstellungen">@T("Go to Settings")</a></div>
-            }
-        </div>
+            </div>
+        }
+        else
+        {
+            <div class="@($"privacy-choice {(grading.LocalOnly ? "on" : "")}")">
+                <MudSwitch T="bool" Value="grading.LocalOnly" ValueChanged="SetLocalOnlyAsync" Color="Color.Success" Label="@T("Assess locally only")" />
+                <p>
+                    @if (grading.LocalOnly)
+                    {
+                        @(string.IsNullOrWhiteSpace(Settings.OllamaModel)
+                            ? T("Documents, photos and criteria of this assignment never go online. Works are assessed with the local model.")
+                            : T("Documents, photos and criteria of this assignment never go online. Works are assessed with the local model ‘{0}’.", Settings.OllamaModel))
+                    }
+                    else
+                    {
+                        @T("Turn on if nothing from this assignment may go to the cloud. The local model is slower and a little less accurate.")
+                    }
+                </p>
+                @if (grading.LocalOnly && string.IsNullOrWhiteSpace(Settings.OllamaModel))
+                {
+                    <div class="banner mt-2">@T("No local model has been set up yet.") <a href="/einstellungen">@T("Go to Settings")</a></div>
+                }
+            </div>
+        }
     </section>
 
     <DocumentSection Exam="Exam" Kind="DocumentKind.Aufgabe" Title="@T("Task")"
@@ -133,39 +157,81 @@
                 @foreach (var criterion in category.Criteria)
                 {
                     var teacher = criterion.AssessedBy == AssessedBy.Teacher;
+                    var index = category.Criteria.IndexOf(criterion);
+                    var competence = Lehrplan21.Find(criterion.Competence);
+                    var panel = competencePanels.GetValueOrDefault(criterion.Id);
+                    var open = competencePanels.ContainsKey(criterion.Id);
                     <div class="@($"criterion {(teacher ? "teacher" : "")}")" @key="criterion.Id">
                         <MudTextField T="string" Value="criterion.Text" ValueChanged="@(v => { criterion.Text = v; RubricChanged(); })" Immediate="true"
                                       Variant="Variant.Text" Lines="1" Sizing="InputSizing.Auto" MaxLines="6" Placeholder="@T("Criterion")" Underline="false" />
-                        <div class="d-flex">
-                            <MudIconButton Icon="@Icons.Material.Outlined.KeyboardArrowUp" Size="Size.Small" Disabled="@(category.Criteria.IndexOf(criterion) == 0)"
-                                           OnClick="() => Move(category.Criteria, criterion, -1)" aria-label="@T("Move up")" />
-                            <MudIconButton Icon="@Icons.Material.Outlined.KeyboardArrowDown" Size="Size.Small" Disabled="@(category.Criteria.IndexOf(criterion) == category.Criteria.Count - 1)"
-                                           OnClick="() => Move(category.Criteria, criterion, 1)" aria-label="@T("Move down")" />
-                        </div>
+                        <MudMenu Icon="@Icons.Material.Outlined.MoreVert" Size="Size.Small" Dense="true" AriaLabel="@T("More")"
+                                 AnchorOrigin="Origin.BottomRight" TransformOrigin="Origin.TopRight">
+                            <MudMenuItem Icon="@Icons.Material.Outlined.ArrowUpward" Disabled="@(index == 0)"
+                                         OnClick="() => Move(category.Criteria, criterion, -1)">@T("Move up")</MudMenuItem>
+                            <MudMenuItem Icon="@Icons.Material.Outlined.ArrowDownward" Disabled="@(index == category.Criteria.Count - 1)"
+                                         OnClick="() => Move(category.Criteria, criterion, 1)">@T("Move down")</MudMenuItem>
+                            <MudMenuItem Icon="@Icons.Material.Outlined.Delete" Class="danger"
+                                         OnClick="() => RemoveCriterion(category, criterion)">@T("Remove criterion")</MudMenuItem>
+                        </MudMenu>
                         <div class="criterion-tools">
                             <span class="seg" role="radiogroup" aria-label="@T("Who assesses")">
                                 <button type="button" class="@(teacher ? "" : "on")" @onclick="() => SetAssessor(criterion, AssessedBy.Ai)">@T("AI suggests")</button>
                                 <button type="button" class="@(teacher ? "on teacher" : "")" @onclick="() => SetAssessor(criterion, AssessedBy.Teacher)">@T("teacher only")</button>
                             </span>
-                            <span class="weight" title="@T("Weight")">
+                            <span class="weight">
                                 @T("Weight")
                                 <button type="button" @onclick="() => ChangeWeight(criterion, -0.5m)" aria-label="@T("Decrease weight")">−</button>
                                 <b>@criterion.Weight.ToString("0.#")×</b>
                                 <button type="button" @onclick="() => ChangeWeight(criterion, 0.5m)" aria-label="@T("Increase weight")">+</button>
                             </span>
-                            <MudSelect T="string" Value="criterion.Competence" ValueChanged="@(v => { criterion.Competence = v; RubricChanged(); })"
-                                       ToStringFunc="CompetenceText" Clearable="true" Dense="true" Variant="Variant.Text" Margin="Margin.Dense"
-                                       Placeholder="@T("Lehrplan 21 competence")" Class="competence" aria-label="@T("Lehrplan 21 competence")"
-                                       title="@Lehrplan21.Find(criterion.Competence)?.Label">
-                                @foreach (var competence in Lehrplan21.Competences)
-                                {
-                                    <MudSelectItem Value="@competence.Code">@competence.Label</MudSelectItem>
-                                }
-                            </MudSelect>
-                            <span class="topbar-spacer"></span>
-                            <MudIconButton Icon="@Icons.Material.Outlined.Close" Size="Size.Small" aria-label="@T("Remove criterion")"
-                                           OnClick="() => { category.Criteria.Remove(criterion); RubricChanged(); }" />
+                            @if (competence is not null)
+                            {
+                                <button type="button" class="competence-chip" aria-expanded="@(open ? "true" : "false")"
+                                        title="@T("What does this competence mean?")" @onclick="() => ToggleCompetence(criterion, CompetencePanel.Explain)">
+                                    <MudIcon Icon="@Icons.Material.Outlined.School" Size="Size.Small" />
+                                    <span><b>@competence.Code</b> @competence.Aspect</span>
+                                    <MudIcon Icon="@(open ? Icons.Material.Outlined.ExpandLess : Icons.Material.Outlined.ExpandMore)" Size="Size.Small" />
+                                </button>
+                            }
+                            else
+                            {
+                                <button type="button" class="competence-chip empty" aria-expanded="@(open ? "true" : "false")"
+                                        title="@T("Lehrplan 21 competence")" @onclick="() => ToggleCompetence(criterion, CompetencePanel.Pick)">
+                                    <MudIcon Icon="@Icons.Material.Outlined.Add" Size="Size.Small" />
+                                    <span>@T("Competence")</span>
+                                </button>
+                            }
                         </div>
+                        @if (open && panel == CompetencePanel.Explain && competence is not null)
+                        {
+                            <div class="competence-panel">
+                                <b>@competence.Summary</b>
+                                <p>@competence.Description</p>
+                                <div class="competence-actions">
+                                    <a href="@competence.Url" target="_blank" rel="noopener">@T("Read the official text in Lehrplan 21")</a>
+                                    <button type="button" @onclick="() => competencePanels[criterion.Id] = CompetencePanel.Pick">@T("Choose another competence")</button>
+                                    <button type="button" class="quiet" @onclick="() => SetCompetence(criterion, null)">@T("Remove")</button>
+                                </div>
+                            </div>
+                        }
+                        else if (open && panel == CompetencePanel.Pick)
+                        {
+                            <div class="competence-panel" role="listbox" aria-label="@T("Lehrplan 21 competence")">
+                                @foreach (var option in Lehrplan21.Competences)
+                                {
+                                    var chosen = option.Code == competence?.Code;
+                                    <button type="button" role="option" aria-selected="@(chosen ? "true" : "false")"
+                                            class="@(chosen ? "competence-option on" : "competence-option")"
+                                            @onclick="() => SetCompetence(criterion, option.Code)">
+                                        <b>@option.Code</b>
+                                        <span>@option.Aspect: @option.Summary</span>
+                                    </button>
+                                }
+                                <div class="competence-actions">
+                                    <button type="button" class="quiet" @onclick="() => competencePanels.Remove(criterion.Id)">@T("Cancel")</button>
+                                </div>
+                            </div>
+                        }
                     </div>
                 }
                 <MudButton Class="btn-quiet mt-2" Size="Size.Small" StartIcon="@Icons.Material.Outlined.Add" OnClick="() => AddCriterion(category)">@T("Criterion")</MudButton>
@@ -208,6 +274,13 @@
     [Parameter] public EventCallback Next { get; set; }
 
     private readonly Debouncer rubricSaver = new();
+    private readonly Dictionary<Guid, CompetencePanel> competencePanels = [];
+
+    private enum CompetencePanel
+    {
+        Explain,
+        Pick,
+    }
     private Exam grading = new();
     private List<RubricCategory> categories = [];
     private bool importing;
@@ -248,8 +321,35 @@
             })
             .ToList();
 
-    private static string CompetenceText(string? code) =>
-        Lehrplan21.Find(code) is { } competence ? $"{competence.Code} · {competence.Aspect}" : "";
+    private void ToggleCompetence(RubricCriterion criterion, CompetencePanel panel)
+    {
+        if (!competencePanels.Remove(criterion.Id))
+        {
+            competencePanels[criterion.Id] = panel;
+        }
+    }
+
+    /// <summary>After a choice the panel explains the chosen competence, so the teacher sees what it means.</summary>
+    private void SetCompetence(RubricCriterion criterion, string? code)
+    {
+        criterion.Competence = code;
+        if (code is null)
+        {
+            competencePanels.Remove(criterion.Id);
+        }
+        else
+        {
+            competencePanels[criterion.Id] = CompetencePanel.Explain;
+        }
+        RubricChanged();
+    }
+
+    private void RemoveCriterion(RubricCategory category, RubricCriterion criterion)
+    {
+        category.Criteria.Remove(criterion);
+        competencePanels.Remove(criterion.Id);
+        RubricChanged();
+    }
 
     private void SetAssessor(RubricCriterion criterion, AssessedBy assessedBy)
     {
@@ -349,7 +449,7 @@
         {
             var confirmed = await Dialogs.ShowMessageBoxAsync(
                 T("Replace criteria?"),
-                T("The current criteria will be replaced by the ones the AI proposes. Works already assessed will then need to be assessed again."),
+                T("The current criteria will be replaced by the ones the AI proposes. All assessments of this exam are reset: levels, comments and grades are deleted, the photos stay. The works must then be assessed again."),
                 yesText: T("Replace"),
                 cancelText: T("Cancel"));
             if (confirmed != true)
@@ -374,7 +474,7 @@
             {
                 return;
             }
-            await Repository.SaveRubricAsync(Exam.Id, proposed);
+            await Repository.ReplaceRubricAsync(Exam.Id, proposed);
             categories = CopyOf(proposed);
             lessonAtProposal = LessonState;
             Snackbar.Add(T("The AI proposed {0} criteria from the task. Please check and adjust them.", categories.Sum(c => c.Criteria.Count)), Severity.Success);
@@ -412,7 +512,7 @@
         {
             var confirmed = await Dialogs.ShowMessageBoxAsync(
                 T("Replace criteria?"),
-                T("The current criteria will be replaced by the ones read from the sheet. Works already assessed will then need to be assessed again."),
+                T("The current criteria will be replaced by the ones read from the sheet. All assessments of this exam are reset: levels, comments and grades are deleted, the photos stay. The works must then be assessed again."),
                 yesText: T("Replace"),
                 cancelText: T("Cancel"));
             if (confirmed != true)
@@ -432,7 +532,7 @@
                 pages.Add(ImageCover.Apply(await Files.ReadAsync(page.RelativePath), page.Covers, page.Crop));
             }
             var imported = await RubricImport.ImportAsync(Exam.RubricText, pages, Exam.ExerciseText, grading.LocalOnly, CancellationToken.None);
-            await Repository.SaveRubricAsync(Exam.Id, imported);
+            await Repository.ReplaceRubricAsync(Exam.Id, imported);
             categories = CopyOf(imported);
             var teacherOnly = categories.SelectMany(c => c.Criteria).Count(k => k.AssessedBy == AssessedBy.Teacher);
             var total = categories.Sum(c => c.Criteria.Count);

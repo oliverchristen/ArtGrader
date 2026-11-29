@@ -9,7 +9,7 @@
   "The AI is writing criteria …": "L'IA sta scrivendo i criteri …",
   "The AI proposed {0} criteria from the task. Please check and adjust them.": "L'IA ha proposto {0} criteri dalla consegna. Controllali e adattali.",
   "The AI proposes criteria that fit the task.": "L'IA propone criteri adatti alla consegna.",
-  "The current criteria will be replaced by the ones the AI proposes. Works already assessed will then need to be assessed again.": "I criteri attuali saranno sostituiti da quelli proposti dall'IA. I lavori già valutati dovranno poi essere rivalutati.",
+  "The current criteria will be replaced by the ones the AI proposes. All assessments of this exam are reset: levels, comments and grades are deleted, the photos stay. The works must then be assessed again.": "I criteri attuali vengono sostituiti da quelli proposti dall’IA. Tutte le valutazioni di questa prova vengono azzerate: livelli, commenti e note vengono cancellati, le foto restano. I lavori devono poi essere valutati di nuovo.",
   "The task goes to Claude. Black out the school's name in it first.": "La consegna va a Claude. Oscura prima il nome della scuola.",
   "Upload assessment sheet": "Carica la griglia di valutazione",
   "The task is empty.": "La consegna è vuota.",
@@ -17,5 +17,11 @@
   "Lehrplan 21 competence": "Competenza Lehrplan 21",
   "Propose again": "Proponi di nuovo",
   "The AI proposed these criteria before the teaching material was there.": "L'IA ha proposto questi criteri prima che il materiale didattico fosse disponibile.",
-  "Upload your own sheet. The AI reads the criteria from it.": "Carica la tua griglia. L'IA ne estrae i criteri."
+  "Upload your own sheet. The AI reads the criteria from it.": "Carica la tua griglia. L'IA ne estrae i criteri.",
+  "What does this competence mean?": "Che cosa significa questa competenza?",
+  "Read the official text in Lehrplan 21": "Leggere il testo ufficiale nel Lehrplan 21",
+  "More": "Altro",
+  "Competence": "Competenza",
+  "Choose another competence": "Scegliere un'altra competenza",
+  "Remove": "Rimuovere"
 }

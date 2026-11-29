@@ -44,7 +44,7 @@
   "This assignment may be assessed with Claude again.": "Diese Prüfung darf wieder mit Claude bewertet werden.",
   "Please first set up Claude or a local model under ‘Settings’.": "Bitte zuerst unter «Einstellungen» Claude oder ein lokales Modell einrichten.",
   "Replace criteria?": "Kriterien ersetzen?",
-  "The current criteria will be replaced by the ones read from the sheet. Works already assessed will then need to be assessed again.": "Die bisherigen Kriterien werden durch die ausgelesenen ersetzt. Bereits bewertete Arbeiten müssen danach neu bewertet werden.",
+  "The current criteria will be replaced by the ones read from the sheet. All assessments of this exam are reset: levels, comments and grades are deleted, the photos stay. The works must then be assessed again.": "Die bisherigen Kriterien werden durch die ausgelesenen ersetzt. Alle Bewertungen dieser Prüfung werden zurückgesetzt: Stufen, Kommentare und Noten werden gelöscht, die Fotos bleiben. Die Arbeiten müssen danach neu bewertet werden.",
   "Replace": "Ersetzen",
   "Cancel": "Abbrechen",
   "{0} criteria added, {1} of them for the teacher only. Please check them briefly.": "{0} Kriterien übernommen, davon {1} nur für die Lehrperson. Bitte kurz prüfen.",
@@ -138,5 +138,9 @@
   "{0:0.##} / {1:0.##} points": "{0:0.##} / {1:0.##} Punkte",
   "Provisional – {0} teacher criterion/criteria still open": "Vorläufig – noch {0} Kriterium/en der Lehrperson offen",
   "You can already add photos. Assessing needs criteria.": "Fotos kannst du schon jetzt erfassen. Für die Bewertung braucht es Kriterien.",
-  "Points must decrease from left to right: Exceeded more than Met, Met more than Partly met, Partly met more than Not met. Nothing is saved like this; the grades below use the last valid points.": "Die Punkte müssen von links nach rechts abnehmen: Übertroffen mehr als Erfüllt, Erfüllt mehr als Teilweise, Teilweise mehr als Nicht erfüllt. So wird nichts gespeichert; die Noten unten rechnen mit den letzten gültigen Punkten."
+  "Points must decrease from left to right: Exceeded more than Met, Met more than Partly met, Partly met more than Not met. Nothing is saved like this; the grades below use the last valid points.": "Die Punkte müssen von links nach rechts abnehmen: Übertroffen mehr als Erfüllt, Erfüllt mehr als Teilweise, Teilweise mehr als Nicht erfüllt. So wird nichts gespeichert; die Noten unten rechnen mit den letzten gültigen Punkten.",
+  "Assessed locally": "Wird lokal bewertet",
+  "A local model is selected in Settings, so nothing from this assignment goes to the cloud.": "In den Einstellungen ist ein lokales Modell gewählt. Darum geht nichts von dieser Prüfung in die Cloud.",
+  "The local model ‘{0}’ is selected in Settings, so nothing from this assignment goes to the cloud.": "In den Einstellungen ist das lokale Modell «{0}» gewählt. Darum geht nichts von dieser Prüfung in die Cloud.",
+  "Stay local even if Claude is chosen later": "Auch lokal bleiben, wenn später Claude gewählt wird"
 }

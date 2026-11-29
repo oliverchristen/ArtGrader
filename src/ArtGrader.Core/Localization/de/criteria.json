@@ -9,7 +9,7 @@
   "The AI is writing criteria …": "Die KI schreibt Kriterien …",
   "The AI proposed {0} criteria from the task. Please check and adjust them.": "Die KI hat aus der Aufgabenstellung {0} Kriterien vorgeschlagen. Bitte prüfe und passe sie an.",
   "The AI proposes criteria that fit the task.": "Die KI schlägt Kriterien vor, die zur Aufgabenstellung passen.",
-  "The current criteria will be replaced by the ones the AI proposes. Works already assessed will then need to be assessed again.": "Die bisherigen Kriterien werden durch die Vorschläge der KI ersetzt. Bereits bewertete Arbeiten müssen danach neu bewertet werden.",
+  "The current criteria will be replaced by the ones the AI proposes. All assessments of this exam are reset: levels, comments and grades are deleted, the photos stay. The works must then be assessed again.": "Die bisherigen Kriterien werden durch die Vorschläge der KI ersetzt. Alle Bewertungen dieser Prüfung werden zurückgesetzt: Stufen, Kommentare und Noten werden gelöscht, die Fotos bleiben. Die Arbeiten müssen danach neu bewertet werden.",
   "The task goes to Claude. Black out the school's name in it first.": "Die Aufgabenstellung geht an Claude. Schwärze darin zuerst den Namen der Schule.",
   "Upload assessment sheet": "Beurteilungsbogen hochladen",
   "The task is empty.": "Die Aufgabenstellung ist leer.",
@@ -17,5 +17,11 @@
   "Lehrplan 21 competence": "Kompetenz Lehrplan 21",
   "Propose again": "Neu vorschlagen",
   "The AI proposed these criteria before the teaching material was there.": "Die KI hat diese Kriterien vorgeschlagen, bevor das Unterrichtsmaterial da war.",
-  "Upload your own sheet. The AI reads the criteria from it.": "Lade deinen eigenen Bogen hoch. Die KI liest die Kriterien daraus aus."
+  "Upload your own sheet. The AI reads the criteria from it.": "Lade deinen eigenen Bogen hoch. Die KI liest die Kriterien daraus aus.",
+  "What does this competence mean?": "Was bedeutet diese Kompetenz?",
+  "Read the official text in Lehrplan 21": "Offiziellen Text im Lehrplan 21 lesen",
+  "More": "Mehr",
+  "Competence": "Kompetenz",
+  "Choose another competence": "Andere Kompetenz wählen",
+  "Remove": "Entfernen"
 }

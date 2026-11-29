@@ -42,10 +42,16 @@ gehen, warum die Lehrperson entscheidet und was die Schule klären sollte. Sie �
      Kriterien, die man auf einem Foto nicht sehen kann (z. B. «Prozess und Engagement»), werden als «nur
      Lehrperson» markiert. Zu jedem Kriterium nennt die KI die passende Kompetenz aus dem **Lehrplan 21**
      (Bildnerisches Gestalten, zum Beispiel «BG.2.B.1 Bildnerische Grundelemente»). Sie wählt nur aus den
-     12 Kompetenzen des Fachs und kann keinen Code erfinden. Alles lässt sich anpassen: Wortlaut, Reihenfolge,
+     12 Kompetenzen des Fachs und kann keinen Code erfinden. Ein Klick auf die Kompetenz erklärt sie in eigenen
+     Worten und verlinkt den offiziellen Text auf lehrplan.ch (die Texte des Lehrplans darf ArtGrader nicht
+     übernehmen). Alles lässt sich anpassen: Wortlaut, Reihenfolge,
      Gewicht, Kompetenz. Kommt das Unterrichtsmaterial erst nach den KI-Kriterien dazu, bietet ArtGrader an, sie neu
-     vorschlagen zu lassen.
-   - «Nur lokal bewerten» legt fest, dass für diese Prüfung nichts in die Cloud geht.
+     vorschlagen zu lassen. Ersetzt man die Kriterien (durch die KI oder einen Beurteilungsbogen), setzt ArtGrader
+     nach einer Warnung alle Bewertungen der Prüfung zurück: Stufen, Kommentare und Noten gehören zu den alten
+     Kriterien. Fotos und Namen bleiben. Einzelne Kriterien von Hand ändern lässt die Bewertungen stehen.
+   - «Nur lokal bewerten» legt fest, dass für diese Prüfung nichts in die Cloud geht. Ist in den Einstellungen ein lokales
+     Modell gewählt, bleibt ohnehin alles lokal; dann zeigt ArtGrader das nur an und bietet an, die Prüfung auch
+     nach einem späteren Wechsel zu Claude lokal zu halten.
 
    ![Kriterien aus dem Beurteilungsbogen, je mit «KI schlägt vor» oder «nur Lehrperson» und Gewicht](docs/screenshots/kriterien.webp)
 3. **Arbeiten erfassen** – Fotos hineinziehen. Jedes Foto wird eine Arbeit mit einem Zufallsnamen wie «Fuchs

@@ -157,6 +157,30 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
         await db.SaveChangesAsync();
     }
 
+    /// <summary>
+    /// Replaces all criteria, for example with the ones the AI proposes, and resets the assessments of all works, which
+    /// belong to the old criteria. The photos and names of the works stay.
+    /// </summary>
+    public async Task ReplaceRubricAsync(Guid examId, IReadOnlyList<RubricCategory> categories)
+    {
+        await SaveRubricAsync(examId, categories);
+        await using var db = await factory.CreateDbContextAsync();
+        var submissions = db.Submissions.Where(s => s.ExamId == examId);
+        await db.Assessments.Where(a => submissions.Any(s => s.Id == a.SubmissionId)).ExecuteDeleteAsync();
+        await submissions.ExecuteUpdateAsync(x => x
+            .SetProperty(s => s.Status, SubmissionStatus.Neu)
+            .SetProperty(s => s.ErrorMessage, (string?)null)
+            .SetProperty(s => s.AiDescription, "")
+            .SetProperty(s => s.AiOverallComment, "")
+            .SetProperty(s => s.AiStrengths, "")
+            .SetProperty(s => s.AiNextSteps, "")
+            .SetProperty(s => s.TeacherComment, "")
+            .SetProperty(s => s.FinalGradeOverride, (decimal?)null)
+            .SetProperty(s => s.ModelId, (string?)null)
+            .SetProperty(s => s.ModelProvider, (ArtGrader.Core.Ai.AiProvider?)null)
+            .SetProperty(s => s.GradedAt, (DateTimeOffset?)null));
+    }
+
     public async Task<List<string>> DeletePhotosAsync(IReadOnlyCollection<Guid> examIds)
     {
         await using var db = await factory.CreateDbContextAsync();

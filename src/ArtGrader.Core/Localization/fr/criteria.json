@@ -9,7 +9,7 @@
   "The AI is writing criteria …": "L'IA rédige des critères …",
   "The AI proposed {0} criteria from the task. Please check and adjust them.": "L'IA a proposé {0} critères à partir de la consigne. Veuillez les vérifier et les adapter.",
   "The AI proposes criteria that fit the task.": "L'IA propose des critères adaptés à la consigne.",
-  "The current criteria will be replaced by the ones the AI proposes. Works already assessed will then need to be assessed again.": "Les critères actuels seront remplacés par ceux que propose l'IA. Les travaux déjà évalués devront alors être réévalués.",
+  "The current criteria will be replaced by the ones the AI proposes. All assessments of this exam are reset: levels, comments and grades are deleted, the photos stay. The works must then be assessed again.": "Les critères actuels sont remplacés par ceux que propose l’IA. Toutes les évaluations de cet examen sont réinitialisées : niveaux, commentaires et notes sont supprimés, les photos restent. Les travaux doivent ensuite être évalués à nouveau.",
   "The task goes to Claude. Black out the school's name in it first.": "La consigne est envoyée à Claude. Masquez d'abord le nom de l'école.",
   "Upload assessment sheet": "Téléverser la grille d'évaluation",
   "The task is empty.": "La consigne est vide.",
@@ -17,5 +17,11 @@
   "Lehrplan 21 competence": "Compétence Lehrplan 21",
   "Propose again": "Proposer à nouveau",
   "The AI proposed these criteria before the teaching material was there.": "L'IA a proposé ces critères avant que le matériel pédagogique soit disponible.",
-  "Upload your own sheet. The AI reads the criteria from it.": "Téléversez votre propre grille. L'IA en extrait les critères."
+  "Upload your own sheet. The AI reads the criteria from it.": "Téléversez votre propre grille. L'IA en extrait les critères.",
+  "What does this competence mean?": "Que signifie cette compétence ?",
+  "Read the official text in Lehrplan 21": "Lire le texte officiel dans le Lehrplan 21",
+  "More": "Plus",
+  "Competence": "Compétence",
+  "Choose another competence": "Choisir une autre compétence",
+  "Remove": "Retirer"
 }

@@ -1057,15 +1057,105 @@ html:has(.exam-head.compact) {
     flex-wrap: wrap;
 }
 
-/* The Lehrplan 21 competence of a criterion: code and aspect in the field, the full label in the list. */
-.criterion-tools .competence {
-    flex: 0 1 300px;
-    min-width: 200px;
+/* The settings of a criterion: pills of one height, and the Lehrplan 21 competence as a chip that opens below. */
+.competence-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    max-width: 100%;
+    padding: 0 10px;
+    border: 1.5px solid var(--mud-palette-primary);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--mud-palette-primary) 10%, #fff);
+    color: var(--mud-palette-primary);
+    font-family: var(--sans);
+    font-size: .8rem;
+    cursor: pointer;
+}
+
+.competence-chip span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.competence-chip.empty {
+    border-style: dashed;
+    border-color: var(--line);
+    background: transparent;
+    color: var(--ink-soft);
+}
+
+.competence-panel {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--paper-deep);
+    font-size: .875rem;
+}
+
+.competence-panel p {
     margin: 0;
+    line-height: 1.5;
+    color: var(--ink-soft);
+}
+
+.competence-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 18px;
+    margin-top: 4px;
+}
+
+.competence-actions a,
+.competence-actions button {
+    border: none;
+    background: none;
+    padding: 0;
+    font-family: var(--sans);
+    font-size: .875rem;
+    font-weight: 600;
+    color: var(--mud-palette-primary);
+    cursor: pointer;
+}
+
+.competence-actions button.quiet {
+    color: var(--ink-soft);
+    font-weight: 500;
+}
+
+.competence-option {
+    display: grid;
+    grid-template-columns: 5.5em 1fr;
+    gap: 8px;
+    padding: 6px 8px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    font-family: var(--sans);
+    font-size: .85rem;
+    text-align: left;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.competence-option:hover,
+.competence-option.on {
+    background: color-mix(in srgb, var(--mud-palette-primary) 12%, transparent);
+}
+
+.criterion .mud-menu-item.danger {
+    color: var(--mud-palette-error);
 }
 
 .seg {
     display: inline-flex;
+    height: 30px;
     border: 1.5px solid var(--stroke);
     border-radius: 999px;
     overflow: hidden;
@@ -1096,24 +1186,32 @@ html:has(.exam-head.compact) {
     display: inline-flex;
     align-items: center;
     gap: 2px;
+    height: 30px;
+    padding: 0 4px 0 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
     font-size: .8rem;
     color: var(--ink-soft);
 }
 
 .weight button {
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
-    border: 1.5px solid var(--stroke);
-    background: #fff;
+    border: none;
+    background: transparent;
     cursor: pointer;
     color: var(--ink);
-    font-size: .95rem;
+    font-size: 1rem;
     line-height: 1;
 }
 
+.weight button:hover {
+    background: var(--paper-deep);
+}
+
 .weight b {
-    min-width: 34px;
+    min-width: 28px;
     text-align: center;
     color: var(--ink);
 }
@@ -1609,6 +1707,23 @@ html:has(.exam-head.compact) {
 .privacy-choice p {
     margin: 0 0 0 4px;
     font-size: .9rem;
+    color: var(--ink-soft);
+}
+
+.privacy-local {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 4px 4px;
+    color: var(--ink);
+}
+
+.privacy-keep {
+    margin-top: 4px;
+}
+
+.privacy-keep .mud-typography {
+    font-size: .85rem;
     color: var(--ink-soft);
 }
 

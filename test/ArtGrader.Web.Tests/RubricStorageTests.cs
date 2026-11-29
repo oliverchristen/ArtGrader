@@ -8,6 +8,7 @@ public sealed class RubricStorageTests : IAsyncLifetime
 {
     private readonly string databasePath = Path.Combine(Path.GetTempPath(), $"artgrader-test-{Guid.NewGuid():N}.db");
     private ExamRepository repository = null!;
+    private IDbContextFactory<AppDbContext> factoryForTests = null!;
     private Exam exam = null!;
 
     private sealed class Factory(DbContextOptions<AppDbContext> options) : IDbContextFactory<AppDbContext>
@@ -24,6 +25,7 @@ public sealed class RubricStorageTests : IAsyncLifetime
         db.Exams.Add(exam);
         await db.SaveChangesAsync();
         repository = new ExamRepository(factory);
+        factoryForTests = factory;
     }
 
     public ValueTask DisposeAsync()
@@ -46,5 +48,39 @@ public sealed class RubricStorageTests : IAsyncLifetime
 
         Assert.Equal("BG.2.B.1", first);
         Assert.Equal("BG.2.C.1", second);
+    }
+
+    [Fact]
+    public async Task Replacing_the_criteria_resets_the_assessments_but_keeps_the_works()
+    {
+        var old = new RubricCriterion { Text = "Die Fluchtlinien treffen sich im Fluchtpunkt." };
+        await repository.SaveRubricAsync(exam.Id, [new RubricCategory { ExamId = exam.Id, Name = "Perspektive", Criteria = [old] }]);
+        var work = await repository.AddSubmissionAsync(exam.Id, "Werk 1", [new SubmissionImage { RelativePath = "werk-1.jpg" }]);
+        await using (var db = await factoryForTests.CreateDbContextAsync())
+        {
+            var stored = await db.Submissions.SingleAsync(s => s.Id == work.Id);
+            stored.Status = SubmissionStatus.Abgeschlossen;
+            stored.GradedAt = DateTimeOffset.Now;
+            stored.AiOverallComment = "Gute Tiefenwirkung.";
+            stored.TeacherComment = "Schön!";
+            stored.FinalGradeOverride = 5.5m;
+            stored.ModelId = "qwen3-vl:30b";
+            db.Assessments.Add(new CriterionAssessment { SubmissionId = work.Id, CriterionId = old.Id, AiLevel = Level.Erfuellt, TeacherLevel = Level.Uebertroffen });
+            await db.SaveChangesAsync();
+        }
+
+        var replacement = new RubricCategory { ExamId = exam.Id, Name = "Farbe", Criteria = [new RubricCriterion { Text = "Die Farben sind abgestimmt." }] };
+        await repository.ReplaceRubricAsync(exam.Id, [replacement]);
+
+        var reset = (await repository.GetAsync(exam.Id))!.Submissions.Single();
+        Assert.Equal(SubmissionStatus.Neu, reset.Status);
+        Assert.Null(reset.GradedAt);
+        Assert.Empty(reset.Assessments);
+        Assert.Equal("", reset.AiOverallComment);
+        Assert.Equal("", reset.TeacherComment);
+        Assert.Null(reset.FinalGradeOverride);
+        Assert.Null(reset.ModelId);
+        Assert.Equal("Werk 1", reset.StudentName);
+        Assert.Single(reset.Images);
     }
 }
