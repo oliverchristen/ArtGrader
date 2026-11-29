@@ -1,6 +1,7 @@
-using System.Text.Json;
+﻿using System.Text.Json;
 using ArtGrader.Core.Localization;
 using ArtGrader.Core.Images;
+using ArtGrader.Web.Services;
 using static ArtGrader.Core.Localization.Texts;
 
 namespace ArtGrader.Web.PhoneUpload;
@@ -17,30 +18,30 @@ public static class PhonePage
     private const string Style = """
         :root { color-scheme: light; }
         * { box-sizing: border-box; }
-        body { margin: 0; background: #fff; color: #141414;
+        body { margin: 0; background: var(--bg); color: var(--ink);
                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
         main { max-width: 34rem; margin: 0 auto; padding: 20px 16px 40px; }
         h1 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; margin: 4px 0 6px; }
-        p { color: #55534f; line-height: 1.45; margin: 0 0 14px; }
+        p { color: var(--ink-soft); line-height: 1.45; margin: 0 0 14px; }
         .work { font-weight: 700; font-size: 1.1rem; margin: 18px 0 10px; }
         .actions { display: grid; gap: 10px; }
         label.button, button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px;
-               border-radius: 14px; border: 2px solid #141414; font: inherit; font-weight: 700; font-size: 1.05rem;
-               background: #fff; color: #141414; padding: 0 16px; cursor: pointer; }
-        label.primary { background: #141414; color: #fff; }
+               border-radius: var(--radius); border: 2px solid var(--ink); font: inherit; font-weight: 700; font-size: 1.05rem;
+               background: var(--card); color: var(--ink); padding: 0 16px; cursor: pointer; }
+        label.primary { background: var(--ink); color: var(--card); }
         button:disabled { opacity: .35; }
         input[type=file] { display: none; }
-        .status { margin: 14px 0 0; min-height: 1.4em; color: #55534f; }
-        .error { color: #b3261e; font-weight: 600; }
+        .status { margin: 14px 0 0; min-height: 1.4em; color: var(--ink-soft); }
+        .error { color: var(--error); font-weight: 600; }
         .photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 14px; }
-        .photo { position: relative; aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: #eee; }
+        .photo { position: relative; aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: var(--line); }
         .photo img { width: 100%; height: 100%; object-fit: cover; }
-        .photo span { position: absolute; right: 4px; bottom: 4px; background: #fff; border-radius: 999px;
+        .photo span { position: absolute; right: 4px; bottom: 4px; background: var(--card); border-radius: 999px;
                font-size: .8rem; line-height: 1; padding: 4px 6px; }
         .photo.failed img { opacity: .35; }
         """;
 
-    public static string Html(string sessionId, PhoneTarget target = PhoneTarget.Works)
+    public static string Html(string sessionId, PhoneTarget target = PhoneTarget.Works, PageColors? colors = null)
     {
         var works = target == PhoneTarget.Works;
         var (heading, intro) = target switch
@@ -71,7 +72,7 @@ public static class PhonePage
               <meta name="viewport" content="width=device-width, initial-scale=1" />
               <meta name="referrer" content="no-referrer" />
               <title>ArtGrader</title>
-              <style>{{Style}}</style>
+              <style>{{(colors ?? PageColors.Atelier).CssVariables()}}{{Style}}</style>
             </head>
             <body>
               <main>
@@ -93,14 +94,14 @@ public static class PhonePage
             """;
     }
 
-    public static string Ended() => $$"""
+    public static string Ended(PageColors? colors = null) => $$"""
         <!doctype html>
         <html lang="{{Language.HtmlLang}}">
         <head>
           <meta charset="utf-8" />
           <meta name="viewport" content="width=device-width, initial-scale=1" />
           <title>ArtGrader</title>
-          <style>{{Style}}</style>
+          <style>{{(colors ?? PageColors.Atelier).CssVariables()}}{{Style}}</style>
         </head>
         <body>
           <main>

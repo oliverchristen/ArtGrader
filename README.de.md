@@ -93,10 +93,11 @@ Daten und Zahlen erscheinen im Schweizer Format der jeweiligen Sprache. Die fran
 rätoromanische Übersetzung ist maschinell erstellt und sollte von jemandem mit der Sprache als Muttersprache
 geprüft werden.
 
-Unter **Einstellungen → Design** gibt es drei Designs: «Atelier» mit kräftigen Farben auf weissem Papier,
-«Harald Naegeli» mit schwarzen Spraylinien auf grauem Beton, eine Hommage an den Sprayer von Zürich, und «Marker»
-mit Violett, Apricot, Mint und Grün wie Pastellmarker auf gebürstetem Stahl. Das Design ändert nur das Aussehen von
-ArtGrader, nicht die Beurteilungen oder die Exporte.
+Unter **Einstellungen → Design** gibt es vier Designs: «Atelier» mit kräftigen Farben auf weissem Papier,
+«Harald Naegeli» mit schwarzen Spraylinien auf grauem Beton, eine Hommage an den Sprayer von Zürich, «Marker» mit
+Violett, Lachs, Mint und Grün wie Pastellmarker auf gebürstetem Stahl, und «Riso» mit Leuchtpink und Riso-Blau auf
+körnigem Papier, leicht versetzt gedruckt wie ein Schuldruck. Das Design ändert das Aussehen von ArtGrader und den
+Beurteilungsbögen (PDF), nicht die Beurteilungen oder die Noten.
 
 Alle Eingaben werden etwa eine Sekunde nach der letzten Änderung automatisch gespeichert. Jeder Schritt führt
 von oben nach unten; unten geht es mit einem Knopf zum nächsten Schritt.

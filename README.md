@@ -90,10 +90,11 @@ Language**). The language also applies to the assessment sheets and to the texts
 appear in the Swiss format of each language. The French, Italian and Romansh translations are machine-made and
 should be checked by a native speaker.
 
-Under **Settings → Theme** there are three designs: «Atelier» with strong colours on white paper, «Harald Naegeli»
-with black spray lines on grey concrete, a homage to the Sprayer of Zurich, and «Marker» with violet, apricot, mint
-and green like pastel markers on brushed steel. The design only changes how ArtGrader looks, not the assessments or
-the exports.
+Under **Settings → Theme** there are four designs: «Atelier» with strong colours on white paper, «Harald Naegeli»
+with black spray lines on grey concrete, a homage to the Sprayer of Zurich, «Marker» with violet, salmon, mint and
+green like pastel markers on brushed steel, and «Riso» with fluorescent pink and riso blue on grainy paper, printed a
+little out of register like a school print. The design changes how ArtGrader and the assessment sheets (PDF) look,
+not the assessments or the grades.
 
 All input is saved automatically about one second after the last change. Each step leads from top to bottom; at the
 bottom, a button leads to the next step.

@@ -1,4 +1,4 @@
-using ArtGrader.Core.Images;
+﻿using ArtGrader.Core.Images;
 using ArtGrader.Core.Storage;
 
 namespace ArtGrader.Web.Services;
@@ -25,6 +25,20 @@ public sealed class FileStore(AppPaths paths)
     {
         var relative = Path.Combine(examId.ToString("N"), "seiten", $"{Guid.NewGuid():N}.jpg");
         await WriteAsync(relative, jpeg);
+        return ToUrlPath(relative);
+    }
+
+    /// <summary>
+    /// Writes the photo turned by 90° under a new name next to the old one, deletes the old file and returns the new
+    /// path. The new name makes the browser load the turned photo instead of the old one from its cache.
+    /// </summary>
+    public async Task<string> RotateAsync(string relativePath, bool clockwise)
+    {
+        var turned = ImageCover.Rotate(await ReadAsync(relativePath), clockwise);
+        var folder = Path.GetDirectoryName(relativePath.Replace('/', Path.DirectorySeparatorChar)) ?? "";
+        var relative = Path.Combine(folder, $"{Guid.NewGuid():N}.jpg");
+        await WriteAsync(relative, turned);
+        Delete(relativePath);
         return ToUrlPath(relative);
     }
 

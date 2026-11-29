@@ -1,4 +1,4 @@
-using System.Net;
+﻿using System.Net;
 using System.Text.Json;
 using ArtGrader.Core.Ai;
 using ArtGrader.Core.Domain;
@@ -33,7 +33,8 @@ public sealed class PhoneUploadServer(
     ClassListReader classLists,
     TimeProvider clock,
     PhoneUploadOptions options,
-    ILogger<PhoneUploadServer> logger) : BackgroundService
+    ILogger<PhoneUploadServer> logger,
+    SettingsStore? settings = null) : BackgroundService
 {
     // The phone makes photos smaller before it sends them; this leaves room for a full-size photo it cannot shrink.
     private const long MaxEnvelopeBytes = 40 * 1024 * 1024 + PhoneUploadCrypto.NonceSize + PhoneUploadCrypto.TagSize;
@@ -43,6 +44,9 @@ public sealed class PhoneUploadServer(
     private PhoneSession? session;
 
     public event Action? Changed;
+
+    /// <summary>The page on the phone has the colours of the theme chosen in the app.</summary>
+    private PageColors Colors => settings is null ? PageColors.Atelier : PageColors.For(settings.Theme);
 
     public PhoneSession? Current
     {
@@ -185,9 +189,9 @@ public sealed class PhoneUploadServer(
         if (current is null || current.Id != id)
         {
             context.Response.StatusCode = StatusCodes.Status404NotFound;
-            return context.Response.WriteAsync(PhonePage.Ended());
+            return context.Response.WriteAsync(PhonePage.Ended(Colors));
         }
-        return context.Response.WriteAsync(PhonePage.Html(current.Id, current.Target));
+        return context.Response.WriteAsync(PhonePage.Html(current.Id, current.Target, Colors));
     }
 
     private async Task ReceiveAsync(HttpContext context, string id)

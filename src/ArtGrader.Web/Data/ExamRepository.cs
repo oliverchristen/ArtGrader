@@ -263,6 +263,28 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
         await db.SaveChangesAsync();
     }
 
+    /// <summary>After a turn: the new file and the bars and crop at their turned places.</summary>
+    public async Task SetImageFileAsync(Guid imageId, string relativePath, IReadOnlyList<CoverArea> covers, CoverArea? crop)
+    {
+        await using var db = await factory.CreateDbContextAsync();
+        var image = await db.Images.FirstAsync(i => i.Id == imageId);
+        image.RelativePath = relativePath;
+        image.Covers = covers.Select(Copy).ToList();
+        image.Crop = crop is null ? null : Copy(crop);
+        await db.SaveChangesAsync();
+    }
+
+    /// <summary>After a turn: the new file and the bars and crop at their turned places.</summary>
+    public async Task SetPageFileAsync(Guid pageId, string relativePath, IReadOnlyList<CoverArea> covers, CoverArea? crop)
+    {
+        await using var db = await factory.CreateDbContextAsync();
+        var page = await db.Pages.FirstAsync(p => p.Id == pageId);
+        page.RelativePath = relativePath;
+        page.Covers = covers.Select(Copy).ToList();
+        page.Crop = crop is null ? null : Copy(crop);
+        await db.SaveChangesAsync();
+    }
+
     public async Task SetPageEditsAsync(Guid pageId, IReadOnlyList<CoverArea> covers, CoverArea? crop)
     {
         await using var db = await factory.CreateDbContextAsync();

@@ -1,4 +1,5 @@
-@using ArtGrader.Core.Documents
+﻿@using ArtGrader.Core.Documents
+@using ArtGrader.Core.Images
 @inject ExamRepository Repository
 @inject FileStore Files
 @inject ISnackbar Snackbar
@@ -69,7 +70,7 @@ else
                     <div class="doc-page-label">@T("Page {0} of {1}", page.Order + 1, pages.Count)</div>
                     <CoverEditor Src="@ImageUrls.Original(page)" Covers="page.Covers" Crop="page.Crop" ItemId="page.Id"
                                  CoverLabel="@T("Redact an area")" FrameClass="page-frame" Alt="@T("{0}, page {1}", Title, page.Order + 1)"
-                                 Save="edits => SavePageAsync(page, edits)" />
+                                 Save="edits => SavePageAsync(page, edits)" Rotate="clockwise => RotatePageAsync(page, clockwise)" />
                 </div>
             }
         </div>
@@ -211,6 +212,15 @@ else
     {
         await Repository.SetDocumentTextAsync(Exam.Id, Kind, text);
         await Changed.InvokeAsync();
+    }
+
+    private async Task RotatePageAsync(DocumentPage page, bool clockwise)
+    {
+        var path = await Files.RotateAsync(page.RelativePath, clockwise);
+        var covers = page.Covers.Select(c => ImageCover.Rotate(c, clockwise)).ToList();
+        var crop = page.Crop is null ? null : ImageCover.Rotate(page.Crop, clockwise);
+        await Repository.SetPageFileAsync(page.Id, path, covers, crop);
+        (page.RelativePath, page.Covers, page.Crop) = (path, covers, crop);
     }
 
     private async Task SavePageAsync(DocumentPage page, ImageEdits edits)

@@ -1,4 +1,4 @@
-@using ArtGrader.Core.Images
+﻿@using ArtGrader.Core.Images
 @inject IJSRuntime JS
 
 <div class="cover-tools">
@@ -21,6 +21,13 @@
             @if (Crop is not null)
             {
                 <MudButton Class="btn-quiet" Size="Size.Small" StartIcon="@Icons.Material.Outlined.CropFree" OnClick="RemoveCropAsync">@T("Undo crop")</MudButton>
+            }
+            @if (Rotate.HasDelegate)
+            {
+                <MudIconButton Class="btn-quiet" Size="Size.Small" Icon="@Icons.Material.Outlined.RotateLeft" Disabled="@rotating"
+                               OnClick="() => RotateAsync(clockwise: false)" aria-label="@T("Turn left by 90°")" title="@T("Turn left by 90°")" />
+                <MudIconButton Class="btn-quiet" Size="Size.Small" Icon="@Icons.Material.Outlined.RotateRight" Disabled="@rotating"
+                               OnClick="() => RotateAsync(clockwise: true)" aria-label="@T("Turn right by 90°")" title="@T("Turn right by 90°")" />
             }
             @if (Summary() is { Length: > 0 } summary)
             {
@@ -68,6 +75,24 @@
     [Parameter] public string? CoverLabel { get; set; }
     [Parameter] public string FrameClass { get; set; } = "";
     [Parameter] public EventCallback<ImageEdits> Save { get; set; }
+
+    /// <summary>Turns the image by 90°: true to the right, false to the left. Without it there are no turn buttons.</summary>
+    [Parameter] public EventCallback<bool> Rotate { get; set; }
+
+    private bool rotating;
+
+    private async Task RotateAsync(bool clockwise)
+    {
+        rotating = true;
+        try
+        {
+            await Rotate.InvokeAsync(clockwise);
+        }
+        finally
+        {
+            rotating = false;
+        }
+    }
 
     private ElementReference surface;
     private Mode mode;

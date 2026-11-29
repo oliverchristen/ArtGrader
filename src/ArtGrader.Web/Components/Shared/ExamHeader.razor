@@ -3,9 +3,12 @@
 @inject ExamRepository Repository
 @inject CurrentExam Current
 @inject NavigationManager Navigation
+@inject IJSRuntime JS
 @implements IAsyncDisposable
 
-<div class="@($"exam-head {(Work is null ? "" : "compact")}")">
+<div class="@($"exam-head {(Work is null ? "" : "compact")}")" @ref="head">
+    @* The top part folds away while scrolling down, until only the steps (and on a work page its bar) are left. *@
+    <div class="exam-head-top">
     <nav class="crumbs">
         <a href="/">@T("Assignments")</a><span>/</span>
         @if (Work is null)
@@ -20,20 +23,21 @@
     @* On the pages of a single work the title is in the breadcrumb; class, date and title are edited on the exam page. *@
     @if (Work is null)
     {
-    <div class="review-head">
+    <div class="exam-head-row">
         <div class="exam-head-main">
+            <input class="page-title title-input" value="@title" @oninput="OnTitleInput" @onblur="OnTitleBlur"
+                   aria-label="@T("Assignment title")" placeholder="@T("Title")" maxlength="200" />
             <div class="exam-meta-edit">
-                <label class="meta-field">
-                    <span>@T("Class")</span>
-                    <input value="@schoolClass" @oninput="OnClassInput" placeholder="–" size="@Math.Max(5, schoolClass.Length + 2)" maxlength="40" aria-label="@T("Class")" />
+                <label class="meta-chip">
+                    <MudIcon Icon="@Icons.Material.Outlined.Groups" Size="Size.Small" />
+                    <span class="meta-label">@T("Class")</span>
+                    <input value="@schoolClass" @oninput="OnClassInput" placeholder="–" maxlength="40" aria-label="@T("Class")" />
                 </label>
-                <span aria-hidden="true">·</span>
-                <label class="meta-field">
+                <label class="meta-chip">
+                    <MudIcon Icon="@Icons.Material.Outlined.Event" Size="Size.Small" />
                     <input type="date" value="@date.ToString("yyyy-MM-dd")" @onchange="OnDateChanged" aria-label="@T("Date")" />
                 </label>
             </div>
-            <input class="page-title title-input" value="@title" @oninput="OnTitleInput" @onblur="OnTitleBlur"
-                   aria-label="@T("Assignment title")" placeholder="@T("Title")" maxlength="200" />
         </div>
         @if (DeleteRequested.HasDelegate)
         {
@@ -45,6 +49,7 @@
         }
     </div>
     }
+    </div>
 
     <div class="steps" role="tablist">
         @foreach (var (index, stepTitle, done) in Steps())
@@ -159,5 +164,37 @@
         StateHasChanged();
     }
 
-    public ValueTask DisposeAsync() => saver.DisposeAsync();
+    private ElementReference head;
+    private IJSObjectReference? folding;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+        {
+            return;
+        }
+        try
+        {
+            folding = await JS.InvokeAsync<IJSObjectReference>("artGrader.foldExamHead", head);
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException)
+        {
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        await saver.DisposeAsync();
+        if (folding is not null)
+        {
+            try
+            {
+                await folding.InvokeVoidAsync("dispose");
+                await folding.DisposeAsync();
+            }
+            catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException)
+            {
+            }
+        }
+    }
 }

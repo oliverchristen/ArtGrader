@@ -34,6 +34,30 @@ public static class ImageCover
         return encoded.ToArray();
     }
 
+    /// <summary>The photo turned by 90°, to the right (clockwise) or to the left, as JPEG.</summary>
+    public static byte[] Rotate(byte[] image, bool clockwise)
+    {
+        using var source = SKBitmap.Decode(image)
+            ?? throw new UnsupportedImageException(T("The image is damaged and cannot be read."));
+        using var turned = new SKBitmap(source.Height, source.Width);
+        using (var canvas = new SKCanvas(turned))
+        {
+            canvas.Translate(clockwise ? source.Height : 0, clockwise ? 0 : source.Width);
+            canvas.RotateDegrees(clockwise ? 90 : -90);
+            using var sourceImage = SKImage.FromBitmap(source);
+            canvas.DrawImage(sourceImage, 0, 0, new SKSamplingOptions(SKFilterMode.Linear));
+        }
+        using var snapshot = SKImage.FromBitmap(turned);
+        using var encoded = snapshot.Encode(SKEncodedImageFormat.Jpeg, 92);
+        return encoded.ToArray();
+    }
+
+    /// <summary>A bar or crop, in parts of the width and height, at its place on the turned photo.</summary>
+    public static CoverArea Rotate(CoverArea area, bool clockwise) =>
+        clockwise
+            ? new CoverArea { X = 1 - (area.Y + area.Height), Y = area.X, Width = area.Height, Height = area.Width }
+            : new CoverArea { X = area.Y, Y = 1 - (area.X + area.Width), Width = area.Height, Height = area.Width };
+
     public static CoverArea Normalize(double x1, double y1, double x2, double y2)
     {
         static double Clamp(double v) => Math.Clamp(v, 0, 1);

@@ -63,6 +63,20 @@ public sealed class SettingsStore : IAiSettingsSource, IUpdatePreferences
 
     public AppTheme Theme => stored.Theme;
 
+    /// <summary>The export switches as last set; every assignment starts with them.</summary>
+    public bool ExportPoints => stored.ExportPoints;
+
+    public bool ExportJustifications => stored.ExportJustifications;
+
+    public void SaveExportOptions(bool points, bool justifications)
+    {
+        lock (gate)
+        {
+            stored = stored with { ExportPoints = points, ExportJustifications = justifications };
+            Persist();
+        }
+    }
+
     public void SaveTheme(AppTheme theme)
     {
         lock (gate)
@@ -237,6 +251,8 @@ public sealed class SettingsStore : IAiSettingsSource, IUpdatePreferences
         public List<string> RedactTerms { get; init; } = [];
         public AppLanguage Language { get; init; } = AppLanguage.De;
         public AppTheme Theme { get; init; } = AppTheme.Atelier;
+        public bool ExportPoints { get; init; } = true;
+        public bool ExportJustifications { get; init; }
         public bool CheckForUpdates { get; init; } = true;
         public string? SkippedVersion { get; init; }
     }

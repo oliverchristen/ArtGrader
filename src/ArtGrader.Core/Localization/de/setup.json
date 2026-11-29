@@ -151,5 +151,8 @@
   "Provisional – 1 criterion still open": "Vorläufig – noch 1 Kriterium offen",
   "Provisional – {0} criteria still open": "Vorläufig – noch {0} Kriterien offen",
   "This is how the levels become a grade. Changes apply straight away to all grades on this page.": "So wird aus den Stufen eine Note. Änderungen gelten sofort für alle Noten auf dieser Seite.",
-  "{0} / {1} / {2} / {3} points · {4}": "{0} / {1} / {2} / {3} Punkte · {4}"
+  "{0} / {1} / {2} / {3} points · {4}": "{0} / {1} / {2} / {3} Punkte · {4}",
+  "Show the points on the assessment sheets": "Punkte auf den Beurteilungsbögen zeigen",
+  "Turn left by 90°": "Um 90° nach links drehen",
+  "Turn right by 90°": "Um 90° nach rechts drehen"
 }

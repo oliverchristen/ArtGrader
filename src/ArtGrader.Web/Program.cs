@@ -152,7 +152,7 @@ app.MapGet(SingleInstance.PingPath, () => SingleInstance.PingAnswer);
 app.MapGet("/schulleitung.html", () =>
     Results.Stream(typeof(Program).Assembly.GetManifestResourceStream("schulleitung.html")!, "text/html; charset=utf-8"));
 
-app.MapPost("/beenden", (HttpContext context, IHostApplicationLifetime lifetime) =>
+app.MapPost("/beenden", (HttpContext context, IHostApplicationLifetime lifetime, SettingsStore settings) =>
 {
     var site = context.Request.Headers["Sec-Fetch-Site"].ToString();
     if (site.Length > 0 && site is not ("same-origin" or "none"))
@@ -164,7 +164,7 @@ app.MapPost("/beenden", (HttpContext context, IHostApplicationLifetime lifetime)
         await Task.Delay(500);
         lifetime.StopApplication();
     });
-    return Results.Content(StoppedPage.Html(), "text/html; charset=utf-8");
+    return Results.Content(StoppedPage.Html(PageColors.For(settings.Theme)), "text/html; charset=utf-8");
 }).DisableAntiforgery();
 
 app.MapGet("/files/{**path}", (string path, FileStore files) =>
@@ -219,7 +219,7 @@ app.MapGet("/export/{examId:guid}/noten.xlsx", async (Guid examId, ExamRepositor
 
 app.MapGet(
     "/export/{examId:guid}/beurteilungen.pdf",
-    async (Guid examId, bool? begruendungen, Guid? submission, ExamRepository repository, FileStore files, CancellationToken ct) =>
+    async (Guid examId, bool? begruendungen, bool? punkte, Guid? submission, ExamRepository repository, FileStore files, SettingsStore settings, CancellationToken ct) =>
     {
         var exam = await repository.GetAsync(examId);
         if (exam is null)
@@ -243,7 +243,7 @@ app.MapGet(
         }
         var name = submission is null ? T("Assessments") : selected[0].StudentName;
         return Results.File(
-            FeedbackPdf.Create(exam, selected, begruendungen ?? false, images),
+            FeedbackPdf.Create(exam, selected, begruendungen ?? false, images, punkte ?? true, PdfColors.For(settings.Theme)),
             "application/pdf",
             FileName(exam.Title, name, "pdf"));
     });

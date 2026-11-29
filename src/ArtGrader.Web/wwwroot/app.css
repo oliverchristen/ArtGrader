@@ -44,6 +44,12 @@
     --shadow-lift: 6px 6px 0 var(--ochre);
     /* Decoration (stamps, active step, covers); warnings keep using --ochre. */
     --accent: var(--ochre);
+    /* The pins on the photos of the works, in turn. */
+    --pin-1: var(--terracotta);
+    /* The final grade. Never red: red means a warning. */
+    --grade: #1f6b68;
+    --pin-2: var(--ultramarine);
+    --pin-3: var(--ochre);
 }
 
 html, body {
@@ -249,8 +255,50 @@ html {
     z-index: 50;
     background: var(--card, #fff);
     margin: -32px -32px 24px;
-    padding: 20px 32px 4px;
-    border-bottom: 2px solid var(--stroke);
+    padding: 0 32px;
+    border-bottom: 1.5px solid var(--line-strong);
+    box-shadow: 0 10px 18px -16px rgba(0, 0, 0, .45);
+}
+
+/* Folds away while scrolling down (see artgrader.js, foldExamHead); only the steps stay. */
+.exam-head-top {
+    overflow: hidden;
+}
+
+/* The space above the path is content, not padding: a box cannot fold below its padding. */
+.exam-head-top::before {
+    content: "";
+    display: block;
+    height: 16px;
+}
+
+/* The line below title, class and date folds away with them. */
+.exam-head-top::after {
+    content: "";
+    display: block;
+    height: 1px;
+    margin-top: 14px;
+    background: var(--line);
+}
+
+.exam-head .crumbs {
+    margin-bottom: 6px;
+    font-size: .8rem;
+}
+
+.exam-head-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.exam-menu {
+    margin-top: 2px;
+}
+
+.exam-head .review-head {
+    margin-bottom: 0;
 }
 
 /* Keep focused fields and anchors out from under the sticky header. */
@@ -259,13 +307,13 @@ html:has(.exam-head) {
 }
 
 .exam-head.compact .steps {
-    margin: 8px 0 6px;
+    margin: 10px 0;
 }
 
 .exam-head .work-bar {
     margin: 0;
     padding: 6px 0 8px;
-    border-top: 1px solid var(--stroke);
+    border-top: 1px solid var(--line);
 }
 
 .exam-head .work-bar .student-name input {
@@ -277,7 +325,7 @@ html:has(.exam-head.compact) {
 }
 
 .exam-head .steps {
-    margin: 14px 0 12px;
+    margin: 12px 0;
     gap: 6px;
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -298,52 +346,76 @@ html:has(.exam-head.compact) {
     font-size: .9rem;
 }
 
-.exam-head .review-head {
-    margin-bottom: 0;
-    align-items: flex-end;
-}
-
 .exam-head-main {
     flex: 1 1 420px;
     min-width: 0;
 }
 
 .exam-head .page-title {
-    font-size: clamp(1.8rem, 3.4vw, 2.7rem);
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
 }
 
+/* Class and date as two small chips below the title; each edits in place. */
 .exam-meta-edit {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 8px;
-    font-size: .75rem;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    font-weight: 700;
-    margin-bottom: 8px;
+    margin-top: 8px;
 }
 
-.meta-field {
+.meta-chip {
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    height: 30px;
+    padding: 0 12px 0 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--paper-deep);
+    color: var(--ink-soft);
+    font-size: .85rem;
+    font-weight: 600;
+    cursor: text;
 }
 
-.meta-field input {
+.meta-chip:hover {
+    border-color: var(--ink-soft);
+}
+
+.meta-chip:focus-within {
+    border-color: var(--ultramarine);
+    box-shadow: 0 0 0 2px var(--ultramarine-wash);
+}
+
+.meta-chip .mud-icon-root {
+    font-size: 1.05rem;
+    color: var(--ink-faint);
+}
+
+.meta-chip .meta-label {
+    font-size: .72rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+}
+
+.meta-chip input {
     font: inherit;
-    letter-spacing: inherit;
-    text-transform: inherit;
+    color: var(--ink);
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 0;
     field-sizing: content;
-    min-width: 3ch;
+    min-width: 2ch;
 }
 
 /* A date field does not size to its content; this fits «29.11.2026» and the calendar button in every language. */
-.meta-field input[type="date"] {
-    width: 17ch;
+.meta-chip input[type="date"] {
+    width: 15ch;
 }
 
-.meta-field input,
 .title-input {
     color: inherit;
     background: transparent;
@@ -354,14 +426,12 @@ html:has(.exam-head.compact) {
     outline: none;
 }
 
-.meta-field input:hover,
 .title-input:hover {
-    border-bottom-color: var(--stroke);
+    border-bottom-color: var(--line-strong);
 }
 
-.meta-field input:focus,
 .title-input:focus {
-    border-bottom: 2px solid var(--ochre);
+    border-bottom: 2px solid var(--ultramarine);
 }
 
 .title-input {
@@ -381,7 +451,7 @@ html:has(.exam-head.compact) {
 @media (max-width: 700px) {
     .exam-head {
         margin: -32px -16px 20px;
-        padding: 16px 16px 4px;
+        padding: 0 16px;
     }
 }
 
@@ -1310,13 +1380,13 @@ html:has(.exam-head.compact) {
     height: 16px;
     border-radius: 50%;
     transform: translateX(-50%);
-    background: var(--terracotta);
+    background: var(--pin-1);
     border: 2px solid var(--stroke);
     z-index: 2;
 }
 
-.work:nth-child(3n+2) .work-photo::before { background: var(--ultramarine); }
-.work:nth-child(3n) .work-photo::before { background: var(--ochre); }
+.work:nth-child(3n+2) .work-photo::before { background: var(--pin-2); }
+.work:nth-child(3n) .work-photo::before { background: var(--pin-3); }
 
 .work.selected .work-photo {
     outline: 3px solid var(--ultramarine);
@@ -1413,8 +1483,9 @@ html:has(.exam-head.compact) {
     color: var(--ink-soft);
 }
 
+/* A final grade is good news, not a warning: a calm deep blue-green instead of red. */
 .stamp.final {
-    background: var(--terracotta);
+    background: var(--grade);
     color: #fff;
 }
 
@@ -1624,7 +1695,7 @@ html:has(.exam-head.compact) {
 
     /* Below the sticky exam header and work bar on the pages of a single work. */
     html:has(.exam-head) .sticky-side {
-        top: 252px;
+        top: calc(var(--exam-head-bottom, 252px) + 16px);
     }
 }
 
@@ -1810,8 +1881,8 @@ button.frame.zoomed {
     height: 116px;
     border-radius: 50%;
     border: 2.5px solid var(--stroke);
-    background: var(--accent);
-    color: var(--ink);
+    background: var(--grade);
+    color: #fff;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1822,7 +1893,7 @@ button.frame.zoomed {
     letter-spacing: -0.04em;
     line-height: 1;
     transform: rotate(-6deg);
-    box-shadow: 5px 5px 0 var(--terracotta);
+    box-shadow: 5px 5px 0 var(--accent);
     flex: none;
 }
 
@@ -3120,7 +3191,7 @@ code {
 }
 
 /* ---------- Theme «Marker» ----------
-   Pastel paint markers on a brushed steel table: violet, apricot, mint and green caps on black barrels. Red is not
+   Pastel paint markers on a brushed steel table: violet, salmon, mint and green caps on black barrels. Red is not
    on the table, but stays for «not met», errors and deleting, where it carries a meaning. */
 
 :root[data-theme="marker"] {
@@ -3137,20 +3208,24 @@ code {
     --ultramarine-wash: #ece3f7;
     --terracotta: #c2453a;
     --terracotta-wash: #f6e0dc;
-    --ochre: #f4a46a;
-    --ochre-wash: #fde9da;
+    --ochre: #f2a487;
+    --ochre-wash: #fce6dd;
     --sage: #237a55;
     --sage-wash: #d9f5e8;
     --level-3: #2f9a6c;
-    --level-2: #7fdcae;
-    --level-1: #f4a46a;
+    --level-2: #9cc8b2;
+    --level-1: #f2a487;
     --level-0: #c2453a;
     --banner-ink: #6e3410;
     --info-ink: #4a2780;
     --error-ink: #9c2d23;
     --radius: 12px;
-    --shadow-lift: 6px 6px 0 #7fdcae;
-    --accent: #7fdcae;
+    --shadow-lift: 6px 6px 0 #9cc8b2;
+    --accent: #9cc8b2;
+    /* The caps of the markers: violet, salmon, mint. */
+    --pin-1: #6b3fa0;
+    --pin-2: #f2a487;
+    --pin-3: #9cc8b2;
 }
 
 /* Brushed steel: fine horizontal grain and a broad light reflection, as on the table in the photo. */
@@ -3191,7 +3266,7 @@ code {
 }
 
 :root[data-theme="marker"] ::selection {
-    background: rgba(127, 220, 174, .55);
+    background: rgba(156, 200, 178, .55);
 }
 
 :root[data-theme="marker"] .brush-progress span {
@@ -3212,4 +3287,92 @@ code {
 
 .phone-help .phone-hint {
     margin-top: 6px;
+}
+
+
+/* ---------- Theme «Riso» ----------
+   A risograph school print: fluorescent pink, riso blue and yellow on warm, grainy paper. The colours are printed a
+   little out of register, so titles and cards carry a coloured shadow, as if a second drum was slightly off. */
+
+:root[data-theme="riso"] {
+    --paper: #f3ede2;
+    --paper-deep: #e6ddcd;
+    --card: #fbf8f2;
+    --ink: #1b1d3a;
+    --ink-soft: #4a4a63;
+    --ink-faint: #7c7b8e;
+    --line: #e3d9c8;
+    --line-strong: #b9ae9a;
+    --stroke: #1b1d3a;
+    --ultramarine: #0078bf;
+    --ultramarine-wash: #dcecf7;
+    --terracotta: #d81f7c;
+    --terracotta-wash: #fde0ee;
+    --ochre: #ffe800;
+    --ochre-wash: #fff8c2;
+    --sage: #00a95c;
+    --sage-wash: #d6f2e3;
+    --level-3: #00a95c;
+    --level-2: #8fd6a0;
+    --level-1: #ffb511;
+    --level-0: #ff4c65;
+    --banner-ink: #5c5200;
+    --info-ink: #00507f;
+    --error-ink: #a3135e;
+    --radius: 6px;
+    --shadow-lift: 5px 5px 0 #0078bf;
+    --accent: #ff48b0;
+    --pin-1: #ff48b0;
+    --pin-2: #0078bf;
+    --pin-3: #ffe800;
+}
+
+/* Paper grain: two layers of fine dots, like the uneven ink of a stencil print. */
+:root[data-theme="riso"] body {
+    background-color: var(--paper);
+    background-image:
+        radial-gradient(rgba(27, 29, 58, .07) 1px, transparent 1.2px),
+        radial-gradient(rgba(255, 72, 176, .06) 1px, transparent 1.2px);
+    background-size: 7px 7px, 11px 11px;
+    background-position: 0 0, 3px 5px;
+}
+
+:root[data-theme="riso"] .topbar {
+    background: rgba(243, 237, 226, .94);
+}
+
+/* Out of register: a pink copy of the title, shifted a little. */
+:root[data-theme="riso"] .page-title,
+:root[data-theme="riso"] .brand-name {
+    text-shadow: 2px 2px 0 rgba(255, 72, 176, .55);
+}
+
+:root[data-theme="riso"] .brand-name em {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'><path d='M2 5 C 20 1, 35 8, 52 4 S 85 2, 98 5' fill='none' stroke='%230078bf' stroke-width='3' stroke-linecap='round'/></svg>");
+}
+
+:root[data-theme="riso"] .sheet,
+:root[data-theme="riso"] .exam-head {
+    box-shadow: 4px 4px 0 rgba(0, 120, 191, .28);
+}
+
+:root[data-theme="riso"] .choice,
+:root[data-theme="riso"] .model-card {
+    background: var(--card);
+}
+
+:root[data-theme="riso"] .eyebrow::before {
+    background: var(--accent);
+}
+
+:root[data-theme="riso"] .btn-ink.mud-button-root:hover {
+    background: var(--ultramarine);
+}
+
+:root[data-theme="riso"] ::selection {
+    background: rgba(255, 232, 0, .7);
+}
+
+:root[data-theme="riso"] .brush-progress span {
+    background: var(--accent);
 }

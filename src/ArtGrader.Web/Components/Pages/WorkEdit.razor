@@ -1,4 +1,4 @@
-@page "/pruefung/{ExamId:guid}/arbeit/{SubmissionId:guid}/bearbeiten"
+﻿@page "/pruefung/{ExamId:guid}/arbeit/{SubmissionId:guid}/bearbeiten"
 @using ArtGrader.Core.Images
 @inject ExamRepository Repository
 @inject GradingEvents Events
@@ -56,7 +56,8 @@ else
         @if (current is not null)
         {
             <CoverEditor @key="current.Id" Src="@ImageUrls.Original(current)" Covers="current.Covers" Crop="current.Crop" ItemId="current.Id"
-                         Alt="@T("Photo {0} of the work", imageIndex + 1)" Save="edits => SaveImageEditsAsync(current, edits)" />
+                         Alt="@T("Photo {0} of the work", imageIndex + 1)" Save="edits => SaveImageEditsAsync(current, edits)"
+                         Rotate="clockwise => RotateImageAsync(current, clockwise)" />
         }
 
         <section class="sheet">
@@ -141,6 +142,16 @@ else
     private async Task RenameAsync(string name)
     {
         (submission!.StudentName, submission.HasPlaceholderName) = await Repository.RenameSubmissionAsync(SubmissionId, name);
+        Events.Raise(ExamId, SubmissionId);
+    }
+
+    private async Task RotateImageAsync(SubmissionImage image, bool clockwise)
+    {
+        var path = await Files.RotateAsync(image.RelativePath, clockwise);
+        var covers = image.Covers.Select(c => ImageCover.Rotate(c, clockwise)).ToList();
+        var crop = image.Crop is null ? null : ImageCover.Rotate(image.Crop, clockwise);
+        await Repository.SetImageFileAsync(image.Id, path, covers, crop);
+        (image.RelativePath, image.Covers, image.Crop) = (path, covers, crop);
         Events.Raise(ExamId, SubmissionId);
     }
 

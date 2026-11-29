@@ -58,7 +58,7 @@ else
                     @(submission.GradedAt is null ? T("Get AI suggestion") : T("Reassess"))
                 </MudButton>
                 <MudButton Class="btn-soft" StartIcon="@Icons.Material.Outlined.PictureAsPdf" Target="_blank"
-                           Href="@($"/export/{exam.Id}/beurteilungen.pdf?submission={submission.Id}")">PDF</MudButton>
+                           Href="@($"/export/{exam.Id}/beurteilungen.pdf?submission={submission.Id}&begruendungen={Settings.ExportJustifications.ToString().ToLowerInvariant()}&punkte={Settings.ExportPoints.ToString().ToLowerInvariant()}")">PDF</MudButton>
                 @if (submission.Status == SubmissionStatus.Abgeschlossen)
                 {
                     <MudButton Class="btn-quiet" OnClick="() => SaveAsync(complete: false)" StartIcon="@Icons.Material.Outlined.LockOpen">@T("Reopen")</MudButton>

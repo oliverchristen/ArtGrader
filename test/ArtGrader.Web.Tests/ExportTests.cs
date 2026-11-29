@@ -1,4 +1,4 @@
-using ArtGrader.Core.Ai;
+﻿using ArtGrader.Core.Ai;
 using ArtGrader.Core.Domain;
 using ArtGrader.Web.Export;
 using ClosedXML.Excel;
@@ -60,6 +60,49 @@ public class ExportTests
             "Entwurf: Die Einschätzung wurde mit Unterstützung einer KI vorbereitet (lokales Modell qwen3.8:27b). Die Lehrperson hat sie noch nicht abgeschlossen.",
             FeedbackPdf.AiNoticeFor(draft));
         Assert.Null(FeedbackPdf.AiNoticeFor(new Submission { Status = SubmissionStatus.Abgeschlossen }));
+    }
+
+    [Fact]
+    public void Pdf_shows_the_points_only_when_the_teacher_wants_them()
+    {
+        var exam = ExampleExam();
+        var work = exam.Submissions[0];
+
+        Assert.Equal("7 von 9 Punkten", FeedbackPdf.PointsLine(exam, work, includePoints: true));
+        Assert.Null(FeedbackPdf.PointsLine(exam, work, includePoints: false));
+    }
+
+    [Fact]
+    public void Pdf_explains_the_ai_marks_only_together_with_the_ai_justifications()
+    {
+        var work = ExampleExam().Submissions[0];
+
+        Assert.True(FeedbackPdf.ShowsAiLegend(work, includeJustifications: true));
+        Assert.False(FeedbackPdf.ShowsAiLegend(work, includeJustifications: false));
+    }
+
+    [Fact]
+    public void Pdf_takes_the_colours_of_the_chosen_theme()
+    {
+        var atelier = PdfColors.For(ArtGrader.Web.Services.AppTheme.Atelier);
+        var marker = PdfColors.For(ArtGrader.Web.Services.AppTheme.Marker);
+
+        Assert.Equal("#1f4fe0", atelier.Ai);
+        Assert.Equal("#6b3fa0", marker.Ai);
+        Assert.Equal("#f2a487", marker.Level1);
+        var pdf = FeedbackPdf.Create(ExampleExam(), ExampleExam().Submissions, includeJustifications: true, colors: marker);
+        Assert.Equal("%PDF", System.Text.Encoding.ASCII.GetString(pdf, 0, 4));
+    }
+
+    [Fact]
+    public void The_riso_theme_prints_its_blue_and_pink_on_the_sheets_and_pages()
+    {
+        var pdf = PdfColors.For(ArtGrader.Web.Services.AppTheme.Riso);
+        var page = ArtGrader.Web.Services.PageColors.For(ArtGrader.Web.Services.AppTheme.Riso);
+
+        Assert.Equal("#0078bf", pdf.Ai);
+        Assert.Equal("#ff48b0", page.First);
+        Assert.Contains(ArtGrader.Web.Services.Themes.All, t => t.Theme == ArtGrader.Web.Services.AppTheme.Riso);
     }
 
     [Fact]

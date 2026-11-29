@@ -144,11 +144,13 @@
   "Resume": "Reprendre",
   "Reload page": "Recharger la page",
   "Theme": "Thème",
-  "Changes how ArtGrader looks. Assessments and exports stay the same.": "Modifie l'apparence d'ArtGrader. Les évaluations et les exports restent identiques.",
   "Atelier": "Atelier",
   "Bright colours on white paper.": "Couleurs vives sur papier blanc.",
   "Black spray lines on grey concrete, in homage to the Sprayer of Zurich.": "Lignes noires à la bombe sur béton gris, en hommage au Sprayer de Zurich.",
   "Marker": "Marqueurs",
   "Pastel markers on brushed steel.": "Marqueurs pastel sur acier brossé.",
-  "Grades & export": "Notes & export"
+  "Grades & export": "Notes & export",
+  "Riso": "Riso",
+  "Fluorescent pink and riso blue on grainy paper, printed a little out of register like a school print.": "Rose fluo et bleu riso sur papier granuleux, imprimés un peu décalés comme un tirage d'école.",
+  "Changes how ArtGrader and the assessment sheets (PDF) look. The assessments and grades stay the same.": "Modifie l'apparence d'ArtGrader et des grilles d'évaluation (PDF). Les évaluations et les notes restent les mêmes."
 }

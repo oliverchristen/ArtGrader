@@ -151,5 +151,8 @@
   "Provisional – 1 criterion still open": "Provisoric – anc 1 criteri avert",
   "Provisional – {0} criteria still open": "Provisoric – anc {0} criteris averts",
   "This is how the levels become a grade. Changes apply straight away to all grades on this page.": "Uschia daventan ils nivels ina nota. Midadas valan immediatamain per tut las notas sin questa pagina.",
-  "{0} / {1} / {2} / {3} points · {4}": "{0} / {1} / {2} / {3} puncts · {4}"
+  "{0} / {1} / {2} / {3} points · {4}": "{0} / {1} / {2} / {3} puncts · {4}",
+  "Show the points on the assessment sheets": "Mussar ils puncts sin ils fegls da valitaziun",
+  "Turn left by 90°": "Volver per 90° a sanestra",
+  "Turn right by 90°": "Volver per 90° a dretga"
 }

@@ -1,5 +1,6 @@
 @* Step 4, «Grades & export»: the results, the grade list, how levels become grades, and the export. *@
 @inject ExamRepository Repository
+@inject SettingsStore Settings
 @implements IAsyncDisposable
 
 @if (Exam.Submissions.Count == 0)
@@ -172,14 +173,15 @@ else
         {
             <p class="muted mb-3">@T("Not all works are completed yet. Open works appear with a provisional grade.")</p>
         }
-        <MudSwitch @bind-Value="withJustifications" Color="Color.Primary" Label="@T("Include the AI's justifications in the assessment sheets")" />
+        <MudSwitch @bind-Value="withPoints" @bind-Value:after="RememberExportOptions" Color="Color.Primary" Label="@T("Show the points on the assessment sheets")" />
+        <MudSwitch @bind-Value="withJustifications" @bind-Value:after="RememberExportOptions" Color="Color.Primary" Label="@T("Include the AI's justifications in the assessment sheets")" />
         <p class="faint" style="font-size:.85rem">
             @T("Always on the assessment sheet: photo, levels, grade and your feedback. If you have not written any, the AI's feedback is shown instead. Justifications only appear for criteria where you accepted the AI's level.")
         </p>
         <div class="next-step">
             <MudButton Class="btn-soft" Size="Size.Large" StartIcon="@Icons.Material.Outlined.GridOn" Href="@($"/export/{Exam.Id}/noten.xlsx")" Target="_blank">@T("Grade list (Excel)")</MudButton>
             <MudButton Class="btn-ink" Size="Size.Large" StartIcon="@Icons.Material.Outlined.PictureAsPdf" Target="_blank"
-                       Href="@($"/export/{Exam.Id}/beurteilungen.pdf?begruendungen={withJustifications.ToString().ToLowerInvariant()}")">
+                       Href="@($"/export/{Exam.Id}/beurteilungen.pdf?begruendungen={withJustifications.ToString().ToLowerInvariant()}&punkte={withPoints.ToString().ToLowerInvariant()}")">
                 @T("Assessment sheets (PDF)")
             </MudButton>
         </div>
@@ -203,6 +205,16 @@ else
 
     private List<RubricCriterion> criteria = [];
     private bool withJustifications;
+    private bool withPoints = true;
+
+    protected override void OnInitialized()
+    {
+        withPoints = Settings.ExportPoints;
+        withJustifications = Settings.ExportJustifications;
+    }
+
+    /// <summary>The switches are kept for the next export and for every other assignment.</summary>
+    private void RememberExportOptions() => Settings.SaveExportOptions(withPoints, withJustifications);
     private decimal? average;
     private decimal? min;
     private decimal? max;
