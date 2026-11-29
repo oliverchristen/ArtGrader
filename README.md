@@ -135,7 +135,8 @@ sich eine Seite von ArtGrader, ohne App und ohne Anmeldung.
 
 ## Installation (ohne Programmierkenntnisse)
 
-1. Die ZIP-Datei für dein System herunterladen und entpacken:
+1. Unter [Releases](https://github.com/oliverchristen/ArtGrader/releases) bei der obersten, neusten Version die
+   ZIP-Datei für dein System herunterladen und entpacken:
    - Windows: `ArtGrader-win-x64.zip`
    - Mac mit Apple-Chip (M1/M2/M3/…): `ArtGrader-osx-arm64.zip`
    - Mac mit Intel-Prozessor: `ArtGrader-osx-x64.zip`
