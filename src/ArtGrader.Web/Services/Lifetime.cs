@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using Microsoft.AspNetCore.Components.Server.Circuits;
 
 namespace ArtGrader.Web.Services;
@@ -75,8 +76,12 @@ public sealed class IdleShutdown(
     }
 }
 
+/// <summary>The result of a second start: whether the running program proved to be ArtGrader, and its ticket.</summary>
+public sealed record Handover(bool Genuine, string? Ticket);
+
 public static class SingleInstance
 {
+
     public const string PingPath = "/api/ping";
     public const string PingAnswer = "ArtGrader";
 
@@ -93,20 +98,44 @@ public static class SingleInstance
         }
     }
 
-    /// <summary>Asks the running ArtGrader for a ticket to open the browser with. Null if it does not accept the key.</summary>
-    public static async Task<string?> TicketAsync(string url, string key)
+    /// <summary>
+    /// Asks the program on the port to prove that it is ArtGrader of this user, then proves the key and asks for a
+    /// ticket to open the browser with. The key itself never leaves this process: another program that holds the port
+    /// learns nothing and gets no request for a ticket.
+    /// </summary>
+    public static async Task<Handover> HandOverAsync(string url, string key, HttpClient? http = null)
     {
-        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(2) };
-        using var request = new HttpRequestMessage(HttpMethod.Post, url.TrimEnd('/') + AccessGate.TicketPath);
-        request.Headers.Add(AccessGate.HeaderName, key);
+        var client = http ?? new HttpClient { Timeout = TimeSpan.FromSeconds(2) };
         try
         {
-            using var response = await http.SendAsync(request);
-            return response.IsSuccessStatusCode ? (await response.Content.ReadAsStringAsync()).Trim() : null;
+            var clientNonce = Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
+            using var hello = new HttpRequestMessage(HttpMethod.Post, url.TrimEnd('/') + AccessGate.HelloPath);
+            hello.Headers.Add(AccessGate.NonceHeader, clientNonce);
+            using var answer = await client.SendAsync(hello);
+            var parts = answer.IsSuccessStatusCode ? (await answer.Content.ReadAsStringAsync()).Trim().Split(' ') : [];
+            if (parts.Length != 2 || !AccessGate.IsNonce(parts[0])
+                || !AccessGate.SameProof(parts[1], AccessGate.Proof(key, AccessGate.ServerSide, clientNonce)))
+            {
+                return new Handover(Genuine: false, Ticket: null);
+            }
+
+            using var request = new HttpRequestMessage(HttpMethod.Post, url.TrimEnd('/') + AccessGate.TicketPath);
+            request.Headers.Add(AccessGate.NonceHeader, parts[0]);
+            request.Headers.Add(AccessGate.ProofHeader, AccessGate.Proof(key, AccessGate.ClientSide, parts[0]));
+            using var response = await client.SendAsync(request);
+            var ticket = response.IsSuccessStatusCode ? (await response.Content.ReadAsStringAsync()).Trim() : null;
+            return new Handover(Genuine: true, Ticket: string.IsNullOrEmpty(ticket) ? null : ticket);
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
         {
-            return null;
+            return new Handover(Genuine: false, Ticket: null);
+        }
+        finally
+        {
+            if (http is null)
+            {
+                client.Dispose();
+            }
         }
     }
 }

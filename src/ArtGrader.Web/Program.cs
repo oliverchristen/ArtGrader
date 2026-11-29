@@ -29,12 +29,23 @@ var accessKey = AccessGate.LoadOrCreateKey(paths.AccessKeyFile);
 var gate = new AccessGate(accessKey, TimeProvider.System);
 if (await SingleInstance.IsRunningAsync(url))
 {
-    Console.WriteLine($"ArtGrader is already running on {url}.");
-    if (Environment.GetEnvironmentVariable("ARTGRADER_NO_BROWSER") is null)
+    var handover = await SingleInstance.HandOverAsync(url, accessKey);
+    if (handover.Genuine)
     {
-        // The running ArtGrader hands out a ticket only to someone who can read this user's access key.
-        var ticket = await SingleInstance.TicketAsync(url, accessKey);
-        BrowserLauncher.Open(ticket is null ? url : AccessGate.Link(url, ticket), null);
+        Console.WriteLine($"ArtGrader is already running on {url}.");
+        if (Environment.GetEnvironmentVariable("ARTGRADER_NO_BROWSER") is null)
+        {
+            BrowserLauncher.Open(handover.Ticket is null ? url : AccessGate.Link(url, ticket: handover.Ticket), null);
+        }
+    }
+    else
+    {
+        // Another program holds the port. Opening the browser there would hand it the access key in the cookie.
+        using var loggers = LoggerFactory.Create(logging => logging.AddProvider(new FileLoggerProvider(paths.Logs)));
+        loggers.CreateLogger("ArtGrader").LogError(
+            "Another program answers on {Url} but cannot prove that it is ArtGrader of this user account. ArtGrader does not start and opens no browser. Quit the other program or restart the computer.",
+            url);
+        Console.Error.WriteLine($"Another program uses {url}. ArtGrader does not start.");
     }
     return;
 }
@@ -136,8 +147,6 @@ app.MapStaticAssets();
 app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
 
 app.MapGet(SingleInstance.PingPath, () => SingleInstance.PingAnswer);
-
-app.MapPost(AccessGate.TicketPath, () => gate.NewTicket());
 
 // The overview for school management (docs/schulleitung.html), built into the app.
 app.MapGet("/schulleitung.html", () =>

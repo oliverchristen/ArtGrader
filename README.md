@@ -307,7 +307,14 @@ dotnet run --project src/ArtGrader.Web            # http://localhost:5080
 - Access: ArtGrader has no login, but only lets in a browser that it opened itself (`AccessGate`). The access key is
   in `access-key` in the data folder, which only your own user account can read. At the start, ArtGrader opens the
   browser with a ticket (valid once, for one minute); in return the browser gets a cookie. Everything except
-  `/api/ping` needs the cookie or the header `X-ArtGrader-Key`. With `dotnet run` the link to open is in the console.
+  `/api/ping`, `/api/hello` and `/api/ticket` needs the cookie or the header `X-ArtGrader-Key`. With `dotnet run` the
+  link to open is in the console.
+- Second start (`SingleInstance.HandOverAsync`): another user account may hold the port, so a second start never
+  sends the key. It sends a nonce to `POST /api/hello`; the running ArtGrader answers with its own nonce and
+  HMAC-SHA256(key, `artgrader-server|<nonce>`). Only if that is right does the second start send
+  HMAC-SHA256(key, `artgrader-client|<server nonce>`) to `POST /api/ticket` and get a ticket. A server nonce is valid
+  once and for one minute. If the proof fails, ArtGrader does not start, opens no browser (the cookie would go to the
+  other program) and writes the reason to the log.
 - Photos from the phone (`PhoneUpload`): `PhoneUploadServer` starts a second Kestrel server only when the teacher
   chooses «Take photos with the phone» (port `ArtGrader:PhonePort`, default 5081, otherwise a free one;
   `ArtGrader:PhoneListenAddress`, default `0.0.0.0`, for tests `127.0.0.1`, then no firewall asks). In Development

@@ -11,7 +11,9 @@ namespace ArtGrader.Web.Services;
 /// only a browser that was opened by ArtGrader itself gets in:
 /// the access key lives in the data folder, which only this user account can read. Starting ArtGrader opens the
 /// browser with a ticket that works once and for a minute; the ticket is exchanged for a cookie holding the key.
-/// Programs of the same user (a second start, install.sh) send the key in a header.
+/// Programs of the same user may send the key in a header. A second start never sends the key, because another program may hold the
+/// port: it asks with a nonce at <see cref="HelloPath"/>, checks the proof that the running ArtGrader knows the key, and
+/// then proves the key itself to get a ticket at <see cref="TicketPath"/>.
 /// </summary>
 public sealed class AccessGate(string key, TimeProvider clock)
 {
@@ -19,12 +21,29 @@ public sealed class AccessGate(string key, TimeProvider clock)
     public const string HeaderName = "X-ArtGrader-Key";
     public const string TicketParameter = "ticket";
     public const string TicketPath = "/api/ticket";
+    public const string HelloPath = "/api/hello";
+    public const string NonceHeader = "X-ArtGrader-Nonce";
+    public const string ProofHeader = "X-ArtGrader-Proof";
+    public const string ServerSide = "artgrader-server";
+    public const string ClientSide = "artgrader-client";
+
+    private static readonly TimeSpan ChallengeLifetime = TimeSpan.FromMinutes(1);
+
+    /// <summary>HMAC of the nonce with the access key. The side keeps a proof of one side from being used for the other.</summary>
+    public static string Proof(string key, string side, string nonce) =>
+        Convert.ToHexString(HMACSHA256.HashData(Encoding.UTF8.GetBytes(key), Encoding.UTF8.GetBytes($"{side}|{nonce}")));
+
+    public static bool IsNonce(string? nonce) => nonce is { Length: >= 32 and <= 128 } && nonce.All(Uri.IsHexDigit);
+
+    public static bool SameProof(string? candidate, string expected) =>
+        candidate is not null && CryptographicOperations.FixedTimeEquals(Encoding.ASCII.GetBytes(candidate), Encoding.ASCII.GetBytes(expected));
 
     private static readonly TimeSpan TicketLifetime = TimeSpan.FromMinutes(1);
     private static readonly TimeSpan CookieLifetime = TimeSpan.FromDays(180);
 
     private readonly byte[] key = Encoding.UTF8.GetBytes(key);
     private readonly ConcurrentDictionary<string, DateTimeOffset> tickets = new();
+    private readonly ConcurrentDictionary<string, DateTimeOffset> challenges = new();
 
     /// <summary>Reads the access key of this user account, or creates it on the first start.</summary>
     public static string LoadOrCreateKey(string file)
@@ -79,6 +98,17 @@ public sealed class AccessGate(string key, TimeProvider clock)
             return;
         }
 
+        if (HttpMethods.IsPost(request.Method) && request.Path.Equals(HelloPath, StringComparison.OrdinalIgnoreCase))
+        {
+            await AnswerHelloAsync(context);
+            return;
+        }
+        if (HttpMethods.IsPost(request.Method) && request.Path.Equals(TicketPath, StringComparison.OrdinalIgnoreCase))
+        {
+            await HandOutTicketAsync(context);
+            return;
+        }
+
         var allowed = HasKey(request.Cookies[CookieName]) || HasKey(request.Headers[HeaderName]);
         if (HttpMethods.IsGet(request.Method) && request.Query.TryGetValue(TicketParameter, out var ticket) && (allowed || Redeem(ticket)))
         {
@@ -111,6 +141,46 @@ public sealed class AccessGate(string key, TimeProvider clock)
             context.Response.ContentType = "text/html; charset=utf-8";
             await context.Response.WriteAsync(LockedPage());
         }
+    }
+
+    /// <summary>Proves to a second start that this is ArtGrader of this user, and gives it a nonce to prove the same.</summary>
+    private async Task AnswerHelloAsync(HttpContext context)
+    {
+        string? clientNonce = context.Request.Headers[NonceHeader];
+        if (!IsNonce(clientNonce))
+        {
+            Refuse(context);
+            return;
+        }
+        var now = clock.GetUtcNow();
+        foreach (var expired in challenges.Where(c => c.Value <= now))
+        {
+            challenges.TryRemove(expired.Key, out _);
+        }
+        var serverNonce = Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
+        challenges[serverNonce] = now + ChallengeLifetime;
+        context.Response.Headers.CacheControl = "no-store";
+        await context.Response.WriteAsync($"{serverNonce} {Proof(Encoding.UTF8.GetString(key), ServerSide, clientNonce!)}");
+    }
+
+    /// <summary>A ticket for a second start that proved the key. Each nonce counts once, a wrong proof spends it too.</summary>
+    private async Task HandOutTicketAsync(HttpContext context)
+    {
+        string? serverNonce = context.Request.Headers[NonceHeader];
+        var known = serverNonce is not null && challenges.TryRemove(serverNonce, out var expires) && expires > clock.GetUtcNow();
+        if (!known || !SameProof(context.Request.Headers[ProofHeader], Proof(Encoding.UTF8.GetString(key), ClientSide, serverNonce!)))
+        {
+            Refuse(context);
+            return;
+        }
+        context.Response.Headers.CacheControl = "no-store";
+        await context.Response.WriteAsync(NewTicket());
+    }
+
+    private static void Refuse(HttpContext context)
+    {
+        context.Response.StatusCode = StatusCodes.Status403Forbidden;
+        context.Response.Headers.CacheControl = "no-store";
     }
 
     /// <summary>The page a browser sees that ArtGrader did not open itself. It loads nothing from the app.</summary>

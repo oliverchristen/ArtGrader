@@ -17,11 +17,9 @@ fi
 
 if curl -fs "$url/api/ping" 2>/dev/null | grep -q ArtGrader; then
     echo "ArtGrader is still running and will be stopped …"
-    # ArtGrader only obeys someone who can read this account's access key. The key goes to curl
-    # through stdin so that it never shows up in the process list.
-    key="$(cat "${ARTGRADER_DATA:-$HOME/Library/Application Support/ArtGrader}/access-key" 2>/dev/null || true)"
-    printf 'header = "X-ArtGrader-Key: %s"
-' "$key" | curl -fs -X POST -K - "$url/beenden" > /dev/null 2>&1 || true
+    # Stop our own ArtGrader with SIGTERM: the system allows that only for this user account, and the access key
+    # never goes to whatever program answers on the port (it may belong to another user).
+    pkill -TERM -u "$(id -u)" -f "/Contents/Resources/app/ArtGrader" 2>/dev/null || true
     for _ in $(seq 1 20); do
         curl -fs "$url/api/ping" > /dev/null 2>&1 || break
         sleep 0.5
