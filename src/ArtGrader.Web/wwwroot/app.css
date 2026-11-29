@@ -2841,3 +2841,82 @@ code {
 :root[data-theme="naegeli"] .brush-progress span {
     background: var(--ink);
 }
+
+/* ---------- Theme «Marker» ----------
+   Pastel paint markers on a brushed steel table: violet, apricot, mint and green caps on black barrels. Red is not
+   on the table, but stays for «not met», errors and deleting, where it carries a meaning. */
+
+:root[data-theme="marker"] {
+    --paper: #c6c8c7;
+    --paper-deep: #b5b8b7;
+    --card: #f3f4f2;
+    --ink: #161616;
+    --ink-soft: #3d403f;
+    --ink-faint: #646867;
+    --line: #d6d8d6;
+    --line-strong: #9a9e9c;
+    --stroke: #161616;
+    --ultramarine: #6b3fa0;
+    --ultramarine-wash: #ece3f7;
+    --terracotta: #c2453a;
+    --terracotta-wash: #f6e0dc;
+    --ochre: #f4a46a;
+    --ochre-wash: #fde9da;
+    --sage: #237a55;
+    --sage-wash: #d9f5e8;
+    --level-3: #2f9a6c;
+    --level-2: #7fdcae;
+    --level-1: #f4a46a;
+    --level-0: #c2453a;
+    --banner-ink: #6e3410;
+    --info-ink: #4a2780;
+    --error-ink: #9c2d23;
+    --radius: 12px;
+    --shadow-lift: 6px 6px 0 #7fdcae;
+    --accent: #7fdcae;
+}
+
+/* Brushed steel: fine horizontal grain and a broad light reflection, as on the table in the photo. */
+:root[data-theme="marker"] body {
+    background-color: var(--paper);
+    background-image:
+        linear-gradient(105deg, rgba(255, 255, 255, 0) 18%, rgba(255, 255, 255, .34) 36%, rgba(255, 255, 255, 0) 52%),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, .08) 0 1px, rgba(0, 0, 0, .035) 1px 2px, rgba(0, 0, 0, 0) 2px 3px);
+    background-attachment: fixed;
+}
+
+:root[data-theme="marker"] .topbar {
+    background: rgba(214, 216, 215, .94);
+}
+
+/* The ArtGrader underline in violet marker. */
+:root[data-theme="marker"] .brand-name em {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'><path d='M2 5 C 20 1, 35 8, 52 4 S 85 2, 98 5' fill='none' stroke='%236b3fa0' stroke-width='3' stroke-linecap='round'/></svg>");
+}
+
+:root[data-theme="marker"] .eyebrow::before {
+    background: var(--ultramarine);
+}
+
+/* Sheets lie on the steel like the markers: a soft shadow below. */
+:root[data-theme="marker"] .sheet,
+:root[data-theme="marker"] .exam-head {
+    box-shadow: 0 14px 26px -20px rgba(0, 0, 0, .55);
+}
+
+:root[data-theme="marker"] .choice,
+:root[data-theme="marker"] .model-card {
+    background: var(--card);
+}
+
+:root[data-theme="marker"] .btn-ink.mud-button-root:hover {
+    background: var(--ultramarine);
+}
+
+:root[data-theme="marker"] ::selection {
+    background: rgba(127, 220, 174, .55);
+}
+
+:root[data-theme="marker"] .brush-progress span {
+    background: var(--ultramarine);
+}

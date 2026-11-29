@@ -10,6 +10,9 @@ public enum AppTheme
 
     /// <summary>Black spray lines on grey concrete, in homage to Harald Naegeli, the «Sprayer von Zürich».</summary>
     Naegeli,
+
+    /// <summary>Pastel paint markers (violet, apricot, mint, green) on brushed steel.</summary>
+    Marker,
 }
 
 /// <summary>
@@ -25,12 +28,18 @@ public static class Themes
     [
         (AppTheme.Atelier, T("Atelier"), T("Bright colours on white paper."), ["#ffffff", "#1f4fe0", "#ffc31f", "#ec3b2c"]),
         (AppTheme.Naegeli, "Harald Naegeli", T("Black spray lines on grey concrete, in homage to the Sprayer of Zurich."), ["#c9c7c1", "#0d0d0d", "#ecebe7", "#d1301f"]),
+        (AppTheme.Marker, T("Marker"), T("Pastel markers on brushed steel."), ["#c6c8c7", "#6b3fa0", "#f4a46a", "#7fdcae", "#2f9a6c"]),
     ];
 
     /// <summary>The value of the data-theme attribute.</summary>
     public static string Attribute(AppTheme theme) => theme.ToString().ToLowerInvariant();
 
-    public static MudTheme MudThemeFor(AppTheme theme) => theme == AppTheme.Naegeli ? Naegeli : Atelier;
+    public static MudTheme MudThemeFor(AppTheme theme) => theme switch
+    {
+        AppTheme.Naegeli => Naegeli,
+        AppTheme.Marker => Marker,
+        _ => Atelier,
+    };
 
     private static Typography Typography => new()
     {
@@ -85,5 +94,28 @@ public static class Themes
         },
         Typography = Typography,
         LayoutProperties = new LayoutProperties { DefaultBorderRadius = "3px" },
+    };
+
+    private static readonly MudTheme Marker = new()
+    {
+        PaletteLight = new PaletteLight
+        {
+            Primary = "#6b3fa0",
+            Secondary = "#c2453a",
+            Tertiary = "#f4a46a",
+            Success = "#237a55",
+            Warning = "#9a5216",
+            Error = "#c2453a",
+            Info = "#6b3fa0",
+            Background = "#c6c8c7",
+            Surface = "#f3f4f2",
+            TextPrimary = "#161616",
+            TextSecondary = "#3d403f",
+            LinesInputs = "#9a9e9c",
+            Divider = "#d6d8d6",
+            ActionDefault = "#3d403f",
+        },
+        Typography = Typography,
+        LayoutProperties = new LayoutProperties { DefaultBorderRadius = "12px" },
     };
 }
