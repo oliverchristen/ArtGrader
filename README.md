@@ -189,6 +189,10 @@ Unter **Einstellungen → Updates** sucht *Nach Updates suchen* jederzeit nach e
 übersprungenen. Dort lässt sich die automatische Suche ausschalten. An GitHub gehen keine Namen, Fotos oder Noten, nur
 die Versionsnummer von ArtGrader.
 
+Nur die ZIP-Datei aus den Releases aktualisiert sich selbst. Ein eigener Build (zum Beispiel aus der
+Entwicklungsumgebung) zeigt die neue Version an, bietet aber weder Aktualisieren noch Download an: dann mit `git pull`
+neu bauen oder das Release installieren.
+
 Darf ArtGrader seinen Ordner nicht ändern (zum Beispiel unter «Programme» auf einem verwalteten Computer), bietet der
 Hinweis stattdessen den Download an. Dann von Hand aktualisieren: ArtGrader beenden (⏻ oben rechts), die neue Version wie oben installieren – auf dem Mac wieder mit `install.sh`, das
 eine laufende Version selbst beendet. Prüfungen, Fotos, Noten und der API-Schlüssel liegen im Datenordner und bleiben erhalten, ebenso die

@@ -96,6 +96,19 @@ public sealed class UpdateTests : IDisposable
         Assert.Equal(expected, UpdateTarget.RuntimeIdFor(windows, mac, architecture));
     }
 
+    [Theory]
+    [InlineData("win-x64", null, true)]
+    [InlineData("win-x64", "install", false)]
+    [InlineData(null, null, false)]
+    public void Only_a_build_on_a_supported_system_without_an_install_folder_is_a_development_build(
+        string? runtimeId,
+        string? installPath,
+        bool expected
+    )
+    {
+        Assert.Equal(expected, new UpdateTarget(Current, runtimeId, installPath).IsDevelopmentBuild);
+    }
+
     [Fact]
     public void On_the_mac_the_whole_app_bundle_is_replaced()
     {

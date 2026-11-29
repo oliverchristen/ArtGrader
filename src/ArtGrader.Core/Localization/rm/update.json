@@ -21,5 +21,6 @@
   "A new version is available. See the notice at the top.": "Ina nova versiun è disponibla. Guarda l’avis survart.",
   "ArtGrader is up to date.": "ArtGrader è actual.",
   "GitHub could not be reached. Check the internet connection.": "GitHub n’è betg cuntanschibel. Controllescha la connexiun d’internet.",
-  "The new version could not be installed. ArtGrader keeps running the old version. Try again later.": "La nova versiun n’ha betg pudì vegnir installada. ArtGrader cuntinuescha cun la versiun actuala. Emprova pli tard anc ina giada."
+  "The new version could not be installed. ArtGrader keeps running the old version. Try again later.": "La nova versiun n’ha betg pudì vegnir installada. ArtGrader cuntinuescha cun la versiun actuala. Emprova pli tard anc ina giada.",
+  "This is a development build, which cannot update itself. Get the new version with git pull, or install the release as described in the instructions.": "Quai è ina versiun da svilup che na po betg s'actualisar sezza. Prenda la nova versiun cun git pull, u installescha la publicaziun sco descrit en las instrucziuns."
 }

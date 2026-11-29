@@ -12,6 +12,9 @@ public sealed record UpdateTarget(Version Current, string? RuntimeId, string? In
 {
     public bool CanInstall => RuntimeId is not null && InstallPath is not null;
 
+    /// <summary>A plain build, for example from the IDE: the system has a package, but nothing to replace.</summary>
+    public bool IsDevelopmentBuild => RuntimeId is not null && InstallPath is null;
+
     public static UpdateTarget ThisApp()
     {
         var version = ReleaseFeed.Normalize(typeof(UpdateTarget).Assembly.GetName().Version ?? new Version(0, 0, 0));

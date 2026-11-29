@@ -21,5 +21,6 @@
   "A new version is available. See the notice at the top.": "Une nouvelle version est disponible. Voir l’avis en haut.",
   "ArtGrader is up to date.": "ArtGrader est à jour.",
   "GitHub could not be reached. Check the internet connection.": "GitHub est inaccessible. Vérifiez la connexion Internet.",
-  "The new version could not be installed. ArtGrader keeps running the old version. Try again later.": "La nouvelle version n’a pas pu être installée. ArtGrader continue avec la version actuelle. Réessayez plus tard."
+  "The new version could not be installed. ArtGrader keeps running the old version. Try again later.": "La nouvelle version n’a pas pu être installée. ArtGrader continue avec la version actuelle. Réessayez plus tard.",
+  "This is a development build, which cannot update itself. Get the new version with git pull, or install the release as described in the instructions.": "Ceci est une version de développement qui ne peut pas se mettre à jour elle-même. Récupérez la nouvelle version avec git pull, ou installez la version publiée comme décrit dans les instructions."
 }
