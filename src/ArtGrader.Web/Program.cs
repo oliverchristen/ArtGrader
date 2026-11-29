@@ -68,6 +68,7 @@ builder.Services.AddSingleton(new PhoneUploadOptions
     ListenAddress = System.Net.IPAddress.Parse(builder.Configuration["ArtGrader:PhoneListenAddress"] ?? "0.0.0.0"),
 });
 builder.Services.AddSingleton<PhoneUploadServer>();
+builder.Services.AddSingleton<WindowsFirewall>();
 builder.Services.AddHostedService(sp => sp.GetRequiredService<PhoneUploadServer>());
 builder.Services.AddScoped<CurrentExam>();
 builder.Services.AddSingleton<GradingQueue>();

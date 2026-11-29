@@ -20,8 +20,17 @@
   "The phone must be in the same WLAN as this computer. The photos appear here; photos of one work are kept together.": "Il telefonin sto esser en il medem WLAN sco quest computer. Las fotos cumparan qua; fotos da la medema lavur restan ensemen.",
   "Network": "Rait",
   "{0} photos received": "{0} fotos retschavidas",
-  "On the phone the browser shows «Not secure» because the connection is local. The photos are encrypted anyway. This may not work in school networks: some WLANs do not connect devices with each other, and on school laptops the firewall can block it. If the computer asks whether ArtGrader may accept connections, allow it for private networks.": "Sin il telefonin mussa il navigatur «Betg segir», perquai che la colliaziun è locala. Las fotos èn tuttina criptadas. En raits da scola na funcziuna quai eventualmain betg: tscherts WLANs na collian betg ils apparats tranter els, e sin laptops da scola po il firewall bloccar quai. Sch'il computer dumonda, sch'ArtGrader dastga acceptar colliaziuns, lubescha quai per raits privatas.",
   "Finish": "Terminar",
   "This computer is not connected to a local network. Connect it to the same WLAN as the phone.": "Quest computer n'è collià cun nagina rait locala. Collia el cun il medem WLAN sco il telefonin.",
-  "The connection for the phone could not be started: {0}": "La colliaziun per il telefonin n'ha betg pudì vegnir startada: {0}"
+  "The connection for the phone could not be started: {0}": "La colliaziun per il telefonin n'ha betg pudì vegnir startada: {0}",
+  "On the phone the browser shows «Not secure» because the connection is local. The photos are encrypted anyway. This may not work in school networks: some WLANs do not connect devices with each other.": "Sin il telefonin mussa il navigatur «Betg segir», perquai che la colliaziun è locala. Las fotos èn tuttina criptadas. En raits da scola na funcziuna quai eventualmain betg: tscherts WLANs na collian betg ils apparats tranter els.",
+  "If the Mac asks whether ArtGrader may accept incoming connections, click «Allow». If the Mac blocks all incoming connections, turn that off in System Settings › Network › Firewall › Options.": "Sch'il Mac dumonda, sch'ArtGrader dastga acceptar colliaziuns entrantas, clicca sin «Permetter». Sch'il Mac blocca tut las colliaziuns entrantas, deactivescha quai en Parameters dal sistem › Rait › Firewall › Opziuns.",
+  "Windows blocks the phone": "Windows blocca il telefonin",
+  "So that the phone can reach ArtGrader, Windows must allow ArtGrader once. Windows then asks for an administrator confirmation. ArtGrader only accepts photos from the phone, and only while you take photos.": "Per ch'il telefonin possia cuntanscher ArtGrader, sto Windows permetter ArtGrader ina giada. Windows dumonda lura ina conferma sco administratur. ArtGrader accepta dal telefonin mo fotos, e mo durant che ti fotografeschas.",
+  "Waiting for Windows …": "Spetga sin Windows …",
+  "Allow": "Permetter",
+  "Continue anyway": "Tuttina cuntinuar",
+  "Checking the firewall …": "Il firewall vegn controllà …",
+  "Not allowed. Without the confirmation the phone cannot reach ArtGrader.": "Betg permess. Senza la conferma na po il telefonin betg cuntanscher ArtGrader.",
+  "Windows did not allow the change. On a school computer, ask the IT department.": "Windows n'ha betg permess la midada. Sin in computer da scola dumonda il servetsch d'informatica."
 }

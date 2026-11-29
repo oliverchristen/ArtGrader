@@ -112,8 +112,16 @@ sich eine Seite von ArtGrader, ohne App und ohne Anmeldung.
   eine Arbeit. Die Fotos erscheinen nach wenigen Sekunden auf dem Computer.
 - «Beenden» auf dem Computer schliesst den Zugang. Nach 30 Minuten ohne Foto schliesst ArtGrader ihn selbst.
 - Handy und Computer müssen im selben WLAN sein. In Schulnetzen geht das oft nicht: Manche WLANs verbinden Geräte
-  nicht miteinander, und auf Schul-Laptops kann die Firewall es sperren. Zu Hause oder im eigenen Netz klappt es in
-  der Regel. Fragt der Computer, ob ArtGrader Verbindungen annehmen darf: für private Netzwerke erlauben.
+  nicht miteinander. Zu Hause oder im eigenen Netz klappt es in der Regel.
+- **Windows** sperrt eingehende Verbindungen, und auf vielen Computern fragt es nicht einmal. ArtGrader prüft deshalb
+  vor dem QR-Code die Firewall. Fehlt die Erlaubnis, zeigt es «Erlauben»: Windows fragt nach einer Bestätigung als
+  Administrator, dann erlaubt eine Regel «ArtGrader» das Programm in privaten und öffentlichen Netzwerken (viele
+  WLANs zu Hause gelten in Windows als öffentlich). Auf Schul-Laptops ohne Administratorrechte muss die Informatik
+  das freigeben.
+- **Mac:** Die Firewall ist meist aus. Ist sie an, fragt macOS selbst, ob ArtGrader eingehende Verbindungen annehmen
+  darf: «Erlauben». Nach einem Update kann die Frage wiederkommen, weil die Mac-Version nicht mit einer Apple
+  Developer ID signiert ist. Blockiert der Mac alle eingehenden Verbindungen: Systemeinstellungen › Netzwerk ›
+  Firewall › Optionen.
 - Das Handy zeigt «Nicht sicher», weil die Verbindung lokal ist und kein Zertifikat hat. Die Fotos sind trotzdem
   verschlüsselt (ChaCha20-Poly1305). Der Schlüssel steht im QR-Code nach dem `#`; diesen Teil schickt der Browser nie
   ins Netz. Wer im WLAN mitliest, sieht weder Fotos noch Schlüssel. Wer den Datenverkehr verändern kann, könnte die
@@ -268,6 +276,11 @@ dotnet run --project src/ArtGrader.Web            # http://localhost:5080
   (`phone-crypto.js`, eigene Umsetzung, weil `crypto.subtle` über HTTP fehlt; geprüft mit den Testvektoren aus
   RFC 8439 und gegen Node). Der Server entschlüsselt mit `System.Security.Cryptography.ChaCha20Poly1305`. Die
   zusätzlichen Daten binden das Foto an Sitzung und Arbeit; jede Nonce gilt nur einmal (`PhoneSession`).
+  `WindowsFirewall` liest die Firewall ohne Administratorrechte über PowerShell (`Get-NetFirewallProfile`,
+  `Get-NetConnectionProfile`, Regeln für den eigenen Programmpfad) und entscheidet in `FirewallRules.Evaluate`.
+  «Erlauben» startet PowerShell mit `runas` (UAC): Es löscht eingehende Regeln für den Programmpfad (Windows legt
+  Sperrregeln an, wenn jemand seine Frage abgebrochen hat) und legt die Regel `ArtGrader` an. Lässt sich die Firewall
+  nicht lesen, macht ArtGrader ohne Prüfung weiter.
 - Lokale Modelle: Die Ollama-Adresse muss auf diesen Computer zeigen (`localhost`, `127.0.0.1`, `::1`). Andere
   Adressen speichert ArtGrader nicht und ruft sie nicht auf.
 - Updates (`Services/Updates`): `Updater` liest die Releases von GitHub (auch Pre-Releases) und wählt das Paket

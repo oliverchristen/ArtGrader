@@ -4,13 +4,36 @@
 @inject PhoneUploadServer Server
 @inject ISnackbar Snackbar
 @inject IWebHostEnvironment Environment
+@inject WindowsFirewall Firewall
 @implements IDisposable
 
 @* Photos straight from the phone: a QR code opens a page on the phone that sends photos into this assignment. *@
-@if (session is null)
+@if (session is null && firewallBlocked)
+{
+    <div class="phone-panel">
+        <div class="phone-text">
+            <div class="dz-title">@T("Windows blocks the phone")</div>
+            <p class="muted">
+                @T("So that the phone can reach ArtGrader, Windows must allow ArtGrader once. Windows then asks for an administrator confirmation. ArtGrader only accepts photos from the phone, and only while you take photos.")
+            </p>
+            @if (firewallMessage is not null)
+            {
+                <div class="banner mb-3">@firewallMessage</div>
+            }
+            <div class="d-flex flex-wrap gap-2">
+                <MudButton Class="btn-ink" StartIcon="@Icons.Material.Outlined.Shield" Disabled="@opening" OnClick="AllowAsync">
+                    @(opening ? T("Waiting for Windows …") : T("Allow"))
+                </MudButton>
+                <MudButton Class="btn-quiet" Disabled="@opening" OnClick="() => StartAsync()">@T("Continue anyway")</MudButton>
+                <MudButton Class="btn-quiet" Disabled="@opening" OnClick="() => { firewallBlocked = false; firewallMessage = null; }">@T("Cancel")</MudButton>
+            </div>
+        </div>
+    </div>
+}
+else if (session is null)
 {
     <MudButton Class="btn-soft mt-2" StartIcon="@Icons.Material.Outlined.PhoneIphone" Disabled="@opening" OnClick="OpenAsync">
-        @T("Take photos with the phone")
+        @(opening ? T("Checking the firewall …") : T("Take photos with the phone"))
     </MudButton>
 }
 else
@@ -31,7 +54,11 @@ else
             }
             <p class="phone-count">@T("{0} photos received", session.PhotoCount)</p>
             <p class="muted phone-hint">
-                @T("On the phone the browser shows «Not secure» because the connection is local. The photos are encrypted anyway. This may not work in school networks: some WLANs do not connect devices with each other, and on school laptops the firewall can block it. If the computer asks whether ArtGrader may accept connections, allow it for private networks.")
+                @T("On the phone the browser shows «Not secure» because the connection is local. The photos are encrypted anyway. This may not work in school networks: some WLANs do not connect devices with each other.")
+                @if (OperatingSystem.IsMacOS())
+                {
+                    @(" " + T("If the Mac asks whether ArtGrader may accept incoming connections, click «Allow». If the Mac blocks all incoming connections, turn that off in System Settings › Network › Firewall › Options."))
+                }
             </p>
             <MudButton Class="btn-ink" StartIcon="@Icons.Material.Filled.Check" OnClick="CloseAsync">@T("Finish")</MudButton>
         </div>
@@ -46,6 +73,10 @@ else
     private string address = "";
     private string qr = "";
     private bool opening;
+    private bool firewallBlocked;
+    private string? firewallMessage;
+
+    private static string Program => System.Environment.ProcessPath ?? "";
 
     protected override void OnInitialized()
     {
@@ -64,6 +95,46 @@ else
             Snackbar.Add(T("This computer is not connected to a local network. Connect it to the same WLAN as the phone."), Severity.Warning);
             return;
         }
+        if (OperatingSystem.IsWindows())
+        {
+            opening = true;
+            // If the firewall cannot be read, carry on: the photos may still get through.
+            var state = await Firewall.CheckAsync(Program, CancellationToken.None);
+            opening = false;
+            if (state == FirewallState.Blocked)
+            {
+                firewallBlocked = true;
+                firewallMessage = null;
+                return;
+            }
+        }
+        await StartAsync();
+    }
+
+    private async Task AllowAsync()
+    {
+        opening = true;
+        firewallMessage = null;
+        var change = await Firewall.AllowAsync(Program, CancellationToken.None);
+        opening = false;
+        switch (change)
+        {
+            case FirewallChange.Allowed:
+                await StartAsync();
+                break;
+            case FirewallChange.Cancelled:
+                firewallMessage = T("Not allowed. Without the confirmation the phone cannot reach ArtGrader.");
+                break;
+            default:
+                firewallMessage = T("Windows did not allow the change. On a school computer, ask the IT department.");
+                break;
+        }
+    }
+
+    private async Task StartAsync()
+    {
+        firewallBlocked = false;
+        firewallMessage = null;
         opening = true;
         try
         {

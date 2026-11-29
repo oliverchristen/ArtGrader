@@ -20,8 +20,17 @@
   "The phone must be in the same WLAN as this computer. The photos appear here; photos of one work are kept together.": "Il telefono deve essere nella stessa rete Wi-Fi di questo computer. Le foto compaiono qui; le foto di uno stesso lavoro restano insieme.",
   "Network": "Rete",
   "{0} photos received": "{0} foto ricevute",
-  "On the phone the browser shows «Not secure» because the connection is local. The photos are encrypted anyway. This may not work in school networks: some WLANs do not connect devices with each other, and on school laptops the firewall can block it. If the computer asks whether ArtGrader may accept connections, allow it for private networks.": "Sul telefono il browser mostra «Non sicuro» perché la connessione è locale. Le foto sono comunque cifrate. Nelle reti scolastiche può non funzionare: alcune reti Wi-Fi non collegano i dispositivi tra loro e sui portatili della scuola il firewall può bloccarlo. Se il computer chiede se ArtGrader può accettare connessioni, consentilo per le reti private.",
   "Finish": "Termina",
   "This computer is not connected to a local network. Connect it to the same WLAN as the phone.": "Questo computer non è collegato a nessuna rete locale. Collegalo alla stessa rete Wi-Fi del telefono.",
-  "The connection for the phone could not be started: {0}": "Non è stato possibile avviare la connessione per il telefono: {0}"
+  "The connection for the phone could not be started: {0}": "Non è stato possibile avviare la connessione per il telefono: {0}",
+  "On the phone the browser shows «Not secure» because the connection is local. The photos are encrypted anyway. This may not work in school networks: some WLANs do not connect devices with each other.": "Sul telefono il browser mostra «Non sicuro» perché la connessione è locale. Le foto sono comunque cifrate. Nelle reti scolastiche può non funzionare: alcune reti Wi-Fi non collegano i dispositivi tra loro.",
+  "If the Mac asks whether ArtGrader may accept incoming connections, click «Allow». If the Mac blocks all incoming connections, turn that off in System Settings › Network › Firewall › Options.": "Se il Mac chiede se ArtGrader può accettare connessioni in entrata, clicca su «Consenti». Se il Mac blocca tutte le connessioni in entrata, disattivalo in Impostazioni di Sistema › Rete › Firewall › Opzioni.",
+  "Windows blocks the phone": "Windows blocca il telefono",
+  "So that the phone can reach ArtGrader, Windows must allow ArtGrader once. Windows then asks for an administrator confirmation. ArtGrader only accepts photos from the phone, and only while you take photos.": "Perché il telefono possa raggiungere ArtGrader, Windows deve consentire ArtGrader una volta. Windows chiede poi una conferma da amministratore. ArtGrader accetta dal telefono solo foto, e solo mentre fotografi.",
+  "Waiting for Windows …": "In attesa di Windows …",
+  "Allow": "Consenti",
+  "Continue anyway": "Continua comunque",
+  "Checking the firewall …": "Controllo del firewall …",
+  "Not allowed. Without the confirmation the phone cannot reach ArtGrader.": "Non consentito. Senza la conferma il telefono non può raggiungere ArtGrader.",
+  "Windows did not allow the change. On a school computer, ask the IT department.": "Windows non ha consentito la modifica. Su un computer della scuola chiedi al servizio informatico."
 }
