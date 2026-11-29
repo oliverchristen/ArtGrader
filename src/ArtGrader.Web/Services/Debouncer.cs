@@ -5,10 +5,11 @@ namespace ArtGrader.Web.Services;
 /// Used for auto-saving: every edit schedules a save, and only the last edit is saved.
 /// Disposing runs a pending action at once, so nothing is lost when the page is left.
 /// </summary>
-public sealed class Debouncer(TimeSpan? delay = null) : IAsyncDisposable
+public sealed class Debouncer(TimeSpan? delay = null, TimeProvider? clock = null) : IAsyncDisposable
 {
     public static readonly TimeSpan DefaultDelay = TimeSpan.FromSeconds(1);
 
+    private readonly TimeProvider clock = clock ?? TimeProvider.System;
     private readonly Lock gate = new();
     private CancellationTokenSource? timer;
     private Func<Task>? pending;
@@ -56,7 +57,7 @@ public sealed class Debouncer(TimeSpan? delay = null) : IAsyncDisposable
     {
         try
         {
-            await Task.Delay(Delay, token);
+            await Task.Delay(Delay, clock, token);
         }
         catch (OperationCanceledException)
         {
