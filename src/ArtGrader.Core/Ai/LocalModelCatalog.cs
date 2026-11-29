@@ -50,4 +50,13 @@ public static class LocalModelCatalog
     public static string? FastVariantOf(string model) => Find(model)?.FastVariant;
 
     public static bool IsKnown(string name) => Recommended.Any(m => m.Name == name || m.FastVariant == name);
+
+    /// <summary>The model for local-only tasks: the chosen one if installed, else a recommended one, else any.</summary>
+    public static string? PickInstalled(IEnumerable<string> installed, string? chosen)
+    {
+        var names = installed.ToList();
+        return names.FirstOrDefault(m => m == chosen)
+            ?? Recommended.Select(r => r.Name).FirstOrDefault(names.Contains)
+            ?? names.FirstOrDefault();
+    }
 }

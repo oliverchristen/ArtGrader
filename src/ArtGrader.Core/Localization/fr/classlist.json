@@ -1,0 +1,14 @@
+{
+  "Add class list": "Ajouter la liste de classe",
+  "Class list": "Liste de classe",
+  "The names are suggested when you name the works. They stay on this computer and never go to the AI.": "Les noms sont proposés quand vous nommez les travaux. Ils restent sur cet ordinateur et ne sont jamais envoyés à l'IA.",
+  "One name per line, for example from Excel": "Un nom par ligne, par exemple depuis Excel",
+  "Names": "Noms",
+  "The local model is reading the names …": "Le modèle local lit les noms …",
+  "Read photo of the class list": "Lire la photo de la liste de classe",
+  "Only the local model on this computer reads it. The photo is not kept.": "Seul le modèle local de cet ordinateur la lit. La photo n'est pas conservée.",
+  "A photo of the list can only be read by the local model, so that the names stay on this computer. It is not set up; type or paste the names instead.": "Seul le modèle local peut lire une photo de la liste, afin que les noms restent sur cet ordinateur. Il n'est pas configuré ; saisissez ou collez les noms.",
+  "{0} names · {1} without a work yet": "{0} noms · {1} encore sans travail",
+  "No names found on the photo. Type or paste them instead.": "Aucun nom trouvé sur la photo. Saisissez-les ou collez-les.",
+  "{0} names read. Please check them: the model can misread names.": "{0} noms lus. Veuillez les vérifier : le modèle peut mal lire des noms."
+}

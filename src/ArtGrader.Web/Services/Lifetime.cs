@@ -46,6 +46,7 @@ public sealed class IdleShutdown(
     GradingQueue queue,
     ModelDownloads downloads,
     Updates.Updater updater,
+    PhoneUpload.PhoneUploadServer phone,
     IHostApplicationLifetime lifetime,
     IConfiguration configuration,
     TimeProvider clock,
@@ -64,7 +65,7 @@ public sealed class IdleShutdown(
         using var timer = new PeriodicTimer(TimeSpan.FromSeconds(30), clock);
         while (await timer.WaitForNextTickAsync(stoppingToken))
         {
-            if (ShouldStop(tabs.Count, queue.IsBusy || downloads.IsBusy || updater.IsBusy, tabs.LastChange, clock.GetUtcNow(), idle))
+            if (ShouldStop(tabs.Count, queue.IsBusy || downloads.IsBusy || updater.IsBusy || phone.IsActive, tabs.LastChange, clock.GetUtcNow(), idle))
             {
                 logger.LogInformation("No ArtGrader window has been open for {Minutes} minutes. ArtGrader is shutting down.", idle.TotalMinutes);
                 lifetime.StopApplication();

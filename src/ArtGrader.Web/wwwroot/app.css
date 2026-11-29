@@ -599,6 +599,83 @@ html:has(.exam-head.compact) {
     justify-content: center;
 }
 
+/* ---------- Class list ---------- */
+
+.class-list {
+    margin: 12px 0 20px;
+}
+
+.class-list-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+@media (max-width: 760px) {
+    .class-list-body {
+        grid-template-columns: 1fr;
+    }
+}
+
+.class-list-count {
+    margin: 12px 0 0;
+    font-weight: 700;
+}
+
+/* ---------- Photos from the phone ---------- */
+
+.phone-panel {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 28px;
+    align-items: flex-start;
+    margin: 12px 0 20px;
+    padding: 20px;
+    border: 2px solid var(--stroke);
+    border-radius: var(--radius);
+    background: var(--card);
+}
+
+/* Always black on white, so that every phone camera reads it, also in the dark theme. */
+.phone-qr {
+    width: 220px;
+    height: 220px;
+    image-rendering: pixelated;
+    background: #fff;
+    border-radius: 8px;
+    flex: none;
+}
+
+.phone-text {
+    flex: 1 1 280px;
+}
+
+.phone-text .dz-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0 0 6px;
+}
+
+.phone-text p {
+    margin: 0 0 12px;
+}
+
+.phone-count {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.phone-hint {
+    font-size: .85rem;
+}
+
+.phone-address {
+    max-width: 260px;
+    margin-bottom: 12px;
+}
+
 .file-chip {
     display: inline-flex;
     align-items: center;

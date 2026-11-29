@@ -1,0 +1,134 @@
+@using System.Net
+@using ArtGrader.Web.PhoneUpload
+@using QRCoder
+@inject PhoneUploadServer Server
+@inject ISnackbar Snackbar
+@inject IWebHostEnvironment Environment
+@implements IDisposable
+
+@* Photos straight from the phone: a QR code opens a page on the phone that sends photos into this assignment. *@
+@if (session is null)
+{
+    <MudButton Class="btn-soft mt-2" StartIcon="@Icons.Material.Outlined.PhoneIphone" Disabled="@opening" OnClick="OpenAsync">
+        @T("Take photos with the phone")
+    </MudButton>
+}
+else
+{
+    <div class="phone-panel">
+        <img class="phone-qr" src="@qr" alt="@T("QR code for the phone")" />
+        <div class="phone-text">
+            <div class="dz-title">@T("Scan this code with the phone camera")</div>
+            <p class="muted">@T("The phone must be in the same WLAN as this computer. The photos appear here; photos of one work are kept together.")</p>
+            @if (addresses.Count > 1)
+            {
+                <MudSelect T="string" Value="address" ValueChanged="ChooseAddress" Label="@T("Network")" Dense="true" Variant="Variant.Outlined" Class="phone-address">
+                    @foreach (var candidate in addresses)
+                    {
+                        <MudSelectItem Value="@candidate">@candidate</MudSelectItem>
+                    }
+                </MudSelect>
+            }
+            <p class="phone-count">@T("{0} photos received", session.PhotoCount)</p>
+            <p class="muted phone-hint">
+                @T("On the phone the browser shows «Not secure» because the connection is local. The photos are encrypted anyway. This may not work in school networks: some WLANs do not connect devices with each other, and on school laptops the firewall can block it. If the computer asks whether ArtGrader may accept connections, allow it for private networks.")
+            </p>
+            <MudButton Class="btn-ink" StartIcon="@Icons.Material.Filled.Check" OnClick="CloseAsync">@T("Finish")</MudButton>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter, EditorRequired] public Exam Exam { get; set; } = null!;
+
+    private PhoneSession? session;
+    private IReadOnlyList<string> addresses = [];
+    private string address = "";
+    private string qr = "";
+    private bool opening;
+
+    protected override void OnInitialized()
+    {
+        Server.Changed += OnChanged;
+        if (Server.Current is { } current && current.ExamId == Exam.Id)
+        {
+            Show(current);
+        }
+    }
+
+    private async Task OpenAsync()
+    {
+        addresses = LanAddresses.Find().Select(a => a.ToString()).ToList();
+        if (addresses.Count == 0)
+        {
+            Snackbar.Add(T("This computer is not connected to a local network. Connect it to the same WLAN as the phone."), Severity.Warning);
+            return;
+        }
+        opening = true;
+        try
+        {
+            Show(await Server.OpenAsync(Exam.Id, CancellationToken.None));
+        }
+        catch (Exception ex) when (ex is IOException or InvalidOperationException or UnauthorizedAccessException)
+        {
+            Snackbar.Add(T("The connection for the phone could not be started: {0}", ex.Message), Severity.Error, o => o.RequireInteraction = true);
+        }
+        finally
+        {
+            opening = false;
+        }
+    }
+
+    private void Show(PhoneSession current)
+    {
+        session = current;
+        if (addresses.Count == 0)
+        {
+            addresses = LanAddresses.Find().Select(a => a.ToString()).ToList();
+        }
+        if (!addresses.Contains(address))
+        {
+            address = addresses.FirstOrDefault() ?? IPAddress.Loopback.ToString();
+        }
+        var link = current.Link($"http://{address}:{Server.Port}");
+        qr = QrCode(link);
+        if (Environment.IsDevelopment())
+        {
+            // Only on the console, never in the log file: this link lets a phone add photos.
+            Console.WriteLine($"Phone link: {link}");
+        }
+    }
+
+    private void ChooseAddress(string chosen)
+    {
+        address = chosen;
+        if (session is not null)
+        {
+            Show(session);
+        }
+    }
+
+    private async Task CloseAsync()
+    {
+        session = null;
+        await Server.CloseAsync();
+    }
+
+    private void OnChanged() => InvokeAsync(() =>
+    {
+        if (session is not null && Server.Current?.Id != session.Id)
+        {
+            session = null;
+        }
+        StateHasChanged();
+    });
+
+    private static string QrCode(string link)
+    {
+        using var generator = new QRCodeGenerator();
+        using var data = generator.CreateQrCode(link, QRCodeGenerator.ECCLevel.M);
+        return "data:image/png;base64," + Convert.ToBase64String(new PngByteQRCode(data).GetGraphic(8));
+    }
+
+    public void Dispose() => Server.Changed -= OnChanged;
+}

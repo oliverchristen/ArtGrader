@@ -20,10 +20,8 @@ public sealed class LocalRedactionFinder(OllamaGateway ollama, IAiSettingsSource
         string? model;
         try
         {
-            var installed = (await ollama.ListModelsAsync(current.OllamaUrl, cancellationToken)).Where(m => !m.Cloud).Select(m => m.Name).ToList();
-            model = installed.FirstOrDefault(m => m == current.OllamaModel)
-                ?? LocalModelCatalog.Recommended.Select(r => r.Name).FirstOrDefault(installed.Contains)
-                ?? installed.FirstOrDefault();
+            var installed = await ollama.ListModelsAsync(current.OllamaUrl, cancellationToken);
+            model = LocalModelCatalog.PickInstalled(installed.Where(m => !m.Cloud).Select(m => m.Name), current.OllamaModel);
         }
         catch (ModelException)
         {

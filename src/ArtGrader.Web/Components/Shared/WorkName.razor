@@ -1,7 +1,18 @@
-@* The editable student name on a work card; saves a second after the last keystroke. *@
+@implements IDisposable
+@* The editable student name on a work card. With a class list it suggests the names that no other work has yet. *@
 <div class="@($"work-name {(Submission.HasPlaceholderName ? "placeholder-name" : "")}")">
-    <MudTextField T="string" Value="Submission.StudentName" ValueChanged="@(v => Renamed.InvokeAsync((Submission, v)))" DebounceInterval="1000"
-                  Variant="Variant.Text" Margin="Margin.Dense" Placeholder="@T("Name")" aria-label="@T("Name")" />
+    @if (Suggest is null)
+    {
+        <MudTextField T="string" Value="Submission.StudentName" ValueChanged="@(v => Renamed.InvokeAsync((Submission, v)))" DebounceInterval="1000"
+                      Variant="Variant.Text" Margin="Margin.Dense" Placeholder="@T("Name")" aria-label="@T("Name")" />
+    }
+    else
+    {
+        <MudAutocomplete T="string" Value="Submission.StudentName" ValueChanged="PickAsync" Text="@text" TextChanged="OnTyped"
+                         SearchFunc="SearchAsync" OpenChanged="OnOpenChanged" CoerceValue="false" OpenOnFocus="true" SelectValueOnTab="true"
+                         ResetValueOnEmptyText="false" MaxItems="null" Dense="true" ShowProgressIndicator="false"
+                         Variant="Variant.Text" Margin="Margin.Dense" Placeholder="@T("Name")" aria-label="@T("Name")" />
+    }
     @if (Submission.HasPlaceholderName)
     {
         <span class="name-hint">@T("random name")</span>
@@ -9,6 +20,78 @@
 </div>
 
 @code {
+    private static readonly TimeSpan TypingPause = TimeSpan.FromSeconds(1);
+
     [Parameter, EditorRequired] public Submission Submission { get; set; } = null!;
     [Parameter] public EventCallback<(Submission Submission, string Name)> Renamed { get; set; }
+
+    /// <summary>The names to suggest for this work and the typed text, or null without a class list.</summary>
+    [Parameter] public Func<Submission, string?, IReadOnlyList<string>>? Suggest { get; set; }
+
+    // The name when the list opened: on opening the field holds it, often a random name.
+    private string? nameWhenOpened;
+    private CancellationTokenSource? typing;
+    private string? text;
+
+    private bool pending;
+
+    // Takes over a name changed elsewhere, but not while the teacher is typing in this field.
+    protected override void OnParametersSet()
+    {
+        if (!pending)
+        {
+            text = Submission.StudentName;
+        }
+    }
+
+    private void OnOpenChanged(bool open) => nameWhenOpened = open ? Submission.StudentName : null;
+
+    private Task<IEnumerable<string>> SearchAsync(string? typed, CancellationToken cancellationToken)
+    {
+        // Text the field holds on opening shows all names that are still open.
+        var search = typed == (nameWhenOpened ?? Submission.StudentName) ? null : typed;
+        return Task.FromResult<IEnumerable<string>>(Suggest!(Submission, search));
+    }
+
+    // A name that is not on the list is saved a second after the last key, like without a class list, so that the
+    // works do not re-sort while the teacher types.
+    private async Task OnTyped(string? typed)
+    {
+        text = typed;
+        typing?.Cancel();
+        typing?.Dispose();
+        typing = new CancellationTokenSource();
+        var token = typing.Token;
+        try
+        {
+            pending = true;
+            await Task.Delay(TypingPause, token);
+        }
+        catch (TaskCanceledException)
+        {
+            return;
+        }
+        pending = false;
+        if (typed is not null && typed != Submission.StudentName)
+        {
+            await Renamed.InvokeAsync((Submission, typed));
+        }
+    }
+
+    private async Task PickAsync(string? name)
+    {
+        typing?.Cancel();
+        pending = false;
+        text = name;
+        if (!string.IsNullOrWhiteSpace(name) && name != Submission.StudentName)
+        {
+            await Renamed.InvokeAsync((Submission, name));
+        }
+    }
+
+    public void Dispose()
+    {
+        typing?.Cancel();
+        typing?.Dispose();
+    }
 }

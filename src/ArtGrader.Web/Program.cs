@@ -4,6 +4,7 @@ using ArtGrader.Core.Storage;
 using ArtGrader.Web.Components;
 using ArtGrader.Web.Data;
 using ArtGrader.Web.Export;
+using ArtGrader.Web.PhoneUpload;
 using ArtGrader.Web.Services;
 using ArtGrader.Web.Services.Updates;
 using Microsoft.AspNetCore.DataProtection;
@@ -58,8 +59,16 @@ builder.Services.AddSingleton<IModelGateway, RoutingModelGateway>();
 builder.Services.AddSingleton<ModelDownloads>();
 builder.Services.AddSingleton<RubricImportService>();
 builder.Services.AddSingleton<LocalRedactionFinder>();
+builder.Services.AddSingleton<ClassListReader>();
 builder.Services.AddSingleton<SubmissionGradingService>();
 builder.Services.AddSingleton<GradingEvents>();
+builder.Services.AddSingleton(new PhoneUploadOptions
+{
+    Port = builder.Configuration.GetValue("ArtGrader:PhonePort", 5081),
+    ListenAddress = System.Net.IPAddress.Parse(builder.Configuration["ArtGrader:PhoneListenAddress"] ?? "0.0.0.0"),
+});
+builder.Services.AddSingleton<PhoneUploadServer>();
+builder.Services.AddHostedService(sp => sp.GetRequiredService<PhoneUploadServer>());
 builder.Services.AddScoped<CurrentExam>();
 builder.Services.AddSingleton<GradingQueue>();
 builder.Services.AddHostedService(sp => sp.GetRequiredService<GradingQueue>());

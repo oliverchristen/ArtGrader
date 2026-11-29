@@ -30,6 +30,8 @@
         }
     </div>
     <MudSwitch @bind-Value="oneSubmission" Color="Color.Primary" Label="@T("All photos in this upload belong to one work")" Class="mt-1" />
+    <PhoneUploadPanel Exam="Exam" />
+    <ClassListPanel Exam="Exam" Changed="OnClassListChanged" />
 
     @if (Exam.Submissions.Count > 0)
     {
@@ -74,7 +76,7 @@
                     <a class="work-photo" href="@EditUrl(submission)" title="@T("Open: cover, crop, split off photos")">
                         <WorkPhoto Submission="submission" />
                     </a>
-                    <WorkName Submission="submission" Renamed="OnRenamed" />
+                    <WorkName Submission="submission" Renamed="OnRenamed" Suggest="Suggest" />
                 </div>
             }
         </div>
@@ -170,7 +172,7 @@ else
                         <WorkPhoto Submission="submission" />
                         <GradeStamp Exam="Exam" Submission="submission" />
                     </a>
-                    <WorkName Submission="submission" Renamed="OnRenamed" />
+                    <WorkName Submission="submission" Renamed="OnRenamed" Suggest="Suggest" />
                     <div class="work-foot">
                         <span class="@($"status s-{submission.Status}")"><span class="dot"></span>@LevelText.Label(submission.Status)</span>
                         <MudTooltip Text="@(submission.GradedAt is null ? T("Have the AI assess it") : T("Reassess"))">
@@ -233,7 +235,20 @@ else
         ungraded = Exam.Submissions.Where(s => s.Status is SubmissionStatus.Neu or SubmissionStatus.Fehler && s.Images.Count > 0).ToList();
         running = Exam.Submissions.Count(s => s.Status is SubmissionStatus.InWarteschlange or SubmissionStatus.WirdBewertet);
         selected.IntersectWith(Exam.Submissions.Select(s => s.Id));
+        classNames = ClassList.Parse(Exam.ClassList);
     }
+
+    private IReadOnlyList<string> classNames = [];
+
+    private Func<Submission, string?, IReadOnlyList<string>>? Suggest => classNames.Count == 0 ? null : SuggestNames;
+
+    private IReadOnlyList<string> SuggestNames(Submission submission, string? typed) =>
+        ClassList.Suggestions(
+            classNames,
+            Exam.Submissions.Where(s => s.Id != submission.Id && !s.HasPlaceholderName).Select(s => s.StudentName),
+            typed);
+
+    private void OnClassListChanged() => classNames = ClassList.Parse(Exam.ClassList);
 
     /// <summary>The first work that has a suggestion and still waits for the teacher.</summary>
     private Submission? NextToReview() =>

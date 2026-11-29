@@ -7,6 +7,11 @@ Bewertung für fotografierte Schülerarbeiten vor. Die Lehrperson prüft jeden V
 Als KI dient Claude von Anthropic (Cloud) oder ein Modell auf dem eigenen Computer (Ollama). Läuft auf **Windows**
 und **macOS** (Intel und Apple Silicon). Alle Daten bleiben auf dem eigenen Computer.
 
+![Eine Arbeit prüfen: links das Foto, rechts die Vorschläge der KI pro Kriterium mit Begründung](docs/screenshots/pruefen.webp)
+
+<sub>Alle Bilder in diesem README: Beispielzeichnungen, mit dem Programm erzeugt, keine echten Schülerarbeiten. Die
+Vorschläge stammen vom lokalen Modell `qwen3.8:27b`.</sub>
+
 **Gebaut für die Schweizer Volksschule.** ArtGrader geht von der Sekundarstufe I nach Lehrplan 21 aus, von Noten
 1 bis 6 (Note = Punkte ÷ Maximum × 5 + 1), von Semestern ab 1. August und 1. Februar und von den Vorgaben zum
 Datenschutz des Volksschulamts Solothurn. Auch die Anweisungen an die KI sind darauf ausgerichtet. Für andere
@@ -29,10 +34,18 @@ gehen, warum die Lehrperson entscheidet und was die Schule klären sollte. Sie �
      Kriterien. Kriterien, die man auf einem Foto nicht sehen kann (z. B. «Prozess und Engagement»), werden als «nur
      Lehrperson» markiert. Alles lässt sich anpassen: Wortlaut, Reihenfolge, Gewicht.
    - «Nur lokal bewerten» legt fest, dass für diese Prüfung nichts in die Cloud geht.
+
+   ![Kriterien aus dem Beurteilungsbogen, je mit «KI schlägt vor» oder «nur Lehrperson» und Gewicht](docs/screenshots/kriterien.webp)
 3. **Arbeiten erfassen** – Fotos hineinziehen. Jedes Foto wird eine Arbeit mit einem Zufallsnamen wie «Fuchs
    Indigo»; echte Namen trägt die Lehrperson selbst ein, sie bleiben auf dem Computer. Mehrere Fotos einer Arbeit
    lassen sich zusammenführen und einzelne Fotos wieder als eigene Arbeit abtrennen. Name oder Signatur auf dem Werk
    lassen sich mit einem Balken abdecken, das Foto lässt sich zuschneiden; die KI sieht nur das bearbeitete Foto.
+   Mit «Mit dem Handy fotografieren» gehen die Fotos direkt vom Handy in die Prüfung, siehe «Fotos mit dem Handy».
+   Optional eine **Klassenliste**: Namen eintippen, aus Excel einfügen oder ein Foto der Liste lesen lassen. Das Foto
+   liest nur das lokale Modell, auch wenn für die Bewertung Claude gewählt ist; es wird nicht gespeichert. Beim
+   Benennen der Arbeiten schlägt ArtGrader die Namen vor, die noch keine Arbeit haben.
+
+   ![Arbeiten erfassen: Fotos hineinziehen, jede Arbeit bekommt einen Zufallsnamen](docs/screenshots/erfassen.webp)
 4. **Arbeiten bewerten** – Mit «… Arbeiten bewerten» schlägt die KI pro Kriterium eine Stufe mit Begründung vor
    (Claude: ca. 30–60 s pro Arbeit, drei gleichzeitig). Dann jede Arbeit prüfen: Foto links, Kriterien rechts. Alles
    von der KI ist blau mit «✦ KI» markiert, farbig gefüllt = gilt. Ein Klick übersteuert den Vorschlag. Unsichere
@@ -43,9 +56,13 @@ gehen, warum die Lehrperson entscheidet und was die Schule klären sollte. Sie �
    kann Anthropic mit einem anderen Claude-Modell antworten; auch das zeigt die Warnung.
 5. **Noten** – Alle Arbeiten mit ihrer Note auf einen Blick. Oben die Notenberechnung: Punkte pro Stufe und
    Rundung; jede Änderung gilt sofort für alle Noten.
+
+   ![Noten: Notenberechnung oben, darunter alle Arbeiten mit fester oder vorläufiger Note](docs/screenshots/noten.webp)
 6. **Übersicht & Export** – Notenliste als Excel, Beurteilungsbögen als PDF mit Foto der Arbeit, Note und
    Rückmeldung (einzeln oder für die ganze Klasse). Das PDF vermerkt, dass die Einschätzung mit KI-Unterstützung
    entstand, mit welchem Modell, und ob die Lehrperson sie abgeschlossen hat.
+
+   ![Übersicht: Durchschnitt, Verteilung, Notenliste mit allen Kriterien und Export](docs/screenshots/uebersicht.webp)
 
 ArtGrader gibt es auf Deutsch, Französisch, Italienisch, Rätoromanisch (Rumantsch Grischun) und Englisch
 (**Einstellungen → Sprache**). Die Sprache gilt auch für die Beurteilungsbögen und für die Texte, die die KI schreibt.
@@ -80,6 +97,30 @@ erst, wenn die Lehrperson bestätigt.
   Orte, auch wenn für die Bewertung Claude gewählt ist. Der Text verlässt dafür den Computer nicht.
 
 Die Vorschläge gelten für Text. PDF-Seiten deckt die Lehrperson von Hand ab.
+
+### Fotos mit dem Handy
+
+Unter «Arbeiten erfassen» zeigt «Mit dem Handy fotografieren» einen QR-Code. Die Handykamera scannt ihn, und es öffnet
+sich eine Seite von ArtGrader, ohne App und ohne Anmeldung.
+
+<p>
+  <img src="docs/screenshots/handy-panel.webp" alt="Auf dem Computer: QR-Code, Anzahl empfangener Fotos und die Arbeiten, die schon angekommen sind" width="70%">
+  <img src="docs/screenshots/handy-seite.webp" alt="Auf dem Handy: Foto aufnehmen, aus Fotos wählen, nächste Arbeit" width="24%">
+</p>
+
+- «Foto aufnehmen» oder «Aus Fotos wählen». Ist eine Arbeit fertig: «Nächste Arbeit». Alle Fotos bis dahin werden
+  eine Arbeit. Die Fotos erscheinen nach wenigen Sekunden auf dem Computer.
+- «Beenden» auf dem Computer schliesst den Zugang. Nach 30 Minuten ohne Foto schliesst ArtGrader ihn selbst.
+- Handy und Computer müssen im selben WLAN sein. In Schulnetzen geht das oft nicht: Manche WLANs verbinden Geräte
+  nicht miteinander, und auf Schul-Laptops kann die Firewall es sperren. Zu Hause oder im eigenen Netz klappt es in
+  der Regel. Fragt der Computer, ob ArtGrader Verbindungen annehmen darf: für private Netzwerke erlauben.
+- Das Handy zeigt «Nicht sicher», weil die Verbindung lokal ist und kein Zertifikat hat. Die Fotos sind trotzdem
+  verschlüsselt (ChaCha20-Poly1305). Der Schlüssel steht im QR-Code nach dem `#`; diesen Teil schickt der Browser nie
+  ins Netz. Wer im WLAN mitliest, sieht weder Fotos noch Schlüssel. Wer den Datenverkehr verändern kann, könnte die
+  Seite selbst verändern. Mit dem Schlüssel lassen sich nur Fotos zu dieser einen Prüfung hinzufügen, nichts lesen.
+- Den QR-Code nicht an die Wand projizieren: Wer ihn scannt, kann Fotos hinzufügen, solange der Zugang offen ist.
+- Fotos mit «Foto aufnehmen» landen auf dem iPhone nicht in der Fotomediathek. HEIC wandelt das iPhone selbst in JPEG
+  um. Android-Handys mit eingeschaltetem HEIF-Format senden Fotos, die ArtGrader nicht annimmt.
 
 ## Installation (ohne Programmierkenntnisse)
 
@@ -144,6 +185,8 @@ Computer, und es entstehen keine Kosten. Dafür ist es langsamer und weniger gen
    mit `ollama pull <name>` laden.
 3. Das Modell auswählen. Einstellungen werden automatisch gespeichert.
 
+![Einstellungen: Claude oder lokal, darunter die lokalen Modelle mit Zeit pro Arbeit und Speicherbedarf](docs/screenshots/ki-wahl.webp)
+
 Die Modelle werden nur auf Knopfdruck heruntergeladen und liegen im Ordner von Ollama. Die Arbeiten werden
 nacheinander bewertet. PDF-Seiten gehen als Bilder an das Modell. Cloud-Modelle von Ollama (Namen mit `cloud`)
 blendet ArtGrader aus und verwendet sie nie, weil sie auf fremden Servern rechnen.
@@ -162,6 +205,10 @@ blendet ArtGrader aus und verwendet sie nie, weil sie auf fremden Servern rechne
 - Der API-Schlüssel wird verschlüsselt gespeichert. Der Schlüssel dazu ist an das Benutzerkonto gebunden (Windows:
   Benutzerkonto, macOS: Schlüsselbund). Eine Kopie des Datenordners verrät den API-Schlüssel nicht; auf einem neuen
   Computer muss er neu eingetragen werden.
+- Die Klassenliste bleibt auf dem Computer und geht nie an die KI. Ein Foto der Liste liest nur das lokale Modell
+  (Ollama); ohne lokales Modell lassen sich die Namen nur eintippen oder einfügen.
+- Fotos mit dem Handy gehen nur durch das lokale WLAN, nicht über das Internet, und sind dabei verschlüsselt. Siehe
+  «Fotos mit dem Handy».
 - Datenbank und Fotos sind nicht separat verschlüsselt. Den Computer mit BitLocker (Windows) bzw. FileVault (macOS)
   verschlüsseln.
 - Grundlagen im Kanton Solothurn:
@@ -174,8 +221,9 @@ blendet ArtGrader aus und verwendet sie nie, weil sie auf fremden Servern rechne
 
 - Die KI sieht nur das Foto. Prozess, Skizzen und Arbeitshaltung beurteilt die Lehrperson.
 - Fotos möglichst gerade, gut beleuchtet und formatfüllend aufnehmen; Details als zusätzliche Fotos.
-- iPhone-Fotos im HEIC-Format werden nicht angenommen (Kamera-Einstellung «Maximale Kompatibilität» oder als JPEG
-  exportieren).
+- iPhone-Fotos im HEIC-Format werden beim Hineinziehen nicht angenommen (Kamera-Einstellung «Maximale
+  Kompatibilität» oder als JPEG exportieren). Über «Mit dem Handy fotografieren» wandelt das iPhone sie selbst in JPEG
+  um.
 - PDFs mit nicht eingebetteten Schriften erscheinen als leere Seiten. Exporte aus Word und PowerPoint sind in
   Ordnung; was ArtGrader anzeigt, sieht auch die KI.
 - Die Vorschläge sind ein Hilfsmittel. Zwei Bewertungen derselben Arbeit können um eine Stufe abweichen.
@@ -183,7 +231,7 @@ blendet ArtGrader aus und verwendet sie nie, weil sie auf fremden Servern rechne
 ## Für Entwickler
 
 - .NET 11, Blazor Web App (Interactive Server), MudBlazor, EF Core + SQLite, Anthropic C# SDK, SkiaSharp,
-  PDFtoImage (PDFium), DocumentFormat.OpenXml, ClosedXML, QuestPDF.
+  PDFtoImage (PDFium), DocumentFormat.OpenXml, ClosedXML, QuestPDF, QRCoder.
 - `src/ArtGrader.Core` – Domäne, Notenberechnung, Dokument- und Bildaufbereitung, Schwärzen, KI-Anbindung
   (`IModelGateway` mit `AnthropicClaudeGateway` und `OllamaGateway`, Auswahl über `RoutingModelGateway`;
   `LocalRedactionFinder` nutzt immer Ollama).
@@ -211,6 +259,15 @@ dotnet run --project src/ArtGrader.Web            # http://localhost:5080
   öffnet ArtGrader den Browser mit einem Ticket (einmal gültig, eine Minute); der Browser bekommt dafür ein Cookie.
   Alles ausser `/api/ping` verlangt das Cookie oder den Header `X-ArtGrader-Key`. Mit `dotnet run` steht der Link
   zum Öffnen in der Konsole.
+- Fotos vom Handy (`PhoneUpload`): `PhoneUploadServer` startet einen zweiten Kestrel-Server erst, wenn die
+  Lehrperson «Mit dem Handy fotografieren» wählt (Port `ArtGrader:PhonePort`, Standard 5081, sonst ein freier;
+  `ArtGrader:PhoneListenAddress`, Standard `0.0.0.0`, zum Testen `127.0.0.1`, dann fragt keine Firewall). In
+  Development steht der Link zum Handy in der Konsole. Er
+  kennt nur `GET /m/{id}` (die Seite) und `POST /m/{id}/foto?work=…` und läuft ohne `AccessGate`, ohne
+  Konfigurationsdateien und ohne die Routen der App. Die Seite verschlüsselt jedes Foto mit ChaCha20-Poly1305
+  (`phone-crypto.js`, eigene Umsetzung, weil `crypto.subtle` über HTTP fehlt; geprüft mit den Testvektoren aus
+  RFC 8439 und gegen Node). Der Server entschlüsselt mit `System.Security.Cryptography.ChaCha20Poly1305`. Die
+  zusätzlichen Daten binden das Foto an Sitzung und Arbeit; jede Nonce gilt nur einmal (`PhoneSession`).
 - Lokale Modelle: Die Ollama-Adresse muss auf diesen Computer zeigen (`localhost`, `127.0.0.1`, `::1`). Andere
   Adressen speichert ArtGrader nicht und ruft sie nicht auf.
 - Updates (`Services/Updates`): `Updater` liest die Releases von GitHub (auch Pre-Releases) und wählt das Paket

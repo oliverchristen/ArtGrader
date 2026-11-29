@@ -1,0 +1,133 @@
+@using ArtGrader.Core.Ai
+@using ArtGrader.Core.Images
+@inject ExamRepository Repository
+@inject ClassListReader Reader
+@inject ISnackbar Snackbar
+
+@* Optional list of pupils. Its names are suggested when the teacher names the works; they never go to the AI. *@
+@if (!expanded)
+{
+    <MudButton Class="btn-soft mt-2" StartIcon="@Icons.Material.Outlined.FormatListBulleted" OnClick="() => expanded = true">
+        @T("Add class list")
+    </MudButton>
+}
+else
+{
+    <section class="sheet class-list">
+        <div class="d-flex align-center gap-2">
+            <h2 class="sheet-title">@T("Class list")</h2>
+            <span class="muted">@T("optional")</span>
+        </div>
+        <p class="sheet-sub">
+            @T("The names are suggested when you name the works. They stay on this computer and never go to the AI.")
+        </p>
+        <div class="class-list-body">
+            <MudTextField T="string" Value="text" ValueChanged="SaveAsync" DebounceInterval="1000" Lines="8" Sizing="InputSizing.Auto" MaxLines="16"
+                          Variant="Variant.Outlined" Placeholder="@T("One name per line, for example from Excel")" Label="@T("Names")" />
+            <div>
+                @if (reading)
+                {
+                    <div class="dropzone compact">
+                        <div class="d-flex align-center gap-3">
+                            <MudProgressCircular Indeterminate="true" Size="Size.Small" />
+                            <span>@T("The local model is reading the names …")</span>
+                        </div>
+                    </div>
+                }
+                else if (localModel is not null)
+                {
+                    <div class="dropzone compact">
+                        <InputFile OnChange="ReadPhotoAsync" accept="@accept" aria-label="@T("Read photo of the class list")" />
+                        <div class="d-flex align-center gap-3">
+                            <MudIcon Icon="@Icons.Material.Outlined.PhotoCamera" />
+                            <div>
+                                <b>@T("Read photo of the class list")</b>
+                                <div class="muted">@T("Only the local model on this computer reads it. The photo is not kept.")</div>
+                            </div>
+                        </div>
+                    </div>
+                }
+                else if (checkedModel)
+                {
+                    <p class="muted">
+                        @T("A photo of the list can only be read by the local model, so that the names stay on this computer. It is not set up; type or paste the names instead.")
+                        <a href="/einstellungen">@T("Go to Settings")</a>
+                    </p>
+                }
+                <p class="class-list-count">@T("{0} names · {1} without a work yet", names.Count, open)</p>
+            </div>
+        </div>
+    </section>
+}
+
+@code {
+    private static readonly string accept = string.Join(",", ImagePreprocessor.AcceptedExtensions);
+
+    [Parameter, EditorRequired] public Exam Exam { get; set; } = null!;
+
+    /// <summary>Tells the page that the names changed, so that the name fields suggest the new ones.</summary>
+    [Parameter] public EventCallback Changed { get; set; }
+
+    private string text = "";
+    private IReadOnlyList<string> names = [];
+    private int open;
+    private bool expanded;
+    private bool reading;
+    private bool checkedModel;
+    private string? localModel;
+
+    protected override void OnInitialized()
+    {
+        text = Exam.ClassList;
+        expanded = text.Length > 0;
+    }
+
+    protected override void OnParametersSet()
+    {
+        names = ClassList.Parse(text);
+        open = ClassList.Suggestions(names, Exam.Submissions.Where(s => !s.HasPlaceholderName).Select(s => s.StudentName), null).Count;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (expanded && !checkedModel)
+        {
+            checkedModel = true;
+            localModel = await Reader.AvailableModelAsync(CancellationToken.None);
+            StateHasChanged();
+        }
+    }
+
+    private async Task SaveAsync(string value)
+    {
+        text = value ?? "";
+        Exam.ClassList = text;
+        await Repository.SetClassListAsync(Exam.Id, text);
+        await Changed.InvokeAsync();
+    }
+
+    private async Task ReadPhotoAsync(InputFileChangeEventArgs e)
+    {
+        reading = true;
+        try
+        {
+            await using var photo = e.File.OpenReadStream(40 * 1024 * 1024);
+            var read = await Reader.ReadAsync(photo, CancellationToken.None);
+            if (read.Count == 0)
+            {
+                Snackbar.Add(T("No names found on the photo. Type or paste them instead."), Severity.Warning);
+                return;
+            }
+            await SaveAsync(ClassList.Merge(text, read));
+            Snackbar.Add(T("{0} names read. Please check them: the model can misread names.", read.Count), Severity.Success);
+        }
+        catch (Exception ex) when (ex is ModelException or UnsupportedImageException or IOException)
+        {
+            Snackbar.Add(ex.Message, Severity.Error, o => o.RequireInteraction = true);
+        }
+        finally
+        {
+            reading = false;
+        }
+    }
+}

@@ -202,6 +202,18 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
         await db.SaveChangesAsync();
     }
 
+    public async Task SetClassListAsync(Guid examId, string classList)
+    {
+        await using var db = await factory.CreateDbContextAsync();
+        await db.Exams.Where(e => e.Id == examId).ExecuteUpdateAsync(s => s.SetProperty(e => e.ClassList, classList));
+    }
+
+    public async Task<bool> SubmissionExistsAsync(Guid examId, Guid submissionId)
+    {
+        await using var db = await factory.CreateDbContextAsync();
+        return await db.Submissions.AnyAsync(s => s.Id == submissionId && s.ExamId == examId);
+    }
+
     public async Task<SubmissionImage?> GetImageAsync(Guid imageId)
     {
         await using var db = await factory.CreateDbContextAsync();

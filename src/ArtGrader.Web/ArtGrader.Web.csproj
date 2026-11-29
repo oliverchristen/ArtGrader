@@ -39,6 +39,7 @@
     </PackageReference>
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.0.0" />
     <PackageReference Include="MudBlazor" Version="9.14.0" />
+    <PackageReference Include="QRCoder" Version="1.9.0" />
     <PackageReference Include="QuestPDF" Version="2026.9.2" />
   </ItemGroup>
 
@@ -50,6 +51,11 @@
        /schulleitung.html (see Program.cs). A linked wwwroot file came out empty when running from the IDE. -->
   <ItemGroup>
     <EmbeddedResource Include="..\..\docs\schulleitung.html" LogicalName="schulleitung.html" />
+  </ItemGroup>
+
+  <!-- The encryption of the phone page (see PhoneUpload/PhonePage.cs), inlined into the page. -->
+  <ItemGroup>
+    <EmbeddedResource Include="PhoneUpload\phone-crypto.js" LogicalName="phone-crypto.js" />
   </ItemGroup>
 
 </Project>

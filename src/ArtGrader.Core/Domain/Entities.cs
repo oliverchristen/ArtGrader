@@ -14,6 +14,9 @@ public sealed class Exam
     public string RubricText { get; set; } = "";
     public StoredFile? LessonFile { get; set; }
     public string LessonText { get; set; } = "";
+
+    /// <summary>Optional: the pupils, one per line, as the teacher typed or pasted them. See <see cref="Domain.ClassList"/>.</summary>
+    public string ClassList { get; set; } = "";
     public List<DocumentPage> Pages { get; set; } = [];
     public List<RubricCategory> Categories { get; set; } = [];
     public List<Submission> Submissions { get; set; } = [];

@@ -1,0 +1,14 @@
+{
+  "Add class list": "Klassenliste hinzufügen",
+  "Class list": "Klassenliste",
+  "The names are suggested when you name the works. They stay on this computer and never go to the AI.": "Die Namen werden vorgeschlagen, wenn du den Arbeiten Namen gibst. Sie bleiben auf diesem Computer und gehen nie an die KI.",
+  "One name per line, for example from Excel": "Ein Name pro Zeile, zum Beispiel aus Excel",
+  "Names": "Namen",
+  "The local model is reading the names …": "Das lokale Modell liest die Namen …",
+  "Read photo of the class list": "Foto der Klassenliste lesen",
+  "Only the local model on this computer reads it. The photo is not kept.": "Nur das lokale Modell auf diesem Computer liest es. Das Foto wird nicht gespeichert.",
+  "A photo of the list can only be read by the local model, so that the names stay on this computer. It is not set up; type or paste the names instead.": "Ein Foto der Liste kann nur das lokale Modell lesen, damit die Namen auf diesem Computer bleiben. Es ist nicht eingerichtet; tippe die Namen ein oder füge sie ein.",
+  "{0} names · {1} without a work yet": "{0} Namen · {1} noch ohne Arbeit",
+  "No names found on the photo. Type or paste them instead.": "Auf dem Foto wurden keine Namen gefunden. Tippe sie ein oder füge sie ein.",
+  "{0} names read. Please check them: the model can misread names.": "{0} Namen gelesen. Bitte prüfen: Das Modell kann Namen falsch lesen."
+}

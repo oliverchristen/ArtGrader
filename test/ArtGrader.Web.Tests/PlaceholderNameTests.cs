@@ -106,6 +106,9 @@ public sealed class PlaceholderNameTests : IAsyncLifetime
         Assert.Equal(0.8, stored.Submissions.Single().Images.Single().Crop!.Width, 6);
     }
 
+    private const string AddClassListColumn = "ALTER TABLE Exams ADD COLUMN ClassList TEXT NOT NULL DEFAULT ''";
+    private const string DropClassListColumn = "ALTER TABLE Exams DROP COLUMN ClassList";
+
     [Fact]
     public async Task Quoted_claude_model_ids_are_repaired_and_count_as_claude()
     {
@@ -114,6 +117,8 @@ public sealed class PlaceholderNameTests : IAsyncLifetime
         {
             await db.Database.EnsureDeletedAsync(ct);
             await db.Database.GetService<Microsoft.EntityFrameworkCore.Migrations.IMigrator>().MigrateAsync("20261122155524_ModelProvider", ct);
+            // The current model writes the assignment, so columns of later migrations must exist for the insert.
+            await db.Database.ExecuteSqlRawAsync(AddClassListColumn, ct);
             db.Exams.Add(exam = new Exam { Title = "Alt" });
             await db.SaveChangesAsync(ct);
         }
@@ -124,6 +129,7 @@ public sealed class PlaceholderNameTests : IAsyncLifetime
             // As stored before the fix, and as the previous migration then classified them.
             await db.Database.ExecuteSqlAsync($"UPDATE Submissions SET ModelId = {"\"claude-fable-5-1\""}, ModelProvider = 1 WHERE Id = {claude.Id.ToString().ToUpperInvariant()}", ct);
             await db.Database.ExecuteSqlAsync($"UPDATE Submissions SET ModelId = 'qwen3.8:27b', ModelProvider = 1 WHERE Id = {local.Id.ToString().ToUpperInvariant()}", ct);
+            await db.Database.ExecuteSqlRawAsync(DropClassListColumn, ct);
             await db.Database.MigrateAsync(ct);
         }
 
@@ -141,6 +147,7 @@ public sealed class PlaceholderNameTests : IAsyncLifetime
         {
             await db.Database.EnsureDeletedAsync(TestContext.Current.CancellationToken);
             await db.Database.GetService<Microsoft.EntityFrameworkCore.Migrations.IMigrator>().MigrateAsync("20261122090653_DocumentsLessonAndCrop", TestContext.Current.CancellationToken);
+            await db.Database.ExecuteSqlRawAsync(AddClassListColumn, TestContext.Current.CancellationToken);
             db.Exams.Add(exam = new Exam { Title = "Alt" });
             await db.SaveChangesAsync(TestContext.Current.CancellationToken);
             // The current model writes the work, so columns of later migrations must exist for the insert.
@@ -150,6 +157,7 @@ public sealed class PlaceholderNameTests : IAsyncLifetime
         await using (var db = factory.CreateDbContext())
         {
             await db.Database.ExecuteSqlRawAsync("ALTER TABLE Submissions DROP COLUMN ModelProvider", TestContext.Current.CancellationToken);
+            await db.Database.ExecuteSqlRawAsync(DropClassListColumn, TestContext.Current.CancellationToken);
             await db.Database.ExecuteSqlRawAsync("UPDATE Images SET Covers = NULL", TestContext.Current.CancellationToken);
             await db.Database.MigrateAsync(TestContext.Current.CancellationToken);
         }

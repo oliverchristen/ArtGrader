@@ -149,7 +149,7 @@ footer a { color: var(--accent); }
     <div class="flow">
       <div class="zone local">
         <h3>Computer der Lehrperson</h3>
-        <div class="box">ArtGrader<small>läuft nur auf diesem Gerät, im Browser geöffnet, nicht über das Internet erreichbar</small></div>
+        <div class="box">ArtGrader<small>läuft nur auf diesem Gerät, im Browser geöffnet, nicht über das Internet erreichbar; im lokalen WLAN nur zum Hochladen von Fotos, solange die Lehrperson mit dem Handy fotografiert</small></div>
         <div class="box">Namen, Fotos, Noten, Notizen<small>gespeichert im Benutzerordner der Lehrperson; Fotos unter zufälligen Dateinamen</small></div>
         <div class="box">Zugangsschlüssel für Claude<small>verschlüsselt und an das Benutzerkonto gebunden; eine Kopie des Ordners verrät ihn nicht</small></div>
         <div class="box">Lokales KI-Modell (optional)<small>arbeitet ohne Internet</small></div>
@@ -165,6 +165,7 @@ footer a { color: var(--accent); }
     </div>
     <p class="caption">Grün: bleibt auf dem Gerät. Orange: geht über das Internet, und nur dann, wenn die Cloud-KI gewählt ist.</p>
     <p><b>Updates für mehr Sicherheit.</b> Beim Start und danach einmal pro Stunde fragt ArtGrader bei GitHub nach, ob es eine neue Version gibt. GitHub ist der Ort, an dem ArtGrader veröffentlicht wird. Die Anfrage enthält keine Namen, Fotos, Noten oder andere Daten aus dem Unterricht, nur die Versionsnummer von ArtGrader. GitHub sieht, wie bei jeder Website, die Internetadresse des Computers. Diese Anfrage erhöht die Sicherheit: Wird ein Fehler oder eine Sicherheitslücke gefunden, erfährt die Lehrperson spätestens nach einer Stunde davon und kann die Korrektur rasch mit einem Klick einspielen. ArtGrader prüft vor der Installation, dass die heruntergeladene Datei unverändert ist. Prüfungen, Fotos und Noten bleiben dabei erhalten. Die Lehrperson kann ein Update später einspielen oder überspringen und die automatische Suche in den Einstellungen ausschalten.</p>
+    <p><b>Fotos mit dem Handy.</b> Die Lehrperson kann die Arbeiten mit dem Handy fotografieren. ArtGrader zeigt dafür einen QR-Code. Das Handy öffnet eine Seite von ArtGrader und schickt die Fotos durch das lokale WLAN direkt auf den Computer, nicht über das Internet und nicht über einen fremden Dienst. Die Fotos sind dabei verschlüsselt. Den Schlüssel kennen nur der Computer und das Handy, das den QR-Code gescannt hat. Wer im WLAN mitliest, sieht die Fotos nicht. Wer den Datenverkehr im WLAN gezielt verändern kann, könnte die Seite auf dem Handy verändern; das verlangt einen Angreifer im selben Netz. Über diesen Zugang lassen sich nur Fotos zu einer Prüfung hinzufügen, nichts lesen. Er ist nur offen, solange die Lehrperson fotografiert, und schliesst sich nach 30 Minuten ohne Foto von selbst.</p>
     <p><b>Fotos nur bis Ende Semester.</b> Schülerarbeiten, auch digitale, gehören den Schülerinnen und Schülern und werden laut Merkblatt Datenschutz des Volksschulamts spätestens am Ende des Schuljahres zurückgegeben. Die Schule geht weiter: Die Fotos davon werden nach jedem Semester gelöscht. ArtGrader erinnert ab 1. Februar und ab 1. August auf der Startseite an Prüfungen aus früheren Semestern, die noch Fotos enthalten, und löscht diese Fotos auf Knopfdruck. Noten und Beurteilungen bleiben erhalten.</p>
   </section>
 
@@ -184,6 +185,7 @@ footer a { color: var(--accent); }
         <h3>Bleibt auf dem Computer</h3>
         <ul>
           <li>Namen der Schülerinnen und Schüler</li>
+          <li>Die Klassenliste (optional). Ein Foto der Liste liest nur das lokale KI-Modell auf dem Computer, auch wenn sonst die Cloud-KI gewählt ist. Das Foto wird nicht gespeichert.</li>
           <li>Original-Dateinamen der Fotos</li>
           <li>Noten und Entscheide der Lehrperson</li>
           <li>Kriterien «nur Lehrperson» und Notizen</li>
@@ -250,6 +252,7 @@ footer a { color: var(--accent); }
         <li><b>Einwilligung der Eltern:</b> Diese verlangt die Handreichung (Kapitel 5.2) für KI-Anwendungen, die Persönlichkeitsprofile für den Kompetenzerwerb und das individualisierte Lernen bearbeiten. ArtGrader erstellt keine solchen Profile, sondern macht Vorschläge zu einzelnen Werken. Die Schule hält in ihrer Risikoanalyse fest, ob sie das gleich beurteilt.</li>
         <li><b>Deklaration:</b> Der Einsatz von KI bei summativen Beurteilungen ist offenzulegen.</li>
         <li><b>Updates:</b> Die Schule legt fest, ob Lehrpersonen Updates selbst einspielen oder ob die Informatik das übernimmt. Darf ArtGrader seinen Programmordner nicht ändern, bietet es das Update nur zum Herunterladen an.</li>
+        <li><b>Fotos mit dem Handy:</b> Die Schule legt fest, ob Lehrpersonen Arbeiten mit dem Handy fotografieren dürfen, und in welchem WLAN. Auf dem Handy bleiben Fotos, die aus der Fotomediathek gewählt wurden; diese muss die Lehrperson dort selbst löschen.</li>
         <li><b>Gerät:</b> Namen, Fotos und Noten verschlüsselt ArtGrader nicht selbst. Sie sind so gut geschützt wie der Computer. Darum muss die Festplattenverschlüsselung eingeschaltet sein (Windows: BitLocker, Mac: FileVault), und der Computer braucht ein Passwort.</li>
       </ul>
       <p class="caption">Diese Übersicht ersetzt keine rechtliche Prüfung. Massgebend sind die aktuellen Vorgaben des Kantons.</p>
