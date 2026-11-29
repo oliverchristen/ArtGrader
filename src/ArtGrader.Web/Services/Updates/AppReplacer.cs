@@ -63,11 +63,7 @@ public static class AppReplacer
         }
         catch
         {
-            if (Directory.Exists(bundle))
-            {
-                Directory.Delete(bundle, recursive: true);
-            }
-            Directory.Move(old, bundle);
+            RestoreBundle(old, bundle);
             throw;
         }
         if (!OperatingSystem.IsWindows())
@@ -77,6 +73,29 @@ public static class AppReplacer
                 | UnixFileMode.GroupRead | UnixFileMode.GroupExecute | UnixFileMode.OtherRead | UnixFileMode.OtherExecute;
             File.SetUnixFileMode(Path.Combine(bundle, "Contents", "MacOS", "ArtGrader"), Executable);
             File.SetUnixFileMode(Path.Combine(bundle, "Contents", "Resources", "app", "ArtGrader"), Executable);
+        }
+    }
+
+    // A virus scanner or the search index can hold a folder that was just renamed for a moment, and then moving it back
+    // fails with "access denied". Without the bundle in its place ArtGrader would not start, so try again for a while.
+    private static void RestoreBundle(string old, string bundle)
+    {
+        const int Attempts = 10;
+        for (var attempt = 1; ; attempt++)
+        {
+            try
+            {
+                if (Directory.Exists(bundle))
+                {
+                    Directory.Delete(bundle, recursive: true);
+                }
+                Directory.Move(old, bundle);
+                return;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException && attempt < Attempts)
+            {
+                Thread.Sleep(TimeSpan.FromMilliseconds(100 * attempt));
+            }
         }
     }
 
