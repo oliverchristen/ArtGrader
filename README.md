@@ -1,358 +1,354 @@
+**English** · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Rumantsch](README.rm.md)
+
 # ArtGrader
 
-Ein lokales Werkzeug für Lehrpersonen im Bildnerischen Gestalten: Eine KI schlägt anhand des Beurteilungsbogens eine
-Bewertung für fotografierte Schülerarbeiten vor. Die Lehrperson prüft jeden Vorschlag, korrigiert ihn und entscheidet
-über die Note. Die KI ist als zweite Meinung gedacht, damit die Beurteilung objektiver wird.
+A local tool for art teachers: based on the assessment sheet, an AI suggests an assessment for photographed student
+works. The teacher checks every suggestion, corrects it and decides on the grade. The AI is meant as a second
+opinion, so that the assessment becomes more objective.
 
-Als KI dient Claude von Anthropic (Cloud) oder ein Modell auf dem eigenen Computer (Ollama). Läuft auf **Windows**
-und **macOS** (Intel und Apple Silicon). Alle Daten bleiben auf dem eigenen Computer.
+The AI is Claude by Anthropic (cloud) or a model on your own computer (Ollama). Runs on **Windows** and **macOS**
+(Intel and Apple Silicon). All data stays on your own computer.
 
-![Eine Arbeit prüfen: links das Foto, rechts die Vorschläge der KI pro Kriterium mit Begründung](docs/screenshots/pruefen.webp)
+![Checking a work: the photo on the left, the AI's suggestions per criterion with reasons on the right](docs/screenshots/en/review.webp)
 
-<sub>Alle Bilder in diesem README: Beispielzeichnungen, mit dem Programm erzeugt, keine echten Schülerarbeiten. Die
-Vorschläge stammen vom lokalen Modell `qwen3.8:27b`.</sub>
+<sub>All images in this README: sample drawings made with a program, not real student works. The suggestions come
+from Claude Opus 5.5.</sub>
 
-**Gebaut für die Schweizer Volksschule.** ArtGrader geht von der Sekundarstufe I nach Lehrplan 21 aus, von Noten
-1 bis 6 (Note = Punkte ÷ Maximum × 5 + 1), von Semestern ab 1. August und 1. Februar und von den Vorgaben zum
-Datenschutz des Volksschulamts Solothurn. Auch die Anweisungen an die KI sind darauf ausgerichtet. Für andere
-Länder, Kantone, Schulstufen oder Notensysteme passt ArtGrader deshalb möglicherweise nicht ohne Anpassungen.
+**Built for Swiss compulsory school.** ArtGrader assumes lower secondary school under Lehrplan 21, grades from 1 to 6
+(grade = points ÷ maximum × 5 + 1), semesters starting on 1 August and 1 February, and the data protection rules of
+the Volksschulamt Solothurn. The instructions to the AI follow them too. For other countries, cantons, school levels
+or grading systems, ArtGrader may therefore not fit without changes.
 
-Für die Schulleitung: Die Übersicht «ArtGrader für die Schulleitung» beschreibt ohne Technik, welche Daten wohin
-gehen, warum die Lehrperson entscheidet und was die Schule klären sollte. Sie öffnet sich in ArtGrader unter
-**Einstellungen → Datenschutz → Übersicht für die Schulleitung**.
+For the school leadership: an overview describes without technical terms
+which data goes where, why the teacher decides and what the school should clarify. It opens in ArtGrader under
+**Settings → Data protection → Overview for school leadership**.
 
-## So funktioniert es
+## How it works
 
-1. **Prüfung erstellen** – Titel, Klasse, Datum.
-2. **Aufgabe & Kriterien**
-   - Aufgabenblatt hochladen (Word, PowerPoint, PDF oder Text) oder eintippen. Optional das Unterrichtsmaterial
-     dazu, zum Beispiel die PowerPoint-Präsentation zum Thema; so weiss die KI, was behandelt wurde. Solange es leer
-     ist, steht es als eine Zeile «Unterrichtsmaterial hinzufügen» da, damit es direkt zu den Kriterien weitergeht.
-   - ArtGrader zeigt jedes Dokument so, wie die KI es liest. Was auf die Schule hinweist (Schulhaus, Ort, Namen von
-     Lehrpersonen, Logo), lässt sich entfernen: im Text direkt löschen, PDF-Seiten zuschneiden oder mit Balken
-     abdecken. ArtGrader schlägt Stellen vor, siehe «Schwärzen» unten.
-   - Für die Beurteilungskriterien gibt es drei Wege, solange noch keine da sind:
-     - **Kriterien von der KI:** Die KI schlägt Kriterien vor, die zur Aufgabenstellung passen. Mit dem lokalen Modell
-       beginnt sie von selbst, sobald eine Aufgabenstellung als Datei oder Foto da ist. Mit Claude startet ein Klick
-       die KI, nachdem die Lehrperson die Aufgabenstellung geprüft und geschwärzt hat.
-     - **Beurteilungsbogen hochladen:** Der Bogen öffnet sich direkt bei den Kriterien. Prüfen und schwärzen, dann
-       «Kriterien auslesen». Die KI überträgt Kategorien und Kriterien.
-     - **Selbst erfassen:** mit einer leeren Kategorie beginnen.
+1. **Create an assignment** – title, class, date.
+2. **Task & criteria**
+   - Upload the task sheet (Word, PowerPoint, PDF or text) or type it. Optionally add the teaching material, for
+     example the PowerPoint presentation on the topic; this tells the AI what was covered. As long as it is empty, it
+     is a single line «Add teaching material», so that the step leads straight on to the criteria.
+   - ArtGrader shows every document as the AI reads it. Anything that points to the school (school building, town,
+     names of teachers, logo) can be removed: delete it in the text, crop PDF pages or cover them with bars. ArtGrader
+     suggests places, see «Redacting» below.
+   - As long as there are no assessment criteria yet, there are three ways to start:
+     - **Criteria from the AI:** the AI suggests criteria that fit the task. With the local model it starts by
+       itself as soon as a task is there as a file or photo. With Claude, a click starts the AI after the teacher has
+       checked and redacted the task.
+     - **Upload an assessment sheet:** the sheet opens right at the criteria. Check and redact it, then «Read
+       criteria». The AI transfers categories and criteria.
+     - **Enter yourself:** start with an empty category.
 
-     Kriterien, die man auf einem Foto nicht sehen kann (z. B. «Prozess und Engagement»), werden als «nur
-     Lehrperson» markiert. Zu jedem Kriterium nennt die KI die passende Kompetenz aus dem **Lehrplan 21**
-     (Bildnerisches Gestalten, zum Beispiel «BG.2.B.1 Bildnerische Grundelemente»). Sie wählt nur aus den
-     12 Kompetenzen des Fachs und kann keinen Code erfinden. Ein Klick auf die Kompetenz erklärt sie in eigenen
-     Worten und verlinkt den offiziellen Text auf lehrplan.ch (die Texte des Lehrplans darf ArtGrader nicht
-     übernehmen). Alles lässt sich anpassen: Wortlaut, Reihenfolge,
-     Gewicht, Kompetenz. Kommt das Unterrichtsmaterial erst nach den KI-Kriterien dazu, bietet ArtGrader an, sie neu
-     vorschlagen zu lassen. Ersetzt man die Kriterien (durch die KI oder einen Beurteilungsbogen), setzt ArtGrader
-     nach einer Warnung alle Bewertungen der Prüfung zurück: Stufen, Kommentare und Noten gehören zu den alten
-     Kriterien. Fotos und Namen bleiben. Einzelne Kriterien von Hand ändern lässt die Bewertungen stehen.
-   - «Nur lokal bewerten» legt fest, dass für diese Prüfung nichts in die Cloud geht. Ist in den Einstellungen ein lokales
-     Modell gewählt, bleibt ohnehin alles lokal; dann zeigt ArtGrader das nur an und bietet an, die Prüfung auch
-     nach einem späteren Wechsel zu Claude lokal zu halten.
+     Criteria that cannot be seen on a photo (for example «Process and commitment») are marked «teacher only». For
+     each criterion the AI names the matching competence from **Lehrplan 21** (Bildnerisches Gestalten, for example
+     «BG.2.B.1 Bildnerische Grundelemente»). It chooses only from the 12 competences of the subject and cannot make
+     up a code. A click on the competence explains it in our own words and links to the official text on
+     lehrplan.ch (ArtGrader may not copy the texts of the curriculum). Everything can be changed: wording, order,
+     weight, competence. If the teaching material is added after the AI criteria, ArtGrader offers to have them
+     suggested again. If the criteria are replaced (by the AI or an assessment sheet), ArtGrader resets all
+     assessments of the assignment after a warning: levels, comments and grades belong to the old criteria. Photos
+     and names stay. Changing single criteria by hand keeps the assessments.
+   - «Assess locally only» makes sure that nothing from this assignment goes to the cloud. If a local model is
+     selected in the settings, everything stays local anyway; ArtGrader then only says so and offers to keep the
+     assignment local even after a later change to Claude.
 
-   ![Kriterien aus dem Beurteilungsbogen, je mit «KI schlägt vor» oder «nur Lehrperson» und Gewicht](docs/screenshots/kriterien.webp)
-3. **Arbeiten erfassen** – Fotos hineinziehen. Jedes Foto wird eine Arbeit mit einem Zufallsnamen wie «Fuchs
-   Indigo»; echte Namen trägt die Lehrperson selbst ein, sie bleiben auf dem Computer. Mehrere Fotos einer Arbeit
-   lassen sich zusammenführen und einzelne Fotos wieder als eigene Arbeit abtrennen. Name oder Signatur auf dem Werk
-   lassen sich mit einem Balken abdecken, das Foto lässt sich zuschneiden; die KI sieht nur das bearbeitete Foto.
-   Mit «Mit dem Handy fotografieren» gehen die Fotos direkt vom Handy in die Prüfung, siehe «Fotos mit dem Handy».
-   Optional eine **Klassenliste**: Namen eintippen, aus Excel einfügen oder ein Foto der Liste lesen lassen. Das Foto
-   liest nur das lokale Modell, auch wenn für die Bewertung Claude gewählt ist; es wird nicht gespeichert. Beim
-   Benennen der Arbeiten schlägt ArtGrader die Namen vor, die noch keine Arbeit haben.
+   ![Criteria from the assessment sheet, each with «AI suggests» or «teacher only» and a weight](docs/screenshots/en/criteria.webp)
+3. **Add works** – drag in photos. Each photo becomes a work with a random name such as «Fox Indigo»; the
+   teacher enters real names, and they stay on the computer. Several photos of one work can be merged, and single
+   photos can be split off again as a work of their own. A name or signature on the work can be covered with a bar,
+   and the photo can be cropped; the AI only sees the edited photo. With «Take photos with the phone» the photos go
+   straight from the phone into the assignment, see «Photos with the phone». Optionally a **class list**: type the
+   names, paste them from Excel or have a photo of the list read. Only the local model reads the photo, even if
+   Claude is chosen for the assessment; the photo is not saved. When naming the works, ArtGrader suggests the names
+   that do not have a work yet.
 
-   ![Arbeiten erfassen: Fotos hineinziehen, jede Arbeit bekommt einen Zufallsnamen](docs/screenshots/erfassen.webp)
-4. **Arbeiten bewerten** – Mit «… Arbeiten bewerten» schlägt die KI pro Kriterium eine Stufe mit Begründung vor
-   (Claude: ca. 30–60 s pro Arbeit, drei gleichzeitig). Dann jede Arbeit prüfen: Foto links, Kriterien rechts. Alles
-   von der KI ist blau mit «✦ KI» markiert, farbig gefüllt = gilt. Ein Klick übersteuert den Vorschlag. Unsichere
-   Einschätzungen sind gelb markiert. «Abschliessen & weiter» springt zur nächsten offenen Arbeit. Unter dem
-   Vorschlag steht, welches Modell ihn gemacht hat und ob es Claude (Cloud) oder ein lokales Modell war. Wurden die
-   Arbeiten einer Prüfung von verschiedenen Modellen bewertet, warnt ArtGrader beim Bewerten, bei den Noten und in
-   der Übersicht; für vergleichbare Noten die Arbeiten dann mit einem Modell neu bewerten. Ist Claude ausgelastet,
-   kann Anthropic mit einem anderen Claude-Modell antworten; auch das zeigt die Warnung.
-5. **Noten** – Alle Arbeiten mit ihrer Note auf einen Blick. Oben die Notenberechnung: Punkte pro Stufe und
-   Rundung; jede Änderung gilt sofort für alle Noten.
+   ![Capturing works: drag in photos, each work gets a random name](docs/screenshots/en/capture.webp)
+4. **Assess works** – with «Assess … works» the AI suggests a level with a reason for each criterion (Claude: about
+   30–60 s per work, three at a time). Then check each work: photo on the left, criteria on the right. Everything
+   from the AI is marked blue with «✦ AI», filled with colour = counts. A click overrides the suggestion. Uncertain
+   assessments are marked yellow. «Complete & next» jumps to the next open work. Below the suggestion it says which
+   model made it and whether it was Claude (cloud) or a local model. If the works of an assignment were assessed by
+   different models, ArtGrader warns when assessing, in the grades and in the overview; for comparable grades,
+   assess the works again with one model. If Claude is busy, Anthropic may answer with another Claude model; the
+   warning shows that too.
+5. **Grades** – all works with their grade at a glance. At the top, the grade calculation: points per level and
+   rounding; every change applies to all grades at once.
 
-   ![Noten: Notenberechnung oben, darunter alle Arbeiten mit fester oder vorläufiger Note](docs/screenshots/noten.webp)
-6. **Übersicht & Export** – Notenliste als Excel, Beurteilungsbögen als PDF mit Foto der Arbeit, Note und
-   Rückmeldung (einzeln oder für die ganze Klasse). Das PDF vermerkt, dass die Einschätzung mit KI-Unterstützung
-   entstand, mit welchem Modell, und ob die Lehrperson sie abgeschlossen hat.
+   ![Grades: the grade calculation at the top, below all works with a final or provisional grade](docs/screenshots/en/grades.webp)
+6. **Overview & export** – grade list as Excel, assessment sheets as PDF with a photo of the work, grade and feedback
+   (one by one or for the whole class). The PDF notes that the assessment was made with AI support, with which
+   model, and whether the teacher finished it.
 
-   ![Übersicht: Durchschnitt, Verteilung, Notenliste mit allen Kriterien und Export](docs/screenshots/uebersicht.webp)
+   ![Overview: average, distribution, grade list with all criteria and export](docs/screenshots/en/overview.webp)
 
-ArtGrader gibt es auf Deutsch, Französisch, Italienisch, Rätoromanisch (Rumantsch Grischun) und Englisch
-(**Einstellungen → Sprache**). Die Sprache gilt auch für die Beurteilungsbögen und für die Texte, die die KI schreibt.
-Daten und Zahlen erscheinen im Schweizer Format der jeweiligen Sprache. Die französische, italienische und
-rätoromanische Übersetzung ist maschinell erstellt und sollte von jemandem mit der Sprache als Muttersprache
-geprüft werden.
+ArtGrader is available in German, French, Italian, Romansh (Rumantsch Grischun) and English (**Settings →
+Language**). The language also applies to the assessment sheets and to the texts the AI writes. Dates and numbers
+appear in the Swiss format of each language. The French, Italian and Romansh translations are machine-made and
+should be checked by a native speaker.
 
-Unter **Einstellungen → Design** gibt es drei Designs: «Atelier» mit kräftigen Farben auf weissem Papier,
-«Harald Naegeli» mit schwarzen Spraylinien auf grauem Beton, eine Hommage an den Sprayer von Zürich, und «Marker»
-mit Violett, Apricot, Mint und Grün wie Pastellmarker auf gebürstetem Stahl. Das Design ändert nur das Aussehen von
-ArtGrader, nicht die Beurteilungen oder die Exporte.
+Under **Settings → Theme** there are three designs: «Atelier» with strong colours on white paper, «Harald Naegeli»
+with black spray lines on grey concrete, a homage to the Sprayer of Zurich, and «Marker» with violet, apricot, mint
+and green like pastel markers on brushed steel. The design only changes how ArtGrader looks, not the assessments or
+the exports.
 
-Alle Eingaben werden etwa eine Sekunde nach der letzten Änderung automatisch gespeichert. Jeder Schritt führt
-von oben nach unten; unten geht es mit einem Knopf zum nächsten Schritt.
+All input is saved automatically about one second after the last change. Each step leads from top to bottom; at the
+bottom, a button leads to the next step.
 
-Nach Ende des Semesters (ab 1. Februar und ab 1. August) erinnert die Startseite an Prüfungen, die noch Fotos von Schülerarbeiten
-enthalten, und löscht die Fotos auf Knopfdruck. Noten und Beurteilungen bleiben.
+After the end of the semester (from 1 February and from 1 August) the start page reminds you of assignments that still
+contain photos of student works, and deletes the photos at the press of a button. Grades and assessments stay.
 
-### Notenberechnung
+### Grade calculation
 
-Übertroffen = 6, Erfüllt = 5, Teilweise = 4, Nicht erfüllt = 3 Punkte (anpassbar), jedes Kriterium mit seinem
-Gewicht. **Note = Punkte / Maximum × 5 + 1**, gerundet auf Viertelnoten (oder halbe Noten/Zehntel). Die Note berechnet das
-Programm, nicht die KI. Eine Note kann pro Arbeit auch manuell gesetzt werden.
+Exceeded = 6, Met = 5, Partly met = 4, Not met = 3 points (adjustable), each criterion with its weight.
+**Grade = points / maximum × 5 + 1**, rounded to quarter grades (or half grades/tenths). The program calculates the
+grade, not the AI. A grade can also be set by hand for each work.
 
-### Schwärzen
+### Redacting
 
-ArtGrader schlägt in Aufgabe, Beurteilungsbogen und Unterrichtsmaterial Stellen zum Schwärzen vor. Geschwärzt wird
-erst, wenn die Lehrperson bestätigt.
+ArtGrader suggests places to redact in the task, the assessment sheet and the teaching material. Nothing is redacted
+until the teacher confirms.
 
-- **Eigene Liste:** Unter Einstellungen «Immer schwärzen» einmal Schulhaus, Ort, eigenen Namen und Kürzel eintragen.
-- **Kontaktangaben:** E-Mail-Adressen, Telefonnummern und Webadressen erkennt ArtGrader selbst.
-- **Mit lokalem Modell prüfen:** Ist Ollama mit einem lokalen Modell installiert, sucht dieses weitere Namen und
-  Orte, auch wenn für die Bewertung Claude gewählt ist. Der Text verlässt dafür den Computer nicht.
+- **Own list:** under Settings «Always redact», enter the school building, town, your own name and initials once.
+- **Contact details:** ArtGrader detects e-mail addresses, phone numbers and web addresses by itself.
+- **Check with the local model:** if Ollama is installed with a local model, it looks for more names and places, even
+  if Claude is chosen for the assessment. The text does not leave the computer for this.
 
-Die Vorschläge gelten für Text. PDF-Seiten deckt die Lehrperson von Hand ab.
+The suggestions are for text. The teacher covers PDF pages by hand.
 
-### Fotos mit dem Handy
+### Photos with the phone
 
-Unter «Arbeiten erfassen» zeigt «Mit dem Handy fotografieren» einen QR-Code. Die Handykamera scannt ihn, und es öffnet
-sich eine Seite von ArtGrader, ohne App und ohne Anmeldung.
+Under «Add works», «Take photos with the phone» shows a QR code. The phone camera scans it, and a page of
+ArtGrader opens, with no app and no sign-in.
 
 <p>
-  <img src="docs/screenshots/handy-panel.webp" alt="Auf dem Computer: QR-Code, Anzahl empfangener Fotos und die Arbeiten, die schon angekommen sind" width="70%">
-  <img src="docs/screenshots/handy-seite.webp" alt="Auf dem Handy: Foto aufnehmen, aus Fotos wählen, nächste Arbeit" width="24%">
+  <img src="docs/screenshots/en/phone-panel.webp" alt="On the computer: QR code, number of photos received and the works that have arrived" width="70%">
+  <img src="docs/screenshots/en/phone-page.webp" alt="On the phone: take a photo, choose from photos, next work" width="24%">
 </p>
 
-- «Foto aufnehmen» oder «Aus Fotos wählen». Ist eine Arbeit fertig: «Nächste Arbeit». Alle Fotos bis dahin werden
-  eine Arbeit. Die Fotos erscheinen nach wenigen Sekunden auf dem Computer.
-- «Beenden» auf dem Computer schliesst den Zugang. Nach 30 Minuten ohne Foto schliesst ArtGrader ihn selbst.
-- Das geht auch für Aufgabenstellung, Unterrichtsmaterial und Beurteilungsbogen: Jedes Foto wird eine Seite, das
-  erste Foto ersetzt das bisherige Dokument. Die Seiten lassen sich wie bei einem PDF zuschneiden und schwärzen.
-  Und für die Klassenliste, wenn ein lokales Modell da ist: Es liest die Namen, das Foto wird nicht gespeichert.
-- Handy und Computer müssen im selben WLAN sein. In Schulnetzen geht das oft nicht: Manche WLANs verbinden Geräte
-  nicht miteinander. Zu Hause oder im eigenen Netz klappt es in der Regel.
-- **Windows** sperrt eingehende Verbindungen, und auf vielen Computern fragt es nicht einmal. ArtGrader prüft deshalb
-  vor dem QR-Code die Firewall. Fehlt die Erlaubnis, zeigt es «Erlauben»: Windows fragt nach einer Bestätigung als
-  Administrator, dann erlaubt eine Regel «ArtGrader» das Programm in privaten und öffentlichen Netzwerken (viele
-  WLANs zu Hause gelten in Windows als öffentlich). Auf Schul-Laptops ohne Administratorrechte muss die Informatik
-  das freigeben.
-- **Browser auf dem Handy:** Manche Browser schicken Seiten durch ihr eigenes VPN, zum Beispiel Edge mit «Sicheres
-  Netzwerk». Dann erreicht das Handy ArtGrader nicht. Lädt die Seite nicht, einen anderen Browser versuchen (Chrome,
-  Safari).
-- **Mac:** Die Firewall ist meist aus. Ist sie an, fragt macOS selbst, ob ArtGrader eingehende Verbindungen annehmen
-  darf: «Erlauben». Nach einem Update kann die Frage wiederkommen, weil die Mac-Version nicht mit einer Apple
-  Developer ID signiert ist. Blockiert der Mac alle eingehenden Verbindungen: Systemeinstellungen › Netzwerk ›
-  Firewall › Optionen.
-- Das Handy zeigt «Nicht sicher», weil die Verbindung lokal ist und kein Zertifikat hat. Die Fotos sind trotzdem
-  verschlüsselt (ChaCha20-Poly1305). Der Schlüssel steht im QR-Code nach dem `#`; diesen Teil schickt der Browser nie
-  ins Netz. Wer im WLAN mitliest, sieht weder Fotos noch Schlüssel. Wer den Datenverkehr verändern kann, könnte die
-  Seite selbst verändern. Mit dem Schlüssel lassen sich nur Fotos zu dieser einen Prüfung hinzufügen, nichts lesen.
-- Den QR-Code nicht an die Wand projizieren: Wer ihn scannt, kann Fotos hinzufügen, solange der Zugang offen ist.
-- Fotos mit «Foto aufnehmen» landen auf dem iPhone nicht in der Fotomediathek. HEIC wandelt das iPhone selbst in JPEG
-  um. Android-Handys mit eingeschaltetem HEIF-Format senden Fotos, die ArtGrader nicht annimmt.
+- «Take photo» or «Choose from photos». When a work is complete: «Next work». All photos up to then become one work.
+  The photos appear on the computer after a few seconds.
+- «Finish» on the computer closes the access. After 30 minutes without a photo, ArtGrader closes it by itself.
+- This also works for the task, the teaching material and the assessment sheet: each photo becomes a page, and the
+  first photo replaces the previous document. The pages can be cropped and redacted like a PDF. And for the class
+  list, if a local model is there: it reads the names, and the photo is not saved.
+- Phone and computer must be in the same Wi-Fi. In school networks this often does not work: some Wi-Fi networks do
+  not connect devices with each other. At home or in your own network it usually works.
+- **Windows** blocks incoming connections, and on many computers it does not even ask. ArtGrader therefore checks the
+  firewall before it shows the QR code. If the permission is missing, it shows «Allow»: Windows asks for a
+  confirmation as administrator, then a rule «ArtGrader» allows the program in private and public networks (many
+  home Wi-Fi networks count as public in Windows). On school laptops without administrator rights, the IT support
+  must allow it.
+- **Browser on the phone:** some browsers send pages through their own VPN, for example Edge with «Secure network».
+  Then the phone cannot reach ArtGrader. If the page does not load, try another browser (Chrome, Safari).
+- **Mac:** the firewall is usually off. If it is on, macOS itself asks whether ArtGrader may accept incoming
+  connections: «Allow». After an update the question can come again, because the Mac version is not signed with an
+  Apple Developer ID. If the Mac blocks all incoming connections: System Settings › Network › Firewall › Options.
+- The phone shows «Not secure», because the connection is local and has no certificate. The photos are encrypted
+  anyway (ChaCha20-Poly1305). The key is in the QR code after the `#`; the browser never sends this part over the
+  network. Someone who listens in on the Wi-Fi sees neither photos nor the key. Someone who can change the traffic
+  could change the page itself. With the key, one can only add photos to this one assignment, not read anything.
+- Do not project the QR code on the wall: anyone who scans it can add photos while the access is open.
+- On the iPhone, photos taken with «Take photo» do not go into the photo library. The iPhone converts HEIC to JPEG
+  by itself. Android phones with the HEIF format switched on send photos that ArtGrader does not accept.
 
-## Installation (ohne Programmierkenntnisse)
+## Installation (no programming knowledge needed)
 
-1. Unter [Releases](https://github.com/oliverchristen/ArtGrader/releases) bei der obersten, neusten Version die
-   ZIP-Datei für dein System herunterladen und entpacken:
+1. Under [Releases](https://github.com/oliverchristen/ArtGrader/releases), download the ZIP file for your system from
+   the top, newest version and unpack it:
    - Windows: `ArtGrader-win-x64.zip`
-   - Mac mit Apple-Chip (M1/M2/M3/…): `ArtGrader-osx-arm64.zip`
-   - Mac mit Intel-Prozessor: `ArtGrader-osx-x64.zip`
-2. Starten:
-   - **Windows:** Vor dem Entpacken die ZIP-Datei mit der rechten Maustaste anklicken → *Eigenschaften* → unten
-     *Zulassen* ankreuzen → *OK*. Sonst erscheint beim Start «Der Computer wurde durch Windows geschützt», weil
-     ArtGrader nicht signiert ist. Dann `ArtGrader.exe` doppelklicken. Erscheint die Meldung trotzdem:
-     *Weitere Informationen* → *Trotzdem ausführen*. Fehlt diese Schaltfläche (oft auf verwalteten Schul- oder
-     Firmencomputern), muss die Informatik ArtGrader freigeben.
-   - **Mac:** Einmalig im Programm «Terminal» `bash ` eintippen (mit Leerzeichen), die Datei `install.sh` aus dem
-     entpackten Ordner ins Terminalfenster ziehen und Enter drücken. Das Skript kopiert `ArtGrader.app` nach
-     «Programme» im Benutzerordner, gibt es für macOS frei, legt es ins Dock und startet es. Mit Administratorrechten
-     legt es zusätzlich einen Verweis in die allgemeinen «Programme»; ohne fehlt dieser Verweis, und ArtGrader liegt
-     nur in den «Programmen» im Benutzerordner. Dort kann sich ArtGrader immer selbst aktualisieren. Danach startet
-     ArtGrader per Klick im Dock oder per Doppelklick auf `ArtGrader.app`.
-3. Der Browser öffnet sich mit http://localhost:5080. Es erscheint kein weiteres Fenster. Ein zweiter Doppelklick
-   öffnet ArtGrader im Browser, auch wenn es schon läuft.
-4. **Beenden:** in ArtGrader oben rechts auf ⏻. Ist 30 Minuten lang kein ArtGrader-Tab offen und läuft keine
-   Bewertung, beendet sich ArtGrader von selbst.
-5. Unter **Einstellungen** Claude oder ein lokales Modell wählen (siehe unten). Für Claude einen API-Schlüssel
-   eintragen.
+   - Mac with Apple chip (M1/M2/M3/…): `ArtGrader-osx-arm64.zip`
+   - Mac with Intel processor: `ArtGrader-osx-x64.zip`
+2. Start:
+   - **Windows:** before unpacking, right-click the ZIP file → *Properties* → tick *Unblock* at the bottom → *OK*.
+     Otherwise «Windows protected your PC» appears at the start, because ArtGrader is not signed. Then double-click
+     `ArtGrader.exe`. If the message appears anyway: *More info* → *Run anyway*. If this button is missing (often on
+     managed school or company computers), the IT support must allow ArtGrader.
+   - **Mac:** once, type `bash ` (with a space) in the program «Terminal», drag the file `install.sh` from the
+     unpacked folder into the Terminal window and press Enter. The script copies `ArtGrader.app` to «Applications» in
+     the user folder, clears it for macOS, adds it to the Dock and starts it. With administrator rights it also puts
+     a link into the general «Applications»; without them this link is missing, and ArtGrader is only in the
+     «Applications» of the user folder. There ArtGrader can always update itself. After that, ArtGrader starts with a
+     click in the Dock or a double-click on `ArtGrader.app`.
+3. The browser opens with http://localhost:5080. No other window appears. A second double-click opens ArtGrader in
+   the browser, even if it is already running.
+4. **Quit:** in ArtGrader, ⏻ at the top right. If no ArtGrader tab is open for 30 minutes and no assessment is
+   running, ArtGrader quits by itself.
+5. Under **Settings**, choose Claude or a local model (see below). For Claude, enter an API key.
 
-### Aktualisieren
+### Updating
 
-Beim Start und danach jede Stunde fragt ArtGrader bei GitHub nach, ob es eine neue Version gibt. Gibt es eine, erscheint oben ein Hinweis:
+At the start and then every hour, ArtGrader asks GitHub whether there is a new version. If there is one, a notice
+appears at the top:
 
-- **Jetzt aktualisieren** lädt die passende Version für Windows oder Mac (Apple-Chip oder Intel) herunter, prüft die
-  Datei, ersetzt ArtGrader und startet es neu. Der offene Tab lädt danach von selbst neu.
-- **Später** blendet den Hinweis bis zum nächsten Start aus. Erscheint vorher eine noch neuere Version, zeigt
-  ArtGrader den Hinweis wieder.
-- **Diese Version überspringen** blendet den Hinweis aus, bis eine noch neuere Version erscheint.
+- **Update now** downloads the matching version for Windows or Mac (Apple chip or Intel), checks the file, replaces
+  ArtGrader and restarts it. The open tab then reloads by itself.
+- **Later** hides the notice until the next start. If an even newer version appears before then, ArtGrader shows the
+  notice again.
+- **Skip this version** hides the notice until an even newer version appears.
 
-Unter **Einstellungen → Updates** sucht *Nach Updates suchen* jederzeit nach einer neuen Version, auch nach einer
-übersprungenen. Dort lässt sich die automatische Suche ausschalten. An GitHub gehen keine Namen, Fotos oder Noten, nur
-die Versionsnummer von ArtGrader.
+Under **Settings → Updates**, *Check for updates* looks for a new version at any time, also for a skipped one. The
+automatic check can be switched off there. No names, photos or grades go to GitHub, only the version number of
+ArtGrader.
 
-Nur die ZIP-Datei aus den Releases aktualisiert sich selbst. Ein eigener Build (zum Beispiel aus der
-Entwicklungsumgebung) zeigt die neue Version an, bietet aber weder Aktualisieren noch Download an: dann mit `git pull`
-neu bauen oder das Release installieren.
+Only the ZIP file from the releases updates itself. A build of your own (for example from the development
+environment) shows the new version but offers neither an update nor a download: then build again after `git pull`
+or install the release.
 
-Darf ArtGrader seinen Ordner nicht ändern (zum Beispiel unter «Programme» auf einem verwalteten Computer), bietet der
-Hinweis stattdessen den Download an. Dann von Hand aktualisieren: ArtGrader beenden (⏻ oben rechts), die neue Version wie oben installieren – auf dem Mac wieder mit `install.sh`, das
-eine laufende Version selbst beendet. Prüfungen, Fotos, Noten und der API-Schlüssel liegen im Datenordner und bleiben erhalten, ebenso die
-lokalen Modelle von Ollama. Nötige Änderungen an der Datenbank macht ArtGrader beim ersten Start selbst. Vorher den
-Datenordner zu kopieren schadet nie.
+If ArtGrader may not change its folder (for example under «Applications» on a managed computer), the notice offers the
+download instead. Then update by hand: quit ArtGrader (⏻ at the top right) and install the new version as above – on
+the Mac again with `install.sh`, which quits a running version by itself. Assignments, photos, grades and the API key
+are in the data folder and are kept, as are the local models of Ollama. ArtGrader makes the necessary changes to the
+database at the first start by itself. Copying the data folder before never hurts.
 
-### Claude (Cloud) und Kosten
+### Claude (cloud) and costs
 
-ArtGrader braucht einen API-Schlüssel der Claude Developer Platform (platform.claude.com → API Keys). Die Nutzung
-wird dort nach Verbrauch abgerechnet; ein Claude-Abo (Pro, Max) gilt dafür nicht. Mit Claude Opus 5.5 und
-Gründlichkeit «Hoch» kostet eine Arbeit etwa 7–10 Rappen. In den Einstellungen kann das günstigere Claude Sonnet 5.5
-gewählt werden.
+ArtGrader needs an API key of the Claude Developer Platform (platform.claude.com → API Keys). Use is billed there by
+consumption; a Claude subscription (Pro, Max) does not cover it. With Claude Opus 5.5 and thoroughness «High», one
+work costs about 7–10 centimes. The cheaper Claude Sonnet 5.5 can be chosen in the settings.
 
-### Lokales Modell statt Cloud (Ollama)
+### Local model instead of the cloud (Ollama)
 
-Unter **Einstellungen → Lokal (Ollama)** bewertet ein Modell auf dem eigenen Computer. Dann verlässt nichts den
-Computer, und es entstehen keine Kosten. Dafür ist es langsamer und weniger genau.
+Under **Settings → Local (Ollama)** a model on your own computer assesses the works. Then nothing leaves the
+computer, and there are no costs. In return it is slower and less accurate.
 
-1. [Ollama](https://ollama.com/download) installieren und starten.
-2. In ArtGrader unter Einstellungen «Lokal (Ollama)» wählen und ein Modell herunterladen. Empfohlen ist
-   `qwen3.8:27b` (18 GB, ab 32 GB Arbeitsspeicher) im Modus «Schnell». Andere Bildmodelle lassen sich im Terminal
-   mit `ollama pull <name>` laden.
-3. Das Modell auswählen. Einstellungen werden automatisch gespeichert.
+1. Install and start [Ollama](https://ollama.com/download).
+2. In ArtGrader, choose «Local (Ollama)» under Settings and download a model. Recommended is `qwen3.8:27b` (18 GB,
+   from 32 GB of memory) in the mode «Fast». Other image models can be loaded in the terminal with
+   `ollama pull <name>`.
+3. Choose the model. Settings are saved automatically.
 
-![Einstellungen: Claude oder lokal, darunter die lokalen Modelle mit Zeit pro Arbeit und Speicherbedarf](docs/screenshots/ki-wahl.webp)
+![Settings: Claude or local, below the local models with time per work and memory needed](docs/screenshots/en/ai-choice.webp)
 
-Die Modelle werden nur auf Knopfdruck heruntergeladen und liegen im Ordner von Ollama. Die Arbeiten werden
-nacheinander bewertet. PDF-Seiten gehen als Bilder an das Modell. Cloud-Modelle von Ollama (Namen mit `cloud`)
-blendet ArtGrader aus und verwendet sie nie, weil sie auf fremden Servern rechnen.
+The models are only downloaded at the press of a button and are kept in the folder of Ollama. The works are assessed
+one after the other. PDF pages go to the model as images. ArtGrader hides cloud models of Ollama (names with
+`cloud`) and never uses them, because they run on other people's servers.
 
-### Datenschutz
+### Data protection
 
-- Updates: Beim Start und danach stündlich fragt ArtGrader `api.github.com` nach der neusten Version (abschaltbar
-  unter Einstellungen → Updates). Die Anfrage enthält nur die Versionsnummer von ArtGrader.
-- Gespeichert wird lokal: Windows `%LOCALAPPDATA%\ArtGrader`, macOS `~/Library/Application Support/ArtGrader`.
-  Im Unterordner `logs` liegen Protokolle der letzten 14 Tage, falls etwas nicht funktioniert.
-- Mit Claude gehen nur Aufgabe, Unterrichtsmaterial, Kriterien und Fotos an Anthropic – **keine Namen** und keine
-  Dateinamen. Fotos werden neu gespeichert, Metadaten (Kamera, Ort, Datum) fallen weg. Mit dem lokalen Modell
-  verlässt nichts den Computer.
-- Namen oder Signaturen auf den Werken abdecken (oder auf der Rückseite signieren lassen), Hinweise auf die Schule in
-  den Dokumenten schwärzen.
-- Der API-Schlüssel wird verschlüsselt gespeichert. Der Schlüssel dazu ist an das Benutzerkonto gebunden (Windows:
-  Benutzerkonto, macOS: Schlüsselbund). Eine Kopie des Datenordners verrät den API-Schlüssel nicht; auf einem neuen
-  Computer muss er neu eingetragen werden.
-- Die Klassenliste bleibt auf dem Computer und geht nie an die KI. Ein Foto der Liste liest nur das lokale Modell
-  (Ollama); ohne lokales Modell lassen sich die Namen nur eintippen oder einfügen.
-- Fotos mit dem Handy gehen nur durch das lokale WLAN, nicht über das Internet, und sind dabei verschlüsselt. Siehe
-  «Fotos mit dem Handy».
-- Datenbank und Fotos sind nicht separat verschlüsselt. Den Computer mit BitLocker (Windows) bzw. FileVault (macOS)
-  verschlüsseln.
-- Grundlagen im Kanton Solothurn:
+- Updates: at the start and then every hour, ArtGrader asks `api.github.com` for the newest version (can be switched
+  off under Settings → Updates). The request only contains the version number of ArtGrader.
+- Data is stored locally: Windows `%LOCALAPPDATA%\ArtGrader`, macOS `~/Library/Application Support/ArtGrader`. The
+  subfolder `logs` holds logs of the last 14 days, in case something does not work.
+- With Claude, only the task, teaching material, criteria and photos go to Anthropic – **no names** and no file
+  names. Photos are saved again, so metadata (camera, place, date) is dropped. With the local model nothing leaves
+  the computer.
+- Cover names or signatures on the works (or have the students sign on the back), and redact references to the
+  school in the documents.
+- The API key is stored encrypted. The key for it is bound to the user account (Windows: user account, macOS:
+  keychain). A copy of the data folder does not reveal the API key; on a new computer it must be entered again.
+- The class list stays on the computer and never goes to the AI. Only the local model (Ollama) reads a photo of the
+  list; without a local model the names can only be typed or pasted.
+- Photos from the phone only go through the local Wi-Fi, not through the internet, and are encrypted on the way. See
+  «Photos with the phone».
+- The database and the photos are not encrypted separately. Encrypt the computer with BitLocker (Windows) or
+  FileVault (macOS).
+- Basis in the canton of Solothurn:
   [Handreichung zu KI-Anwendungen](https://so.ch/fileadmin/internet/dbk/dbk-vsa/Schulbetrieb_und_Unterricht/Informatische_Bildung/Handreichung_KI-Anwendungen_und_Kriterienkatalog/Handreichung_KI-Anwendungen.pdf)
-  (Kapitel 4.4: KI als Unterstützung bei der Beurteilung) und
+  (chapter 4.4: AI as support in assessment) and
   [Merkblatt Datenschutz](https://so.ch/fileadmin/internet/dbk/dbk-vsa/Rechtsetzende_Erlasse/Merkblatt_Datenschutz_VSA_August_2019.pdf)
-  des Volksschulamts. Die Nutzung mit der Schulleitung abklären.
+  of the Volksschulamt. Clarify the use with the school management.
 
-### Grenzen
+### Limits
 
-- Die KI sieht nur das Foto. Prozess, Skizzen und Arbeitshaltung beurteilt die Lehrperson.
-- Fotos möglichst gerade, gut beleuchtet und formatfüllend aufnehmen; Details als zusätzliche Fotos.
-- iPhone-Fotos im HEIC-Format werden beim Hineinziehen nicht angenommen (Kamera-Einstellung «Maximale
-  Kompatibilität» oder als JPEG exportieren). Über «Mit dem Handy fotografieren» wandelt das iPhone sie selbst in JPEG
-  um.
-- PDFs mit nicht eingebetteten Schriften erscheinen als leere Seiten. Exporte aus Word und PowerPoint sind in
-  Ordnung; was ArtGrader anzeigt, sieht auch die KI.
-- Die Vorschläge sind ein Hilfsmittel. Zwei Bewertungen derselben Arbeit können um eine Stufe abweichen.
+- The AI only sees the photo. The teacher assesses process, sketches and working attitude.
+- Take photos as straight, well lit and frame-filling as possible; details as extra photos.
+- iPhone photos in HEIC format are not accepted when dragged in (camera setting «Most Compatible», or export as JPEG).
+  With «Take photos with the phone» the iPhone converts them to JPEG by itself.
+- PDFs with fonts that are not embedded appear as empty pages. Exports from Word and PowerPoint are fine; what
+  ArtGrader shows is what the AI sees.
+- The suggestions are an aid. Two assessments of the same work can differ by one level.
 
-## Für Entwickler
+## Licence and liability
+
+ArtGrader is free and its source code is open. It is under the
+[PolyForm Noncommercial License 1.0.0](LICENSE.md): everyone may use, change and pass on ArtGrader for
+non-commercial purposes, schools and other public institutions included. Anyone who sells ArtGrader, builds it into a
+paid product or otherwise makes money with it needs a permission of their own.
+
+ArtGrader is offered as it is, without warranty and without liability, as far as the law allows. This also applies
+to data protection: the school and the teacher decide themselves whether and how they use ArtGrader, and are
+responsible for following the data protection rules when they do (see the overview for school leadership in
+ArtGrader under **Settings → Data protection**). The AI's suggestions can be wrong; the assessment remains the
+teacher's task.
+
+<!-- developers: the part below is in English only. The translations link here. -->
+
+## For developers
 
 - .NET 11, Blazor Web App (Interactive Server), MudBlazor, EF Core + SQLite, Anthropic C# SDK, SkiaSharp,
   PDFtoImage (PDFium), DocumentFormat.OpenXml, ClosedXML, QuestPDF, QRCoder.
-- `src/ArtGrader.Core` – Domäne, Notenberechnung, Dokument- und Bildaufbereitung, Schwärzen, KI-Anbindung
-  (`IModelGateway` mit `AnthropicClaudeGateway` und `OllamaGateway`, Auswahl über `RoutingModelGateway`;
-  `LocalRedactionFinder` nutzt immer Ollama).
-- `src/ArtGrader.Web` – Oberfläche, Speicherung, Warteschlange, Exporte.
-- Schrift: DM Sans liegt unter `wwwroot/fonts` (SIL Open Font License), damit die App offline läuft.
-- `test/` – xUnit-Tests (ohne echte API-Aufrufe).
+- `src/ArtGrader.Core` – domain, grade calculation, preparation of documents and images, redaction, AI connection
+  (`IModelGateway` with `AnthropicClaudeGateway` and `OllamaGateway`, chosen through `RoutingModelGateway`;
+  `LocalRedactionFinder` always uses Ollama).
+- `src/ArtGrader.Web` – user interface, storage, queue, exports.
+- Font: DM Sans is in `wwwroot/fonts` (SIL Open Font License), so that the app runs offline.
+- `test/` – xUnit tests (without real API calls).
+- README: `README.md` is the main version. `README.de.md`, `README.fr.md`, `README.it.md` and `README.rm.md`
+  translate the part above the marker `<!-- developers -->`; this part stays in English only. The screenshots are in
+  `docs/screenshots/<language>/`. `ReadmeTests` checks that all versions have the same sections, links and
+  screenshots. Change all five files together.
 
 ```shell
 dotnet tool restore
 dotnet test ArtGrader.slnx
 dotnet run --project src/ArtGrader.Web            # http://localhost:5080
 ./publish.sh osx-arm64 osx-x64 win-x64             # macOS/Linux: ZIPs in artifacts/
-./publish.ps1                                      # Windows; Mac-Ordner danach auf dem Mac mit install.sh einrichten
+./publish.ps1                                      # Windows; then set up the Mac folders on the Mac with install.sh
 ```
 
-- `ANTHROPIC_API_KEY` übersteuert den gespeicherten Schlüssel, `ARTGRADER_DATA` den Datenordner,
-  `ARTGRADER_NO_BROWSER=1` verhindert das Öffnen des Browsers. `ArtGrader:IdleMinutes` (Standard 30, in Development
-  0 = aus) steuert das automatische Beenden.
-- Die Windows-Version ist eine Windows-App ohne Konsolenfenster (`WinExe`). Die Mac-Version ist ein App-Bundle ohne
-  Dock-Symbol (`LSUIElement`): `Contents/MacOS/ArtGrader` ist ein Startskript, das das Programm aus
-  `Contents/Resources/app` im Hintergrund startet. Läuft ArtGrader schon (`/api/ping`), öffnet ein zweiter Start nur
-  den Browser. Beenden über `POST /beenden`.
-- Zugang: ArtGrader hat kein Login, lässt aber nur einen Browser herein, den es selbst geöffnet hat (`AccessGate`).
-  Der Zugangsschlüssel liegt in `access-key` im Datenordner, den nur das eigene Benutzerkonto lesen kann. Beim Start
-  öffnet ArtGrader den Browser mit einem Ticket (einmal gültig, eine Minute); der Browser bekommt dafür ein Cookie.
-  Alles ausser `/api/ping` verlangt das Cookie oder den Header `X-ArtGrader-Key`. Mit `dotnet run` steht der Link
-  zum Öffnen in der Konsole.
-- Fotos vom Handy (`PhoneUpload`): `PhoneUploadServer` startet einen zweiten Kestrel-Server erst, wenn die
-  Lehrperson «Mit dem Handy fotografieren» wählt (Port `ArtGrader:PhonePort`, Standard 5081, sonst ein freier;
-  `ArtGrader:PhoneListenAddress`, Standard `0.0.0.0`, zum Testen `127.0.0.1`, dann fragt keine Firewall). In
-  Development steht der Link zum Handy in der Konsole. Er
-  kennt nur `GET /m/{id}` (die Seite) und `POST /m/{id}/foto?work=…` und läuft ohne `AccessGate`, ohne
-  Konfigurationsdateien und ohne die Routen der App. Die Seite verschlüsselt jedes Foto mit ChaCha20-Poly1305
-  (`phone-crypto.js`, eigene Umsetzung, weil `crypto.subtle` über HTTP fehlt; geprüft mit den Testvektoren aus
-  RFC 8439 und gegen Node). Der Server entschlüsselt mit `System.Security.Cryptography.ChaCha20Poly1305`. Die
-  zusätzlichen Daten binden das Foto an Sitzung und Arbeit; jede Nonce gilt nur einmal (`PhoneSession`).
-  `WindowsFirewall` liest die Firewall ohne Administratorrechte über PowerShell (`Get-NetFirewallProfile`,
-  `Get-NetConnectionProfile`, Regeln für den eigenen Programmpfad) und entscheidet in `FirewallRules.Evaluate`.
-  «Erlauben» startet PowerShell mit `runas` (UAC): Es löscht eingehende Regeln für den Programmpfad (Windows legt
-  Sperrregeln an, wenn jemand seine Frage abgebrochen hat) und legt die Regel `ArtGrader` an. Lässt sich die Firewall
-  nicht lesen, macht ArtGrader ohne Prüfung weiter.
-- Lokale Modelle: Die Ollama-Adresse muss auf diesen Computer zeigen (`localhost`, `127.0.0.1`, `::1`). Andere
-  Adressen speichert ArtGrader nicht und ruft sie nicht auf.
-- Updates (`Services/Updates`): `Updater` liest die Releases von GitHub (auch Pre-Releases) und wählt das Paket
-  `ArtGrader-<rid>.zip` für `win-x64`, `osx-arm64` oder `osx-x64`. Es lädt nur Pakete aus den Release-Downloads des
-  Repositorys und prüft Grösse und SHA-256 (`digest` der GitHub-API). Danach ersetzt ArtGrader sich selbst, ohne
-  Skript (`AppReplacer`): Windows erlaubt, die laufende `ArtGrader.exe` umzubenennen, also wird jede ersetzte Datei
-  zu `*.old` und die neue hineinkopiert; auf dem Mac wird `ArtGrader.app` zu `ArtGrader.app.old` und das neue Bundle
-  rückt nach. Schlägt ein Schritt fehl, stellt ArtGrader die alte Version wieder her und läuft weiter. Erst wenn der
-  Webserver gestoppt ist, startet ArtGrader die neue Version mit `--after-update <pid>`; sie wartet, bis der alte
-  Prozess beendet ist, und löscht beim Start die `*.old`-Reste. Auf dem Mac legt ArtGrader bei jedem Start wie
-  `build/install.sh` einen Verweis in `/Applications` an (wenn schreibbar) und einmalig einen Dock-Eintrag (Marker
-  `dock-added` im Datenordner, `MacSetUp` und `MacIntegration`). Aus der IDE (`dotnet run`) bietet der Hinweis nur den
-  Download an.
-- App-Icon für den Mac: `build/mac/AppIcon.icns`, erstellt aus `build/mac/AppIcon.svg` (die Palette von
-  `favicon.svg` mit dem Rand von Mac-Icons). Nach einer Änderung am SVG das PNG in 1024 × 1024 Pixel rendern und mit
-  Pillow speichern: `Image.open("icon.png").save("AppIcon.icns")`.
-- Release: Ein Tag `v0.3` baut die Pakete und hängt sie an das GitHub-Release `v0.3` (Job `release` in
-  `build.yml`). Der Tag muss zu `<Version>` in `ArtGrader.Web.csproj` passen, sonst bricht der Job ab. Die Version in
-  `build/mac/Info.plist` von Hand mitziehen.
-- Schemaänderungen: `dotnet ef migrations add <Name> --project src/ArtGrader.Web --output-dir Data/Migrations`.
-  Beim Start werden Migrationen automatisch angewendet.
-- Die Schlüssel für den API-Schlüssel (ASP.NET Data Protection) sind unter Windows mit DPAPI an den Benutzer
-  gebunden, unter macOS über einen Schlüssel im Schlüsselbund (`KeyLock`). Beim ersten Start ersetzt ArtGrader
-  ungeschützte Schlüsseldateien.
-- Unter Windows gebaute Mac-Versionen sind weder ausführbar markiert noch signiert; `build/install.sh` holt das auf
-  dem Mac nach (Ausführungsrecht, Quarantäne entfernen, Ad-hoc-Signatur des Programms in `Resources/app`). Die ZIPs aus dem CI-Job `macos-latest`
-  sind bereits signiert.
+- `ANTHROPIC_API_KEY` overrides the saved key, `ARTGRADER_DATA` the data folder, `ARTGRADER_NO_BROWSER=1` stops the
+  browser from opening. `ArtGrader:IdleMinutes` (default 30, in Development 0 = off) controls the automatic quit.
+- The Windows version is a Windows app without a console window (`WinExe`). The Mac version is an app bundle without
+  a Dock icon (`LSUIElement`): `Contents/MacOS/ArtGrader` is a start script that starts the program from
+  `Contents/Resources/app` in the background. If ArtGrader is already running (`/api/ping`), a second start only
+  opens the browser. Quit with `POST /beenden`.
+- Access: ArtGrader has no login, but only lets in a browser that it opened itself (`AccessGate`). The access key is
+  in `access-key` in the data folder, which only your own user account can read. At the start, ArtGrader opens the
+  browser with a ticket (valid once, for one minute); in return the browser gets a cookie. Everything except
+  `/api/ping` needs the cookie or the header `X-ArtGrader-Key`. With `dotnet run` the link to open is in the console.
+- Photos from the phone (`PhoneUpload`): `PhoneUploadServer` starts a second Kestrel server only when the teacher
+  chooses «Take photos with the phone» (port `ArtGrader:PhonePort`, default 5081, otherwise a free one;
+  `ArtGrader:PhoneListenAddress`, default `0.0.0.0`, for tests `127.0.0.1`, then no firewall asks). In Development
+  the link for the phone is in the console. It only knows `GET /m/{id}` (the page) and `POST /m/{id}/foto?work=…`
+  and runs without `AccessGate`, without configuration files and without the routes of the app. The page encrypts
+  each photo with ChaCha20-Poly1305 (`phone-crypto.js`, an implementation of our own, because `crypto.subtle` is
+  missing over HTTP; checked with the test vectors from RFC 8439 and against Node). The server decrypts with
+  `System.Security.Cryptography.ChaCha20Poly1305`. The additional data binds the photo to the session and the work;
+  each nonce is valid only once (`PhoneSession`). `WindowsFirewall` reads the firewall without administrator rights
+  through PowerShell (`Get-NetFirewallProfile`, `Get-NetConnectionProfile`, rules for its own program path) and
+  decides in `FirewallRules.Evaluate`. «Allow» starts PowerShell with `runas` (UAC): it deletes inbound rules for the
+  program path (Windows creates block rules when someone cancelled its question) and creates the rule `ArtGrader`.
+  If the firewall cannot be read, ArtGrader goes on without the check.
+- Local models: the Ollama address must point to this computer (`localhost`, `127.0.0.1`, `::1`). ArtGrader does
+  not save other addresses and does not call them.
+- Updates (`Services/Updates`): `Updater` reads the releases from GitHub (pre-releases included) and chooses the
+  package `ArtGrader-<rid>.zip` for `win-x64`, `osx-arm64` or `osx-x64`. It only downloads packages from the release
+  downloads of the repository and checks size and SHA-256 (`digest` of the GitHub API). Then ArtGrader replaces
+  itself, without a script (`AppReplacer`): Windows allows renaming the running `ArtGrader.exe`, so each replaced file
+  becomes `*.old` and the new one is copied in; on the Mac, `ArtGrader.app` becomes `ArtGrader.app.old` and the new
+  bundle takes its place. If a step fails, ArtGrader restores the old version and keeps running. Only when the web
+  server has stopped does ArtGrader start the new version with `--after-update <pid>`; it waits until the old process
+  has ended and deletes the `*.old` leftovers at the start. On the Mac, at each start ArtGrader puts a link into
+  `/Applications` like `build/install.sh` (if writable) and once a Dock entry (marker `dock-added` in the data
+  folder, `MacSetUp` and `MacIntegration`). A plain build (for example `dotnet run`) cannot replace itself; the
+  notice then says that it is a development build.
+- App icon for the Mac: `build/mac/AppIcon.icns`, made from `build/mac/AppIcon.svg` (the palette of `favicon.svg`
+  with the border of Mac icons). After a change to the SVG, render the PNG at 1024 × 1024 pixels and save it with
+  Pillow: `Image.open("icon.png").save("AppIcon.icns")`.
+- Release: a tag `v0.3` builds the packages and attaches them to the GitHub release `v0.3` (job `release` in
+  `build.yml`). The tag must match `<Version>` in `ArtGrader.Web.csproj`, or the job stops. Update the version in
+  `build/mac/Info.plist` by hand.
+- Schema changes: `dotnet ef migrations add <Name> --project src/ArtGrader.Web --output-dir Data/Migrations`.
+  Migrations are applied automatically at the start.
+- The keys for the API key (ASP.NET Data Protection) are bound to the user with DPAPI on Windows, and through a key
+  in the keychain on macOS (`KeyLock`). At the first start ArtGrader replaces unprotected key files.
+- Mac versions built on Windows are neither marked as executable nor signed; `build/install.sh` does this on the Mac
+  (execute permission, removing the quarantine, ad-hoc signature of the program in `Resources/app`). The ZIPs from
+  the CI job `macos-latest` are already signed.
 
-### Lizenzen
+### Licences of the libraries
 
-QuestPDF läuft unter der Community-Lizenz (gratis für Einzelpersonen, Non-Profits und Organisationen unter
-1 Mio. USD Jahresumsatz). Alle anderen Bibliotheken stehen unter MIT-, Apache- oder BSD-Lizenzen.
-
-## Lizenz und Haftung
-
-ArtGrader ist kostenlos und der Quellcode ist offen. Er steht unter der
-[PolyForm Noncommercial License 1.0.0](LICENSE.md): Alle dürfen ArtGrader für nicht-kommerzielle Zwecke nutzen,
-verändern und weitergeben, auch Schulen und andere öffentliche Einrichtungen. Wer ArtGrader verkauft, in ein
-kostenpflichtiges Produkt einbaut oder sonst damit Geld verdient, braucht eine eigene Erlaubnis.
-
-ArtGrader wird so angeboten, wie es ist, ohne Gewährleistung und ohne Haftung, soweit das Gesetz es zulässt. Das gilt
-auch für den Datenschutz: Die Schule und die Lehrperson entscheiden selbst, ob und wie sie ArtGrader einsetzen, und
-sind dafür verantwortlich, dass dabei die Vorgaben zum Datenschutz eingehalten werden (siehe die Übersicht für die
-Schulleitung in ArtGrader unter **Einstellungen → Datenschutz**). Die Vorschläge der KI können falsch sein; die
-Beurteilung bleibt Sache der Lehrperson.
+QuestPDF runs under the Community licence (free for individuals, non-profits and organisations with less than
+USD 1 million of annual revenue). All other libraries are under MIT, Apache or BSD licences.
