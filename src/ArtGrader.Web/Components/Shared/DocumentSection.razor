@@ -5,7 +5,7 @@
 @inject SettingsStore Settings
 @inject ArtGrader.Core.Ai.LocalRedactionFinder RedactionFinder
 
-<section class="sheet">
+<section class="sheet" id="@AnchorId">
     <div class="d-flex align-center justify-space-between gap-2">
         <h2 class="sheet-title">@Title</h2>
         @if (Optional)
@@ -36,6 +36,7 @@
             </span>
         }
     </div>
+    <PhoneUploadPanel Exam="Exam" Target="@PhoneTargetOf(Kind)" />
 
     @if (File is not null || pages.Count > 0 || !string.IsNullOrWhiteSpace(Text))
     {
@@ -93,6 +94,7 @@
     [Parameter] public string Placeholder { get; set; } = "";
     [Parameter] public int Rows { get; set; } = 10;
     [Parameter] public bool Optional { get; set; }
+    [Parameter] public string? AnchorId { get; set; }
     [Parameter] public RenderFragment? Footer { get; set; }
     [Parameter] public EventCallback Changed { get; set; }
 
@@ -118,6 +120,13 @@
     protected override void OnParametersSet() => pages = Exam.PagesOf(Kind).ToList();
 
     protected override async Task OnInitializedAsync() => localModel = await RedactionFinder.AvailableModelAsync(CancellationToken.None);
+
+    private static ArtGrader.Web.PhoneUpload.PhoneTarget PhoneTargetOf(DocumentKind kind) => kind switch
+    {
+        DocumentKind.Aufgabe => ArtGrader.Web.PhoneUpload.PhoneTarget.Task,
+        DocumentKind.Beurteilung => ArtGrader.Web.PhoneUpload.PhoneTarget.Rubric,
+        _ => ArtGrader.Web.PhoneUpload.PhoneTarget.Lesson,
+    };
 
     private static string DocType(StoredFile? file) =>
         file is null ? "+" : Path.GetExtension(file.OriginalName).TrimStart('.').ToUpperInvariant();

@@ -33,5 +33,15 @@
   "Checking the firewall …": "Vérification du pare-feu …",
   "Not allowed. Without the confirmation the phone cannot reach ArtGrader.": "Non autorisé. Sans la confirmation, le téléphone ne peut pas joindre ArtGrader.",
   "Windows did not allow the change. On a school computer, ask the IT department.": "Windows n'a pas autorisé la modification. Sur un ordinateur de l'école, demandez au service informatique.",
-  "If the page does not load on the phone, try another browser. Some browsers send pages through their own VPN, for example Edge with «Secure network».": "Si la page ne se charge pas sur le téléphone, essayez un autre navigateur. Certains navigateurs envoient les pages par leur propre VPN, par exemple Edge avec « Réseau sécurisé »."
+  "If the page does not load on the phone, try another browser. Some browsers send pages through their own VPN, for example Edge with «Secure network».": "Si la page ne se charge pas sur le téléphone, essayez un autre navigateur. Certains navigateurs envoient les pages par leur propre VPN, par exemple Edge avec « Réseau sécurisé ».",
+  "Photo of the class list": "Photo de la liste de classe",
+  "Photos of the task": "Photos de la consigne",
+  "Photos of the teaching material": "Photos du matériel pédagogique",
+  "Photos of the assessment sheet": "Photos de la grille d'évaluation",
+  "Photograph each page of the assessment sheet. The pages appear on the computer, where you can black out the school's name.": "Photographiez chaque page de la grille d'évaluation. Les pages apparaissent sur l'ordinateur, où vous pouvez masquer le nom de l'école.",
+  "Photograph each page of the task sheet. The pages appear on the computer, where you can black out the school's name.": "Photographiez chaque page de la feuille de consigne. Les pages apparaissent sur l'ordinateur, où vous pouvez masquer le nom de l'école.",
+  "Photograph each page. The pages appear on the computer, where you can black out the school's name.": "Photographiez chaque page. Les pages apparaissent sur l'ordinateur, où vous pouvez masquer le nom de l'école.",
+  "Photograph the class list. The local model on the computer reads the names; the photo is not kept.": "Photographiez la liste de classe. Le modèle local de l'ordinateur lit les noms ; la photo n'est pas conservée.",
+  "The phone must be in the same WLAN as this computer. Each photo becomes a page; the first photo replaces what was uploaded before.": "Le téléphone doit être sur le même Wi-Fi que cet ordinateur. Chaque photo devient une page ; la première photo remplace ce qui avait été téléversé.",
+  "The phone must be in the same WLAN as this computer. The local model reads the names; the photo is not kept.": "Le téléphone doit être sur le même Wi-Fi que cet ordinateur. Le modèle local lit les noms ; la photo n'est pas conservée."
 }

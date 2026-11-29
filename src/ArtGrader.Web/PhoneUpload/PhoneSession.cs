@@ -1,5 +1,6 @@
 using System.Buffers.Text;
 using System.Security.Cryptography;
+using ArtGrader.Core.Domain;
 
 namespace ArtGrader.Web.PhoneUpload;
 
@@ -14,6 +15,28 @@ public enum PhonePhotoStatus
 }
 
 public sealed record PhonePhoto(PhonePhotoStatus Status, byte[]? Jpeg = null);
+
+/// <summary>Where the photos of a phone session go.</summary>
+public enum PhoneTarget
+{
+    Works,
+    Task,
+    Lesson,
+    Rubric,
+    ClassList,
+}
+
+public static class PhoneTargets
+{
+    /// <summary>The document the photos become the pages of, or null for works and the class list.</summary>
+    public static DocumentKind? DocumentOf(PhoneTarget target) => target switch
+    {
+        PhoneTarget.Task => DocumentKind.Aufgabe,
+        PhoneTarget.Lesson => DocumentKind.Unterricht,
+        PhoneTarget.Rubric => DocumentKind.Beurteilung,
+        _ => null,
+    };
+}
 
 /// <summary>
 /// One connection to a phone: it adds photos to one assignment until the teacher ends it or nothing arrives for
@@ -46,6 +69,24 @@ public sealed class PhoneSession
     }
 
     public string Id { get; }
+
+    public PhoneTarget Target { get; init; } = PhoneTarget.Works;
+
+    /// <summary>True for the first photo of a document: it replaces what was uploaded before, the next ones add pages.</summary>
+    public bool StartsDocument()
+    {
+        lock (gate)
+        {
+            if (documentStarted)
+            {
+                return false;
+            }
+            documentStarted = true;
+            return true;
+        }
+    }
+
+    private bool documentStarted;
 
     public Guid ExamId { get; }
 

@@ -40,8 +40,17 @@ public static class PhonePage
         .photo.failed img { opacity: .35; }
         """;
 
-    public static string Html(string sessionId)
+    public static string Html(string sessionId, PhoneTarget target = PhoneTarget.Works)
     {
+        var works = target == PhoneTarget.Works;
+        var (heading, intro) = target switch
+        {
+            PhoneTarget.Task => (T("Photos of the task"), T("Photograph each page of the task sheet. The pages appear on the computer, where you can black out the school's name.")),
+            PhoneTarget.Lesson => (T("Photos of the teaching material"), T("Photograph each page. The pages appear on the computer, where you can black out the school's name.")),
+            PhoneTarget.Rubric => (T("Photos of the assessment sheet"), T("Photograph each page of the assessment sheet. The pages appear on the computer, where you can black out the school's name.")),
+            PhoneTarget.ClassList => (T("Photo of the class list"), T("Photograph the class list. The local model on the computer reads the names; the photo is not kept.")),
+            _ => (T("Photos for ArtGrader"), T("Photograph each work. When a work is complete, tap «Next work». The photos appear on the computer.")),
+        };
         var texts = JsonSerializer.Serialize(new Dictionary<string, string>
         {
             ["work"] = T("Work {0}"),
@@ -51,7 +60,9 @@ public static class PhonePage
             ["unreachable"] = T("ArtGrader cannot be reached. Is the phone in the same WLAN as the computer?"),
             ["failed"] = T("Not sent"),
         });
-        var config = JsonSerializer.Serialize(new { session = sessionId, maxSide = ImagePreprocessor.StorageMaxSide });
+        var config = JsonSerializer.Serialize(new { session = sessionId, maxSide = ImagePreprocessor.StorageMaxSide, works });
+        var workLine = works ? """<div class="work" id="work"></div>""" : "";
+        var nextButton = works ? $"""<button id="next" type="button" disabled>{Encode(T("Next work"))}</button>""" : "";
         return $$"""
             <!doctype html>
             <html lang="{{Language.HtmlLang}}">
@@ -64,13 +75,13 @@ public static class PhonePage
             </head>
             <body>
               <main>
-                <h1>{{Encode(T("Photos for ArtGrader"))}}</h1>
-                <p>{{Encode(T("Photograph each work. When a work is complete, tap «Next work». The photos appear on the computer."))}}</p>
-                <div class="work" id="work"></div>
+                <h1>{{Encode(heading)}}</h1>
+                <p>{{Encode(intro)}}</p>
+                {{workLine}}
                 <div class="actions">
                   <label class="button primary">{{Encode(T("Take photo"))}}<input id="camera" type="file" accept="image/jpeg" capture="environment" /></label>
                   <label class="button">{{Encode(T("Choose from photos"))}}<input id="library" type="file" accept="image/jpeg" multiple /></label>
-                  <button id="next" type="button" disabled>{{Encode(T("Next work"))}}</button>
+                  {{nextButton}}
                 </div>
                 <div class="status" id="status" role="status" aria-live="polite"></div>
                 <div class="photos" id="photos"></div>
@@ -143,6 +154,9 @@ public static class PhonePage
             const state = JSON.parse(sessionStorage.getItem(stored) || 'null') || { work: newWork(), number: 1, photos: 0, sent: 0 };
             const save = () => sessionStorage.setItem(stored, JSON.stringify(state));
             const show = () => {
+                if (!config.works) {
+                    return;
+                }
                 $('work').textContent = format(texts.work, state.number);
                 $('next').disabled = state.photos === 0;
             };
@@ -251,7 +265,7 @@ public static class PhonePage
                     input.value = '';
                 });
             }
-            $('next').addEventListener('click', () => {
+            $('next')?.addEventListener('click', () => {
                 state.work = newWork();
                 state.number++;
                 state.photos = 0;

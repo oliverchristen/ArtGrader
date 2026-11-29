@@ -1,5 +1,6 @@
 using System.Net;
 using System.Text.Json;
+using ArtGrader.Core.Ai;
 using ArtGrader.Core.Domain;
 using ArtGrader.Core.Images;
 using ArtGrader.Web.Data;
@@ -29,6 +30,7 @@ public sealed class PhoneUploadServer(
     ExamRepository repository,
     FileStore files,
     GradingEvents events,
+    ClassListReader classLists,
     TimeProvider clock,
     PhoneUploadOptions options,
     ILogger<PhoneUploadServer> logger) : BackgroundService
@@ -55,8 +57,11 @@ public sealed class PhoneUploadServer(
 
     public bool IsActive => Current is not null;
 
-    /// <summary>Starts a new session for an assignment. A session of another assignment ends.</summary>
-    public async Task<PhoneSession> OpenAsync(Guid examId, CancellationToken cancellationToken)
+    public Task<PhoneSession> OpenAsync(Guid examId, CancellationToken cancellationToken) =>
+        OpenAsync(examId, PhoneTarget.Works, cancellationToken);
+
+    /// <summary>Starts a new session for an assignment and a target. Another session ends.</summary>
+    public async Task<PhoneSession> OpenAsync(Guid examId, PhoneTarget target, CancellationToken cancellationToken)
     {
         await switching.WaitAsync(cancellationToken);
         try
@@ -66,7 +71,7 @@ public sealed class PhoneUploadServer(
             {
                 app = await StartServerAsync(cancellationToken);
             }
-            var opened = new PhoneSession(examId, clock.GetUtcNow());
+            var opened = new PhoneSession(examId, clock.GetUtcNow()) { Target = target };
             Volatile.Write(ref session, opened);
             logger.LogInformation("The phone upload is open on port {Port}.", Port);
             Changed?.Invoke();
@@ -182,7 +187,7 @@ public sealed class PhoneUploadServer(
             context.Response.StatusCode = StatusCodes.Status404NotFound;
             return context.Response.WriteAsync(PhonePage.Ended());
         }
-        return context.Response.WriteAsync(PhonePage.Html(current.Id));
+        return context.Response.WriteAsync(PhonePage.Html(current.Id, current.Target));
     }
 
     private async Task ReceiveAsync(HttpContext context, string id)
@@ -237,6 +242,23 @@ public sealed class PhoneUploadServer(
                     return;
             }
 
+            if (current.Target != PhoneTarget.Works)
+            {
+                var problem = PhoneTargets.DocumentOf(current.Target) is { } kind
+                    ? await SaveDocumentPageAsync(current, kind, photo.Jpeg!)
+                    : await AddClassListNamesAsync(current, photo.Jpeg!);
+                if (problem is { } failed)
+                {
+                    await AnswerAsync(context, failed.Status, failed.Message);
+                    return;
+                }
+                current.Added(work, Guid.Empty, clock.GetUtcNow());
+                events.Raise(current.ExamId, Guid.Empty);
+                Changed?.Invoke();
+                await AnswerAsync(context, StatusCodes.Status200OK, null, current.PhotoCount);
+                return;
+            }
+
             string path;
             try
             {
@@ -282,6 +304,83 @@ public sealed class PhoneUploadServer(
         {
             current.Uploads.Release();
         }
+    }
+
+    // A photo of a page of the task, the teaching material or the assessment sheet. The first photo of a session
+    // replaces the document that was there; the teacher redacts the pages as with a PDF.
+    private async Task<(int Status, string Message)?> SaveDocumentPageAsync(PhoneSession current, DocumentKind kind, byte[] photo)
+    {
+        string path;
+        try
+        {
+            var jpeg = await ImagePreprocessor.ToJpegAsync(new MemoryStream(photo), ImagePreprocessor.StorageMaxSide);
+            path = await files.SavePageAsync(current.ExamId, jpeg);
+        }
+        catch (UnsupportedImageException ex)
+        {
+            return (StatusCodes.Status415UnsupportedMediaType, ex.Message);
+        }
+        try
+        {
+            if (current.StartsDocument())
+            {
+                var exam = await repository.GetAsync(current.ExamId);
+                var file = kind switch
+                {
+                    DocumentKind.Aufgabe => exam?.ExerciseFile,
+                    DocumentKind.Beurteilung => exam?.RubricFile,
+                    _ => exam?.LessonFile,
+                };
+                foreach (var old in await repository.SetDocumentAsync(current.ExamId, kind, null, "", [path]))
+                {
+                    files.Delete(old);
+                }
+                files.Delete(file?.RelativePath);
+            }
+            else
+            {
+                await repository.AddDocumentPageAsync(current.ExamId, kind, path);
+            }
+            return null;
+        }
+        catch (Exception ex) when (ex is DbUpdateException or InvalidOperationException)
+        {
+            // The assignment was deleted on the computer.
+            logger.LogWarning(ex, "A page from the phone could not be saved.");
+            files.Delete(path);
+            current.End();
+            return (StatusCodes.Status404NotFound, T("The connection to ArtGrader has ended. Scan the QR code on the computer again."));
+        }
+    }
+
+    // A photo of the class list: only the local model reads it, and the photo is not kept.
+    private async Task<(int Status, string Message)?> AddClassListNamesAsync(PhoneSession current, byte[] photo)
+    {
+        IReadOnlyList<string> names;
+        try
+        {
+            names = await classLists.ReadAsync(new MemoryStream(photo), CancellationToken.None);
+        }
+        catch (UnsupportedImageException ex)
+        {
+            return (StatusCodes.Status415UnsupportedMediaType, ex.Message);
+        }
+        catch (ModelException ex)
+        {
+            return (StatusCodes.Status503ServiceUnavailable, ex.Message);
+        }
+        if (names.Count == 0)
+        {
+            return (StatusCodes.Status422UnprocessableEntity, T("No names found on the photo. Type or paste them instead."));
+        }
+        var exam = await repository.GetAsync(current.ExamId);
+        if (exam is null)
+        {
+            current.End();
+            return (StatusCodes.Status404NotFound, T("The connection to ArtGrader has ended. Scan the QR code on the computer again."));
+        }
+        await repository.SetClassListAsync(current.ExamId, ClassList.Merge(exam.ClassList, names));
+        return null;
     }
 
     private static Task AnswerAsync(HttpContext context, int status, string? error, int? photos = null)

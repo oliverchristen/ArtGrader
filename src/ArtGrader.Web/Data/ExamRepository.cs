@@ -208,6 +208,15 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
         await db.Exams.Where(e => e.Id == examId).ExecuteUpdateAsync(s => s.SetProperty(e => e.ClassList, classList));
     }
 
+    /// <summary>Adds a page at the end of a document, for example a photo of the next page of the task sheet.</summary>
+    public async Task AddDocumentPageAsync(Guid examId, DocumentKind kind, string relativePath)
+    {
+        await using var db = await factory.CreateDbContextAsync();
+        var next = await db.Pages.Where(p => p.ExamId == examId && p.Kind == kind).Select(p => (int?)p.Order).MaxAsync() ?? -1;
+        db.Pages.Add(new DocumentPage { ExamId = examId, Kind = kind, Order = next + 1, RelativePath = relativePath });
+        await db.SaveChangesAsync();
+    }
+
     public async Task<bool> SubmissionExistsAsync(Guid examId, Guid submissionId)
     {
         await using var db = await factory.CreateDbContextAsync();

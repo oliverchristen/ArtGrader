@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Headers;
 using System.Security.Cryptography;
+using ArtGrader.Core.Ai;
 using ArtGrader.Core.Domain;
 using ArtGrader.Core.Storage;
 using ArtGrader.Web.Data;
@@ -26,6 +27,23 @@ public sealed class PhoneUploadServerTests : IAsyncLifetime
         public AppDbContext CreateDbContext() => new(options);
     }
 
+    private sealed class ClaudeSelected : IAiSettingsSource
+    {
+        public AiSettings Current() => new(AiProvider.Anthropic, "sk-test", AiSettings.DefaultModel, "high", AiSettings.DefaultOllamaUrl, null);
+    }
+
+    /// <summary>A local model that reads two names from any photo of a class list.</summary>
+    private sealed class LocalModel : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            var body = request.RequestUri!.AbsolutePath == "/api/tags"
+                ? """{"models":[{"name":"qwen3.8:27b","size":17700000000}]}"""
+                : """{"model":"qwen3.8:27b","message":{"role":"assistant","content":"{\"namen\":[\"Mia Huber\",\"Lea Brunner\"]}"},"done_reason":"stop"}""";
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(body, System.Text.Encoding.UTF8, "application/json") });
+        }
+    }
+
     public async ValueTask InitializeAsync()
     {
         var paths = new AppPaths(root);
@@ -42,6 +60,7 @@ public sealed class PhoneUploadServerTests : IAsyncLifetime
             repository,
             new FileStore(paths),
             events,
+            new ClassListReader(new OllamaGateway(new HttpClient(new LocalModel()), new ClaudeSelected()), new ClaudeSelected()),
             TimeProvider.System,
             new PhoneUploadOptions { ListenAddress = IPAddress.Loopback, Port = 0 },
             NullLogger<PhoneUploadServer>.Instance);
@@ -120,5 +139,44 @@ public sealed class PhoneUploadServerTests : IAsyncLifetime
         Assert.True(session.IsEnded(DateTimeOffset.UtcNow));
         await Assert.ThrowsAsync<HttpRequestException>(() => http.GetAsync($"{baseUrl}/m/{session.Id}", TestContext.Current.CancellationToken));
         Assert.Empty((await repository.GetAsync(exam.Id))!.Submissions);
+    }
+
+    [Fact]
+    public async Task Photos_of_a_document_replace_it_and_become_its_pages()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        await repository.SetDocumentAsync(exam.Id, DocumentKind.Aufgabe, new StoredFile { OriginalName = "alt.docx", RelativePath = "x/alt.docx" }, "Alter Text", []);
+        var changed = new List<Guid>();
+        events.SubmissionChanged += (examId, _) => changed.Add(examId);
+        var session = await server.OpenAsync(exam.Id, PhoneTarget.Task, ct);
+        var key = KeyOf(session);
+
+        var page = await http.GetStringAsync($"{BaseUrl}/m/{session.Id}", ct);
+        var first = await SendPhotoAsync(session, key, "page0001");
+        var second = await SendPhotoAsync(session, key, "page0001");
+
+        Assert.Contains("\"works\":false", page);
+        Assert.Equal([HttpStatusCode.OK, HttpStatusCode.OK], new[] { first.StatusCode, second.StatusCode });
+        var saved = (await repository.GetAsync(exam.Id))!;
+        Assert.Null(saved.ExerciseFile);
+        Assert.Equal("", saved.ExerciseText);
+        Assert.Equal([0, 1], saved.PagesOf(DocumentKind.Aufgabe).Select(p => p.Order));
+        Assert.Empty(saved.Submissions);
+        Assert.Equal(2, changed.Count(id => id == exam.Id));
+    }
+
+    [Fact]
+    public async Task A_photo_of_the_class_list_adds_the_names_the_local_model_reads()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        await repository.SetClassListAsync(exam.Id, "Lea Brunner");
+        var session = await server.OpenAsync(exam.Id, PhoneTarget.ClassList, ct);
+
+        var answer = await SendPhotoAsync(session, KeyOf(session), "list0001");
+
+        Assert.Equal(HttpStatusCode.OK, answer.StatusCode);
+        var saved = (await repository.GetAsync(exam.Id))!;
+        Assert.Equal(["Lea Brunner", "Mia Huber"], ClassList.Parse(saved.ClassList));
+        Assert.Empty(saved.Submissions);
     }
 }

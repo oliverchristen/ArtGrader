@@ -46,6 +46,7 @@ else
                             </div>
                         </div>
                     </div>
+                    <PhoneUploadPanel Exam="Exam" Target="ArtGrader.Web.PhoneUpload.PhoneTarget.ClassList" />
                 }
                 else if (checkedModel)
                 {
@@ -76,14 +77,23 @@ else
     private bool checkedModel;
     private string? localModel;
 
+    // The list as last saved here. When it differs from the assignment, names came in from elsewhere, for example
+    // from a photo taken with the phone.
+    private string saved = "";
+
     protected override void OnInitialized()
     {
-        text = Exam.ClassList;
+        text = saved = Exam.ClassList;
         expanded = text.Length > 0;
     }
 
     protected override void OnParametersSet()
     {
+        if (Exam.ClassList != saved)
+        {
+            text = saved = Exam.ClassList;
+            expanded = true;
+        }
         names = ClassList.Parse(text);
         open = ClassList.Suggestions(names, Exam.Submissions.Where(s => !s.HasPlaceholderName).Select(s => s.StudentName), null).Count;
     }
@@ -100,7 +110,7 @@ else
 
     private async Task SaveAsync(string value)
     {
-        text = value ?? "";
+        text = saved = value ?? "";
         Exam.ClassList = text;
         await Repository.SetClassListAsync(Exam.Id, text);
         await Changed.InvokeAsync();

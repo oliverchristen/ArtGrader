@@ -42,7 +42,7 @@ else
         <img class="phone-qr" src="@qr" alt="@T("QR code for the phone")" />
         <div class="phone-text">
             <div class="dz-title">@T("Scan this code with the phone camera")</div>
-            <p class="muted">@T("The phone must be in the same WLAN as this computer. The photos appear here; photos of one work are kept together.")</p>
+            <p class="muted">@Description</p>
             @if (addresses.Count > 1)
             {
                 <MudSelect T="string" Value="address" ValueChanged="ChooseAddress" Label="@T("Network")" Dense="true" Variant="Variant.Outlined" Class="phone-address">
@@ -69,6 +69,16 @@ else
 @code {
     [Parameter, EditorRequired] public Exam Exam { get; set; } = null!;
 
+    /// <summary>Where the photos go: works, the pages of a document, or the class list.</summary>
+    [Parameter] public PhoneTarget Target { get; set; } = PhoneTarget.Works;
+
+    private string Description => Target switch
+    {
+        PhoneTarget.Works => T("The phone must be in the same WLAN as this computer. The photos appear here; photos of one work are kept together."),
+        PhoneTarget.ClassList => T("The phone must be in the same WLAN as this computer. The local model reads the names; the photo is not kept."),
+        _ => T("The phone must be in the same WLAN as this computer. Each photo becomes a page; the first photo replaces what was uploaded before."),
+    };
+
     private PhoneSession? session;
     private IReadOnlyList<string> addresses = [];
     private string address = "";
@@ -82,7 +92,7 @@ else
     protected override void OnInitialized()
     {
         Server.Changed += OnChanged;
-        if (Server.Current is { } current && current.ExamId == Exam.Id)
+        if (Server.Current is { } current && current.ExamId == Exam.Id && current.Target == Target)
         {
             Show(current);
         }
@@ -139,7 +149,7 @@ else
         opening = true;
         try
         {
-            Show(await Server.OpenAsync(Exam.Id, CancellationToken.None));
+            Show(await Server.OpenAsync(Exam.Id, Target, CancellationToken.None));
         }
         catch (Exception ex) when (ex is IOException or InvalidOperationException or UnauthorizedAccessException)
         {

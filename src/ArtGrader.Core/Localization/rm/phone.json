@@ -33,5 +33,15 @@
   "Checking the firewall …": "Il firewall vegn controllà …",
   "Not allowed. Without the confirmation the phone cannot reach ArtGrader.": "Betg permess. Senza la conferma na po il telefonin betg cuntanscher ArtGrader.",
   "Windows did not allow the change. On a school computer, ask the IT department.": "Windows n'ha betg permess la midada. Sin in computer da scola dumonda il servetsch d'informatica.",
-  "If the page does not load on the phone, try another browser. Some browsers send pages through their own VPN, for example Edge with «Secure network».": "Sche la pagina na chargia betg sin il telefonin, emprova in auter navigatur. Tscherts navigaturs tramettan las paginas tras lur agen VPN, per exempel Edge cun «Rait segira»."
+  "If the page does not load on the phone, try another browser. Some browsers send pages through their own VPN, for example Edge with «Secure network».": "Sche la pagina na chargia betg sin il telefonin, emprova in auter navigatur. Tscherts navigaturs tramettan las paginas tras lur agen VPN, per exempel Edge cun «Rait segira».",
+  "Photo of the class list": "Foto da la glista da la classa",
+  "Photos of the task": "Fotos da l'incumbensa",
+  "Photos of the teaching material": "Fotos dal material d'instrucziun",
+  "Photos of the assessment sheet": "Fotos dal fegl da valitaziun",
+  "Photograph each page of the assessment sheet. The pages appear on the computer, where you can black out the school's name.": "Fotografescha mintga pagina dal fegl da valitaziun. Las paginas cumparan sin il computer; là pos ti stgirir il num da la scola.",
+  "Photograph each page of the task sheet. The pages appear on the computer, where you can black out the school's name.": "Fotografescha mintga pagina dal fegl d'incumbensa. Las paginas cumparan sin il computer; là pos ti stgirir il num da la scola.",
+  "Photograph each page. The pages appear on the computer, where you can black out the school's name.": "Fotografescha mintga pagina. Las paginas cumparan sin il computer; là pos ti stgirir il num da la scola.",
+  "Photograph the class list. The local model on the computer reads the names; the photo is not kept.": "Fotografescha la glista da la classa. Il model local sin il computer legia ils nums; la foto na vegn betg memorisada.",
+  "The phone must be in the same WLAN as this computer. Each photo becomes a page; the first photo replaces what was uploaded before.": "Il telefonin sto esser en il medem WLAN sco quest computer. Mintga foto daventa ina pagina; l'emprima foto remplazza quai ch'era chargià si avant.",
+  "The phone must be in the same WLAN as this computer. The local model reads the names; the photo is not kept.": "Il telefonin sto esser en il medem WLAN sco quest computer. Il model local legia ils nums; la foto na vegn betg memorisada."
 }
