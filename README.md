@@ -118,6 +118,9 @@ sich eine Seite von ArtGrader, ohne App und ohne Anmeldung.
   Administrator, dann erlaubt eine Regel «ArtGrader» das Programm in privaten und öffentlichen Netzwerken (viele
   WLANs zu Hause gelten in Windows als öffentlich). Auf Schul-Laptops ohne Administratorrechte muss die Informatik
   das freigeben.
+- **Browser auf dem Handy:** Manche Browser schicken Seiten durch ihr eigenes VPN, zum Beispiel Edge mit «Sicheres
+  Netzwerk». Dann erreicht das Handy ArtGrader nicht. Lädt die Seite nicht, einen anderen Browser versuchen (Chrome,
+  Safari).
 - **Mac:** Die Firewall ist meist aus. Ist sie an, fragt macOS selbst, ob ArtGrader eingehende Verbindungen annehmen
   darf: «Erlauben». Nach einem Update kann die Frage wiederkommen, weil die Mac-Version nicht mit einer Apple
   Developer ID signiert ist. Blockiert der Mac alle eingehenden Verbindungen: Systemeinstellungen › Netzwerk ›

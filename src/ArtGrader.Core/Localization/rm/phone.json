@@ -32,5 +32,6 @@
   "Continue anyway": "Tuttina cuntinuar",
   "Checking the firewall …": "Il firewall vegn controllà …",
   "Not allowed. Without the confirmation the phone cannot reach ArtGrader.": "Betg permess. Senza la conferma na po il telefonin betg cuntanscher ArtGrader.",
-  "Windows did not allow the change. On a school computer, ask the IT department.": "Windows n'ha betg permess la midada. Sin in computer da scola dumonda il servetsch d'informatica."
+  "Windows did not allow the change. On a school computer, ask the IT department.": "Windows n'ha betg permess la midada. Sin in computer da scola dumonda il servetsch d'informatica.",
+  "If the page does not load on the phone, try another browser. Some browsers send pages through their own VPN, for example Edge with «Secure network».": "Sche la pagina na chargia betg sin il telefonin, emprova in auter navigatur. Tscherts navigaturs tramettan las paginas tras lur agen VPN, per exempel Edge cun «Rait segira»."
 }

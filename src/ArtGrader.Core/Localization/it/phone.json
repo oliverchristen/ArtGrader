@@ -32,5 +32,6 @@
   "Continue anyway": "Continua comunque",
   "Checking the firewall …": "Controllo del firewall …",
   "Not allowed. Without the confirmation the phone cannot reach ArtGrader.": "Non consentito. Senza la conferma il telefono non può raggiungere ArtGrader.",
-  "Windows did not allow the change. On a school computer, ask the IT department.": "Windows non ha consentito la modifica. Su un computer della scuola chiedi al servizio informatico."
+  "Windows did not allow the change. On a school computer, ask the IT department.": "Windows non ha consentito la modifica. Su un computer della scuola chiedi al servizio informatico.",
+  "If the page does not load on the phone, try another browser. Some browsers send pages through their own VPN, for example Edge with «Secure network».": "Se la pagina non si carica sul telefono, prova un altro browser. Alcuni browser inviano le pagine attraverso una propria VPN, per esempio Edge con «Rete sicura»."
 }
