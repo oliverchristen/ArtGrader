@@ -218,6 +218,8 @@ wird dort nach Verbrauch abgerechnet; ein Claude-Abo (Pro, Max) gilt dafür nich
 Gründlichkeit «Hoch» kostet eine Arbeit etwa 7–10 Rappen. In den Einstellungen kann das günstigere Claude Sonnet 5.5
 gewählt werden.
 
+Schritt für Schritt, mit einem Beispiel der Kosten für eine Klasse: [docs/api-key.de.md](docs/api-key.de.md). Um ArtGrader ohne Schlüssel auszuprobieren, auf der Startseite **Demo-Prüfung ausprobieren** klicken.
+
 ### Lokales Modell statt Cloud (Ollama)
 
 Unter **Einstellungen → Lokal (Ollama)** bewertet ein Modell auf dem eigenen Computer. Dann verlässt nichts den

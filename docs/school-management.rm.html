@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="rm">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArtGrader per la direcziun da scola</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Layout: one calm reading column; the data flow diagram is the only large element. */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --ink: #1d2433;
+  --ink-soft: #5a6375;
+  --line: #d9dde5;
+  --accent: #2f4fa8;
+  --local: #2e7d5b;
+  --local-bg: #e6f3ec;
+  --cloud: #a3620a;
+  --cloud-bg: #fbf0dd;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161f; --surface: #1a202c; --ink: #e6e9f0; --ink-soft: #a3abbb; --line: #2e3646;
+    --accent: #8fa8ec; --local: #6fcf9f; --local-bg: #17332a; --cloud: #e8b25e; --cloud-bg: #3a2c15;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161f; --surface: #1a202c; --ink: #e6e9f0; --ink-soft: #a3abbb; --line: #2e3646;
+  --accent: #8fa8ec; --local: #6fcf9f; --local-bg: #17332a; --cloud: #e8b25e; --cloud-bg: #3a2c15;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.06rem; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+main { max-width: 46rem; margin: 0 auto; padding-block: 3rem 4rem; display: grid; gap: 3rem; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.2; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 700; }
+h2 { font-size: 1.5rem; font-weight: 700; }
+h3 { font-size: 1.1rem; font-weight: 500; }
+p { margin: 0; }
+section { display: grid; gap: 1rem; }
+.eyebrow { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.lead { font-size: 1.2rem; color: var(--ink-soft); }
+header { display: grid; gap: 1rem; }
+
+.key { display: grid; gap: .75rem; padding: 0; margin: 0; list-style: none; }
+.key li { display: grid; grid-template-columns: 2rem 1fr; gap: .75rem; align-items: start; }
+.key .n { font-family: var(--display); font-weight: 700; color: var(--accent); font-size: 1.3rem; line-height: 1.3; }
+
+.steps { display: grid; gap: 0; padding: 0; margin: 0; list-style: none; border-left: 2px solid var(--line); }
+.steps li { position: relative; padding: 0 0 1.25rem 1.5rem; }
+.steps li::before { content: ""; position: absolute; left: -7px; top: .45rem; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+.steps li.teacher::before { background: var(--accent); }
+.steps b { display: block; }
+.who { font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+
+.flow { display: grid; grid-template-columns: minmax(0, 1.6fr) auto minmax(0, 1fr); gap: 1rem; align-items: center; }
+.zone { border-radius: 14px; padding: 1.25rem; display: grid; gap: .75rem; }
+.zone.local { background: var(--local-bg); border: 2px solid var(--local); }
+.zone.cloud { background: var(--cloud-bg); border: 2px dashed var(--cloud); }
+.zone h3 { font-weight: 700; }
+.zone.local h3 { color: var(--local); }
+.zone.cloud h3 { color: var(--cloud); }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .6rem .8rem; font-size: .95rem; }
+.box small { display: block; color: var(--ink-soft); font-size: .85rem; }
+.arrow { display: grid; justify-items: center; gap: .3rem; font-size: .8rem; color: var(--ink-soft); text-align: center; max-width: 9rem; }
+.arrow svg { width: 64px; height: 24px; }
+.arrow path { stroke: var(--cloud); fill: none; stroke-width: 2; }
+.arrow polygon { fill: var(--cloud); }
+.caption { font-size: .92rem; color: var(--ink-soft); }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.col { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.25rem; display: grid; gap: .5rem; align-content: start; min-width: 0; }
+.col h3 { font-weight: 700; }
+.col.yes h3 { color: var(--cloud); }
+.col.no h3 { color: var(--local); }
+.col ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .3rem; }
+
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .97rem; }
+th, td { text-align: left; vertical-align: top; padding: .6rem .75rem; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; color: var(--ink-soft); font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; }
+td:first-child { font-weight: 600; white-space: nowrap; }
+
+.levels { display: flex; flex-wrap: wrap; gap: .5rem; }
+.lvl { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: .2rem .75rem; font-size: .92rem; font-variant-numeric: tabular-nums; }
+.formula { font-family: var(--display); font-size: 1.15rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .75rem 1rem; }
+
+.checks { display: grid; gap: .6rem; padding: 0; margin: 0; list-style: none; }
+.checks li { display: grid; grid-template-columns: 1.4rem 1fr; gap: .6rem; }
+.checks li::before { content: "✓"; color: var(--local); font-weight: 700; }
+.tag { display: inline-block; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; padding: 0 .35rem; margin-left: .3rem; vertical-align: .1em; }
+
+.open { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--cloud); border-radius: 8px; padding: 1.1rem 1.25rem; display: grid; gap: .6rem; }
+.open ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .4rem; }
+footer { font-size: .88rem; color: var(--ink-soft); border-top: 1px solid var(--line); padding-top: 1rem; }
+footer a { color: var(--accent); }
+
+@media (max-width: 640px) {
+  .flow { grid-template-columns: 1fr; }
+  .arrow svg { transform: rotate(90deg); }
+  .arrow { max-width: none; }
+  .split { grid-template-columns: 1fr; }
+}
+</style>
+
+<main>
+  <header>
+    <p class="eyebrow">Creaziun figurativa · Scalim secundar I</p>
+    <h1>ArtGrader: propostas da la IA per la valitaziun da lavurs da scolaras e scolars</h1>
+    <p class="lead">ArtGrader gida la persuna d'instrucziun a valitar dissegns e maletgs tenor ses agen fegl da valitaziun. La IA fa ina proposta cun ina motivaziun. La nota fixescha adina la persuna d'instrucziun.</p>
+  </header>
+
+  <section aria-labelledby="kurz">
+    <h2 id="kurz">Il pli impurtant en curt</h2>
+    <ul class="key">
+      <li><span class="n">1</span><p><b>Ils nums na bandunan mai il computer.</b> Nums, notas e notizias restan sin l'apparat da la persuna d'instrucziun. A la IA van mo la fotografia da la lavur, l'incumbensa ed il fegl da valitaziun.</p></li>
+      <li><span class="n">2</span><p><b>La persuna d'instrucziun decida.</b> Per mintga criteri propona la IA in nivel cun ina motivaziun. La persuna d'instrucziun controllescha mintga proposta, la po midar e terminescha sez la valitaziun.</p></li>
+      <li><span class="n">3</span><p><b>Sch'ins vul, dal tuttafatg senza internet.</b> Empè da la IA en il cloud po in model da IA lavurar directamain sin il computer. Lura na banduna nagina lavur da scolars e nagina valitaziun l'apparat.</p></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="zweite">
+    <h2 id="zweite">Ina segunda opiniun per notas pli giustas</h2>
+    <p>Valitar lavurs creativas è pretensius. Era persunas d'instrucziun cun experientscha na valiteschan betg adina a moda identica: la furma dal di, la successiun da las lavurs u ina ferma impressiun generala che zuppa singuls criteris han ina influenza.</p>
+    <p>ArtGrader è ina segunda opiniun, ultra da la persuna d'instrucziun e betg en ses lieu. La IA applitgescha tar mintga lavur ils medems criteris a la medema moda e motivescha mintga valitaziun. Nua che sia proposta ed il giudizi da la persuna d'instrucziun èn differents, vali la paina da guardar anc ina giada. Ensemen duai la valitaziun daventar pli objectiva e dependa main dal mument.</p>
+    <p class="caption">En noss test cun 14 lavurs han dus passadis da la IA en il cloud dà exactamain il medem resultat per 82 % dals criteris; ils auters èn stads in nivel davent in da l'auter. Era la IA ha fleivlezzas, per exempel cun fotografias nauschas. Perquai resta la decisiun tar la persuna d'instrucziun.</p>
+  </section>
+
+  <section aria-labelledby="ablauf">
+    <h2 id="ablauf">Uschia funcziuna ina valitaziun</h2>
+    <ol class="steps">
+      <li class="teacher"><span class="who">Persuna d'instrucziun</span><b>Preparar la prova</b>Ella chargia si l'incumbensa e ses fegl da valitaziun. Criteris ch'ina fotografia na mussa betg (per exempel perseveranza ed engaschi) marca ella sco «mo persuna d'instrucziun».</li>
+      <li class="teacher"><span class="who">Persuna d'instrucziun</span><b>Agiuntar las fotografias da las lavurs</b>Mintga lavur survegn l'emprim in num casual sco «Vulp Indigo». Il num vair po la persuna d'instrucziun endatar; el vegn memorisà mo localmain.</li>
+      <li><span class="who">IA</span><b>Far ina proposta</b>La IA valitescha mintga criteri visibel: nivel, curta motivaziun e quant segira ch'ella è.</li>
+      <li class="teacher"><span class="who">Persuna d'instrucziun</span><b>Controllar e decider</b>Ella vesa la fotografia e las propostas ina sper l'autra, accepta u mida mintga nivel, valitescha ils criteris «mo persuna d'instrucziun» e terminescha.</li>
+      <li class="teacher"><span class="who">Persuna d'instrucziun</span><b>Dar in resun</b>ArtGrader fa in fegl da resun per mintga scolara e mintga scolar (PDF) ed ina survista da la classa (Excel), omadus sin l'agen computer.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="daten">
+    <h2 id="daten">Nua che las datas èn</h2>
+    <div class="flow">
+      <div class="zone local">
+        <h3>Computer da la persuna d'instrucziun</h3>
+        <div class="box">ArtGrader<small>funcziuna mo sin quest apparat, avert en il navigatur, betg accessibel via internet; en il WLAN local mo per chargiar si fotografias, durant che la persuna d'instrucziun fotografescha cun il telefonin</small></div>
+        <div class="box">Nums, fotografias, notas, notizias<small>memorisads en l'ordinatur d'utilisader da la persuna d'instrucziun; fotografias cun nums da datotecas casuals</small></div>
+        <div class="box">Clav d'access per Claude<small>criptada e liada al conto d'utilisader; ina copia da l'ordinatur na la palesa betg</small></div>
+        <div class="box">Model da IA local (opziunal)<small>lavura senza internet</small></div>
+      </div>
+      <div class="arrow" aria-hidden="true">
+        <svg viewBox="0 0 64 24"><path d="M2 12 H54"/><polygon points="54,5 63,12 54,19"/></svg>
+        <span>mo la fotografia senza metadatas, l'incumbensa, il fegl da valitaziun</span>
+      </div>
+      <div class="zone cloud">
+        <h3>Claude (Anthropic)</h3>
+        <div class="box">IA en il cloud<small>mo sche la persuna d'instrucziun tscherna questa varianta</small></div>
+      </div>
+    </div>
+    <p class="caption">Verd: resta sin l'apparat. Oransch: va via internet, e mo sche la IA en il cloud è tschernida.</p>
+    <p><b>Actualisaziuns per dapli segirezza.</b> Tar il start e lura ina giada per ura dumonda ArtGrader GitHub, sch'i dat ina nova versiun. GitHub è il lieu nua ch'ArtGrader vegn publitgà. La dumonda na cuntegna nagins nums, fotografias, notas u autras datas da l'instrucziun, mo il numer da versiun dad ArtGrader. Sco tar mintga pagina d'internet vesa GitHub l'adressa d'internet dal computer. Questa dumonda augmenta la segirezza: sch'insatgi chatta ina errur u ina largia da segirezza, vegn la persuna d'instrucziun a savair quai il pli tard suenter in'ura e po installar svelt la correctura cun in clic. Avant l'installaziun controllescha ArtGrader che la datoteca chargiada giu n'è betg midada. Provas, fotografias e notas restan. La persuna d'instrucziun po installar in'actualisaziun pli tard u la sursiglir, e po deactivar la tschertga automatica en ils parameters.</p>
+    <p><b>Fotografias cun il telefonin.</b> La persuna d'instrucziun po fotografar las lavurs cun il telefonin. Per quai mussa ArtGrader in code QR. Il telefonin avra ina pagina dad ArtGrader e trametta las fotografias tras il WLAN local directamain al computer, betg via internet e betg via in servetsch ester. Las fotografias èn criptadas. La clav enconuschan mo il computer ed il telefonin ch'ha scannà il code QR. Tgi che legia il traffic dal WLAN na vesa betg las fotografias. Tgi che po midar apposta il traffic dal WLAN, pudess midar la pagina sin il telefonin; quai pretenda in attatgader en la medema rait. Cun quest access pon ins mo agiuntar fotografias ad ina prova, betg leger insatge. El è avert mo durant che la persuna d'instrucziun fotografescha e sa serra sez suenter 30 minutas senza fotografia. Sut Windows dovri per quai ina giada ina regla en il firewall. ArtGrader la fa mo sche la persuna d'instrucziun è d'accord e Windows confirma la midada sco administratur; la regla vala mo per ArtGrader.</p>
+    <p><b>Fotografias mo fin la fin dal semester.</b> Lavurs da scolaras e scolars, era digitalas, appartegnan a las scolaras ed als scolars. Tenor il fegl d'infurmaziun davart la protecziun da datas da l'Uffizi da la scola populara vegnan ellas restituidas il pli tard a la fin da l'onn da scola. La scola va pli lunsch: las fotografias da las lavurs vegnan stizzadas suenter mintga semester. A partir dal 1. favrer ed a partir dal 1. avust regorda ArtGrader sin la pagina da partenza a provas da semesters pli baud che cuntegnan anc fotografias, e stizza questas fotografias cun in clic. Notas e valitaziuns restan.</p>
+  </section>
+
+  <section aria-labelledby="sieht">
+    <h2 id="sieht">Tge che la IA vesa e tge betg</h2>
+    <div class="split">
+      <div class="col yes">
+        <h3>Va a la IA</h3>
+        <ul>
+          <li>La fotografia da la lavur, pli pitschna e memorisada da nov, uschia che naginas infurmaziuns zuppadas dal maletg (camera, lieu, data) na van cun ella</li>
+          <li>L'incumbensa</li>
+          <li>Ils criteris ch'ins po valitar sin la fotografia</li>
+          <li>Opziunal: material d'instrucziun, per exempel la preschentaziun da PowerPoint davart il tema, uschia che la IA sa tge ch'è vegnì tractà</li>
+        </ul>
+      </div>
+      <div class="col no">
+        <h3>Resta sin il computer</h3>
+        <ul>
+          <li>Ils nums da las scolaras e dals scolars</li>
+          <li>La glista da la classa (opziunal). Ina fotografia da la glista legia mo il model da IA local sin il computer, era sch'i è uschiglio tschernida la IA en il cloud. La fotografia na vegn betg memorisada.</li>
+          <li>Ils nums originals da las datotecas da las fotografias</li>
+          <li>Notas e decisiuns da la persuna d'instrucziun</li>
+          <li>Criteris «mo persuna d'instrucziun» e notizias</li>
+          <li>Classa e scola</li>
+          <li>Num da la scola, logo e nums da persunas d'instrucziun sin ils documents, sche la persuna d'instrucziun als fa nair</li>
+        </ul>
+      </div>
+    </div>
+    <p>In risico resta l'ovra sezza: ina suttascripziun u in num sin il dissegn fiss visibel sin la fotografia. Perquai po la persuna d'instrucziun tagliar u far nair talas parts avant la valitaziun. Ultra da quai recumandain nus che las scolaras ed ils scolars suttascrivian sin il dies.</p>
+    <p>Il medem vala per ils documents da la persuna d'instrucziun: il fegl d'incumbensa, il fegl da valitaziun ed il material d'instrucziun numnan savens la scola, il lieu u la persuna d'instrucziun. ArtGrader mussa mintga document exactamain uschia sco che la IA al legia. Text po la persuna d'instrucziun stizzar directamain, paginas PDF tagliar u cuvrir cun travs. Il fegl da valitaziun legia la IA pir suenter che la persuna d'instrucziun al ha controllà.</p>
+    <p><b>Propostas per far nair.</b> Uschia che nagut na vegn survesì, propona ArtGrader parts per far nair:</p>
+    <ul class="checks">
+      <li><span><b>Atgna glista:</b> La persuna d'instrucziun endatescha ina giada la chasa da scola, il lieu e ses num. ArtGrader chatta quests pleds en mintga document.</span></li>
+      <li><span><b>Datas da contact:</b> Adressas dad e-mail, numers da telefon ed adressas d'internet enconuscha ArtGrader sez.</span></li>
+      <li><span><b>Controlla tras in model local (opziunal):</b> In model da IA sin il computer da la persuna d'instrucziun tschertga ulteriurs nums e lieus. Il text na banduna per quai betg il computer.</span></li>
+    </ul>
+    <p class="caption">Igl èn mo propostas: ArtGrader fa nair pir cura che la persuna d'instrucziun confirma. La controlla finala resta tar ella.</p>
+  </section>
+
+  <section aria-labelledby="varianten">
+    <h2 id="varianten">Duas variantas da IA</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>IA en il cloud (Claude)</th><th>Model local</th></tr></thead>
+        <tbody>
+          <tr><td>Nua ch'ella quinta</td><td>Tar Anthropic, via internet</td><td>Sin il computer da la persuna d'instrucziun</td></tr>
+          <tr><td>Tge che banduna l'apparat</td><td>Fotografia, incumbensa, fegl da valitaziun; nagins nums</td><td>Nagut</td></tr>
+          <tr><td>Trenament</td><td>Utilisaziun via l'interfatscha per interpresas; tenor atgnas indicaziuns na dovra Anthropic betg questas datas per il trenament</td><td>Betg in tema, i na dat nagin purschider</td></tr>
+          <tr><td>Qualitad en il test</td><td>Propostas stabilas e bain chapaivlas</td><td>Utilisabel, ma pli savens memia generus e main stabel</td></tr>
+          <tr><td>Temp per lavur</td><td>var ina mesa minuta</td><td>var 2 minutas (tenor il computer)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Per ina prova pon ins fixar ch'i saja permess da duvrar <b>mo il model local</b>. Lura èsi per questa prova tecnicamain exclus che insatge giaja en il cloud.</p>
+  </section>
+
+  <section aria-labelledby="entscheid">
+    <h2 id="entscheid">La persuna d'instrucziun decida</h2>
+    <p>ArtGrader è in agid per la valitaziun, betg in instrument che dat notas. Quai è integrà a moda fixa en il proceder:</p>
+    <ul class="checks">
+      <li><span><b>Mo propostas.</b> Mintga nivel da la IA è marcà sco proposta e po vegnir midà cun in clic.</span></li>
+      <li><span><b>Ina motivaziun per criteri.</b> La IA sto motivar mintga valitaziun cun caracteristicas visiblas en il maletg, per exempel «Las lingias da fugia giu a dretga na van betg al punct da fugia».</span></li>
+      <li><span><b>L'intschertezza vegn mussada.</b> Cura che la IA n'è betg segira, accentuescha ArtGrader il criteri, uschia che la persuna d'instrucziun guarda exactamain.</span></li>
+      <li><span><b>Senza persuna d'instrucziun nagina nota.</b> Ils criteris «mo persuna d'instrucziun» sto ella fixar sezza. Avant na dat i nagina nota.</span></li>
+      <li><span><b>La nota quinta il program, betg la IA.</b> La nota resulta dals nivels tenor ina formla fixa ed averta.</span></li>
+      <li><span><b>La persuna d'instrucziun terminescha.</b> Pir cura ch'ella terminescha, vala la valitaziun sco finida.</span></li>
+      <li><span><b>Il model è visibel.</b> Tar mintga lavur stat tge model da IA ch'ha fatg la proposta e sch'el ha lavurà en il cloud (Claude) u sin il computer. Sche differents models han valità las lavurs d'ina prova, avertescha ArtGrader, uschia che la persuna d'instrucziun las po laschar valitar da nov cun in model per notas cumparegliablas.</span></li>
+      <li><span><b>L'utilisaziun da IA vegn declarada.</b> Il fegl da resun nota che la valitaziun è vegnida fatga cun il sustegn da IA, cun tge model, e che la persuna d'instrucziun l'ha controllada.</span></li>
+    </ul>
+    <div class="levels" aria-label="Puncts per nivel">
+      <span class="lvl">Surpassà · 6</span><span class="lvl">Cuntanschì · 5</span><span class="lvl">Parzialmain cuntanschì · 4</span><span class="lvl">Betg cuntanschì · 3</span>
+    </div>
+    <p class="formula">Nota = puncts ÷ maximum × 5 + 1, arrundada sin quarts da nota</p>
+    <p class="caption">Exempel: 45 da 60 puncts dattan la nota 4.75. Sch'i n'è cuntanschì nagin criteri, dattan quests puncts la nota 3.5. Ils puncts per nivel, las ponderaziuns e l'arrundaziun po la persuna d'instrucziun adattar per mintga prova.</p>
+  </section>
+
+  <section aria-labelledby="offen">
+    <h2 id="offen">Tge che la scola duess sclerir</h2>
+    <div class="open">
+      <p>La tecnica protegia ils nums. Intgins puncts na po ella dentant betg schliar. Il manual da l'Uffizi da la scola populara dal chantun Soloturn numna tranter auter:</p>
+      <ul>
+        <li><b>Permissiun:</b> La scola decida, sch'ins dastga duvrar ArtGrader, e fa per mintga applicaziun da IA la gestiun da risicos pretendida (chapitels 5.2 e 5.3).</li>
+        <li><b>IA sco sustegn per la valitaziun:</b> Il manual permetta quai (chapitel 4.4) sut quatter cundiziuns: La persuna d'instrucziun controllescha mintga valitaziun summativa en mintga cas singul cun il fegl da valitaziun. I na van naginas datas persunalas a la IA. Lavurs vegnan endatadas mo sch'ellas na permettan nagina conclusiun davart la scolara u il scolar. La persuna d'instrucziun declara l'utilisaziun da IA. ArtGrader realisescha tut ils quatter puncts (vesair survart).</li>
+        <li><b>Consentiment dals geniturs:</b> Quel pretenda il manual (chapitel 5.2) per applicaziuns da IA che elavuran profils da la persunalitad per l'acquisiziun da cumpetenzas e per l'emprender individualisà. ArtGrader na fa nagins tals profils, mabain propostas per singulas ovras. La scola fixescha en sia analisa da risicos, sch'ella giuditgescha quai medemamain.</li>
+        <li><b>Declaraziun:</b> L'utilisaziun da IA tar valitaziuns summativas sto vegnir publitgada.</li>
+        <li><b>Actualisaziuns:</b> La scola fixescha, sche las persunas d'instrucziun installeschan sezzas las actualisaziuns u sche l'informatica fa quai. Sch'ArtGrader na dastga betg midar ses ordinatur dal program, porscha el l'actualisaziun mo per chargiar giu.</li>
+        <li><b>Fotografias cun il telefonin:</b> La scola fixescha, sche las persunas d'instrucziun dastgan fotografar lavurs cun il telefonin, ed en tge WLAN. Sin il telefonin restan fotografias ch'èn vegnidas tschernidas or da la mediateca da fotografias; quellas sto la persuna d'instrucziun stizzar sezza là.</li>
+        <li><b>Apparat:</b> Nums, fotografias e notas na cripta ArtGrader betg sez. Els èn protegids uschè bain sco il computer. Perquai sto la criptaziun dal disc dir esser activada (Windows: BitLocker, Mac: FileVault), ed il computer dovra in pled-clav.</li>
+      </ul>
+      <p class="caption">Questa survista na remplazza nagina examinaziun giuridica. Decisivas èn las directivas actualas dal chantun.</p>
+    </div>
+  </section>
+
+  <footer>Stadi: november 2026. Basas (en tudestg): <a href="https://so.ch/fileadmin/internet/dbk/dbk-vsa/Rechtsetzende_Erlasse/Merkblatt_Datenschutz_VSA_August_2019.pdf">Merkblatt Datenschutz an der solothurnischen Volksschule</a> (fegl d'infurmaziun davart la protecziun da datas, Uffizi da la scola populara, versiun dals 30 d'avust 2019) e <a href="https://so.ch/fileadmin/internet/dbk/dbk-vsa/Schulbetrieb_und_Unterricht/Informatische_Bildung/Handreichung_KI-Anwendungen_und_Kriterienkatalog/Handreichung_KI-Anwendungen.pdf">Handreichung zu KI-Anwendungen</a> (manual davart applicaziuns da IA) da l'Uffizi da la scola populara. Las indicaziuns da chapitels sa refereschan al manual davart applicaziuns da IA.</footer>
+</main>
+
+</html>

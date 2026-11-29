@@ -148,9 +148,8 @@ app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
 
 app.MapGet(SingleInstance.PingPath, () => SingleInstance.PingAnswer);
 
-// The overview for school management (docs/schulleitung.html), built into the app.
-app.MapGet("/school-management.html", () =>
-    Results.Stream(typeof(Program).Assembly.GetManifestResourceStream("schulleitung.html")!, "text/html; charset=utf-8"));
+app.MapGet("/school-management.html", (SettingsStore settings) =>
+    Results.Stream(SchoolOverview.Open(settings.Language), "text/html; charset=utf-8"));
 
 app.MapPost("/quit", (HttpContext context, IHostApplicationLifetime lifetime, SettingsStore settings) =>
 {

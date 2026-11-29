@@ -224,6 +224,8 @@ quintada là tenor il consum; in abunament da Claude (Pro, Max) na vala betg per
 profunditad «Aut» custa ina lavur circa 7–10 raps. En ils parameters po ins tscherner il pli bunmartgà Claude
 Sonnet 5.5.
 
+Pass per pass, cun in exempel dals custs per ina classa: [docs/api-key.rm.md](docs/api-key.rm.md). Per empruvar ArtGrader senza clav, clicca sin la pagina da partenza sin **Empruvar la prova da demonstraziun**.
+
 ### Model local empè dal cloud (Ollama)
 
 Sut **Parameters → Local (Ollama)** valitescha in model sin l'agen computer las lavurs. Lura na banduna nagut il

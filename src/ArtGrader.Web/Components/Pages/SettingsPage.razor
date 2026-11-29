@@ -72,7 +72,10 @@
             @if (provider == AiProvider.Anthropic)
             {
                 <h3 class="sheet-title" style="font-size:1.1rem">@T("Anthropic API key")</h3>
-                <p class="sheet-sub">@T("Create one at console.anthropic.com → API Keys. It is stored encrypted on this computer.")</p>
+                <p class="sheet-sub">
+                    @T("Create one at platform.claude.com → API Keys. It is stored encrypted on this computer.")
+                    <a href="@KeyGuide" target="_blank" rel="noopener">@T("Step-by-step guide with costs")</a>
+                </p>
                 @if (Settings.KeyFromEnvironment)
                 {
                     <div class="ok-line mb-3"><MudIcon Icon="@Icons.Material.Filled.CheckCircle" Size="Size.Small" /> @T("Key from the environment variable ANTHROPIC_API_KEY")</div>
@@ -287,6 +290,10 @@
 
 @code {
     private AiProvider provider;
+    /// <summary>The guide for the API key on GitHub, in the app language.</summary>
+    private static string KeyGuide =>
+        "https://github.com/oliverchristen/ArtGrader/blob/main/docs/" + (Language.Current == AppLanguage.En ? "api-key.md" : $"api-key.{Language.Current.ToString().ToLowerInvariant()}.md");
+
     private string apiKey = "";
     private string model = AiSettings.DefaultModel;
     private string effort = AiSettings.DefaultEffort;

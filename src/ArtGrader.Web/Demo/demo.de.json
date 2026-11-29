@@ -1,0 +1,398 @@
+{
+  "Title": "Stadt von oben",
+  "SchoolClass": "2b",
+  "ExerciseText": "Stadt von oben\n\nZeichne eine Stadt aus der Vogelperspektive mit einem Fluchtpunkt in der Bildmitte. Die Häuser ragen dir entgegen. Format A3 hoch, Bleistift und Farbstifte.\n\n- Alle Kanten der Häuser führen zum Fluchtpunkt.\n- Die Häuser sind verschieden hoch und überschneiden sich.\n- Gestalte die Dächer unterschiedlich.\n- Setze Hell und Dunkel ein, damit die Häuser plastisch wirken.",
+  "RubricText": "",
+  "LessonText": "",
+  "ClassList": "",
+  "Settings": {
+    "PointsUebertroffen": 6,
+    "PointsErfuellt": 5,
+    "PointsTeilweise": 4,
+    "PointsNicht": 3,
+    "RoundingStep": 0.25,
+    "MinGrade": 1.0,
+    "MaxGrade": 6.0
+  },
+  "Categories": [
+    {
+      "Name": "Perspektive",
+      "Order": 0,
+      "Criteria": [
+        {
+          "Id": "9545AC82-58FB-4789-B817-DB76CD2E8E25",
+          "Text": "Alle Kanten der Häuser führen zum Fluchtpunkt in der Bildmitte.",
+          "Weight": 2.0,
+          "AssessedBy": 0,
+          "Order": 0,
+          "Competence": "BG.2.B.1"
+        },
+        {
+          "Id": "B47DCA99-620E-4ACC-8F5B-4028669BB509",
+          "Text": "Die Häuser sind verschieden hoch und überschneiden sich sinnvoll.",
+          "Weight": 1.0,
+          "AssessedBy": 0,
+          "Order": 1,
+          "Competence": "BG.2.B.1"
+        }
+      ]
+    },
+    {
+      "Name": "Raumwirkung",
+      "Order": 1,
+      "Criteria": [
+        {
+          "Id": "6FC6CB50-1DBD-4024-A1E7-D84AE159DF88",
+          "Text": "Hell, Dunkel und Schraffuren lassen die Häuser plastisch wirken.",
+          "Weight": 1.0,
+          "AssessedBy": 0,
+          "Order": 0,
+          "Competence": "BG.2.C.1"
+        },
+        {
+          "Id": "23C953C1-0B3F-4F11-AC94-5D2BDA810293",
+          "Text": "Die Dächer sind abwechslungsreich gestaltet.",
+          "Weight": 1.0,
+          "AssessedBy": 0,
+          "Order": 1,
+          "Competence": "BG.2.A.1"
+        }
+      ]
+    },
+    {
+      "Name": "Ausführung",
+      "Order": 2,
+      "Criteria": [
+        {
+          "Id": "E1DE6D0A-13BD-4EF2-A41D-F9494BE9F969",
+          "Text": "Die Linien sind sauber und mit dem Lineal gezogen.",
+          "Weight": 1.0,
+          "AssessedBy": 0,
+          "Order": 0,
+          "Competence": "BG.2.D.1"
+        },
+        {
+          "Id": "22272EAF-802E-4A2A-B39B-DDDE6BE9BAB5",
+          "Text": "Prozess und Engagement im Unterricht.",
+          "Weight": 1.0,
+          "AssessedBy": 1,
+          "Order": 1,
+          "Competence": "BG.2.A.2"
+        }
+      ]
+    }
+  ],
+  "Submissions": [
+    {
+      "StudentName": "Zebra Türkis",
+      "HasPlaceholderName": true,
+      "Status": 4,
+      "AiDescription": "Die Zeichnung im Hochformat zeigt eine Stadt aus der Vogelperspektive mit rund zwanzig quaderförmigen Häusern, deren Seitenwände zur Bildmitte hin zusammenlaufen. Die Dachflächen sind als helle Rechtecke in Weiss, Rosa, Hellblau und Beige gestaltet und mit kleinen Fenstern, Quadraten und Kreisen versehen. Die Seitenwände sind mit feinen Linienschraffuren in Grau, Rot, Gelb und Blau gefüllt. Einige Konstruktionslinien zur Bildmitte sind noch sichtbar.",
+      "AiOverallComment": "Du hast eine eindrückliche, dichte Stadtansicht von oben gestaltet, die durch die starke Fluchtpunktwirkung richtig in die Tiefe zieht. Deine Linienführung und die Schraffuren sind sehr sauber und genau. Noch stärker würde das Bild wirken, wenn alle Überschneidungen klar wären und die Dächer unterschiedlicher gestaltet wären.",
+      "AiStrengths": "Sehr saubere, präzise Linealführung und gleichmässige Schraffuren\nStarke Tiefenwirkung durch konsequent zur Bildmitte laufende Kanten\nHäuser in sehr unterschiedlichen Höhen und eine dichte, spannende Komposition\nHarmonische Farbwahl, bei der sich Dachflächen und Seitenwände klar abheben",
+      "AiNextSteps": "Verdeckte Kanten bei Überschneidungen konsequent weglassen, damit kein Haus durchsichtig wirkt\nDächer abwechslungsreicher gestalten, zum Beispiel mit Dachaufbauten, Terrassen, Kaminen, Solarzellen oder Dachgärten\nEine einheitliche Lichtrichtung festlegen und die Seiten, die vom Licht abgewandt sind, durchgehend dunkler schraffieren",
+      "TeacherComment": "",
+      "ModelId": "claude-opus-5-5",
+      "ModelProvider": 0,
+      "FinalGradeOverride": null,
+      "Images": [
+        {
+          "RelativePath": "demo-1.jpg",
+          "Order": 0,
+          "Covers": [],
+          "Crop": null
+        }
+      ],
+      "Assessments": [
+        {
+          "CriterionId": "23C953C1-0B3F-4F11-AC94-5D2BDA810293",
+          "AiLevel": 1,
+          "AiJustification": "Die Dächer unterscheiden sich in Farbe und in kleinen Details wie Fenstern, Quadraten und Kreisen. Alle Dächer sind aber flache Rechtecke. Unterschiedliche Dachformen oder Aufbauten wie Terrassen, Kamine oder Dachgärten fehlen.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "9545AC82-58FB-4789-B817-DB76CD2E8E25",
+          "AiLevel": 2,
+          "AiJustification": "Die Kanten der allermeisten Häuser, etwa beim gelben Hochhaus oben und bei den Häusern unten links, laufen deutlich zum Fluchtpunkt in der Bildmitte. Bei einigen dicht gedrängten Häusern in der Mitte, zum Beispiel beim rosa Haus links neben dem grauen Turm, sind die Fluchtlinien wegen der Überlagerungen nicht ganz eindeutig.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "6FC6CB50-1DBD-4024-A1E7-D84AE159DF88",
+          "AiLevel": 2,
+          "AiJustification": "Die hellen Dachflächen heben sich klar von den schraffierten Seitenwänden ab, dadurch wirken die Häuser plastisch. Die beiden sichtbaren Seiten eines Hauses sind teilweise unterschiedlich dunkel, zum Beispiel beim blauen Haus unten links. Eine einheitliche Lichtrichtung über das ganze Bild ist aber nicht durchgehend erkennbar.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "B47DCA99-620E-4ACC-8F5B-4028669BB509",
+          "AiLevel": 2,
+          "AiJustification": "Die Häuser sind deutlich verschieden hoch, und viele überschneiden sich gut, etwa das rosa Haus unten Mitte vor dem roten Gebäude. An einigen Stellen wirken die Häuser jedoch durchsichtig oder ineinandergeschoben, zum Beispiel im gelben Turm oben und bei den Häusern rechts der Bildmitte, wo verdeckte Kanten sichtbar bleiben.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "E1DE6D0A-13BD-4EF2-A41D-F9494BE9F969",
+          "AiLevel": 3,
+          "AiJustification": "Sämtliche Kanten sind sehr sauber und präzise mit dem Lineal gezogen, auch die feinen Schraffurlinien auf den Seitenwänden sind gleichmässig und exakt ausgeführt. Die Ausführung ist für dieses Niveau aussergewöhnlich sorgfältig.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "22272EAF-802E-4A2A-B39B-DDDE6BE9BAB5",
+          "AiLevel": null,
+          "AiJustification": "",
+          "AiConfidence": null,
+          "TeacherLevel": 2
+        }
+      ]
+    },
+    {
+      "StudentName": "Lama Zinnober",
+      "HasPlaceholderName": true,
+      "Status": 3,
+      "AiDescription": "Die Zeichnung im Hochformat zeigt eine Stadt aus der Vogelperspektive. Rund zwanzig quaderförmige Häuser ragen von allen Seiten zum Fluchtpunkt etwas unterhalb der Bildmitte. Die Dächer sind weiss mit kleinen Rechtecken, Kreisen und Fensterkreuzen, die Hauswände sind in zwei Grautönen dicht schraffiert. Einige Fluchtlinien sind als feine Hilfslinien noch sichtbar, Farbe ist keine zu erkennen.",
+      "AiOverallComment": "Du hast eine eindrückliche Stadt aus der Vogelperspektive gezeichnet, die sehr sauber und sorgfältig ausgeführt ist. Die Perspektive funktioniert vor allem in der oberen Bildhälfte überzeugend, und die Schraffuren geben den Häusern viel Körper. Mehr Abwechslung bei den Dächern und klarere Überschneidungen in der unteren Bildmitte würden dein Bild noch stärker machen.",
+      "AiStrengths": "Äusserst saubere und präzise Linienführung mit dem Lineal\nGleichmässige Schraffuren in zwei Tonwerten, die der Perspektive folgen\nViele verschieden hohe Häuser mit überzeugender Tiefenwirkung im oberen Bildteil",
+      "AiNextSteps": "Gestalte die Dächer vielfältiger, zum Beispiel mit Dachterrassen, Aufbauten, Lüftungsanlagen, Pflanzen oder Solarpanels.\nPrüfe in der unteren Bildhälfte mit dem Lineal, ob wirklich alle Kanten zum Fluchtpunkt führen, und kläre, welches Haus vorne liegt.\nErgänze Schlagschatten oder Verläufe von hell zu dunkel und setze die in der Aufgabe verlangten Farbstifte ein.",
+      "TeacherComment": "",
+      "ModelId": "claude-opus-5-5",
+      "ModelProvider": 0,
+      "FinalGradeOverride": null,
+      "Images": [
+        {
+          "RelativePath": "demo-2.jpg",
+          "Order": 0,
+          "Covers": [],
+          "Crop": null
+        }
+      ],
+      "Assessments": [
+        {
+          "CriterionId": "9545AC82-58FB-4789-B817-DB76CD2E8E25",
+          "AiLevel": 2,
+          "AiJustification": "Die Hauskanten in der oberen Bildhälfte laufen klar zum gemeinsamen Fluchtpunkt, auch die Hilfslinien zeigen das. In der unteren Hälfte wirken einzelne Kanten, etwa bei den schmalen Häusern unten in der Mitte, fast parallel statt zum Fluchtpunkt hin.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "B47DCA99-620E-4ACC-8F5B-4028669BB509",
+          "AiLevel": 2,
+          "AiJustification": "Die Häuser sind deutlich verschieden hoch, die Wandlängen reichen von kurz (oben Mitte) bis sehr lang (links unten). Die Überschneidungen oben sind gut lesbar, unten in der Mitte überlagern sich mehrere Häuser so, dass man nicht immer erkennt, welches vorne steht.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "E1DE6D0A-13BD-4EF2-A41D-F9494BE9F969",
+          "AiLevel": 3,
+          "AiJustification": "Die Umrisslinien sind durchgehend sauber und gerade mit dem Lineal gezogen, die Ecken schliessen genau. Auch die sehr regelmässigen Schraffuren, die sogar der Perspektive folgen, zeugen von grosser Sorgfalt.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "6FC6CB50-1DBD-4024-A1E7-D84AE159DF88",
+          "AiLevel": 2,
+          "AiJustification": "Die Wände sind gleichmässig schraffiert und in einen helleren und einen dunkleren Grauton unterteilt, dadurch heben sich die weissen Dächer plastisch ab. Feinere Übergänge von hell zu dunkel oder Schlagschatten zwischen den Häusern würden die Tiefe noch verstärken.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "23C953C1-0B3F-4F11-AC94-5D2BDA810293",
+          "AiLevel": 1,
+          "AiJustification": "Alle Dächer sind flache, weisse Rechtecke, die sich nur durch kleine Formen wie Kreise, Rechtecke oder Fensterkreuze unterscheiden. Diese Details wiederholen sich oft, und es gibt keine anders geformten Dächer wie Dachterrassen, Aufbauten oder Begrünungen.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        }
+      ]
+    },
+    {
+      "StudentName": "Falke Zinnober",
+      "HasPlaceholderName": true,
+      "Status": 4,
+      "AiDescription": "Die Arbeit zeigt eine Stadt aus der Vogelperspektive mit rund fünfzehn quaderförmigen Häusern, deren Seitenkanten zu einem Fluchtpunkt etwas unterhalb der Bildmitte laufen. Die Dachflächen sind weiss, hellviolett oder hellgrün, die Seitenwände grau, violett oder grün flächig eingefärbt. Einige Hilfslinien zum Fluchtpunkt sind noch sichtbar, und an mehreren Stellen scheinen verdeckte Kanten durch die Häuser hindurch.",
+      "AiOverallComment": "Du hast die Zentralperspektive gut verstanden: Die Häuser ragen dir entgegen, und die meisten Kanten führen genau zum Fluchtpunkt. Deine Linien sind sehr sauber gezogen. Noch mehr Tiefe und Abwechslung bekommt dein Bild mit Schraffuren in Hell und Dunkel und mit unterschiedlich gestalteten Dächern.",
+      "AiStrengths": "Die Fluchtlinien sind bei den meisten Häusern korrekt zum Fluchtpunkt geführt.\nDie Häuser haben deutlich unterschiedliche Höhen, das ergibt eine starke Tiefenwirkung.\nDie Linien sind sauber und präzise mit dem Lineal gezogen.\nDie Farbakzente in Violett und Grün beleben das Bild.",
+      "AiNextSteps": "Lege eine Lichtrichtung fest und gestalte jede Hausseite in einem eigenen Helligkeitswert. Verwende dazu Schraffuren oder Abstufungen statt gleichmässiger Flächen.\nGestalte die Dächer vielfältiger, zum Beispiel mit Dachaufbauten, Terrassen, Lüftungen, Pflanzen oder Mustern.\nRadiere Hilfslinien und verdeckte Kanten weg, damit die Überschneidungen klar lesbar werden.",
+      "TeacherComment": "",
+      "ModelId": "claude-opus-5-5",
+      "ModelProvider": 0,
+      "FinalGradeOverride": null,
+      "Images": [
+        {
+          "RelativePath": "demo-3.jpg",
+          "Order": 0,
+          "Covers": [],
+          "Crop": null
+        }
+      ],
+      "Assessments": [
+        {
+          "CriterionId": "E1DE6D0A-13BD-4EF2-A41D-F9494BE9F969",
+          "AiLevel": 2,
+          "AiJustification": "Die Konturlinien sind gerade, gleichmässig und sauber mit dem Lineal gezogen. Einige Hilfslinien zum Fluchtpunkt und verdeckte Kanten in den Häusern wurden aber nicht wegradiert.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "23C953C1-0B3F-4F11-AC94-5D2BDA810293",
+          "AiLevel": 1,
+          "AiJustification": "Alle Dächer sind flache Rechtecke ohne Aufbauten, Dachformen oder Details. Die Abwechslung entsteht nur durch die Farben Weiss, Violett und Grün.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "6FC6CB50-1DBD-4024-A1E7-D84AE159DF88",
+          "AiLevel": 1,
+          "AiJustification": "Die grauen Seitenwände heben sich von den hellen Dächern ab, und einzelne Wände sind dunkler als andere. Die Flächen sind aber gleichmässig ausgemalt, ohne Schraffuren oder Abstufungen. Es ist auch keine einheitliche Lichtrichtung erkennbar, deshalb wirken die Häuser nur zum Teil plastisch.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "B47DCA99-620E-4ACC-8F5B-4028669BB509",
+          "AiLevel": 2,
+          "AiJustification": "Die Häuser sind deutlich verschieden hoch, zum Beispiel die langen Türme oben rechts im Vergleich zu den niedrigen Würfeln unten. Es gibt mehrere Überschneidungen, doch bei den violetten und grünen Häusern oben scheinen verdeckte Kanten durch. Das macht nicht immer klar, welches Haus vorne steht.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "9545AC82-58FB-4789-B817-DB76CD2E8E25",
+          "AiLevel": 2,
+          "AiJustification": "Die Seitenkanten der meisten Häuser, zum Beispiel beim grünen Würfel rechts der Mitte und beim Haus unten in der Mitte, laufen genau zum Fluchtpunkt. Bei einzelnen Häusern unten links weichen die Kanten leicht von der Richtung zum Fluchtpunkt ab.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "22272EAF-802E-4A2A-B39B-DDDE6BE9BAB5",
+          "AiLevel": null,
+          "AiJustification": "",
+          "AiConfidence": null,
+          "TeacherLevel": 3
+        }
+      ]
+    },
+    {
+      "StudentName": "Hase Siena",
+      "HasPlaceholderName": true,
+      "Status": 4,
+      "AiDescription": "Die Zeichnung im Hochformat zeigt rund ein Dutzend quaderförmige Häuser in der Vogelperspektive, die um eine freie Bildmitte angeordnet sind. Die Dächer sind als weisse Rechtecke gezeichnet, die Seitenwände sind in zwei Grautönen schattiert. Oben sind hohe Türme zu sehen, unten flachere, längliche Baukörper, die sich teilweise überschneiden. Farbstifte wurden nicht eingesetzt, die Arbeit ist ausschliesslich in Grautönen gehalten.",
+      "AiOverallComment": "Deine Stadt von oben ist sehr sauber gezeichnet, und die Türme oben ragen dem Betrachter überzeugend entgegen. Die Perspektive stimmt grösstenteils, bei den unteren Häusern wirkt sie aber noch etwas unklar, weil sie wie offene Kisten aussehen. Die grösste Lücke liegt bei den Dächern: Hier fehlt noch Abwechslung. Mit verschiedenen Dachformen und Schraffuren würde deine Stadt viel lebendiger wirken.",
+      "AiStrengths": "Sehr saubere, gerade und präzise Linienführung\nDie hohen Türme oben wirken dank Perspektive und Schattierung eindrücklich räumlich\nGut erkennbare Höhenunterschiede zwischen den Gebäuden",
+      "AiNextSteps": "Gestalte die Dächer unterschiedlich, zum Beispiel mit Satteldächern, Dachterrassen, Kaminen, Lüftungsanlagen oder Pools.\nZeichne bei den unteren Häusern keine Innenwand am fernen Ende, damit sie als geschlossene Häuser erkennbar sind.\nErgänze die Schattierung mit Schraffuren oder Farbverläufen (heller zum Dach hin, dunkler nach unten), um mehr Tiefe zu erzeugen.\nLass mehr Häuser einander überschneiden, damit die Stadt dichter wirkt, und setze wie verlangt auch Farbstifte ein.",
+      "TeacherComment": "",
+      "ModelId": "claude-opus-5-5",
+      "ModelProvider": 0,
+      "FinalGradeOverride": null,
+      "Images": [
+        {
+          "RelativePath": "demo-4.jpg",
+          "Order": 0,
+          "Covers": [],
+          "Crop": null
+        }
+      ],
+      "Assessments": [
+        {
+          "CriterionId": "23C953C1-0B3F-4F11-AC94-5D2BDA810293",
+          "AiLevel": 0,
+          "AiJustification": "Alle Dächer sind schlichte weisse Rechtecke ohne Dachform, Aufbauten oder Strukturen. Sie unterscheiden sich nur in der Grösse, abwechslungsreich gestaltet sind sie nicht.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "6FC6CB50-1DBD-4024-A1E7-D84AE159DF88",
+          "AiLevel": 2,
+          "AiJustification": "Die weissen Dächer und die zwei unterschiedlich dunklen Grautöne an den Seitenwänden lassen die Häuser plastisch wirken, besonders bei den Türmen oben. Die Flächen sind aber gleichmässig grau gefüllt; Schraffuren oder Verläufe, die mehr Tiefe erzeugen würden, fehlen.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "E1DE6D0A-13BD-4EF2-A41D-F9494BE9F969",
+          "AiLevel": 3,
+          "AiJustification": "Die Linien sind auf dem ganzen Blatt sehr gerade, gleichmässig kräftig und treffen sich an den Ecken sauber. Die Ausführung wirkt äusserst präzise und ordentlich.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "9545AC82-58FB-4789-B817-DB76CD2E8E25",
+          "AiLevel": 2,
+          "AiJustification": "Die Seitenkanten der meisten Häuser, etwa beim hohen Turm oben links und beim Haus unten rechts, laufen gut sichtbar zur Bildmitte. Bei den Häusern unten links treffen sich die Kanten eher etwas unterhalb der Mitte. Zudem sieht man bei den unteren Häusern am fernen Ende eine Innenwand, wodurch sie wie offene Kisten statt wie geschlossene Häuser wirken.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "B47DCA99-620E-4ACC-8F5B-4028669BB509",
+          "AiLevel": 2,
+          "AiJustification": "Die Höhen sind deutlich verschieden: Die langen Türme oben wirken hoch, die Häuser unten eher niedrig. Überschneidungen gibt es oben rechts und in der Häusergruppe unten links. Dort ist allerdings nicht immer klar, welches Haus vorne steht, und die Häuser oben links und in der Mitte stehen noch einzeln.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "22272EAF-802E-4A2A-B39B-DDDE6BE9BAB5",
+          "AiLevel": null,
+          "AiJustification": "",
+          "AiConfidence": null,
+          "TeacherLevel": 2
+        }
+      ]
+    },
+    {
+      "StudentName": "Luchs Zinnober",
+      "HasPlaceholderName": true,
+      "Status": 3,
+      "AiDescription": "Die Zeichnung im Hochformat zeigt eine Stadt aus der Vogelperspektive. Die Häuser ragen von allen Seiten zur Bildmitte hin, wo sich die Hilfslinien kreuzen. Die Dächer sind als helle oder farbige Rechtecke (weiss, rosa, hellblau, gelb) dargestellt, teils mit kleinen Fenstern oder Kreisen. Die Seitenwände sind mit Linienschraffuren in Grau und Farbtönen gestaltet.",
+      "AiOverallComment": "Du hast eine sehr exakte und eindrückliche Stadtansicht gezeichnet: Die Fluchtperspektive ist präzise konstruiert und die Häuser wirken dank der Schraffuren räumlich. Achte noch darauf, verdeckte Kanten konsequent wegzuradieren, damit die Überschneidungen eindeutig werden. Bei den Dächern könntest du mit verschiedenen Formen und Aufbauten noch mehr Abwechslung schaffen.",
+      "AiStrengths": "Sehr genaue Ausrichtung der Kanten auf den Fluchtpunkt\nSchraffuren folgen der Fluchtrichtung und erzeugen Plastizität\nSaubere, mit dem Lineal gezogene Linien\nDeutlich unterschiedliche Haushöhen sorgen für Tiefenwirkung",
+      "AiNextSteps": "Verdeckte Kanten und Hilfslinien wegradieren, damit klar ist, welches Haus vorne liegt\nDächer vielfältiger gestalten, z. B. mit Giebeldächern, Dachaufbauten, Terrassen oder Antennen\nEine einheitliche Lichtrichtung festlegen und jeweils eine Hauswand deutlich heller als die andere schattieren",
+      "TeacherComment": "",
+      "ModelId": "claude-opus-5-5",
+      "ModelProvider": 0,
+      "FinalGradeOverride": null,
+      "Images": [
+        {
+          "RelativePath": "demo-5.jpg",
+          "Order": 0,
+          "Covers": [],
+          "Crop": null
+        }
+      ],
+      "Assessments": [
+        {
+          "CriterionId": "6FC6CB50-1DBD-4024-A1E7-D84AE159DF88",
+          "AiLevel": 2,
+          "AiJustification": "Die Seitenwände sind mit dichten Schraffuren in verschiedenen Helligkeiten gestaltet, die Dächer bleiben hell, wodurch die Häuser klar plastisch wirken. Die Lichtrichtung ist nicht überall einheitlich, so sind die beiden sichtbaren Wände bei manchen Häusern ähnlich dunkel.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "9545AC82-58FB-4789-B817-DB76CD2E8E25",
+          "AiLevel": 3,
+          "AiJustification": "Die Seitenkanten fast aller Häuser laufen sehr genau zum Fluchtpunkt in der Bildmitte, etwa beim Haus mit Fenster links in der Mitte oder beim Haus unten rechts. Auch die Schraffuren folgen der Fluchtrichtung, was die Perspektive zusätzlich stützt.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "E1DE6D0A-13BD-4EF2-A41D-F9494BE9F969",
+          "AiLevel": 2,
+          "AiJustification": "Die Linien sind sehr sauber und gerade mit dem Lineal gezogen, auch die feinen Schraffuren wirken gleichmässig. Störend sind einzelne stehengebliebene Hilfslinien und Kanten, die durch Häuser hindurch sichtbar bleiben, z. B. links in der Mitte und oben rechts.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "23C953C1-0B3F-4F11-AC94-5D2BDA810293",
+          "AiLevel": 1,
+          "AiJustification": "Alle Dächer sind flache Rechtecke; die Abwechslung entsteht nur durch Farbe und kleine Details wie Fenster oder Kreise. Unterschiedliche Dachformen wie Giebel, Aufbauten oder Terrassen fehlen.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "B47DCA99-620E-4ACC-8F5B-4028669BB509",
+          "AiLevel": 2,
+          "AiJustification": "Die Höhen variieren deutlich: Das rosa Hochhaus und das lange graue Haus oben rechts ragen weit hinaus, die Häuser am rechten Rand sind niedrig. Die Häuser überschneiden sich, an einigen Stellen bleibt die Überschneidung aber unklar, weil Kanten durchscheinen, z. B. beim grauen Haus oben rechts über dem hellblauen und gelben Haus.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        }
+      ]
+    }
+  ]
+}

@@ -47,10 +47,18 @@
     <ProjectReference Include="..\ArtGrader.Core\ArtGrader.Core.csproj" />
   </ItemGroup>
 
-  <!-- The overview for school management lives in docs/ and is built into the app, which serves it as
-       /schulleitung.html (see Program.cs). A linked wwwroot file came out empty when running from the IDE. -->
+  <!-- The overview for school management lives in docs/, one file per language, and is built into the app, which
+       serves it as /school-management.html (see Services/SchoolOverview.cs). A linked wwwroot file came out empty
+       when running from the IDE. -->
   <ItemGroup>
-    <EmbeddedResource Include="..\..\docs\schulleitung.html" LogicalName="schulleitung.html" />
+    <EmbeddedResource Include="..\..\docs\school-management.*.html" LogicalName="%(Filename)%(Extension)" WithCulture="false" />
+  </ItemGroup>
+
+  <!-- The demo assignment (see Services/DemoAssignment.cs): generated drawings and the AI texts per language. -->
+  <ItemGroup>
+    <Content Remove="Demo\**" />
+    <None Remove="Demo\**" />
+    <EmbeddedResource Include="Demo\*.json;Demo\*.jpg" LogicalName="%(Filename)%(Extension)" WithCulture="false" />
   </ItemGroup>
 
   <!-- The encryption of the phone page (see PhoneUpload/PhonePage.cs), inlined into the page. -->

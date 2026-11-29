@@ -1,0 +1,398 @@
+{
+  "Title": "La città vista dall'alto",
+  "SchoolClass": "2b",
+  "ExerciseText": "La città vista dall'alto\n\nDisegna una città vista a volo d'uccello, con un punto di fuga al centro dell'immagine. Le case si innalzano verso di te. Formato A3 verticale, matita e matite colorate.\n\n- Tutti gli spigoli delle case portano al punto di fuga.\n- Le case hanno altezze diverse e si sovrappongono.\n- Disegna i tetti in modi diversi.\n- Usa chiaro e scuro, così le case sembrano tridimensionali.",
+  "RubricText": "",
+  "LessonText": "",
+  "ClassList": "",
+  "Settings": {
+    "PointsUebertroffen": 6,
+    "PointsErfuellt": 5,
+    "PointsTeilweise": 4,
+    "PointsNicht": 3,
+    "RoundingStep": 0.25,
+    "MinGrade": 1.0,
+    "MaxGrade": 6.0
+  },
+  "Categories": [
+    {
+      "Name": "Prospettiva",
+      "Order": 0,
+      "Criteria": [
+        {
+          "Id": "03AF62E3-10F8-4B25-B829-0166C702230F",
+          "Text": "Tutti gli spigoli delle case portano al punto di fuga al centro dell'immagine.",
+          "Weight": 2.0,
+          "AssessedBy": 0,
+          "Order": 0,
+          "Competence": "BG.2.B.1"
+        },
+        {
+          "Id": "CD4EB4AF-2411-49A7-BF93-F1BEB3AB65AD",
+          "Text": "Le case hanno altezze diverse e si sovrappongono in modo sensato.",
+          "Weight": 1.0,
+          "AssessedBy": 0,
+          "Order": 1,
+          "Competence": "BG.2.B.1"
+        }
+      ]
+    },
+    {
+      "Name": "Profondità",
+      "Order": 1,
+      "Criteria": [
+        {
+          "Id": "65116A41-7A90-4DFE-805D-F31D585D9D90",
+          "Text": "Chiaro, scuro e tratteggi rendono le case tridimensionali.",
+          "Weight": 1.0,
+          "AssessedBy": 0,
+          "Order": 0,
+          "Competence": "BG.2.C.1"
+        },
+        {
+          "Id": "07CFAF71-4F64-4891-BE2B-FC109D4F4A78",
+          "Text": "I tetti sono variati.",
+          "Weight": 1.0,
+          "AssessedBy": 0,
+          "Order": 1,
+          "Competence": "BG.2.A.1"
+        }
+      ]
+    },
+    {
+      "Name": "Esecuzione",
+      "Order": 2,
+      "Criteria": [
+        {
+          "Id": "88C46388-A6C8-4A6E-86B6-739A54012F2D",
+          "Text": "Le linee sono pulite e tracciate con il righello.",
+          "Weight": 1.0,
+          "AssessedBy": 0,
+          "Order": 0,
+          "Competence": "BG.2.D.1"
+        },
+        {
+          "Id": "AD20D83A-300B-4967-8F76-381F2410335E",
+          "Text": "Processo e impegno in classe.",
+          "Weight": 1.0,
+          "AssessedBy": 1,
+          "Order": 1,
+          "Competence": "BG.2.A.2"
+        }
+      ]
+    }
+  ],
+  "Submissions": [
+    {
+      "StudentName": "Falco Cobalto",
+      "HasPlaceholderName": true,
+      "Status": 4,
+      "AiDescription": "Il disegno in formato verticale mostra una città vista dall'alto: una trentina di edifici a forma di parallelepipedo sono disposti attorno al centro del foglio. Si vedono i tetti piatti, chiari, con piccoli dettagli come finestrelle e cerchi, e le facciate che si restringono verso il punto di fuga. Le facciate sono tratteggiate fittamente in grigio e colorate in rosa, giallo, azzurro e rosso. Al centro e ai margini restano visibili alcune linee di costruzione.",
+      "AiOverallComment": "Hai realizzato una città vista dall'alto molto efficace, con una prospettiva convincente e un tratteggio eseguito con grande cura. Le altezze diverse e le sovrapposizioni danno tanta profondità all'immagine. Potresti migliorare ancora variando di più la forma dei tetti e cancellando le linee nascoste e di costruzione.",
+      "AiStrengths": "Prospettiva centrale convincente: quasi tutti gli spigoli puntano verso il centro\nAltezze degli edifici molto varie e numerose sovrapposizioni\nTratteggio fitto e regolare, tracciato con il righello nella direzione della prospettiva\nLinee di contorno pulite e precise",
+      "AiNextSteps": "Prova a disegnare tetti di forme diverse, per esempio a due falde, a piramide o con terrazze e torrette\nCancella le linee degli edifici che si trovano dietro altri edifici, così la sovrapposizione si legge chiaramente\nScegli una direzione fissa della luce e scurisci sempre il lato opposto\nAlla fine cancella con cura le linee di costruzione al centro e ai bordi",
+      "TeacherComment": "",
+      "ModelId": "claude-opus-5-5",
+      "ModelProvider": 0,
+      "FinalGradeOverride": null,
+      "Images": [
+        {
+          "RelativePath": "demo-1.jpg",
+          "Order": 0,
+          "Covers": [],
+          "Crop": null
+        }
+      ],
+      "Assessments": [
+        {
+          "CriterionId": "CD4EB4AF-2411-49A7-BF93-F1BEB3AB65AD",
+          "AiLevel": 2,
+          "AiJustification": "Le altezze degli edifici sono molto varie: si vedono torri lunghe come quella gialla in alto ed edifici bassi come quello bianco a sinistra al centro. Le case si sovrappongono spesso. In alcuni punti, però, le linee nascoste restano visibili attraverso gli edifici davanti, per esempio nella torre gialla in alto e nell'edificio rosa a destra al centro, e così la sovrapposizione risulta meno chiara.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "65116A41-7A90-4DFE-805D-F31D585D9D90",
+          "AiLevel": 2,
+          "AiJustification": "I tetti chiari si distinguono bene dalle facciate tratteggiate. Spesso i due lati di un edificio hanno tonalità diverse, per esempio l'edificio azzurro in basso a sinistra. Il tratteggio fitto segue la direzione della prospettiva. La luce però non viene sempre dalla stessa parte, quindi il lato scuro cambia da un edificio all'altro.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "07CFAF71-4F64-4891-BE2B-FC109D4F4A78",
+          "AiLevel": 1,
+          "AiJustification": "Tutti i tetti sono piatti e rettangolari. Cambiano soltanto il colore e i piccoli dettagli, come finestrelle, quadrati e cerchi. Mancano forme di tetto davvero diverse, per esempio tetti a falde, a piramide o con terrazze e sovrastrutture.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "88C46388-A6C8-4A6E-86B6-739A54012F2D",
+          "AiLevel": 2,
+          "AiJustification": "I contorni sono netti, decisi e chiaramente tracciati con il righello, e anche il tratteggio è molto regolare. Disturbano un po' le linee di costruzione non cancellate al centro e ai bordi e le linee che si vedono attraverso gli edifici.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "03AF62E3-10F8-4B25-B829-0166C702230F",
+          "AiLevel": 2,
+          "AiJustification": "Quasi tutti gli spigoli laterali, per esempio quelli dell'edificio giallo in alto e della casa bianca a sinistra al centro, corrono in modo convincente verso il centro del foglio. Le linee di costruzione al centro non si incontrano però esattamente in un solo punto, e alcuni spigoli in basso a destra deviano leggermente.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "AD20D83A-300B-4967-8F76-381F2410335E",
+          "AiLevel": null,
+          "AiJustification": "",
+          "AiConfidence": null,
+          "TeacherLevel": 2
+        }
+      ]
+    },
+    {
+      "StudentName": "Riccio Zafferano",
+      "HasPlaceholderName": true,
+      "Status": 3,
+      "AiDescription": "Il disegno in formato verticale mostra una città vista dall'alto, con il punto di fuga al centro del foglio, dove si incrociano alcune linee di costruzione ancora visibili. Gli edifici sono parallelepipedi con il tetto bianco rivolto verso chi guarda. Le facciate laterali, tratteggiate in due toni di grigio, si restringono verso il centro. Sui tetti compaiono piccoli dettagli come finestre quadrate e cerchi; il lavoro è eseguito a matita, senza colori.",
+      "AiOverallComment": "Hai realizzato una città vista dall'alto molto ordinata e convincente: la prospettiva centrale funziona in gran parte del disegno e il tratteggio rende gli edifici davvero tridimensionali. Il punto più debole sono i tetti, che sono tutti simili. Con forme più varie e qualche controllo in più sulle linee di fuga, il lavoro diventerebbe ancora più ricco.",
+      "AiStrengths": "Il tratteggio accurato segue la direzione della prospettiva e dà un forte effetto di volume.\nLe linee sono tracciate in modo preciso e pulito con il righello.\nLa composizione è ricca, con molti edifici di altezze diverse che si sovrappongono.",
+      "AiNextSteps": "Inventa tetti diversi, per esempio terrazze, tetti a gradoni, piscine, antenne o cupole, invece di ripetere solo finestrelle e cerchi.\nControlla con il righello che ogni spigolo laterale punti davvero al punto di fuga, soprattutto negli edifici lunghi in basso a sinistra.\nAlla fine cancella delicatamente le linee di costruzione che attraversano il foglio.\nUsa anche le matite colorate, come richiesto dal compito, per rendere la città più viva.",
+      "TeacherComment": "",
+      "ModelId": "claude-opus-5-5",
+      "ModelProvider": 0,
+      "FinalGradeOverride": null,
+      "Images": [
+        {
+          "RelativePath": "demo-2.jpg",
+          "Order": 0,
+          "Covers": [],
+          "Crop": null
+        }
+      ],
+      "Assessments": [
+        {
+          "CriterionId": "88C46388-A6C8-4A6E-86B6-739A54012F2D",
+          "AiLevel": 2,
+          "AiJustification": "Le linee di contorno sono molto precise, tracciate con il righello e ben chiuse negli angoli. Le lunghe linee di costruzione, che attraversano il foglio passando per il centro, non sono state cancellate e disturbano un po' l'immagine.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "65116A41-7A90-4DFE-805D-F31D585D9D90",
+          "AiLevel": 3,
+          "AiJustification": "I tetti bianchi e le facciate tratteggiate in due toni di grigio distinguono chiaramente le superfici, perciò gli edifici risultano molto plastici. Il tratteggio segue con cura la direzione verso il punto di fuga, una soluzione accurata e matura per questo livello.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "03AF62E3-10F8-4B25-B829-0166C702230F",
+          "AiLevel": 2,
+          "AiJustification": "La maggior parte degli spigoli, per esempio quelli degli edifici in alto a sinistra e in basso a destra, converge in modo convincente verso il centro del foglio. In alcuni punti, come negli edifici lunghi in basso a sinistra, gli spigoli laterali sono un po' troppo paralleli e non puntano esattamente al punto di fuga.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "07CFAF71-4F64-4891-BE2B-FC109D4F4A78",
+          "AiLevel": 1,
+          "AiJustification": "Tutti i tetti sono superfici piatte rettangolari o quadrate. La variazione si limita a piccoli dettagli ripetuti, come finestrelle e cerchi. Mancano forme di tetto davvero diverse, per esempio terrazze, tetti a gradoni, cupole o elementi tecnici.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "CD4EB4AF-2411-49A7-BF93-F1BEB3AB65AD",
+          "AiLevel": 2,
+          "AiJustification": "Gli edifici hanno lunghezze molto diverse e si sovrappongono spesso: le case più vicine coprono quelle più lontane, il che crea profondità. Nella zona centrale in basso alcune sovrapposizioni sono un po' confuse e non si capisce bene quale edificio stia davanti.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        }
+      ]
+    },
+    {
+      "StudentName": "Gabbiano Ambra",
+      "HasPlaceholderName": true,
+      "Status": 4,
+      "AiDescription": "Il disegno in formato verticale mostra una città vista dall'alto con un punto di fuga al centro del foglio. Sono rappresentati circa quindici edifici a forma di parallelepipedo di altezze diverse, con i tetti chiari e i lati in toni di grigio. Alcuni edifici sono colorati in viola o in verde. Sono ancora visibili diverse linee di costruzione che attraversano il foglio verso il centro.",
+      "AiOverallComment": "Hai costruito con cura una città vista dall'alto: la prospettiva funziona in gran parte e le linee sono molto pulite. Le altezze variate e il contrasto tra tetti chiari e lati scuri danno profondità al disegno. Per migliorare, disegna gli edifici in modo che coprano davvero quelli che stanno dietro e prova a variare la forma dei tetti.",
+      "AiStrengths": "Gli spigoli portano in modo coerente al punto di fuga centrale.\nLinee precise e diritte tracciate con il righello.\nBuona varietà di altezze tra gli edifici.\nIl contrasto tra tetti chiari e lati scuri crea un effetto tridimensionale.",
+      "AiNextSteps": "Cancella le parti nascoste degli edifici, così le case davanti coprono quelle dietro.\nDisegna tetti diversi, per esempio a falde, con terrazze, antenne o piccole costruzioni sul tetto.\nUsa tratteggi o sfumature per rendere più vivaci le facciate in ombra.\nAlla fine cancella con cura le linee di costruzione.",
+      "TeacherComment": "",
+      "ModelId": "claude-opus-5-5",
+      "ModelProvider": 0,
+      "FinalGradeOverride": null,
+      "Images": [
+        {
+          "RelativePath": "demo-3.jpg",
+          "Order": 0,
+          "Covers": [],
+          "Crop": null
+        }
+      ],
+      "Assessments": [
+        {
+          "CriterionId": "03AF62E3-10F8-4B25-B829-0166C702230F",
+          "AiLevel": 2,
+          "AiJustification": "Quasi tutti gli spigoli laterali portano al punto di fuga centrale, per esempio negli edifici a sinistra al centro e nel blocco verde a destra del centro. Solo in alcuni punti la direzione è un po' imprecisa, come nel piccolo edificio in basso a sinistra.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "CD4EB4AF-2411-49A7-BF93-F1BEB3AB65AD",
+          "AiLevel": 1,
+          "AiJustification": "Le altezze sono ben variate: ci sono torri alte in alto a destra e blocchi bassi vicino al centro. Le sovrapposizioni però sono spesso disegnate in modo trasparente. Per esempio, attraverso l'edificio verde in alto a destra e il blocco viola si vedono gli spigoli degli edifici dietro, e così non è sempre chiaro quale casa stia davanti.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "65116A41-7A90-4DFE-805D-F31D585D9D90",
+          "AiLevel": 2,
+          "AiJustification": "I tetti chiari e le facciate laterali in grigio o in colore più scuro creano un buon effetto tridimensionale, per esempio nei blocchi in basso a sinistra. I toni sono però stesi in modo uniforme e mancano tratteggi o passaggi graduali dal chiaro allo scuro.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "07CFAF71-4F64-4891-BE2B-FC109D4F4A78",
+          "AiLevel": 0,
+          "AiJustification": "Tutti i tetti sono superfici piatte rettangolari e si distinguono solo per il colore. Non si vedono tetti a falde, terrazze, sovrastrutture o altri tipi di tetto.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "88C46388-A6C8-4A6E-86B6-739A54012F2D",
+          "AiLevel": 2,
+          "AiJustification": "Le linee di contorno sono diritte, precise e chiaramente tracciate con il righello. Le linee di costruzione verso il punto di fuga però non sono state cancellate e attraversano diversi edifici, per esempio in basso a destra e a sinistra al centro.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "AD20D83A-300B-4967-8F76-381F2410335E",
+          "AiLevel": null,
+          "AiJustification": "",
+          "AiConfidence": null,
+          "TeacherLevel": 3
+        }
+      ]
+    },
+    {
+      "StudentName": "Airone Turchese",
+      "HasPlaceholderName": true,
+      "Status": 3,
+      "AiDescription": "Disegno in formato verticale che mostra una dozzina di edifici a forma di parallelepipedo visti dall'alto, disposti attorno a una zona centrale vuota. I tetti sono rettangoli bianchi vicini all'osservatore, mentre le facciate laterali sono ombreggiate in due toni di grigio e si allungano verso il centro del foglio. Nella parte superiore gli edifici sono alti e slanciati; in quella inferiore sono più bassi e si sovrappongono in un gruppo fitto.",
+      "AiOverallComment": "Il disegno colpisce per la precisione e la pulizia delle linee, e la vista dall'alto con i grattacieli che si allungano verso il centro è d'effetto. Nella parte bassa la prospettiva diventa confusa, perché alcune case sembrano scatole aperte e i loro spigoli non portano tutti al punto di fuga. I tetti sono tutti uguali e piatti: è qui che c'è più margine per rendere la città varia e viva.",
+      "AiStrengths": "Linee molto pulite e precise, tracciate con cura con il righello\nAltezze degli edifici ben differenziate\nLe due tonalità di grigio distinguono chiaramente le facciate e danno volume\nComposizione equilibrata con il centro libero che fa sentire la profondità",
+      "AiNextSteps": "Segna il punto di fuga al centro e controlla con il righello che ogni spigolo che si allontana porti proprio lì, soprattutto nelle case in basso.\nNon disegnare le facce nascoste: della casa si vedono solo il tetto e le facciate rivolte verso il centro.\nVaria i tetti: aggiungi tetti a falde, terrazze, comignoli, piscine o giardini pensili.\nUsa tratteggi o sfumature graduali, più scure verso il basso delle facciate, per aumentare la profondità.\nAggiungi colore con le matite colorate, come chiede il compito.",
+      "TeacherComment": "",
+      "ModelId": "claude-opus-5-5",
+      "ModelProvider": 0,
+      "FinalGradeOverride": null,
+      "Images": [
+        {
+          "RelativePath": "demo-4.jpg",
+          "Order": 0,
+          "Covers": [],
+          "Crop": null
+        }
+      ],
+      "Assessments": [
+        {
+          "CriterionId": "CD4EB4AF-2411-49A7-BF93-F1BEB3AB65AD",
+          "AiLevel": 2,
+          "AiJustification": "Le altezze sono ben differenziate: i grattacieli in alto sono molto alti, gli edifici in basso più bassi. Le sovrapposizioni in alto a destra funzionano bene, mentre nel gruppo in basso a sinistra alcune case si incastrano in modo poco leggibile.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "07CFAF71-4F64-4891-BE2B-FC109D4F4A78",
+          "AiLevel": 0,
+          "AiJustification": "Tutti i tetti sono rettangoli bianchi piatti e vuoti, cambiano solo le dimensioni. Non ci sono tetti a falde, terrazze, comignoli o altri dettagli che li rendano diversi tra loro.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "88C46388-A6C8-4A6E-86B6-739A54012F2D",
+          "AiLevel": 3,
+          "AiJustification": "Le linee sono molto pulite, diritte e di spessore regolare, chiaramente tracciate con il righello. Gli angoli si chiudono con precisione e non si vedono segni di costruzione o sbavature.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "03AF62E3-10F8-4B25-B829-0166C702230F",
+          "AiLevel": 1,
+          "AiJustification": "Gli edifici in alto, in particolare quelli a sinistra e al centro, convergono abbastanza bene verso il centro. Nel gruppo in basso alcuni spigoli non portano allo stesso punto: per esempio l'edificio stretto a destra del centro ha spigoli quasi verticali e paralleli. In più, diverse case basse mostrano anche la faccia di fondo, così sembrano scatole aperte e la prospettiva diventa poco chiara.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "65116A41-7A90-4DFE-805D-F31D585D9D90",
+          "AiLevel": 2,
+          "AiJustification": "Le facciate sono distinte con due toni di grigio e i tetti restano chiari, quindi le case risultano tridimensionali. L'ombreggiatura è però uniforme e piatta, senza tratteggi né passaggi graduali dal chiaro allo scuro.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        }
+      ]
+    },
+    {
+      "StudentName": "Pinguino Ocra",
+      "HasPlaceholderName": true,
+      "Status": 4,
+      "AiDescription": "Il disegno in formato verticale mostra una città vista dall'alto: numerosi parallelepipedi si sviluppano a raggiera dal centro del foglio verso i bordi. Le pareti laterali sono tratteggiate a righe fitte in grigio, giallo, azzurro e rosa, mentre i tetti sono rettangoli piatti, bianchi o colorati, con piccoli dettagli come finestre e cerchi. Le linee di costruzione verso il punto di fuga al centro sono ancora visibili.",
+      "AiOverallComment": "Hai realizzato una città dall'alto d'effetto, con una prospettiva centrale convincente e un tratteggio molto accurato. Le altezze diverse danno profondità all'immagine. Per migliorare, lavora soprattutto sulla varietà dei tetti e fai in modo che le sovrapposizioni siano chiare, cancellando le linee che stanno dietro gli edifici.",
+      "AiStrengths": "Convergenza degli spigoli verso il punto di fuga centrale, chiara nella maggior parte degli edifici\nTratteggio fitto e regolare che segue la direzione della prospettiva\nLinee pulite e precise, tracciate con il righello\nAltezze degli edifici molto varie, che creano profondità",
+      "AiNextSteps": "Disegna tetti con forme diverse, per esempio a due falde, con terrazza, comignoli o sovrastrutture\nCancella le linee nascoste dietro gli edifici, così le sovrapposizioni diventano chiare\nScegli una fonte di luce e ombreggia sempre più scuro lo stesso lato delle case\nControlla con il righello che anche gli edifici in basso puntino esattamente al centro\nAlla fine cancella con delicatezza le linee di costruzione",
+      "TeacherComment": "",
+      "ModelId": "claude-opus-5-5",
+      "ModelProvider": 0,
+      "FinalGradeOverride": null,
+      "Images": [
+        {
+          "RelativePath": "demo-5.jpg",
+          "Order": 0,
+          "Covers": [],
+          "Crop": null
+        }
+      ],
+      "Assessments": [
+        {
+          "CriterionId": "03AF62E3-10F8-4B25-B829-0166C702230F",
+          "AiLevel": 2,
+          "AiJustification": "Quasi tutti gli spigoli verticali degli edifici, per esempio quelli dell'edificio rosa in alto e dell'edificio grigio a destra, convergono chiaramente verso il centro del foglio. Alcuni edifici del gruppo in basso sembrano invece puntare verso un punto un po' più in basso rispetto al centro.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "65116A41-7A90-4DFE-805D-F31D585D9D90",
+          "AiLevel": 2,
+          "AiJustification": "Le pareti laterali sono tratteggiate con cura, con linee orientate verso il punto di fuga, e i tetti chiari si staccano bene dalle pareti scure; le case sembrano tridimensionali. Le facciate più chiare e quelle più scure non seguono però sempre la stessa fonte di luce.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "07CFAF71-4F64-4891-BE2B-FC109D4F4A78",
+          "AiLevel": 1,
+          "AiJustification": "Tutti i tetti sono rettangoli piatti: la varietà riguarda soltanto il colore e i piccoli dettagli, come finestre e cerchi. Mancano forme diverse di tetto, per esempio a falde, a terrazza o con sovrastrutture.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "88C46388-A6C8-4A6E-86B6-739A54012F2D",
+          "AiLevel": 2,
+          "AiJustification": "I contorni sono diritti, netti e chiaramente tracciati con il righello, e anche il tratteggio è molto regolare. Disturbano un po' le linee di costruzione lasciate in vista, che attraversano l'immagine, e le linee che si vedono attraverso alcuni edifici.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "CD4EB4AF-2411-49A7-BF93-F1BEB3AB65AD",
+          "AiLevel": 2,
+          "AiJustification": "Le altezze variano in modo evidente: l'edificio rosa e quello grigio in alto a destra sono molto alti, mentre altri sono bassi. Le sovrapposizioni ci sono, ma in alcuni punti gli edifici risultano trasparenti: per esempio, nell'edificio grigio in alto a destra e in quello a sinistra al centro si vedono le linee che stanno dietro, e così non è sempre chiaro che cosa sta davanti.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "AD20D83A-300B-4967-8F76-381F2410335E",
+          "AiLevel": null,
+          "AiJustification": "",
+          "AiConfidence": null,
+          "TeacherLevel": 2
+        }
+      ]
+    }
+  ]
+}

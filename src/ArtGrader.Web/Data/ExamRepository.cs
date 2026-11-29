@@ -68,6 +68,14 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
         return exam;
     }
 
+    /// <summary>Stores a complete assignment with its rubric, works and assessments, for example the demo.</summary>
+    public async Task AddExamAsync(Exam exam)
+    {
+        await using var db = await factory.CreateDbContextAsync();
+        db.Exams.Add(exam);
+        await db.SaveChangesAsync();
+    }
+
     /// <summary>Saves title, class and date from the page header. An empty title keeps the current one.</summary>
     public async Task<string> SaveExamHeaderAsync(Guid examId, string title, string schoolClass, DateOnly date)
     {

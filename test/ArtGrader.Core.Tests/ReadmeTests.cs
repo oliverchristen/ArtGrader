@@ -1,4 +1,4 @@
-using System.Text.RegularExpressions;
+﻿using System.Text.RegularExpressions;
 
 namespace ArtGrader.Core.Tests;
 
@@ -20,7 +20,8 @@ public partial class ReadmeTests
     [Theory]
     [MemberData(nameof(Translations))]
     public void A_translation_has_the_same_links_as_the_main_version(string language) =>
-        Assert.Equal(Links(TeacherPart("en")), Links(TeacherPart(language)));
+        // A link to a guide in docs/ may go to its translation: docs/api-key.de.md for docs/api-key.md.
+        Assert.Equal(Links(TeacherPart("en")), Links(TeacherPart(language)).Select(link => link.Replace($".{language}.md", ".md", StringComparison.Ordinal)));
 
     [Theory]
     [MemberData(nameof(Translations))]

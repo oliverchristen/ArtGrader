@@ -230,6 +230,8 @@ facturée selon la consommation ; un abonnement Claude (Pro, Max) ne la couvre p
 « Élevée », un travail coûte environ 7–10 centimes. Le modèle moins cher Claude Sonnet 5.5 peut être choisi dans les
 paramètres.
 
+Pas à pas, avec un exemple des coûts pour une classe : [docs/api-key.fr.md](docs/api-key.fr.md). Pour essayer ArtGrader sans clé, cliquez sur **Essayer l'épreuve de démonstration** sur la page d'accueil.
+
 ### Modèle local au lieu du cloud (Ollama)
 
 Sous **Paramètres → Local (Ollama)**, un modèle sur votre propre ordinateur évalue les travaux. Rien ne quitte alors

@@ -1,0 +1,398 @@
+{
+  "Title": "La ville vue d'en haut",
+  "SchoolClass": "2b",
+  "ExerciseText": "La ville vue d'en haut\n\nDessine une ville vue d'oiseau, avec un point de fuite au milieu de l'image. Les maisons s'élèvent vers toi. Format A3 vertical, crayon et crayons de couleur.\n\n- Toutes les arêtes des maisons mènent au point de fuite.\n- Les maisons ont des hauteurs différentes et se chevauchent.\n- Varie la forme des toits.\n- Utilise le clair et le foncé pour que les maisons paraissent en relief.",
+  "RubricText": "",
+  "LessonText": "",
+  "ClassList": "",
+  "Settings": {
+    "PointsUebertroffen": 6,
+    "PointsErfuellt": 5,
+    "PointsTeilweise": 4,
+    "PointsNicht": 3,
+    "RoundingStep": 0.25,
+    "MinGrade": 1.0,
+    "MaxGrade": 6.0
+  },
+  "Categories": [
+    {
+      "Name": "Perspective",
+      "Order": 0,
+      "Criteria": [
+        {
+          "Id": "BAC3428B-AAE4-4BC3-94DE-659C22024F44",
+          "Text": "Toutes les arêtes des maisons mènent au point de fuite au milieu de l'image.",
+          "Weight": 2.0,
+          "AssessedBy": 0,
+          "Order": 0,
+          "Competence": "BG.2.B.1"
+        },
+        {
+          "Id": "1DB06016-6875-4D2C-AB85-5D4D12200B8A",
+          "Text": "Les maisons ont des hauteurs différentes et se chevauchent de façon cohérente.",
+          "Weight": 1.0,
+          "AssessedBy": 0,
+          "Order": 1,
+          "Competence": "BG.2.B.1"
+        }
+      ]
+    },
+    {
+      "Name": "Effet de profondeur",
+      "Order": 1,
+      "Criteria": [
+        {
+          "Id": "F4F3A1B2-404B-4D8B-B7CB-FD491151CB78",
+          "Text": "Le clair, le foncé et les hachures donnent du relief aux maisons.",
+          "Weight": 1.0,
+          "AssessedBy": 0,
+          "Order": 0,
+          "Competence": "BG.2.C.1"
+        },
+        {
+          "Id": "EAC26776-0597-4C49-A0B7-C112D20E6549",
+          "Text": "Les toits sont variés.",
+          "Weight": 1.0,
+          "AssessedBy": 0,
+          "Order": 1,
+          "Competence": "BG.2.A.1"
+        }
+      ]
+    },
+    {
+      "Name": "Exécution",
+      "Order": 2,
+      "Criteria": [
+        {
+          "Id": "C5BA7B1A-0DB0-4598-BF9B-16B3E6B68F8B",
+          "Text": "Les lignes sont propres et tracées à la règle.",
+          "Weight": 1.0,
+          "AssessedBy": 0,
+          "Order": 0,
+          "Competence": "BG.2.D.1"
+        },
+        {
+          "Id": "E2ACC94A-0553-4C8A-93A5-3D63C73FE20B",
+          "Text": "Démarche et engagement en classe.",
+          "Weight": 1.0,
+          "AssessedBy": 1,
+          "Order": 1,
+          "Competence": "BG.2.A.2"
+        }
+      ]
+    }
+  ],
+  "Submissions": [
+    {
+      "StudentName": "Héron Lavande",
+      "HasPlaceholderName": true,
+      "Status": 4,
+      "AiDescription": "Le dessin, au format vertical, montre une ville vue d'en haut avec environ vingt-cinq bâtiments en forme de blocs qui convergent vers un point de fuite au centre de la feuille. Les toits sont des rectangles plats en rose, jaune, bleu clair ou blanc, avec de petits carrés, fenêtres et cercles. Les façades sont hachurées en gris ou en couleur. Quelques lignes de construction restent visibles au centre et sur les bords.",
+      "AiOverallComment": "Ta ville vue d'en haut est impressionnante : l'effet de plongée vers le centre fonctionne très bien et ton travail au trait est soigné. Les hachures et les couleurs donnent beaucoup de relief aux maisons. Pour aller plus loin, travaille la lisibilité des chevauchements et ose des formes de toits plus variées.",
+      "AiStrengths": "Le point de fuite central est bien respecté pour la plupart des arêtes.\nLes lignes et les hachures sont très régulières et tracées à la règle.\nLe contraste entre les toits clairs et les façades hachurées crée un relief net.\nLes hauteurs et les couleurs des bâtiments sont variées.",
+      "AiNextSteps": "Efface les lignes cachées derrière les maisons placées devant, pour que les chevauchements soient clairs.\nEssaie d'autres formes de toits : toits à deux pans, en pointe, en terrasse ou avec une coupole.\nChoisis une direction de lumière et assombris toujours le même côté des maisons.\nGomme les lignes de construction à la fin du travail.",
+      "TeacherComment": "",
+      "ModelId": "claude-opus-5-5",
+      "ModelProvider": 0,
+      "FinalGradeOverride": null,
+      "Images": [
+        {
+          "RelativePath": "demo-1.jpg",
+          "Order": 0,
+          "Covers": [],
+          "Crop": null
+        }
+      ],
+      "Assessments": [
+        {
+          "CriterionId": "F4F3A1B2-404B-4D8B-B7CB-FD491151CB78",
+          "AiLevel": 2,
+          "AiJustification": "Les toits clairs contrastent bien avec les façades hachurées et plus foncées, ce qui donne un net effet de relief. Les hachures suivent la direction vers le point de fuite. En revanche, l'éclairage n'est pas toujours cohérent : les façades d'un même côté n'ont pas toujours la même valeur.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "C5BA7B1A-0DB0-4598-BF9B-16B3E6B68F8B",
+          "AiLevel": 2,
+          "AiJustification": "Les contours sont tracés à la règle, nets et précis, et les hachures sont très régulières. Quelques lignes de construction n'ont pas été gommées : elles traversent le centre et dépassent en haut et en bas de la feuille.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "EAC26776-0597-4C49-A0B7-C112D20E6549",
+          "AiLevel": 1,
+          "AiJustification": "Tous les toits sont plats et rectangulaires. La variété vient surtout des couleurs, des proportions et des petits détails comme les fenêtres et les cercles. On ne trouve aucun toit à pans, en pointe ou avec une autre forme.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "1DB06016-6875-4D2C-AB85-5D4D12200B8A",
+          "AiLevel": 1,
+          "AiJustification": "Les hauteurs sont bien variées, puisque les toits ont des tailles très différentes. Plusieurs chevauchements restent toutefois transparents : on voit les lignes à travers la tour jaune du haut, le bloc rose et rouge à gauche et le bloc bleu à droite. Au centre en bas, l'empilement jaune, crème et blanc est difficile à lire.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "BAC3428B-AAE4-4BC3-94DE-659C22024F44",
+          "AiLevel": 2,
+          "AiJustification": "Les arêtes verticales des maisons se dirigent clairement vers le point de fuite au centre, par exemple pour la tour jaune en haut ou les blocs bleus en bas à droite. Certaines arêtes cachées, comme celles du bloc rose à droite du centre, semblent légèrement décalées ou se superposent de façon peu claire.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "E2ACC94A-0553-4C8A-93A5-3D63C73FE20B",
+          "AiLevel": null,
+          "AiJustification": "",
+          "AiConfidence": null,
+          "TeacherLevel": 2
+        }
+      ]
+    },
+    {
+      "StudentName": "Héron Cobalt",
+      "HasPlaceholderName": true,
+      "Status": 3,
+      "AiDescription": "Dessin au format vertical représentant une ville vue d'en haut, avec un point de fuite au centre de la feuille. Des immeubles en forme de blocs partent des bords vers le centre ; leurs toits plats blancs portent de petits détails (fenêtres, cercles). Les façades sont hachurées en deux tons de gris et quelques lignes de construction restent visibles. Aucune couleur n'a été utilisée.",
+      "AiOverallComment": "Ton dessin produit une impression de profondeur très forte grâce à la perspective centrale et à des hachures remarquablement soignées. Les immeubles se chevauchent bien et ont des hauteurs variées. Il manque surtout de la variété dans la forme des toits, et quelques arêtes ne mènent pas tout à fait au point de fuite.",
+      "AiStrengths": "Hachures régulières et orientées vers le point de fuite, qui donnent beaucoup de relief\nTracé très propre et précis à la règle\nNombreux chevauchements et hauteurs variées qui créent une vraie profondeur",
+      "AiNextSteps": "Varie la forme des toits : toits à deux pans, en pyramide, terrasses ou toits en escalier\nContrôle chaque arête avec la règle : elle doit pointer vers le point de fuite (par exemple l'immeuble couché à droite)\nGomme les lignes de construction à la fin et pense à ajouter des crayons de couleur, comme le demande la consigne",
+      "TeacherComment": "",
+      "ModelId": "claude-opus-5-5",
+      "ModelProvider": 0,
+      "FinalGradeOverride": null,
+      "Images": [
+        {
+          "RelativePath": "demo-2.jpg",
+          "Order": 0,
+          "Covers": [],
+          "Crop": null
+        }
+      ],
+      "Assessments": [
+        {
+          "CriterionId": "F4F3A1B2-404B-4D8B-B7CB-FD491151CB78",
+          "AiLevel": 3,
+          "AiJustification": "Les toits blancs contrastent nettement avec les façades hachurées en deux tons de gris, ce qui donne un fort effet de relief. Les hachures sont serrées, régulières et suivent la direction des fuyantes, un travail très soigné pour ce niveau.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "EAC26776-0597-4C49-A0B7-C112D20E6549",
+          "AiLevel": 1,
+          "AiJustification": "Tous les toits sont plats, carrés ou rectangulaires ; ils varient seulement en taille et par de petits détails comme des fenêtres ou des cercles. On ne trouve aucun toit à deux pans, en pyramide ou d'une autre forme.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "C5BA7B1A-0DB0-4598-BF9B-16B3E6B68F8B",
+          "AiLevel": 3,
+          "AiJustification": "Les contours sont tracés à la règle, nets et d'épaisseur régulière ; les angles se rejoignent proprement. Seules quelques lignes de construction auraient pu être gommées.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "1DB06016-6875-4D2C-AB85-5D4D12200B8A",
+          "AiLevel": 2,
+          "AiJustification": "Les immeubles ont des hauteurs bien différentes et se chevauchent souvent, ce qui crée de la profondeur, surtout dans la moitié inférieure. Par endroits, les superpositions au centre bas deviennent difficiles à lire, comme le petit rectangle blanc qui semble flotter entre deux immeubles.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "BAC3428B-AAE4-4BC3-94DE-659C22024F44",
+          "AiLevel": 2,
+          "AiJustification": "La plupart des arêtes des immeubles et même les hachures convergent vers le point de fuite central, marqué par les lignes de construction. Quelques blocs s'écartent de la règle, par exemple l'immeuble couché à droite au milieu, dont l'arête inférieure est presque horizontale au lieu de mener au centre.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        }
+      ]
+    },
+    {
+      "StudentName": "Hibou Pétrole",
+      "HasPlaceholderName": true,
+      "Status": 4,
+      "AiDescription": "Le dessin au format vertical montre une vingtaine de bâtiments en forme de blocs, vus d'en haut, qui rayonnent autour d'un point de fuite situé environ au centre de la feuille. Les toits sont des rectangles ou des carrés clairs. Les façades sont ombrées en gris, et certains bâtiments sont mis en couleur en violet et en vert. Quelques lignes de construction vers le point de fuite sont encore visibles, et à certains endroits on voit les arêtes d'un bâtiment à travers un autre.",
+      "AiOverallComment": "Ton dessin montre que tu as bien compris le principe de la perspective avec un point de fuite au centre : les immeubles semblent vraiment s'élever vers nous. Les contours tracés à la règle et les façades ombrées donnent un résultat soigné et lisible. Pour aller plus loin, il faudrait surtout varier la forme des toits et mieux gérer les chevauchements, en effaçant ce qui est caché derrière un autre bâtiment.",
+      "AiStrengths": "Point de fuite bien placé au centre, la plupart des arêtes y convergent.\nBonne variété de hauteurs entre les bâtiments, ce qui crée un effet de profondeur marqué.\nLignes nettes et précises, tracées à la règle.\nContraste clair entre toits lumineux et façades ombrées, avec des touches de couleur réfléchies.",
+      "AiNextSteps": "Varie la forme des toits : ajoute par exemple des toits à deux pans, en pyramide, des terrasses ou des coupoles.\nQuand un bâtiment passe devant un autre, efface les arêtes cachées pour que la superposition soit claire.\nEfface les lignes de construction une fois le dessin terminé.\nUtilise des hachures plus ou moins serrées pour nuancer les ombres sur les façades.",
+      "TeacherComment": "",
+      "ModelId": "claude-opus-5-5",
+      "ModelProvider": 0,
+      "FinalGradeOverride": null,
+      "Images": [
+        {
+          "RelativePath": "demo-3.jpg",
+          "Order": 0,
+          "Covers": [],
+          "Crop": null
+        }
+      ],
+      "Assessments": [
+        {
+          "CriterionId": "C5BA7B1A-0DB0-4598-BF9B-16B3E6B68F8B",
+          "AiLevel": 2,
+          "AiJustification": "Les contours sont nets, réguliers et clairement tracés à la règle. Plusieurs lignes de construction traversent encore l'image, par exemple vers le bas à droite et en haut au centre, et certaines arêtes cachées n'ont pas été effacées.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "F4F3A1B2-404B-4D8B-B7CB-FD491151CB78",
+          "AiLevel": 2,
+          "AiJustification": "Les toits restent clairs et les façades sont ombrées en gris ou en couleur plus foncée, souvent avec deux valeurs différentes par bâtiment, ce qui donne un bon effet de volume. Les ombres sont toutefois assez uniformes et on ne voit pas de hachures pour nuancer les surfaces.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "1DB06016-6875-4D2C-AB85-5D4D12200B8A",
+          "AiLevel": 1,
+          "AiJustification": "Les hauteurs sont bien variées : les longs immeubles en haut à droite contrastent avec les blocs courts près du centre. Les chevauchements restent pourtant souvent « transparents » : on voit par exemple les arêtes du bloc blanc à travers les immeubles gris en haut à droite, et le groupe en bas à gauche est difficile à lire, ce qui rend la superposition peu cohérente.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "BAC3428B-AAE4-4BC3-94DE-659C22024F44",
+          "AiLevel": 2,
+          "AiJustification": "La plupart des arêtes verticales convergent bien vers le point de fuite au centre, par exemple pour les blocs en bas à gauche et pour le bâtiment en bas à droite. Dans le groupe de grands immeubles en haut à droite, quelques arêtes semblent légèrement dévier de la direction du point de fuite.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "EAC26776-0597-4C49-A0B7-C112D20E6549",
+          "AiLevel": 0,
+          "AiJustification": "Tous les toits sont plats et rectangulaires ou carrés. Seules leurs proportions changent, mais on ne trouve aucun toit à deux pans, en pyramide ou d'une autre forme.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "E2ACC94A-0553-4C8A-93A5-3D63C73FE20B",
+          "AiLevel": null,
+          "AiJustification": "",
+          "AiConfidence": null,
+          "TeacherLevel": 3
+        }
+      ]
+    },
+    {
+      "StudentName": "Faucon Olive",
+      "HasPlaceholderName": true,
+      "Status": 3,
+      "AiDescription": "Le dessin vertical montre une quinzaine de bâtiments en forme de prismes, vus d'en haut. Les toits sont des carrés ou rectangles blancs placés vers les bords de la feuille, et les façades, ombrées en deux tons de gris, s'étirent vers le centre de l'image. Le centre de la feuille reste vide. Aucune couleur n'est utilisée, seulement des gris.",
+      "AiOverallComment": "Ton dessin est très soigné : les lignes sont propres et précises, et l'ombrage en gris donne déjà une bonne impression de volume. Le principe de la vue d'oiseau est compris, mais les arêtes ne convergent pas encore toutes vers un seul point de fuite au centre. Tous les toits sont plats et identiques. Pense aussi à utiliser les crayons de couleur demandés.",
+      "AiStrengths": "Lignes très propres, régulières et tracées à la règle.\nHauteurs de bâtiments bien variées, des tours longues aux bâtiments bas.\nContraste clair et foncé cohérent sur les façades, qui donne du volume.",
+      "AiNextSteps": "Marque clairement le point de fuite au centre et contrôle chaque arête avec la règle, pour qu'elle passe exactement par ce point.\nDessine des toits différents : à deux pans, en pyramide, avec une terrasse ou une cheminée.\nAjoute des hachures ou des dégradés sur les façades et utilise les crayons de couleur pour enrichir le relief.\nVérifie les chevauchements dans le groupe du bas : le bâtiment le plus proche doit cacher celui qui est derrière, sans lignes intérieures qui le font paraître creux.",
+      "TeacherComment": "",
+      "ModelId": "claude-opus-5-5",
+      "ModelProvider": 0,
+      "FinalGradeOverride": null,
+      "Images": [
+        {
+          "RelativePath": "demo-4.jpg",
+          "Order": 0,
+          "Covers": [],
+          "Crop": null
+        }
+      ],
+      "Assessments": [
+        {
+          "CriterionId": "EAC26776-0597-4C49-A0B7-C112D20E6549",
+          "AiLevel": 0,
+          "AiJustification": "Tous les toits sont des toits plats en forme de carrés ou de rectangles blancs. On ne voit aucun toit en pente, à pignon, en pyramide ou avec une autre forme.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "C5BA7B1A-0DB0-4598-BF9B-16B3E6B68F8B",
+          "AiLevel": 3,
+          "AiJustification": "Les lignes sont droites, nettes et d'épaisseur régulière, clairement tracées à la règle. Les angles se rejoignent proprement, sans traces de gomme visibles.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "1DB06016-6875-4D2C-AB85-5D4D12200B8A",
+          "AiLevel": 1,
+          "AiJustification": "Les hauteurs sont bien variées : il y a de longues tours en haut à gauche et à droite, et des bâtiments plus bas en bas de la feuille. Il y a aussi des chevauchements en haut à droite et dans le groupe du bas. Dans ce groupe, les lignes intérieures donnent l'impression de boîtes ouvertes, ce qui rend la superposition peu lisible.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "F4F3A1B2-404B-4D8B-B7CB-FD491151CB78",
+          "AiLevel": 2,
+          "AiJustification": "Les toits blancs et les façades grises en deux valeurs, une claire et une foncée, font bien ressortir le volume de la plupart des bâtiments, par exemple la tour en haut à gauche. Il n'y a cependant ni hachures ni dégradés : les surfaces restent plates et uniformes.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "BAC3428B-AAE4-4BC3-94DE-659C22024F44",
+          "AiLevel": 1,
+          "AiJustification": "Le principe est compris : la plupart des façades se dirigent vers le centre de la feuille. Pourtant, beaucoup d'arêtes ne se rejoignent pas en un seul point. Par exemple, les arêtes du bâtiment en haut au milieu sont presque verticales. La face latérale du cube au milieu à droite part vers le bas à gauche, au lieu de remonter vers le centre.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        }
+      ]
+    },
+    {
+      "StudentName": "Pic Safran",
+      "HasPlaceholderName": true,
+      "Status": 4,
+      "AiDescription": "Dessin au format vertical représentant une ville vue d'en haut : une vingtaine de bâtiments sont disposés en rayons autour d'un point de fuite situé environ au centre de la feuille. Les toits sont des rectangles proches du spectateur, parfois avec une fenêtre ou un cercle, et les façades plongent vers le centre. Les façades sont hachurées à la règle, en gris, rose, bleu et jaune. Deux lignes de construction qui se croisent au centre sont encore visibles.",
+      "AiOverallComment": "Tu as réalisé une vue d'oiseau très impressionnante : la perspective centrale est bien maîtrisée et les hachures donnent un vrai relief à tes bâtiments. Ton travail est précis et soigné. Pour aller plus loin, varie davantage la forme des toits et efface les lignes qui devraient être cachées derrière les bâtiments.",
+      "AiStrengths": "Composition dynamique, avec des bâtiments disposés en rayons autour du point de fuite.\nHachures régulières qui suivent la perspective et opposent bien les faces claires et foncées.\nTraits nets et précis, tracés à la règle.\nBonne variété dans la hauteur des bâtiments.",
+      "AiNextSteps": "Essaie d'autres formes de toits vues d'en haut : toits à deux pans, pyramides, toits en terrasse avec des éléments, coupoles.\nQuand un bâtiment en cache un autre, efface les lignes qui se trouvent derrière.\nGomme légèrement les lignes de construction une fois le dessin terminé.\nVérifie avec la règle que chaque arête, aussi en haut à gauche, passe bien par le point de fuite.",
+      "TeacherComment": "",
+      "ModelId": "claude-opus-5-5",
+      "ModelProvider": 0,
+      "FinalGradeOverride": null,
+      "Images": [
+        {
+          "RelativePath": "demo-5.jpg",
+          "Order": 0,
+          "Covers": [],
+          "Crop": null
+        }
+      ],
+      "Assessments": [
+        {
+          "CriterionId": "1DB06016-6875-4D2C-AB85-5D4D12200B8A",
+          "AiLevel": 2,
+          "AiJustification": "Les hauteurs varient nettement : on voit des tours très longues, comme celle en gris et jaune en haut à droite, et des bâtiments plus bas. Les chevauchements sont nombreux et bien lisibles en bas de l'image. À quelques endroits, les lignes du bâtiment caché restent visibles à travers celui de devant, par exemple dans la tour grise en haut à droite et dans le bâtiment au milieu à gauche.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "EAC26776-0597-4C49-A0B7-C112D20E6549",
+          "AiLevel": 1,
+          "AiJustification": "Tous les toits sont plats et rectangulaires. Seules leur taille, leur proportion, leur couleur et quelques détails (fenêtres, cercles) changent. On ne trouve aucun toit à deux pans, en pointe ou en coupole.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "C5BA7B1A-0DB0-4598-BF9B-16B3E6B68F8B",
+          "AiLevel": 2,
+          "AiJustification": "Les contours et les hachures sont tracés à la règle de façon très nette et régulière. Les lignes de construction traversent encore toute la feuille, et certaines arêtes cachées n'ont pas été effacées, ce qui gêne un peu la propreté.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "F4F3A1B2-404B-4D8B-B7CB-FD491151CB78",
+          "AiLevel": 3,
+          "AiJustification": "Les hachures suivent la direction des arêtes vers le point de fuite. Pour chaque bâtiment, une face foncée s'oppose à une face plus claire, ce qui donne un relief très convaincant. Le travail est particulièrement soigné sur les bâtiments jaunes et bleus du bas.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "BAC3428B-AAE4-4BC3-94DE-659C22024F44",
+          "AiLevel": 2,
+          "AiJustification": "La grande majorité des arêtes convergent bien vers le point central, par exemple pour le bâtiment rose en haut et les bâtiments jaunes en bas. Quelques arêtes, comme celles du bâtiment blanc en haut à gauche, s'écartent légèrement de la direction du point de fuite.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "E2ACC94A-0553-4C8A-93A5-3D63C73FE20B",
+          "AiLevel": null,
+          "AiJustification": "",
+          "AiConfidence": null,
+          "TeacherLevel": 2
+        }
+      ]
+    }
+  ]
+}

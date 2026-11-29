@@ -1,0 +1,398 @@
+{
+  "Title": "La citad vesida dad aut",
+  "SchoolClass": "2b",
+  "ExerciseText": "La citad vesida dad aut\n\nDissegna ina citad or da la perspectiva d'utschè, cun in punct da fugia en il center dal maletg. Las chasas s'auzan encunter tai. Format A3 vertical, rispli e rispli da colur.\n\n- Tut ils urs da las chasas mainan al punct da fugia.\n- Las chasas han autezzas differentas e sa surponan.\n- Fa ils tetgs en moda differenta.\n- Dovra cler e stgir, uschia che las chasas paran plasticas.",
+  "RubricText": "",
+  "LessonText": "",
+  "ClassList": "",
+  "Settings": {
+    "PointsUebertroffen": 6,
+    "PointsErfuellt": 5,
+    "PointsTeilweise": 4,
+    "PointsNicht": 3,
+    "RoundingStep": 0.25,
+    "MinGrade": 1.0,
+    "MaxGrade": 6.0
+  },
+  "Categories": [
+    {
+      "Name": "Perspectiva",
+      "Order": 0,
+      "Criteria": [
+        {
+          "Id": "3C214856-C1B7-4E01-881B-F9F8C0CA92E5",
+          "Text": "Tut ils urs da las chasas mainan al punct da fugia en il center dal maletg.",
+          "Weight": 2.0,
+          "AssessedBy": 0,
+          "Order": 0,
+          "Competence": "BG.2.B.1"
+        },
+        {
+          "Id": "1A9306FF-1C6D-424D-8EE3-1D88CEE2EDDE",
+          "Text": "Las chasas han autezzas differentas e sa surponan en moda raschunaivla.",
+          "Weight": 1.0,
+          "AssessedBy": 0,
+          "Order": 1,
+          "Competence": "BG.2.B.1"
+        }
+      ]
+    },
+    {
+      "Name": "Effect da profunditad",
+      "Order": 1,
+      "Criteria": [
+        {
+          "Id": "E0B29068-3F60-481A-97E4-8EA02FDF0156",
+          "Text": "Cler, stgir e strivlas fan parair las chasas plasticas.",
+          "Weight": 1.0,
+          "AssessedBy": 0,
+          "Order": 0,
+          "Competence": "BG.2.C.1"
+        },
+        {
+          "Id": "D6E1588C-080F-4F88-9601-FCAC124F3DFC",
+          "Text": "Ils tetgs èn variads.",
+          "Weight": 1.0,
+          "AssessedBy": 0,
+          "Order": 1,
+          "Competence": "BG.2.A.1"
+        }
+      ]
+    },
+    {
+      "Name": "Execuziun",
+      "Order": 2,
+      "Criteria": [
+        {
+          "Id": "BFE79FEA-2AF6-44FA-B3BE-73CC4ECC1F59",
+          "Text": "Las lingias èn nettas e tratgas cun la reglia.",
+          "Weight": 1.0,
+          "AssessedBy": 0,
+          "Order": 0,
+          "Competence": "BG.2.D.1"
+        },
+        {
+          "Id": "75D5F86B-0BBF-4C02-A635-9B9727771C2C",
+          "Text": "Process ed engaschament durant la lecziun.",
+          "Weight": 1.0,
+          "AssessedBy": 1,
+          "Order": 1,
+          "Competence": "BG.2.A.2"
+        }
+      ]
+    }
+  ],
+  "Submissions": [
+    {
+      "StudentName": "Tschuetta Ocra",
+      "HasPlaceholderName": true,
+      "Status": 4,
+      "AiDescription": "Il dissegn mussa ina citad vesida dad aut cun in punct da fugia en il center dal fegl. Bundant vegn chasas en furma da quaders cun tetgs plats en rosa, mellen, blau ed alv s'auzan encunter il spectatur; las paraids lateralas èn strivladas en grisch u en colur. Sin ils tetgs èn dissegnadas fanestras e rudellas. Intginas lingias d'agid èn anc visiblas tras il center e vers ils urs dal fegl.",
+      "AiOverallComment": "Ti has realisà ina citad vesida dad aut fitg impressiunanta cun ina perspectiva convincenta e strivlas fitg diligentas. Las chasas para propi da s'auzar encunter il spectatur. Per meglierar la lavur duessas ti cuvrir cun consequenza las parts zuppadas da las chasas e variar dapli las furmas dals tetgs.",
+      "AiStrengths": "Ils urs da las chasas mainan consequentamain al punct da fugia en il center.\nLas strivlas èn fitg diligentas e suondan la direcziun da la perspectiva.\nLingias nettas e precisas, tratgas cun la reglia.\nIna cumposiziun da colurs armonica cun rosa, mellen, blau ed alv.",
+      "AiNextSteps": "Decida tar mintga surponida tge chasa stat davant e stizza las lingias da las parts zuppadas davos.\nDissegna differentas furmas da tetgs, p.ex. tetgs a dus spondas, terrassas, chamins u antennas.\nTscherna ina funtauna da glisch e fa adina la medema vart da las chasas pli stgira.\nStizza las lingias d'agid al fin cun premura.",
+      "TeacherComment": "",
+      "ModelId": "claude-opus-5-5",
+      "ModelProvider": 0,
+      "FinalGradeOverride": null,
+      "Images": [
+        {
+          "RelativePath": "demo-1.jpg",
+          "Order": 0,
+          "Covers": [],
+          "Crop": null
+        }
+      ],
+      "Assessments": [
+        {
+          "CriterionId": "3C214856-C1B7-4E01-881B-F9F8C0CA92E5",
+          "AiLevel": 2,
+          "AiJustification": "Ils urs laterals da quasi tut las chasas mainan consequentamain al punct da fugia en il center, per exempel tar las chasas blauas giu a dretga e tar la tur mellna sisum. Las lingias d'agid tras il center mussan ch'il punct da fugia è vegnì fixà cun premura; singuls urs sa laschan sin la foto betg controllar exactamain.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "E0B29068-3F60-481A-97E4-8EA02FDF0156",
+          "AiLevel": 2,
+          "AiJustification": "Las paraids èn strivladas cun gronda premura en direcziun dal punct da fugia e cleramain pli stgiras ch'ils tetgs clers, quai dat in ferm effect plastic. Las duas varts d'ina chasa èn savens differentamain stgiras (p.ex. la chasa blaua giu a sanestra), la glisch na vegn dentant betg adina da la medema vart.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "D6E1588C-080F-4F88-9601-FCAC124F3DFC",
+          "AiLevel": 1,
+          "AiJustification": "Tut ils tetgs èn plats e rectangulars; els sa distinguan mo tras la colur e pitschens detagls sco fanestras e rudellas. Differentas furmas da tetgs, sco tetgs a dus spondas, terrassas u structuras sin il tetg, mancan.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "1A9306FF-1C6D-424D-8EE3-1D88CEE2EDDE",
+          "AiLevel": 1,
+          "AiJustification": "Las autezzas variescan bain: la tur mellna sisum è fitg auta, la chasa alva a sanestra en il center fitg bassa. Las surponidas n'èn dentant betg adina schliadas: tar la tur mellna, tar las chasas rosas e grischas sisum a sanestra e tar la chasa rosa a dretga en il center traglischan lingias da parts zuppadas tras, uschia che las chasas paran transparentas.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "BFE79FEA-2AF6-44FA-B3BE-73CC4ECC1F59",
+          "AiLevel": 2,
+          "AiJustification": "Las lingias èn dretgas, nettas e cleramain tratgas cun la reglia, ils contuns dals tetgs èn precis e las strivlas regularas. Pitschen manco: lingias d'agid restan visiblas tras il center ed en las chasas surponidas.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "75D5F86B-0BBF-4C02-A635-9B9727771C2C",
+          "AiLevel": null,
+          "AiJustification": "",
+          "AiConfidence": null,
+          "TeacherLevel": 2
+        }
+      ]
+    },
+    {
+      "StudentName": "Koala Cinober",
+      "HasPlaceholderName": true,
+      "Status": 3,
+      "AiDescription": "Il dissegn mussa ina citad vesida dad aut, cun il punct da fugia var en il center dal fegl. Las chasas èn quaders cun tetgs alvs e plats envers l'ur dal maletg, ed lur paraids curran vers il center. Las paraids èn fatgas cun strivlas finas en tuns grischs differents. Lingias da construcziun èn anc visiblas, ed intgins tetgs han pitschnas fanestras u rinchs.",
+      "AiOverallComment": "Ti has dissegnà ina citad impressiunanta or da la perspectiva d'utschè, cun in effect da profunditad ferm ed ina execuziun fitg accurata. Las autezzas differentas e las surposiziuns fan il maletg viv. Per la proxima giada pudessas ti variar dapli ils tetgs e controllar mintga ur da chasa cun la reglia vers il punct da fugia.",
+      "AiStrengths": "Lingias fitg nettas e precisas, tratgas cun la reglia\nStrivlas finas e regularas che fan parair las chasas plasticas\nAutezzas da chasas fitg differentas e bunas surposiziuns\nEffect da profunditad ferm, cunzunt en la mesadad sura",
+      "AiNextSteps": "Furmar ils tetgs en moda pli differenta, p.ex. tetgs a duas alas, terrassas, chamins u antennas\nControllar mintga ur da paraid cun la reglia, per ch'el maina exactamain al punct da fugia, surtut en la mesadad sut\nFixar ina direcziun da la glisch e far adina la medema vart da las chasas pli stgira",
+      "TeacherComment": "",
+      "ModelId": "claude-opus-5-5",
+      "ModelProvider": 0,
+      "FinalGradeOverride": null,
+      "Images": [
+        {
+          "RelativePath": "demo-2.jpg",
+          "Order": 0,
+          "Covers": [],
+          "Crop": null
+        }
+      ],
+      "Assessments": [
+        {
+          "CriterionId": "3C214856-C1B7-4E01-881B-F9F8C0CA92E5",
+          "AiLevel": 2,
+          "AiJustification": "La gronda part dals urs da las chasas, surtut en la mesadad sura, mainan cleramain al punct da fugia en il center. En la mesadad sut (p.ex. las duas chasas dadora a sanestra) èn intgins urs da la paraid in pau memia plats e na mainan betg exactamain al punct.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "E0B29068-3F60-481A-97E4-8EA02FDF0156",
+          "AiLevel": 2,
+          "AiJustification": "Cun strivlas finas e dus tuns grischs per las paraids e cun tetgs alvs paran las chasas cleramain plasticas. La direcziun da la glisch n'è dentant betg adina consequenta: ina giada è la paraid sanestra pli stgira, l'autra giada la dretga.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "1A9306FF-1C6D-424D-8EE3-1D88CEE2EDDE",
+          "AiLevel": 2,
+          "AiJustification": "Las chasas han autezzas e grondezzas fitg differentas e sa surponan bain, per exempel il quader grond en il center sura che cuvra las chasas davostiers. En il center sut è la surposiziun da las chasas stretgas in pau difficila da leger.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "BFE79FEA-2AF6-44FA-B3BE-73CC4ECC1F59",
+          "AiLevel": 3,
+          "AiJustification": "Las lingias da contur èn fitg nettas, directas e tratgas consequentamain cun la reglia. Er las strivlas finas en las paraids èn exactas e dovran fitg bler quità.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "D6E1588C-080F-4F88-9601-FCAC124F3DFC",
+          "AiLevel": 1,
+          "AiJustification": "Tut ils tetgs èn plats e quadratics u rectangulars. Els sa distinguan be tras lur grondezza e pitschens detagls sco fanestras e rinchs. Furmas da tetg propi differentas mancan.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        }
+      ]
+    },
+    {
+      "StudentName": "Falcun Smaragd",
+      "HasPlaceholderName": true,
+      "Status": 3,
+      "AiDescription": "Il dissegn mussa ina citad vesida dad aut cun var 16 chasas en furma da quaders, ch'èn ordinadas enturn in punct da fugia en il center dal fegl. Ils tetgs èn rectangels plats, per part alvs, per part colurads cun violet u verd. Las paraids èn colurads en tuns grischs u en ina colur pli stgira. Intginas lingias da construcziun cruschan il maletg tras il center.",
+      "AiOverallComment": "Ti has construì cun bler quità ina citad vesida dad aut cun in punct da fugia cler en il center, e las lingias èn fitg nettas. Las autezzas differentas e la repartiziun da cler e stgir dattan ina buna impressiun da profunditad. Per che la citad paria pli reala, fiss impurtant da stizzar ils urs zuppads da las chasas surponidas e da variar pli fitg ils tetgs.",
+      "AiStrengths": "Punct da fugia cler en il center ed orientaziun per gronda part correcta dals urs\nLingias fitg nettas e precisas tratgas cun la reglia\nAutezzas da chasas fitg differentas cun in bun effect da profunditad\nSeparaziun consequenta da tetgs clers e paraids pli stgiras",
+      "AiNextSteps": "Stizza ils urs da las chasas ch'èn cuvertas d'autras chasas, uschia ch'ellas na paran betg pli transparentas.\nVaria ils tetgs, per exempel cun tetgs a duas pendenzas, terrassas, pitgas, antennas u giardins sin il tetg.\nEmprova da duvrar strivlas per far ils tuns stgirs sin las paraids pli vivs.\nControllescha cun la reglia, sche propi tut ils urs da la gruppa giusut a sanestra mainan al punct da fugia.",
+      "TeacherComment": "",
+      "ModelId": "claude-opus-5-5",
+      "ModelProvider": 0,
+      "FinalGradeOverride": null,
+      "Images": [
+        {
+          "RelativePath": "demo-3.jpg",
+          "Order": 0,
+          "Covers": [],
+          "Crop": null
+        }
+      ],
+      "Assessments": [
+        {
+          "CriterionId": "D6E1588C-080F-4F88-9601-FCAC124F3DFC",
+          "AiLevel": 0,
+          "AiJustification": "Tut ils tetgs èn rectangels plats senza furma u detagls differents. Els sa distinguan be tras la grondezza e tar paucas chasas tras la colur violetta u verda.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "3C214856-C1B7-4E01-881B-F9F8C0CA92E5",
+          "AiLevel": 2,
+          "AiJustification": "Ils urs da las paraids mainan per gronda part al punct da fugia en il center, per exempel tar la chasa verda en il center a dretga e tar la chasa lunga giusut a dretga. Tar intginas chasas en la gruppa giusut a sanestra n'èn ils urs betg dal tut precis orientads vers il punct da fugia.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "E0B29068-3F60-481A-97E4-8EA02FDF0156",
+          "AiLevel": 2,
+          "AiJustification": "Ils tetgs clers e las paraids grischas resp. pli stgiras èn consequentamain separads. Tar plirs edifizis han las duas paraids tuns differents, per exempel tar la chasa alva a sanestra en il mez, uschia ch'ellas paran plasticas. Strivlas na vegnan betg duvradas, e las paraids transparentas fan perder in pau l'effect da profunditad.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "1A9306FF-1C6D-424D-8EE3-1D88CEE2EDDE",
+          "AiLevel": 1,
+          "AiJustification": "Las chasas han autezzas differentas, quai ch'ins vesa vi da las grondezzas da tetgs fitg differentas. Las surposiziuns n'èn dentant savens betg schliadas: ils urs da chasas cuvertas restan visibels, per exempel tras la chasa verda sisum a dretga e tar las chasas violettas sisum a sanestra. Tras quai paran las chasas transparentas.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "BFE79FEA-2AF6-44FA-B3BE-73CC4ECC1F59",
+          "AiLevel": 2,
+          "AiJustification": "Las lingias èn nettas, cleras e tratgas cun la reglia, ils urs èn precis. Intginas lingias da construcziun tras il center ed ils urs zuppads restan dentant visibels e disturban in pau.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        }
+      ]
+    },
+    {
+      "StudentName": "Capricorn Cobalt",
+      "HasPlaceholderName": true,
+      "Status": 4,
+      "AiDescription": "Il dissegn en format vertical mussa var dudesch chasas en furma da quaders, vesidas dad aut. Ils tetgs èn rectangels alvs, las paraids mainan vers il center dal maletg e èn colurads cun dus tuns grischs. Sisum èn trais tuns auts, giusum ina gruppa da chasas pli bassas che sa surponan parzialmain.",
+      "AiOverallComment": "Ti has realisà ina citad vesida dad aut fitg netta e precisa, e las chasas mainan bain vers il center. Cun ils tuns grischs paran las chasas plasticas. Lavura anc vi da las surposiziuns giusum e vi d'ina varietad da tetgs, uschia daventa tia citad anc pli viva e credibla.",
+      "AiStrengths": "Lingias fitg nettas e precisas, tratgas cun la reglia\nImpressiun clera da perspectiva cun il punct da fugia en il center\nAutezzas cun cuntrasts ferms tranter turs auts e chasas bassas\nEffect plastic bun cun tetgs alvs e paraids grischas",
+      "AiNextSteps": "Dissegnar tetgs variads, per exempel tetgs a dus spioventas, terrassas u pitschens edifizis sin il tetg\nControllar las surposiziuns giusum: Tge chasa è davant? Las lingias zuppadas stuessan vegnir stizzadas.\nTrair tut ils urs cun la reglia exactamain fin al medem punct da fugia\nDuvrar strivlas u surpassaments da colur, sco previs en l'incumbensa, per rinforzar l'effect da profunditad",
+      "TeacherComment": "",
+      "ModelId": "claude-opus-5-5",
+      "ModelProvider": 0,
+      "FinalGradeOverride": null,
+      "Images": [
+        {
+          "RelativePath": "demo-4.jpg",
+          "Order": 0,
+          "Covers": [],
+          "Crop": null
+        }
+      ],
+      "Assessments": [
+        {
+          "CriterionId": "BFE79FEA-2AF6-44FA-B3BE-73CC4ECC1F59",
+          "AiLevel": 3,
+          "AiJustification": "Las lingias èn fitg nettas, drittas e cleramain tratgas cun la reglia. Ils cantuns èn precis e las surfatschas colurads uniformas, quai che dat al maletg ina impressiun fitg luvrada.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "1A9306FF-1C6D-424D-8EE3-1D88CEE2EDDE",
+          "AiLevel": 1,
+          "AiJustification": "Las autezzas èn variadas: Ils turs lungs sisum cuntrasteschan bain cun la chasa curta sisum amez. En la gruppa giusum a sanestra èn las surposiziuns però betg adina logicas, e tschertas chasas paran cavas, sco sch'ins vesess en l'intern.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "D6E1588C-080F-4F88-9601-FCAC124F3DFC",
+          "AiLevel": 0,
+          "AiJustification": "Tut ils tetgs èn rectangels plats ed alvs senza detagls. Igl na dat nagins tetgs a dus spioventas, terrassas u autras furmas da tetg.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "E0B29068-3F60-481A-97E4-8EA02FDF0156",
+          "AiLevel": 2,
+          "AiJustification": "Ils tetgs alvs ed ils dus tuns grischs da las paraids fan parair las chasas cleramain plasticas. Strivlas u surpassaments pli fins na vegnan betg duvrads, e la distribuziun da cler e stgir n'è betg dapertut consequenta.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "3C214856-C1B7-4E01-881B-F9F8C0CA92E5",
+          "AiLevel": 2,
+          "AiJustification": "Ils urs da las paraids, per exempel dal tur gronda sisum a sanestra e da las chasas giusum, mainan bain vers il center dal maletg. Tar singulas chasas, sco tar il tur sisum a dretga u tar la chasa amez a dretga, sa scuntran las lingias però betg exactamain en il medem punct.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "75D5F86B-0BBF-4C02-A635-9B9727771C2C",
+          "AiLevel": null,
+          "AiJustification": "",
+          "AiConfidence": null,
+          "TeacherLevel": 3
+        }
+      ]
+    },
+    {
+      "StudentName": "Chamutsch Umbra",
+      "HasPlaceholderName": true,
+      "Status": 4,
+      "AiDescription": "Il dissegn mussa ina citad vesida dad aut sin in fegl vertical. Radund in punct da fugia en il center dal maletg èn disponidas numerusas chasas en furma da quaders cun tetgs plats en alv, rosa, blau cler e mellen. Las paraids laterlas èn strivladas cun lingias finas en grisch u en colur. Las lingias da construcziun sa cruschan en il center e restan visiblas.",
+      "AiOverallComment": "Ti has creà ina citad vesida dad aut fitg effectiva, cun ina ferma impressiun da profunditad e cun strivlas lavuradas cun gronda tgira. La perspectiva cun in punct da fugia è en general bain realisada. Per meglierar anc pli fitg, pudessas ti variar dapli ils tetgs e dissegnar las surposiziuns uschia che las chasas davos vegnan cuvridas.",
+      "AiStrengths": "Ferm effect da profunditad tras il punct da fugia central e tras las chasas lungas.\nStrivlas fitg regularas e tgiradas sin las paraids laterlas.\nLingias nettas e precisas, tratgas cun la reglia.\nLas colurs èn tschernidas cun mesira e mettan accents.",
+      "AiNextSteps": "Emprova furmas da tetg differentas, sco tetgs a dus spizs, terrassas, chamins u antennas.\nDissegna las surposiziuns uschia che la chasa davant cuvra cumplettamain la chasa davos, e stizza las lingias cuvridas.\nDecida ina direcziun da la glisch e fa adina la medema vart da las chasas pli stgira.\nStizza a la fin las lingias da construcziun che na fan betg part dal maletg.",
+      "TeacherComment": "",
+      "ModelId": "claude-opus-5-5",
+      "ModelProvider": 0,
+      "FinalGradeOverride": null,
+      "Images": [
+        {
+          "RelativePath": "demo-5.jpg",
+          "Order": 0,
+          "Covers": [],
+          "Crop": null
+        }
+      ],
+      "Assessments": [
+        {
+          "CriterionId": "1A9306FF-1C6D-424D-8EE3-1D88CEE2EDDE",
+          "AiLevel": 2,
+          "AiJustification": "Las chasas han autezzas fitg differentas, da las chasas autas e lungas sura a dretga fin a las chasas pli bassas al lartg. Las surposiziuns èn però mintgatant transparentas: Tras la chasa grischa sura a dretga ed en il rom sanester vesan ins las lingias da las chasas davos, uschia ch'i n'è betg adina cler tgenina chasa stat davant.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "BFE79FEA-2AF6-44FA-B3BE-73CC4ECC1F59",
+          "AiLevel": 2,
+          "AiJustification": "Las conturas èn nettas, cleras e tratgas cun la reglia, e las strivlas èn fatgas cun gronda tgira. Mo las lingias da construcziun en il center e las lingias da las chasas davos, che paran tras las surposiziuns, n'èn betg vegnidas stizzadas.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "D6E1588C-080F-4F88-9601-FCAC124F3DFC",
+          "AiLevel": 1,
+          "AiJustification": "Tut ils tetgs èn plats e rectangulars. Els sa distinguan mo tras la colur e tras pitschens detagls sco fanestras, quadrats e circuls. Furmas da tetg propi differentas, sco tetgs a dus spizs, terrassas u structuras sin il tetg, mancan.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "E0B29068-3F60-481A-97E4-8EA02FDF0156",
+          "AiLevel": 2,
+          "AiJustification": "Las strivlas regularas e las tunalitads clera e stgira da las paraids laterlas fan parair las chasas plasticas, per exempel la chasa rosa u las chasas melnas sut. Tar intginas chasas han omaduas varts quasi la medema clerezza, uschia ch'in'unica funtauna da glisch na vegn betg adina consequentamain resguardada.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "3C214856-C1B7-4E01-881B-F9F8C0CA92E5",
+          "AiLevel": 2,
+          "AiJustification": "Ils urs da la gronda part da las chasas, per exempel da la chasa grischa sut a dretga e da la chasa rosa sura, mainan cleramain al punct da fugia en il center. Tar intginas chasas surponidas, sco sut a sanestra, è il curs dals urs main exact, quai che vegn era dal stgalim dal maletg.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "75D5F86B-0BBF-4C02-A635-9B9727771C2C",
+          "AiLevel": null,
+          "AiJustification": "",
+          "AiConfidence": null,
+          "TeacherLevel": 2
+        }
+      ]
+    }
+  ]
+}

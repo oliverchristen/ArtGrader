@@ -59,7 +59,8 @@
   "Local (Ollama)": "Local (Ollama)",
   "Everything stays on this computer, free and offline. Slower and less accurate – needs a lot of memory (32 GB or more).": "Tut resta sin quest computer, gratuit ed offline. Pli plaun e main precis – dovra bler memoria da lavur (a partir da 32 GB).",
   "Anthropic API key": "Clav API dad Anthropic",
-  "Create one at console.anthropic.com → API Keys. It is stored encrypted on this computer.": "Crear sut console.anthropic.com → API Keys. Vegn memorisada criptada sin quest computer.",
+  "Create one at platform.claude.com → API Keys. It is stored encrypted on this computer.": "Fa ina sin platform.claude.com → API Keys. Ella vegn memorisada criptada sin quest computer.",
+  "Step-by-step guide with costs": "Instrucziun pass per pass, cun ils custs",
   "Key from the environment variable ANTHROPIC_API_KEY": "Clav da la variabla d'ambient ANTHROPIC_API_KEY",
   "A key is saved": "Ina clav è memorisada",
   "New key": "Nova clav",
@@ -152,5 +153,7 @@
   "Grades & export": "Notas & export",
   "Riso": "Riso",
   "Fluorescent pink and riso blue on grainy paper, printed a little out of register like a school print.": "Rosa fluorescent e blau riso sin palpiri granulus, stampà in pau spustà sco in stampa da scola.",
-  "Changes how ArtGrader and the assessment sheets (PDF) look. The assessments and grades stay the same.": "Mida la parita dad ArtGrader e dals fegls da valitaziun (PDF). Las valitaziuns e las notas restan las medemas."
+  "Changes how ArtGrader and the assessment sheets (PDF) look. The assessments and grades stay the same.": "Mida la parita dad ArtGrader e dals fegls da valitaziun (PDF). Las valitaziuns e las notas restan las medemas.",
+  "Try the demo assignment": "Empruvar la prova da demonstraziun",
+  "Five example drawings with finished AI suggestions. You do not need a key for it.": "Tschintg dissegns d'exempel cun propostas finidas da la IA. Per quai na dovras ti nagina clav."
 }

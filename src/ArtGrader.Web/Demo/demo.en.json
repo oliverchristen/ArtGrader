@@ -1,0 +1,398 @@
+{
+  "Title": "City from above",
+  "SchoolClass": "2b",
+  "ExerciseText": "City from above\n\nDraw a city from a bird's-eye view, with one vanishing point in the middle of the picture. The houses rise towards you. Format A3 portrait, pencil and coloured pencils.\n\n- All edges of the houses lead to the vanishing point.\n- The houses have different heights and overlap.\n- Design the roofs in different ways.\n- Use light and dark so that the houses look three-dimensional.",
+  "RubricText": "",
+  "LessonText": "",
+  "ClassList": "",
+  "Settings": {
+    "PointsUebertroffen": 6,
+    "PointsErfuellt": 5,
+    "PointsTeilweise": 4,
+    "PointsNicht": 3,
+    "RoundingStep": 0.25,
+    "MinGrade": 1.0,
+    "MaxGrade": 6.0
+  },
+  "Categories": [
+    {
+      "Name": "Perspective",
+      "Order": 0,
+      "Criteria": [
+        {
+          "Id": "59FF2314-B877-4F13-B812-EC22464F8B3D",
+          "Text": "All edges of the houses lead to the vanishing point in the middle of the picture.",
+          "Weight": 2.0,
+          "AssessedBy": 0,
+          "Order": 0,
+          "Competence": "BG.2.B.1"
+        },
+        {
+          "Id": "518BAC3E-1CA0-4FB5-9B3E-DDA630A844BF",
+          "Text": "The houses have different heights and overlap in a way that makes sense.",
+          "Weight": 1.0,
+          "AssessedBy": 0,
+          "Order": 1,
+          "Competence": "BG.2.B.1"
+        }
+      ]
+    },
+    {
+      "Name": "Depth",
+      "Order": 1,
+      "Criteria": [
+        {
+          "Id": "DA4ACB64-91F9-4656-8865-219DF21C3F7D",
+          "Text": "Light, dark and hatching make the houses look three-dimensional.",
+          "Weight": 1.0,
+          "AssessedBy": 0,
+          "Order": 0,
+          "Competence": "BG.2.C.1"
+        },
+        {
+          "Id": "86F5A0EB-A4FD-4F0D-85FF-2F9888EBBAAA",
+          "Text": "The roofs are designed in varied ways.",
+          "Weight": 1.0,
+          "AssessedBy": 0,
+          "Order": 1,
+          "Competence": "BG.2.A.1"
+        }
+      ]
+    },
+    {
+      "Name": "Execution",
+      "Order": 2,
+      "Criteria": [
+        {
+          "Id": "A430CD57-7FE4-4372-AB0F-643C44E8AFB0",
+          "Text": "The lines are clean and drawn with a ruler.",
+          "Weight": 1.0,
+          "AssessedBy": 0,
+          "Order": 0,
+          "Competence": "BG.2.D.1"
+        },
+        {
+          "Id": "3F86FAEB-BCBE-4B81-9213-3676C136E886",
+          "Text": "Process and commitment in class.",
+          "Weight": 1.0,
+          "AssessedBy": 1,
+          "Order": 1,
+          "Competence": "BG.2.A.2"
+        }
+      ]
+    }
+  ],
+  "Submissions": [
+    {
+      "StudentName": "Purple Marten",
+      "HasPlaceholderName": true,
+      "Status": 4,
+      "AiDescription": "The A3 portrait drawing shows a city seen from directly above, with about 25 box-shaped buildings arranged around a vanishing point roughly in the centre of the sheet. The roofs face the viewer as flat rectangles in white, pink, yellow and light blue, with small windows and circles drawn on them. The building sides are hatched in grey and in stronger colours and narrow towards the centre. Some construction lines are still visible through the middle and at the edges of the sheet.",
+      "AiOverallComment": "You have created an impressive, dynamic bird's-eye city with a strong pull towards the centre. Your neat ruler work and careful hatching make the buildings look convincingly three-dimensional. To improve, make sure the overlaps are clear by erasing hidden lines, and give the roofs more variety.",
+      "AiStrengths": "Strong depth effect created by the many buildings around a central vanishing point\nCareful, even hatching that follows the direction of the vanishing lines\nClear contrast between light roofs and dark sides\nClean, precise ruler lines and a balanced colour scheme",
+      "AiNextSteps": "Decide which building is in front wherever two overlap, and erase all lines hidden behind it\nDesign the roofs in more varied ways, for example with roof gardens, raised structures, staircases, antennas or pools\nChoose a light direction and shade the two sides of each building in different tones\nErase the construction lines once the drawing is finished",
+      "TeacherComment": "",
+      "ModelId": "claude-opus-5-5",
+      "ModelProvider": 0,
+      "FinalGradeOverride": null,
+      "Images": [
+        {
+          "RelativePath": "demo-1.jpg",
+          "Order": 0,
+          "Covers": [],
+          "Crop": null
+        }
+      ],
+      "Assessments": [
+        {
+          "CriterionId": "518BAC3E-1CA0-4FB5-9B3E-DDA630A844BF",
+          "AiLevel": 1,
+          "AiJustification": "The heights vary well, ranging from the short white block on the left to the very tall yellow tower at the top. However, several overlaps are hard to read: lines show through buildings (yellow tower at the top, pink and red buildings on the left), and in the bottom centre the yellow roof sits on top of the closer white building, which does not make sense.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "59FF2314-B877-4F13-B812-EC22464F8B3D",
+          "AiLevel": 2,
+          "AiJustification": "Most side edges, for example those of the blue buildings at the bottom left and the pink building on the right, run clearly towards the central vanishing point. In a few places, such as the tall yellow building at the top and the buildings in the bottom centre, the edges do not quite meet at the same point.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "A430CD57-7FE4-4372-AB0F-643C44E8AFB0",
+          "AiLevel": 2,
+          "AiJustification": "The outlines are very straight, clearly drawn with a ruler and neatly finished, and the hatching is even. Leftover construction lines, for example through the centre and at the top and bottom edges, and lines showing through some buildings slightly reduce the clean overall look.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "DA4ACB64-91F9-4656-8865-219DF21C3F7D",
+          "AiLevel": 2,
+          "AiJustification": "The light roofs stand out clearly against the densely hatched, darker sides, so the buildings look strongly three-dimensional. The hatching follows the vanishing lines neatly. Shading the two sides of a building in different tones to show one consistent light direction would make the effect even stronger.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "86F5A0EB-A4FD-4F0D-85FF-2F9888EBBAAA",
+          "AiLevel": 1,
+          "AiJustification": "All the roofs are flat rectangles. They differ only in colour and in small details such as windows, squares and circles. There are no other roof forms, such as roof gardens, raised structures, antennas or water tanks.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "3F86FAEB-BCBE-4B81-9213-3676C136E886",
+          "AiLevel": null,
+          "AiJustification": "",
+          "AiConfidence": null,
+          "TeacherLevel": 2
+        }
+      ]
+    },
+    {
+      "StudentName": "Amber Dolphin",
+      "HasPlaceholderName": true,
+      "Status": 4,
+      "AiDescription": "A portrait-format drawing of a city seen from above in one-point perspective, with the vanishing point roughly in the centre of the sheet. Around twenty box-shaped buildings in two groups (top and bottom) rise towards the viewer. The near faces are left white, some with small windows, rectangles and circles. The side walls are filled with dense ruler-drawn hatching in two tones. Several construction lines are still visible, and the drawing is done in grey and black only, with no colour.",
+      "AiOverallComment": "This is a very carefully drawn and impressive city view. The precise lines and the patient hatching make the buildings look solid and three-dimensional. The perspective works well overall, though a few edges miss the vanishing point slightly. The roofs still look very similar, and you could make them much more varied and interesting. Colour was part of the task but has not been used yet.",
+      "AiStrengths": "Very clean, precise ruler work with sharp corners and outlines\nPatient, even hatching in two tones that creates a strong three-dimensional effect\nGood variety of building heights and a dramatic sense of depth towards the centre",
+      "AiNextSteps": "Design the roofs in different ways, for example with roof gardens, steps, small structures, pools or different roof shapes\nCheck every side edge with the ruler against the vanishing point, especially the long blocks at the bottom left\nMake the overlaps in the lower centre clear, so it is obvious which building stands in front\nAdd coloured pencils as the task asks, and erase leftover construction lines at the end",
+      "TeacherComment": "",
+      "ModelId": "claude-opus-5-5",
+      "ModelProvider": 0,
+      "FinalGradeOverride": null,
+      "Images": [
+        {
+          "RelativePath": "demo-2.jpg",
+          "Order": 0,
+          "Covers": [],
+          "Crop": null
+        }
+      ],
+      "Assessments": [
+        {
+          "CriterionId": "DA4ACB64-91F9-4656-8865-219DF21C3F7D",
+          "AiLevel": 3,
+          "AiJustification": "The very dense, even hatching in two tone values separates the side walls clearly from one another and from the white faces, so the buildings look strongly three-dimensional. The hatching lines even follow the direction towards the vanishing point, which is very advanced for this level.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "59FF2314-B877-4F13-B812-EC22464F8B3D",
+          "AiLevel": 2,
+          "AiJustification": "Most side edges, for example on the large building at the top left and the long blocks at the bottom right, run clearly towards the centre of the picture. A few edges drift slightly away from the vanishing point, such as the long blocks at the bottom left, and the remaining construction lines do not all meet in exactly one point.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "518BAC3E-1CA0-4FB5-9B3E-DDA630A844BF",
+          "AiLevel": 2,
+          "AiJustification": "The buildings clearly vary in height, from short blocks to very long towers, and they overlap in many places, such as the cluster at the top centre. In the middle of the lower half a few overlaps are hard to read, for example the small white block between the long towers, which seems to float.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "86F5A0EB-A4FD-4F0D-85FF-2F9888EBBAAA",
+          "AiLevel": 1,
+          "AiJustification": "Almost all roofs are flat white squares or rectangles. Variety comes mainly from small details such as windows, rectangles and circles. There are no different roof shapes such as terraces, steps, gables, pools or roof structures.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "A430CD57-7FE4-4372-AB0F-643C44E8AFB0",
+          "AiLevel": 3,
+          "AiJustification": "All outlines are drawn precisely with a ruler, the corners meet cleanly and the contours have a consistent line weight. Only a few construction lines at the edges, for example at the top and bottom right, have not been erased.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "3F86FAEB-BCBE-4B81-9213-3676C136E886",
+          "AiLevel": null,
+          "AiJustification": "",
+          "AiConfidence": null,
+          "TeacherLevel": 2
+        }
+      ]
+    },
+    {
+      "StudentName": "Olive Marten",
+      "HasPlaceholderName": true,
+      "Status": 3,
+      "AiDescription": "The drawing shows about a dozen box-shaped buildings in one-point perspective seen from above, arranged around a vanishing point near the centre of the portrait sheet. The roofs are flat rectangles, mostly white, with a few in light purple or light green. The side walls are shaded in grey or darker tones of the roof colour. Several construction lines run through the centre of the picture and are still visible.",
+      "AiOverallComment": "You have built a clear and convincing bird's-eye city in one-point perspective, with neat, ruler-drawn edges and a good range of building heights. Your shading already makes the blocks look solid. The biggest areas to develop are the roofs, which are all flat and plain, and the overlaps. Hidden edges still show through in some places, so it is unclear which building is in front.",
+      "AiStrengths": "Most receding edges lead convincingly to the central vanishing point.\nClean, precise lines drawn with a ruler.\nGood variety of building heights, from tall towers to low blocks.\nLight roofs and darker walls create a clear 3D effect.",
+      "AiNextSteps": "Design the roofs in different ways, for example with roof terraces, pitched roofs, chimneys, small structures or patterns.\nErase the hidden edges behind buildings in front so the overlaps are easy to read.\nAdd hatching or gradual tones on the walls, and keep one light direction so each side has a consistent brightness.\nCheck every receding edge with the ruler against the vanishing point, especially on the tall green building top right, and erase the construction lines at the end.",
+      "TeacherComment": "",
+      "ModelId": "claude-opus-5-5",
+      "ModelProvider": 0,
+      "FinalGradeOverride": null,
+      "Images": [
+        {
+          "RelativePath": "demo-3.jpg",
+          "Order": 0,
+          "Covers": [],
+          "Crop": null
+        }
+      ],
+      "Assessments": [
+        {
+          "CriterionId": "DA4ACB64-91F9-4656-8865-219DF21C3F7D",
+          "AiLevel": 2,
+          "AiJustification": "The light roofs and the grey or darker coloured side walls make the buildings read as 3D blocks. Some buildings also use two tones on different sides, such as the purple tower and the tall building at top centre. The shading is flat, with no hatching or gradual tone changes, and the light direction is not fully consistent.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "86F5A0EB-A4FD-4F0D-85FF-2F9888EBBAAA",
+          "AiLevel": 0,
+          "AiJustification": "All roofs are plain flat rectangles. The only variation is in size and in the colour of a few roofs (purple, green). There are no different roof shapes or roof details such as terraces, gables, structures or textures.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "518BAC3E-1CA0-4FB5-9B3E-DDA630A844BF",
+          "AiLevel": 1,
+          "AiJustification": "The heights vary well, from the tall purple and green towers at the top to the short blocks at the bottom. In several places, though, the hidden edges show through, especially in the cluster at top centre, inside the purple building and on the bottom-right building. This makes it hard to tell which building stands in front.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "59FF2314-B877-4F13-B812-EC22464F8B3D",
+          "AiLevel": 2,
+          "AiJustification": "Most receding edges, for example on the bottom-left buildings, the right-hand green cube and the bottom-right building, clearly run towards the central vanishing point. A few edges are slightly off. The lower edges of the tall green building top right run too flat, and the faint construction lines in the middle do not meet in exactly one point.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "A430CD57-7FE4-4372-AB0F-643C44E8AFB0",
+          "AiLevel": 2,
+          "AiJustification": "The outlines are crisp, straight and clearly drawn with a ruler, and the edges are neatly traced. The construction lines have not been erased and cross some buildings, for example the left middle building and the area below the centre. A few edges also overshoot or show through where they should be hidden.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        }
+      ]
+    },
+    {
+      "StudentName": "Saffron Beaver",
+      "HasPlaceholderName": true,
+      "Status": 4,
+      "AiDescription": "The drawing shows a city of rectangular blocks seen from above, arranged around an empty centre. In the upper half, tall towers with white square roofs taper towards the middle of the sheet. In the lower half, a cluster of shorter, overlapping blocks is drawn, some of which look like open, hollow boxes. All side faces are shaded in flat or gently graded greys, and every outline is drawn with a ruler.",
+      "AiOverallComment": "Your drawing is very neat. The towers in the upper half show the bird's-eye view convincingly, with clean ruler lines and effective grey shading. The lower half is less clear, because the edges there do not lead to one shared vanishing point and some blocks look like open boxes. The roofs are all plain white faces, and designing them in different ways would make your city much more interesting.",
+      "AiStrengths": "Very clean, precise ruler lines with accurate corners\nStrong three-dimensional effect from clear contrast between light roofs and grey side walls\nThe tall towers in the upper half convincingly taper towards the centre and create a sense of height",
+      "AiNextSteps": "Mark the vanishing point clearly in the centre and use a ruler to check that every side edge, including those in the lower half, leads exactly to it\nDraw every building as a closed block: the large roof faces the viewer, and the walls narrow towards the centre so that you never see inside\nDesign the roofs in different ways, for example with roof terraces, chimneys, small structures, solar panels or pitched roofs\nTry adding hatching and decide on one light direction, so that the same side of every building is always the darkest",
+      "TeacherComment": "",
+      "ModelId": "claude-opus-5-5",
+      "ModelProvider": 0,
+      "FinalGradeOverride": null,
+      "Images": [
+        {
+          "RelativePath": "demo-4.jpg",
+          "Order": 0,
+          "Covers": [],
+          "Crop": null
+        }
+      ],
+      "Assessments": [
+        {
+          "CriterionId": "A430CD57-7FE4-4372-AB0F-643C44E8AFB0",
+          "AiLevel": 3,
+          "AiJustification": "All lines are drawn with a ruler. They are crisp and even, and the corners meet precisely with almost no overshoots. The line quality is very neat throughout the whole sheet.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "86F5A0EB-A4FD-4F0D-85FF-2F9888EBBAAA",
+          "AiLevel": 0,
+          "AiJustification": "Almost all roofs are plain white squares or rectangles with no further design, such as roof terraces, structures, pitched roofs or details. They differ only in size, so the roof design is hardly varied.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "DA4ACB64-91F9-4656-8865-219DF21C3F7D",
+          "AiLevel": 2,
+          "AiJustification": "The light roofs and the two grey tones on the side faces give the blocks a clear three-dimensional effect, with soft gradients on the long tower sides. No hatching is used, and the direction of the light is not fully consistent from building to building.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "59FF2314-B877-4F13-B812-EC22464F8B3D",
+          "AiLevel": 1,
+          "AiJustification": "The towers in the upper half (top left, top centre, top right) clearly taper towards the centre of the picture. In the lower half, the edges do not meet at one shared point. Several blocks, such as the large one at the bottom left and the one at the bottom right, show their inner walls, so they look like hollow boxes rather than buildings rising towards the viewer.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "518BAC3E-1CA0-4FB5-9B3E-DDA630A844BF",
+          "AiLevel": 1,
+          "AiJustification": "The heights clearly vary, from the long towers at the top to the short blocks at the bottom. The overlap of the two towers at the top right makes sense. In the bottom cluster, however, the white faces and inner walls overlap in a confusing way, and it is hard to tell which building stands in front.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "3F86FAEB-BCBE-4B81-9213-3676C136E886",
+          "AiLevel": null,
+          "AiJustification": "",
+          "AiConfidence": null,
+          "TeacherLevel": 3
+        }
+      ]
+    },
+    {
+      "StudentName": "Umber Owl",
+      "HasPlaceholderName": true,
+      "Status": 3,
+      "AiDescription": "An A3 portrait drawing of a city seen from above, with faint construction lines crossing near the centre of the sheet. Around this point, about twenty box-shaped buildings converge towards the middle. Their flat top faces are white, pale blue, pink or cream, and their side walls are hatched in grey, blue, pink and yellow. Several top faces have small window squares or circles.",
+      "AiOverallComment": "You have built a convincing, dynamic city view in which the buildings really seem to rise towards the viewer, and your ruler work is very precise. The hatching gives the walls a strong three-dimensional effect. To improve further, make the overlaps solid instead of see-through and try out more varied roof shapes.",
+      "AiStrengths": "Strong sense of depth: most edges converge accurately on the central vanishing point.\nVery clean, precise ruler lines and careful hatching that follows the perspective direction.\nGood variety of building heights, which creates an exciting composition.",
+      "AiNextSteps": "Where a taller building covers another, erase the hidden lines behind it so the overlap reads clearly.\nDesign different roof types, for example pitched roofs, roof gardens, chimneys, water tanks or helipads.\nChoose a light source and shade the walls on one side consistently darker than those on the other side.",
+      "TeacherComment": "",
+      "ModelId": "claude-opus-5-5",
+      "ModelProvider": 0,
+      "FinalGradeOverride": null,
+      "Images": [
+        {
+          "RelativePath": "demo-5.jpg",
+          "Order": 0,
+          "Covers": [],
+          "Crop": null
+        }
+      ],
+      "Assessments": [
+        {
+          "CriterionId": "A430CD57-7FE4-4372-AB0F-643C44E8AFB0",
+          "AiLevel": 2,
+          "AiJustification": "The outlines and hatching are drawn very precisely with a ruler and the contours are crisp. Small deductions apply for lines that remain visible through overlapping buildings and construction lines that were not erased.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "DA4ACB64-91F9-4656-8865-219DF21C3F7D",
+          "AiLevel": 2,
+          "AiJustification": "The side walls are hatched along the direction of the vanishing point and contrast clearly with the light top faces, so the blocks look solid. Light and dark could be used more consistently, for example by always making walls on one side darker, to show a clear light source.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "86F5A0EB-A4FD-4F0D-85FF-2F9888EBBAAA",
+          "AiLevel": 1,
+          "AiJustification": "All roofs are flat rectangles that differ mainly in colour and in small squares or circles drawn on them. There are no different roof shapes such as pitched roofs, roof terraces, domes or rooftop structures.",
+          "AiConfidence": 2,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "59FF2314-B877-4F13-B812-EC22464F8B3D",
+          "AiLevel": 2,
+          "AiJustification": "Almost all receding edges, for example on the tall grey building top right, the house bottom right and the long buildings at the bottom, run clearly towards the vanishing point in the centre. Only a few edges in the crowded lower middle area drift slightly off that point.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        },
+        {
+          "CriterionId": "518BAC3E-1CA0-4FB5-9B3E-DDA630A844BF",
+          "AiLevel": 1,
+          "AiJustification": "The buildings vary clearly in height, from short blocks to very long towers such as the pink one and the grey one top right. However, several overlaps are drawn see-through: lines of the buildings behind still show through the grey tower top right and the house on the left, which makes the order of the buildings hard to read.",
+          "AiConfidence": 1,
+          "TeacherLevel": null
+        }
+      ]
+    }
+  ]
+}

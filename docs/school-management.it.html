@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="it-CH">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArtGrader per la direzione scolastica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Layout: one calm reading column; the data flow diagram is the only large element. */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --ink: #1d2433;
+  --ink-soft: #5a6375;
+  --line: #d9dde5;
+  --accent: #2f4fa8;
+  --local: #2e7d5b;
+  --local-bg: #e6f3ec;
+  --cloud: #a3620a;
+  --cloud-bg: #fbf0dd;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161f; --surface: #1a202c; --ink: #e6e9f0; --ink-soft: #a3abbb; --line: #2e3646;
+    --accent: #8fa8ec; --local: #6fcf9f; --local-bg: #17332a; --cloud: #e8b25e; --cloud-bg: #3a2c15;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161f; --surface: #1a202c; --ink: #e6e9f0; --ink-soft: #a3abbb; --line: #2e3646;
+  --accent: #8fa8ec; --local: #6fcf9f; --local-bg: #17332a; --cloud: #e8b25e; --cloud-bg: #3a2c15;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.06rem; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+main { max-width: 46rem; margin: 0 auto; padding-block: 3rem 4rem; display: grid; gap: 3rem; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.2; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 700; }
+h2 { font-size: 1.5rem; font-weight: 700; }
+h3 { font-size: 1.1rem; font-weight: 500; }
+p { margin: 0; }
+section { display: grid; gap: 1rem; }
+.eyebrow { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.lead { font-size: 1.2rem; color: var(--ink-soft); }
+header { display: grid; gap: 1rem; }
+
+.key { display: grid; gap: .75rem; padding: 0; margin: 0; list-style: none; }
+.key li { display: grid; grid-template-columns: 2rem 1fr; gap: .75rem; align-items: start; }
+.key .n { font-family: var(--display); font-weight: 700; color: var(--accent); font-size: 1.3rem; line-height: 1.3; }
+
+.steps { display: grid; gap: 0; padding: 0; margin: 0; list-style: none; border-left: 2px solid var(--line); }
+.steps li { position: relative; padding: 0 0 1.25rem 1.5rem; }
+.steps li::before { content: ""; position: absolute; left: -7px; top: .45rem; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+.steps li.teacher::before { background: var(--accent); }
+.steps b { display: block; }
+.who { font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+
+.flow { display: grid; grid-template-columns: minmax(0, 1.6fr) auto minmax(0, 1fr); gap: 1rem; align-items: center; }
+.zone { border-radius: 14px; padding: 1.25rem; display: grid; gap: .75rem; }
+.zone.local { background: var(--local-bg); border: 2px solid var(--local); }
+.zone.cloud { background: var(--cloud-bg); border: 2px dashed var(--cloud); }
+.zone h3 { font-weight: 700; }
+.zone.local h3 { color: var(--local); }
+.zone.cloud h3 { color: var(--cloud); }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .6rem .8rem; font-size: .95rem; }
+.box small { display: block; color: var(--ink-soft); font-size: .85rem; }
+.arrow { display: grid; justify-items: center; gap: .3rem; font-size: .8rem; color: var(--ink-soft); text-align: center; max-width: 9rem; }
+.arrow svg { width: 64px; height: 24px; }
+.arrow path { stroke: var(--cloud); fill: none; stroke-width: 2; }
+.arrow polygon { fill: var(--cloud); }
+.caption { font-size: .92rem; color: var(--ink-soft); }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.col { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.25rem; display: grid; gap: .5rem; align-content: start; min-width: 0; }
+.col h3 { font-weight: 700; }
+.col.yes h3 { color: var(--cloud); }
+.col.no h3 { color: var(--local); }
+.col ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .3rem; }
+
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .97rem; }
+th, td { text-align: left; vertical-align: top; padding: .6rem .75rem; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; color: var(--ink-soft); font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; }
+td:first-child { font-weight: 600; white-space: nowrap; }
+
+.levels { display: flex; flex-wrap: wrap; gap: .5rem; }
+.lvl { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: .2rem .75rem; font-size: .92rem; font-variant-numeric: tabular-nums; }
+.formula { font-family: var(--display); font-size: 1.15rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .75rem 1rem; }
+
+.checks { display: grid; gap: .6rem; padding: 0; margin: 0; list-style: none; }
+.checks li { display: grid; grid-template-columns: 1.4rem 1fr; gap: .6rem; }
+.checks li::before { content: "✓"; color: var(--local); font-weight: 700; }
+.tag { display: inline-block; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; padding: 0 .35rem; margin-left: .3rem; vertical-align: .1em; }
+
+.open { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--cloud); border-radius: 8px; padding: 1.1rem 1.25rem; display: grid; gap: .6rem; }
+.open ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .4rem; }
+footer { font-size: .88rem; color: var(--ink-soft); border-top: 1px solid var(--line); padding-top: 1rem; }
+footer a { color: var(--accent); }
+
+@media (max-width: 640px) {
+  .flow { grid-template-columns: 1fr; }
+  .arrow svg { transform: rotate(90deg); }
+  .arrow { max-width: none; }
+  .split { grid-template-columns: 1fr; }
+}
+</style>
+
+<main>
+  <header>
+    <p class="eyebrow">Arti visive · Secondario I</p>
+    <h1>ArtGrader: proposte dell'IA per valutare i lavori degli allievi</h1>
+    <p class="lead">ArtGrader aiuta il docente a valutare disegni e immagini con la propria griglia di valutazione. L'IA fa una proposta motivata. Il voto lo decide sempre il docente.</p>
+  </header>
+
+  <section aria-labelledby="kurz">
+    <h2 id="kurz">L'essenziale in breve</h2>
+    <ul class="key">
+      <li><span class="n">1</span><p><b>I nomi non lasciano mai il computer.</b> Nomi, voti e note restano sul dispositivo del docente. All'IA vanno solo la foto del lavoro, il compito e la griglia.</p></li>
+      <li><span class="n">2</span><p><b>Decide il docente.</b> Per ogni criterio l'IA propone un livello con una motivazione. Il docente controlla ogni proposta, può modificarla e conclude personalmente la valutazione.</p></li>
+      <li><span class="n">3</span><p><b>Se necessario, completamente senza Internet.</b> Al posto dell'IA nel cloud, un modello di IA può funzionare direttamente sul computer. Allora nessun lavoro di un allievo e nessuna valutazione lascia il dispositivo.</p></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="zweite">
+    <h2 id="zweite">Un secondo parere per voti più equi</h2>
+    <p>Valutare lavori creativi è difficile. Anche i docenti con esperienza non valutano sempre allo stesso modo: contano la forma del giorno, l'ordine dei lavori o una forte impressione d'insieme che fa passare in secondo piano singoli criteri.</p>
+    <p>ArtGrader è un secondo parere, in aggiunta al docente e non al suo posto. L'IA applica a ogni lavoro gli stessi criteri nello stesso modo e motiva ogni valutazione. Dove la sua proposta e il giudizio del docente sono diversi, è utile un secondo sguardo. Insieme la valutazione diventa più oggettiva e dipende meno dal momento.</p>
+    <p class="caption">Nel nostro test con 14 lavori, due passaggi dell'IA nel cloud hanno dato esattamente lo stesso risultato per l'82 % dei criteri; negli altri casi la differenza era di un livello. Anche l'IA ha dei punti deboli, per esempio con foto di cattiva qualità. Per questo la decisione resta al docente.</p>
+  </section>
+
+  <section aria-labelledby="ablauf">
+    <h2 id="ablauf">Le fasi di una valutazione</h2>
+    <ol class="steps">
+      <li class="teacher"><span class="who">Docente</span><b>Preparare la prova</b>Il docente carica il compito e la sua griglia di valutazione. I criteri che una foto non mostra (per esempio perseveranza e impegno) li segna come «solo docente».</li>
+      <li class="teacher"><span class="who">Docente</span><b>Aggiungere le foto dei lavori</b>Ogni lavoro riceve prima un nome casuale come «Volpe Indigo». Il docente può inserire il nome vero; viene salvato solo localmente.</li>
+      <li><span class="who">IA</span><b>Fare una proposta</b>L'IA valuta ogni criterio visibile: livello, breve motivazione e quanto è sicura.</li>
+      <li class="teacher"><span class="who">Docente</span><b>Controllare e decidere</b>Il docente vede la foto e le proposte una accanto all'altra, accetta o modifica ogni livello, valuta i criteri «solo docente» e conclude.</li>
+      <li class="teacher"><span class="who">Docente</span><b>Dare un riscontro</b>ArtGrader crea una scheda di riscontro per ogni allievo (PDF) e una panoramica della classe (Excel), entrambe sul computer del docente.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="daten">
+    <h2 id="daten">Dove si trovano i dati</h2>
+    <div class="flow">
+      <div class="zone local">
+        <h3>Computer del docente</h3>
+        <div class="box">ArtGrader<small>funziona solo su questo dispositivo, aperto nel browser, non raggiungibile da Internet; nel Wi-Fi locale solo per caricare foto, mentre il docente fotografa con il telefono</small></div>
+        <div class="box">Nomi, foto, voti, note<small>salvati nella cartella utente del docente; foto con nomi di file casuali</small></div>
+        <div class="box">Chiave di accesso per Claude<small>cifrata e legata all'account utente; una copia della cartella non la rivela</small></div>
+        <div class="box">Modello di IA locale (facoltativo)<small>funziona senza Internet</small></div>
+      </div>
+      <div class="arrow" aria-hidden="true">
+        <svg viewBox="0 0 64 24"><path d="M2 12 H54"/><polygon points="54,5 63,12 54,19"/></svg>
+        <span>solo la foto senza metadati, il compito, la griglia</span>
+      </div>
+      <div class="zone cloud">
+        <h3>Claude (Anthropic)</h3>
+        <div class="box">IA nel cloud<small>solo se il docente sceglie questa variante</small></div>
+      </div>
+    </div>
+    <p class="caption">Verde: resta sul dispositivo. Arancione: passa da Internet, e solo se è scelta l'IA nel cloud.</p>
+    <p><b>Aggiornamenti per più sicurezza.</b> All'avvio e poi una volta all'ora, ArtGrader chiede a GitHub se c'è una nuova versione. GitHub è il luogo dove ArtGrader è pubblicato. La richiesta non contiene nomi, foto, voti o altri dati delle lezioni, solo il numero di versione di ArtGrader. Come per ogni sito web, GitHub vede l'indirizzo Internet del computer. Questa richiesta aumenta la sicurezza: se qualcuno trova un errore o una falla di sicurezza, il docente lo sa al più tardi dopo un'ora e può installare rapidamente la correzione con un clic. Prima dell'installazione ArtGrader controlla che il file scaricato non sia stato modificato. Prove, foto e voti restano. Il docente può installare un aggiornamento più tardi o saltarlo, e può disattivare la ricerca automatica nelle impostazioni.</p>
+    <p><b>Foto con il telefono.</b> Il docente può fotografare i lavori con il telefono. Per questo ArtGrader mostra un codice QR. Il telefono apre una pagina di ArtGrader e invia le foto tramite il Wi-Fi locale direttamente al computer, non tramite Internet e non tramite un servizio esterno. Le foto sono cifrate. Solo il computer e il telefono che ha scansionato il codice QR conoscono la chiave. Chi legge il traffico del Wi-Fi non vede le foto. Chi può modificare di proposito il traffico del Wi-Fi potrebbe modificare la pagina sul telefono; questo richiede un aggressore nella stessa rete. Con questo accesso si possono solo aggiungere foto a una prova, non leggere nulla. È aperto solo mentre il docente fotografa e si chiude da solo dopo 30 minuti senza foto. Su Windows serve una volta una regola nel firewall. ArtGrader la crea solo se il docente è d'accordo e Windows conferma la modifica come amministratore; la regola vale solo per ArtGrader.</p>
+    <p><b>Foto solo fino alla fine del semestre.</b> I lavori degli allievi, anche quelli digitali, appartengono agli allievi. Secondo il promemoria sulla protezione dei dati dell'Ufficio della scuola dell'obbligo, sono restituiti al più tardi alla fine dell'anno scolastico. La scuola va oltre: le foto dei lavori sono cancellate dopo ogni semestre. Dal 1° febbraio e dal 1° agosto, ArtGrader ricorda sulla pagina iniziale le prove dei semestri precedenti che contengono ancora foto, e cancella queste foto con un clic. Voti e valutazioni restano.</p>
+  </section>
+
+  <section aria-labelledby="sieht">
+    <h2 id="sieht">Cosa vede l'IA e cosa no</h2>
+    <div class="split">
+      <div class="col yes">
+        <h3>Va all'IA</h3>
+        <ul>
+          <li>La foto del lavoro, rimpicciolita e salvata di nuovo, così che non vadano con lei informazioni nascoste dell'immagine (fotocamera, luogo, data)</li>
+          <li>Il compito</li>
+          <li>I criteri che si possono valutare sulla foto</li>
+          <li>Facoltativo: materiale didattico, per esempio la presentazione PowerPoint sul tema, così che l'IA sappia cosa è stato trattato</li>
+        </ul>
+      </div>
+      <div class="col no">
+        <h3>Resta sul computer</h3>
+        <ul>
+          <li>I nomi degli allievi</li>
+          <li>L'elenco della classe (facoltativo). Una foto dell'elenco la legge solo il modello di IA locale sul computer, anche se per il resto è scelta l'IA nel cloud. La foto non è salvata.</li>
+          <li>I nomi originali dei file delle foto</li>
+          <li>Voti e decisioni del docente</li>
+          <li>Criteri «solo docente» e note</li>
+          <li>Classe e scuola</li>
+          <li>Nome della scuola, logo e nomi di docenti sui documenti, se il docente li oscura</li>
+        </ul>
+      </div>
+    </div>
+    <p>Un rischio residuo è l'opera stessa: una firma o un nome sul disegno sarebbe visibile sulla foto. Per questo il docente può ritagliare o oscurare queste parti prima della valutazione. Consigliamo inoltre che gli allievi firmino sul retro.</p>
+    <p>Lo stesso vale per i documenti del docente: scheda del compito, griglia di valutazione e materiale didattico nominano spesso la scuola, il luogo o il docente. ArtGrader mostra ogni documento esattamente come lo legge l'IA. Il docente può cancellare direttamente il testo, ritagliare pagine PDF o coprirle con delle barre. L'IA legge la griglia di valutazione solo dopo che il docente l'ha controllata.</p>
+    <p><b>Proposte da oscurare.</b> Perché nulla sfugga, ArtGrader propone delle parti da oscurare:</p>
+    <ul class="checks">
+      <li><span><b>Elenco proprio:</b> il docente inserisce una volta la sede scolastica, la località e il proprio nome. ArtGrader trova queste parole in ogni documento.</span></li>
+      <li><span><b>Dati di contatto:</b> ArtGrader riconosce da solo indirizzi e-mail, numeri di telefono e indirizzi web.</span></li>
+      <li><span><b>Controllo con un modello locale (facoltativo):</b> un modello di IA sul computer del docente cerca altri nomi e luoghi. Per questo il testo non lascia il computer.</span></li>
+    </ul>
+    <p class="caption">Sono solo proposte: ArtGrader oscura solo quando il docente conferma. Il controllo finale resta al docente.</p>
+  </section>
+
+  <section aria-labelledby="varianten">
+    <h2 id="varianten">Due varianti di IA</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>IA nel cloud (Claude)</th><th>Modello locale</th></tr></thead>
+        <tbody>
+          <tr><td>Dove calcola</td><td>Presso Anthropic, tramite Internet</td><td>Sul computer del docente</td></tr>
+          <tr><td>Cosa lascia il dispositivo</td><td>Foto, compito, griglia; nessun nome</td><td>Niente</td></tr>
+          <tr><td>Addestramento</td><td>Uso tramite l'interfaccia per le aziende; secondo le sue indicazioni, Anthropic non usa questi dati per l'addestramento</td><td>Non pertinente, non c'è un fornitore</td></tr>
+          <tr><td>Qualità nel test</td><td>Proposte stabili e facili da capire</td><td>Utilizzabile, ma più spesso troppo generoso e meno stabile</td></tr>
+          <tr><td>Tempo per lavoro</td><td>circa mezzo minuto</td><td>circa 2 minuti (secondo il computer)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Per una prova si può stabilire che si può usare <b>solo il modello locale</b>. Allora per questa prova è tecnicamente impossibile che qualcosa vada nel cloud.</p>
+  </section>
+
+  <section aria-labelledby="entscheid">
+    <h2 id="entscheid">Decide il docente</h2>
+    <p>ArtGrader è un aiuto per la valutazione, non uno strumento che dà i voti. Questo è integrato in modo fisso nelle fasi:</p>
+    <ul class="checks">
+      <li><span><b>Solo proposte.</b> Ogni livello dell'IA è segnato come proposta e si può modificare con un clic.</span></li>
+      <li><span><b>Una motivazione per criterio.</b> L'IA deve motivare ogni valutazione con elementi visibili nell'immagine, per esempio «Le linee di fuga in basso a destra non vanno verso il punto di fuga».</span></li>
+      <li><span><b>L'incertezza è mostrata.</b> Quando l'IA non è sicura, ArtGrader evidenzia il criterio, così che il docente guardi con attenzione.</span></li>
+      <li><span><b>Nessun voto senza il docente.</b> I criteri «solo docente» li deve fissare il docente. Prima non c'è nessun voto.</span></li>
+      <li><span><b>Il voto lo calcola il programma, non l'IA.</b> Il voto risulta dai livelli con una formula fissa e aperta.</span></li>
+      <li><span><b>Il docente conclude la valutazione.</b> Solo quando il docente la conclude, la valutazione è definitiva.</span></li>
+      <li><span><b>Il modello è visibile.</b> Per ogni lavoro è indicato quale modello di IA ha fatto la proposta e se ha funzionato nel cloud (Claude) o sul computer. Se modelli diversi hanno valutato i lavori di una prova, ArtGrader avverte, così che il docente possa farli rivalutare da un solo modello per voti comparabili.</span></li>
+      <li><span><b>L'uso dell'IA è dichiarato.</b> La scheda di riscontro indica che la valutazione è stata fatta con l'aiuto dell'IA, con quale modello, e che il docente l'ha controllata.</span></li>
+    </ul>
+    <div class="levels" aria-label="Punti per livello">
+      <span class="lvl">Superato · 6</span><span class="lvl">Raggiunto · 5</span><span class="lvl">Parzialmente raggiunto · 4</span><span class="lvl">Non raggiunto · 3</span>
+    </div>
+    <p class="formula">Voto = punti ÷ massimo × 5 + 1, arrotondato al quarto di punto</p>
+    <p class="caption">Esempio: 45 punti su 60 danno il voto 4.75. Se nessun criterio è raggiunto, questi punti danno il voto 3.5. Il docente può adattare per ogni prova i punti per livello, i pesi e l'arrotondamento.</p>
+  </section>
+
+  <section aria-labelledby="offen">
+    <h2 id="offen">Cosa deve chiarire la scuola</h2>
+    <div class="open">
+      <p>La tecnica protegge i nomi. Ma alcuni punti non li può risolvere. La guida dell'Ufficio della scuola dell'obbligo del Canton Soletta nomina tra l'altro:</p>
+      <ul>
+        <li><b>Autorizzazione:</b> la scuola decide se si può usare ArtGrader e fa per ogni applicazione di IA la gestione dei rischi richiesta (capitoli 5.2 e 5.3).</li>
+        <li><b>L'IA come aiuto alla valutazione:</b> la guida lo permette (capitolo 4.4) a quattro condizioni. Il docente controlla ogni valutazione sommativa caso per caso con la griglia di valutazione. Nessun dato personale va all'IA. I lavori sono inseriti solo se non permettono di risalire all'allievo. Il docente dichiara l'uso dell'IA. ArtGrader applica tutti e quattro i punti (vedi sopra).</li>
+        <li><b>Consenso dei genitori:</b> la guida (capitolo 5.2) lo richiede per le applicazioni di IA che trattano profili della personalità per l'acquisizione di competenze e l'apprendimento individualizzato. ArtGrader non crea tali profili, ma fa proposte su singole opere. Nella sua analisi dei rischi, la scuola indica se fa la stessa valutazione.</li>
+        <li><b>Dichiarazione:</b> l'uso dell'IA nelle valutazioni sommative deve essere reso noto.</li>
+        <li><b>Aggiornamenti:</b> la scuola stabilisce se i docenti installano loro stessi gli aggiornamenti o se lo fa il servizio informatico. Se ArtGrader non può modificare la sua cartella del programma, offre l'aggiornamento solo da scaricare.</li>
+        <li><b>Foto con il telefono:</b> la scuola stabilisce se i docenti possono fotografare i lavori con il telefono, e in quale Wi-Fi. Sul telefono restano le foto scelte dalla libreria foto; il docente le deve cancellare lì.</li>
+        <li><b>Dispositivo:</b> ArtGrader non cifra da solo nomi, foto e voti. Sono protetti quanto il computer. Per questo la cifratura del disco deve essere attiva (Windows: BitLocker, Mac: FileVault), e il computer deve avere una password.</li>
+      </ul>
+      <p class="caption">Questa panoramica non sostituisce un esame giuridico. Fanno stato le direttive attuali del Cantone.</p>
+    </div>
+  </section>
+
+  <footer>Stato: novembre 2026. Basi (in tedesco): <a href="https://so.ch/fileadmin/internet/dbk/dbk-vsa/Rechtsetzende_Erlasse/Merkblatt_Datenschutz_VSA_August_2019.pdf">Merkblatt Datenschutz an der solothurnischen Volksschule</a> (promemoria sulla protezione dei dati, Ufficio della scuola dell'obbligo, versione del 30 agosto 2019) e <a href="https://so.ch/fileadmin/internet/dbk/dbk-vsa/Schulbetrieb_und_Unterricht/Informatische_Bildung/Handreichung_KI-Anwendungen_und_Kriterienkatalog/Handreichung_KI-Anwendungen.pdf">Handreichung zu KI-Anwendungen</a> (guida sulle applicazioni di IA) dell'Ufficio della scuola dell'obbligo. I numeri dei capitoli si riferiscono alla guida sulle applicazioni di IA.</footer>
+</main>
+
+</html>

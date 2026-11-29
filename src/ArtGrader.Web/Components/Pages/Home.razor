@@ -56,6 +56,8 @@
                 <img src="@Assets["favicon.svg"]" alt="" />
                 <h2 class="sheet-title mt-3">@T("Still an empty sketchbook")</h2>
                 <p class="muted">@T("Create your first assignment below.")</p>
+                <p class="muted mt-3">@T("Five example drawings with finished AI suggestions. You do not need a key for it.")</p>
+                <MudButton Class="btn-soft mt-2" StartIcon="@Icons.Material.Outlined.AutoStories" Disabled="openingDemo" OnClick="OpenDemoAsync">@T("Try the demo assignment")</MudButton>
             </div>
         }
         else
@@ -104,6 +106,13 @@
             <MudButton Class="btn-ink mt-1" Disabled="@string.IsNullOrWhiteSpace(title)" OnClick="CreateAsync" StartIcon="@Icons.Material.Filled.Add">
                 @T("Create assignment")
             </MudButton>
+            @if (exams is { Count: > 0 })
+            {
+                <MudButton Class="btn-quiet" Size="Size.Small" StartIcon="@Icons.Material.Outlined.AutoStories" Disabled="openingDemo" OnClick="OpenDemoAsync"
+                           title="@T("Five example drawings with finished AI suggestions. You do not need a key for it.")">
+                    @T("Try the demo assignment")
+                </MudButton>
+            }
         </MudStack>
     </section>
 </div>
@@ -117,6 +126,7 @@
     private DateTime? date = DateTime.Today;
 
     private List<ExamSummary> pastSemesters = [];
+    private bool openingDemo;
 
     protected override Task OnInitializedAsync() => LoadAsync();
 
@@ -153,6 +163,13 @@
             < 17 => T("Hello"),
             _ => T("Good evening"),
         };
+
+    private async Task OpenDemoAsync()
+    {
+        openingDemo = true;
+        var id = await DemoAssignment.CreateAsync(Settings.Language, Repository, Files, DateOnly.FromDateTime(DateTime.Today), CancellationToken.None);
+        Navigation.NavigateTo($"/assignments/{id}");
+    }
 
     private async Task CreateAsync()
     {

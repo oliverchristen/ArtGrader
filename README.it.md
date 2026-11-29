@@ -216,6 +216,8 @@ ArtGrader ha bisogno di una chiave API della Claude Developer Platform (platform
 fatturato lì in base al consumo; un abbonamento Claude (Pro, Max) non lo copre. Con Claude Opus 5.5 e accuratezza
 «Alta», un lavoro costa circa 7–10 centesimi. Nelle impostazioni si può scegliere il più economico Claude Sonnet 5.5.
 
+Passo per passo, con un esempio dei costi per una classe: [docs/api-key.it.md](docs/api-key.it.md). Per provare ArtGrader senza chiave, clicca su **Prova la prova dimostrativa** nella pagina iniziale.
+
 ### Modello locale invece del cloud (Ollama)
 
 In **Impostazioni → Locale (Ollama)** un modello sul tuo computer valuta i lavori. Allora niente lascia il computer, e

@@ -59,7 +59,8 @@
   "Local (Ollama)": "Local (Ollama)",
   "Everything stays on this computer, free and offline. Slower and less accurate – needs a lot of memory (32 GB or more).": "Tout reste sur cet ordinateur, gratuit et hors ligne. Plus lent et moins précis – nécessite beaucoup de mémoire vive (32 Go ou plus).",
   "Anthropic API key": "Clé API Anthropic",
-  "Create one at console.anthropic.com → API Keys. It is stored encrypted on this computer.": "À créer sur console.anthropic.com → API Keys. Elle est enregistrée de manière chiffrée sur cet ordinateur.",
+  "Create one at platform.claude.com → API Keys. It is stored encrypted on this computer.": "Créez-la sur platform.claude.com → API Keys. Elle est enregistrée chiffrée sur cet ordinateur.",
+  "Step-by-step guide with costs": "Guide pas à pas, avec les coûts",
   "Key from the environment variable ANTHROPIC_API_KEY": "Clé issue de la variable d'environnement ANTHROPIC_API_KEY",
   "A key is saved": "Une clé est enregistrée",
   "New key": "Nouvelle clé",
@@ -152,5 +153,7 @@
   "Grades & export": "Notes & export",
   "Riso": "Riso",
   "Fluorescent pink and riso blue on grainy paper, printed a little out of register like a school print.": "Rose fluo et bleu riso sur papier granuleux, imprimés un peu décalés comme un tirage d'école.",
-  "Changes how ArtGrader and the assessment sheets (PDF) look. The assessments and grades stay the same.": "Modifie l'apparence d'ArtGrader et des grilles d'évaluation (PDF). Les évaluations et les notes restent les mêmes."
+  "Changes how ArtGrader and the assessment sheets (PDF) look. The assessments and grades stay the same.": "Modifie l'apparence d'ArtGrader et des grilles d'évaluation (PDF). Les évaluations et les notes restent les mêmes.",
+  "Try the demo assignment": "Essayer l'épreuve de démonstration",
+  "Five example drawings with finished AI suggestions. You do not need a key for it.": "Cinq dessins d'exemple avec des propositions de l'IA déjà prêtes. Vous n'avez pas besoin de clé pour cela."
 }
