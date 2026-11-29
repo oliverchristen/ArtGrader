@@ -56,9 +56,9 @@ public sealed class RubricStorageTests : IAsyncLifetime
         var old = new RubricCriterion { Text = "Die Fluchtlinien treffen sich im Fluchtpunkt." };
         await repository.SaveRubricAsync(exam.Id, [new RubricCategory { ExamId = exam.Id, Name = "Perspektive", Criteria = [old] }]);
         var work = await repository.AddSubmissionAsync(exam.Id, "Werk 1", [new SubmissionImage { RelativePath = "werk-1.jpg" }]);
-        await using (var db = await factoryForTests.CreateDbContextAsync())
+        await using (var db = await factoryForTests.CreateDbContextAsync(TestContext.Current.CancellationToken))
         {
-            var stored = await db.Submissions.SingleAsync(s => s.Id == work.Id);
+            var stored = await db.Submissions.SingleAsync(s => s.Id == work.Id, TestContext.Current.CancellationToken);
             stored.Status = SubmissionStatus.Abgeschlossen;
             stored.GradedAt = DateTimeOffset.Now;
             stored.AiOverallComment = "Gute Tiefenwirkung.";
@@ -66,7 +66,7 @@ public sealed class RubricStorageTests : IAsyncLifetime
             stored.FinalGradeOverride = 5.5m;
             stored.ModelId = "qwen3-vl:30b";
             db.Assessments.Add(new CriterionAssessment { SubmissionId = work.Id, CriterionId = old.Id, AiLevel = Level.Erfuellt, TeacherLevel = Level.Uebertroffen });
-            await db.SaveChangesAsync();
+            await db.SaveChangesAsync(TestContext.Current.CancellationToken);
         }
 
         var replacement = new RubricCategory { ExamId = exam.Id, Name = "Farbe", Criteria = [new RubricCriterion { Text = "Die Farben sind abgestimmt." }] };
