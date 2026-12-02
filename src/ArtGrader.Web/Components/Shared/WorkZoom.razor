@@ -1,16 +1,13 @@
-@using System.Text.Json
 @* The magnifier on a work card: opens the photos of the work large (artGrader.zoom in artgrader.js). *@
 @if (Submission.Images.Count > 0)
 {
-    <button type="button" class="work-zoom" title="@T("Enlarge photo")" aria-label="@T("Enlarge the photo of {0}", Submission.StudentName)"
-            data-zoom="@JsonSerializer.Serialize(Submission.Images.Select(ImageUrls.Covered))"
-            data-zoom-label="@T("Photo of the work by {0}", Submission.StudentName)"
-            data-zoom-hint="@T("Scroll to zoom · drag to move · click to close")"
-            data-zoom-previous="@T("Previous photo")" data-zoom-next="@T("Next photo")">
+    <button type="button" class="@($"work-zoom {Class}")" title="@T("Enlarge photo")" aria-label="@T("Enlarge the photo of {0}", Submission.StudentName)"
+            @attributes="ZoomData.For(Submission)">
         <MudIcon Icon="@Icons.Material.Outlined.ZoomIn" Size="Size.Small" />
     </button>
 }
 
 @code {
     [Parameter, EditorRequired] public Submission Submission { get; set; } = null!;
+    [Parameter] public string? Class { get; set; }
 }

@@ -116,6 +116,8 @@
   "Grade list": "Notenliste",
   "Photo": "Foto",
   "Photo size": "Fotogrösse",
+  "{0} – click to change": "{0} – zum Ändern klicken",
+  "{0}, {1}: {2}. Change the level": "{0}, {1}: {2}. Stufe ändern",
   "Name": "Name",
   "C{0}": "K{0}",
   "Points": "Punkte",

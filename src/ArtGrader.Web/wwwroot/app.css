@@ -1806,10 +1806,6 @@ button.frame {
     cursor: zoom-in;
 }
 
-button.frame.zoomed {
-    cursor: zoom-out;
-}
-
 .cover-box {
     position: relative;
     max-width: 100%;
@@ -2398,8 +2394,40 @@ table.grades td.photo {
     padding-bottom: 6px;
 }
 
-table.grades td.photo a {
+table.grades td.photo button {
     display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+}
+
+/* In the grade list, a level is a button that opens the four levels to choose from. */
+button.lv-edit {
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    transition: transform .1s;
+}
+
+button.lv-edit:hover, button.lv-edit:focus-visible {
+    transform: scale(1.2);
+    outline: 2px solid var(--stroke);
+    outline-offset: 2px;
+}
+
+button.lv-edit.none {
+    border: 1.5px dashed var(--line-strong);
+}
+
+.level-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.level-option .chosen {
+    font-weight: 700;
 }
 
 table.grades td.photo img,

@@ -76,7 +76,7 @@ window.artGrader = {
     },
     // Shows the photos of a work large on top of the page. The wheel zooms around the pointer, dragging moves the
     // zoomed photo, a click without dragging or Escape closes it. Arrows switch between the photos of one work.
-    zoom: (urls, texts, opener) => {
+    zoom: (urls, texts, opener, start = 0) => {
         if (!urls.length || document.querySelector('.zoom-overlay')) {
             return;
         }
@@ -193,7 +193,9 @@ window.artGrader = {
             overlay.classList.remove('dragging');
         });
 
+        // While the overlay is open, no key reaches the page below: on the review page, 1–4 and Enter would change levels.
         const keys = event => {
+            event.stopPropagation();
             if (event.key === 'Escape') {
                 close();
             } else if (event.key === 'ArrowLeft' && urls.length > 1) {
@@ -208,7 +210,6 @@ window.artGrader = {
                 return;
             }
             event.preventDefault();
-            event.stopPropagation();
         };
         const resize = () => fit();
         const close = () => {
@@ -223,7 +224,7 @@ window.artGrader = {
         document.documentElement.classList.add('zoom-open');
         document.body.append(overlay);
         overlay.focus();
-        show(0);
+        show(start);
     },
     quit: () => {
         const form = document.createElement('form');
@@ -274,5 +275,5 @@ document.addEventListener('click', event => {
         hint: button.dataset.zoomHint ?? '',
         previous: button.dataset.zoomPrevious ?? '',
         next: button.dataset.zoomNext ?? '',
-    }, button);
+    }, button, Number(button.dataset.zoomStart ?? 0));
 });

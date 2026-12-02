@@ -1,6 +1,7 @@
 @* Step 4, «Grades & export»: the results, the grade list, how levels become grades, and the export. *@
 @inject ExamRepository Repository
 @inject SettingsStore Settings
+@inject GradingEvents Events
 @implements IAsyncDisposable
 
 @if (Exam.Submissions.Count == 0)
@@ -77,16 +78,17 @@ else
                         var grade = GradeCalculator.FinalGrade(shown, submission);
                         <tr>
                             <td class="photo">
-                                <a href="@($"/assignments/{Exam.Id}/works/{submission.Id}")" tabindex="-1">
-                                    @if (submission.Images.Count > 0)
-                                    {
+                                @if (submission.Images.Count > 0)
+                                {
+                                    <button type="button" title="@T("Enlarge photo")" aria-label="@T("Enlarge the photo of {0}", submission.StudentName)"
+                                            @attributes="ZoomData.For(submission)">
                                         <img src="@ImageUrls.Covered(submission.Images[0])" alt="@T("Photo of the work by {0}", submission.StudentName)" loading="lazy" />
-                                    }
-                                    else
-                                    {
-                                        <span class="placeholder"></span>
-                                    }
-                                </a>
+                                    </button>
+                                }
+                                else
+                                {
+                                    <span class="placeholder"></span>
+                                }
                             </td>
                             <td class="name">
                                 <a href="@($"/assignments/{Exam.Id}/works/{submission.Id}")">@submission.StudentName</a>
@@ -97,15 +99,37 @@ else
                             </td>
                             @foreach (var criterion in criteria)
                             {
-                                var level = submission.Assessments.FirstOrDefault(a => a.CriterionId == criterion.Id)?.EffectiveLevel;
+                                var assessment = submission.Assessments.FirstOrDefault(a => a.CriterionId == criterion.Id);
+                                var level = assessment?.EffectiveLevel;
+                                var levelText = level is { } shownLevel ? LevelText.Label(shownLevel) : T("open");
                                 <td>
-                                    @if (level is not null)
+                                    @if (IsBusy(submission))
                                     {
-                                        <span class="@($"lv-dot lv-{(int)level.Value}")" role="img" aria-label="@LevelText.Label(level.Value)" title="@LevelText.Label(level.Value)"></span>
+                                        <span class="@($"lv-dot {LevelClass(level)}")" role="img" aria-label="@levelText" title="@levelText"></span>
                                     }
                                     else
                                     {
-                                        <span class="lv-dot none" role="img" aria-label="@T("open")" title="@T("open")"></span>
+                                        <MudMenu Dense="true" AnchorOrigin="Origin.BottomCenter" TransformOrigin="Origin.TopCenter" Class="level-menu">
+                                            <ActivatorContent>
+                                                <button type="button" class="@($"lv-dot lv-edit {LevelClass(level)}")" @onclick="context.ToggleAsync" title="@T("{0} – click to change", levelText)"
+                                                        aria-label="@T("{0}, {1}: {2}. Change the level", submission.StudentName, criterion.Text, levelText)"></button>
+                                            </ActivatorContent>
+                                            <ChildContent>
+                                                @foreach (var option in LevelText.AllDescending)
+                                                {
+                                                    <MudMenuItem OnClick="() => SetLevelAsync(submission, criterion, option)">
+                                                        <span class="level-option">
+                                                            <i class="@($"lv-dot lv-{(int)option}")"></i>
+                                                            <span class="@(option == level ? "chosen" : "")">@LevelText.Label(option)</span>
+                                                            @if (assessment?.AiLevel == option)
+                                                            {
+                                                                <span class="ai-mark">@T("✦ AI")</span>
+                                                            }
+                                                        </span>
+                                                    </MudMenuItem>
+                                                }
+                                            </ChildContent>
+                                        </MudMenu>
                                     }
                                 </td>
                             }
@@ -325,6 +349,25 @@ else
         var points = count * used.PointsErfuellt;
         var grade = GradeCalculator.ToGrade(points, maxPoints, used);
         return T("everything ‘met’ = {0}/{1} points → {2:0.0#}", points, maxPoints, grade);
+    }
+
+    private static string LevelClass(Level? level) => level is { } value ? $"lv-{(int)value}" : "none";
+
+    /// <summary>While the AI assesses a work, its levels are about to change and cannot be set here.</summary>
+    private static bool IsBusy(Submission submission) =>
+        submission.Status is SubmissionStatus.InWarteschlange or SubmissionStatus.WirdBewertet;
+
+    /// <summary>
+    /// The same rule as on the review page: choosing the AI's level takes the teacher's own level back. A completed work
+    /// stays completed.
+    /// </summary>
+    private async Task SetLevelAsync(Submission submission, RubricCriterion criterion, Level level)
+    {
+        var assessment = submission.AssessmentFor(criterion.Id);
+        assessment.TeacherLevel = level == assessment.AiLevel ? null : level;
+        await Repository.SaveReviewAsync(submission, complete: submission.Status == SubmissionStatus.Abgeschlossen);
+        Recalculate();
+        Events.Raise(Exam.Id, submission.Id);
     }
 
     private void SettingsChanged()

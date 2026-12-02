@@ -116,6 +116,8 @@
   "Grade list": "Elenco delle note",
   "Photo": "Foto",
   "Photo size": "Dimensione delle foto",
+  "{0} – click to change": "{0} – cliccare per modificare",
+  "{0}, {1}: {2}. Change the level": "{0}, {1}: {2}. Modificare il livello",
   "Name": "Nome",
   "C{0}": "C{0}",
   "Points": "Punti",

@@ -79,8 +79,8 @@ else
             {
                 var current = submission.Images[Math.Min(imageIndex, submission.Images.Count - 1)];
                 @* Shows the photo as the AI sees it; covering and cropping happen in step 2. *@
-                <button type="button" class="@($"frame {(zoomed ? "zoomed" : "")}")" aria-pressed="@(zoomed ? "true" : "false")"
-                        title="@(zoomed ? T("Zoom out") : T("Zoom in"))" @onclick="() => zoomed = !zoomed">
+                <button type="button" class="frame" title="@T("Enlarge photo")" aria-label="@T("Enlarge the photo of {0}", submission.StudentName)"
+                        @attributes="ZoomData.For(submission, imageIndex)">
                     <img src="@ImageUrls.Covered(current)" alt="@T("Photo {0} of the work", imageIndex + 1)" />
                 </button>
             }
@@ -303,7 +303,6 @@ else
     private bool loaded;
     private bool saved;
     private int imageIndex;
-    private bool zoomed;
     private Guid? currentCriterion;
     private readonly HashSet<Guid> expanded = [];
     private DotNetObjectReference<Review>? keys;
