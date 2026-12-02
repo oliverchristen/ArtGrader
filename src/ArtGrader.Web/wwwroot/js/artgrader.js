@@ -74,6 +74,157 @@ window.artGrader = {
         document.addEventListener('keydown', listener);
         return { dispose: () => document.removeEventListener('keydown', listener) };
     },
+    // Shows the photos of a work large on top of the page. The wheel zooms around the pointer, dragging moves the
+    // zoomed photo, a click without dragging or Escape closes it. Arrows switch between the photos of one work.
+    zoom: (urls, texts, opener) => {
+        if (!urls.length || document.querySelector('.zoom-overlay')) {
+            return;
+        }
+        const overlay = document.createElement('div');
+        overlay.className = 'zoom-overlay';
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-modal', 'true');
+        overlay.setAttribute('aria-label', texts.label);
+        overlay.tabIndex = -1;
+        const image = document.createElement('img');
+        image.alt = texts.label;
+        image.draggable = false;
+        const hint = document.createElement('div');
+        hint.className = 'zoom-hint';
+        overlay.append(image, hint);
+        const arrow = (className, label, delta) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = `zoom-arrow ${className}`;
+            button.setAttribute('aria-label', label);
+            button.textContent = delta < 0 ? '‹' : '›';
+            button.addEventListener('click', event => {
+                event.stopPropagation();
+                show(index + delta);
+            });
+            button.addEventListener('pointerdown', event => event.stopPropagation());
+            overlay.append(button);
+        };
+        if (urls.length > 1) {
+            arrow('prev', texts.previous, -1);
+            arrow('next', texts.next, 1);
+        }
+
+        let index = 0;
+        let fitWidth = 0;
+        let fitHeight = 0;
+        let scale = 1;
+        let maxScale = 4;
+        let x = 0;
+        let y = 0;
+        const margin = 32;
+
+        const apply = () => {
+            const width = fitWidth * scale;
+            const height = fitHeight * scale;
+            x = width <= innerWidth ? (innerWidth - width) / 2 : Math.min(0, Math.max(innerWidth - width, x));
+            y = height <= innerHeight ? (innerHeight - height) / 2 : Math.min(0, Math.max(innerHeight - height, y));
+            image.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+            overlay.classList.toggle('zoomed', scale > 1.001);
+        };
+        const fit = () => {
+            const ratio = Math.min((innerWidth - 2 * margin) / image.naturalWidth, (innerHeight - 2 * margin) / image.naturalHeight);
+            fitWidth = image.naturalWidth * ratio;
+            fitHeight = image.naturalHeight * ratio;
+            image.style.width = `${fitWidth}px`;
+            image.style.height = `${fitHeight}px`;
+            // At least 4×, and far enough to see each pixel of the photo three times as large.
+            maxScale = Math.max(4, Math.min(12, 3 / ratio));
+            scale = 1;
+            apply();
+        };
+        const show = next => {
+            index = (next + urls.length) % urls.length;
+            hint.textContent = urls.length > 1 ? `${index + 1} / ${urls.length} · ${texts.hint}` : texts.hint;
+            image.style.visibility = 'hidden';
+            image.onload = () => {
+                fit();
+                image.style.visibility = '';
+            };
+            image.src = urls[index];
+        };
+        const zoomAt = (factor, px, py) => {
+            const next = Math.min(maxScale, Math.max(1, scale * factor));
+            x = px - (px - x) * (next / scale);
+            y = py - (py - y) * (next / scale);
+            scale = next;
+            apply();
+        };
+
+        let drag = null;
+        overlay.addEventListener('wheel', event => {
+            event.preventDefault();
+            zoomAt(Math.exp(-event.deltaY * (event.deltaMode === 1 ? 0.05 : 0.0015)), event.clientX, event.clientY);
+        }, { passive: false });
+        overlay.addEventListener('pointerdown', event => {
+            drag = { startX: event.clientX, startY: event.clientY, x, y, moved: false };
+            overlay.setPointerCapture(event.pointerId);
+        });
+        overlay.addEventListener('pointermove', event => {
+            if (!drag) {
+                return;
+            }
+            const dx = event.clientX - drag.startX;
+            const dy = event.clientY - drag.startY;
+            if (!drag.moved && Math.hypot(dx, dy) < 5) {
+                return;
+            }
+            drag.moved = true;
+            overlay.classList.add('dragging');
+            x = drag.x + dx;
+            y = drag.y + dy;
+            apply();
+        });
+        overlay.addEventListener('pointerup', () => {
+            const clicked = drag && !drag.moved;
+            drag = null;
+            overlay.classList.remove('dragging');
+            if (clicked) {
+                close();
+            }
+        });
+        overlay.addEventListener('pointercancel', () => {
+            drag = null;
+            overlay.classList.remove('dragging');
+        });
+
+        const keys = event => {
+            if (event.key === 'Escape') {
+                close();
+            } else if (event.key === 'ArrowLeft' && urls.length > 1) {
+                show(index - 1);
+            } else if (event.key === 'ArrowRight' && urls.length > 1) {
+                show(index + 1);
+            } else if (event.key === '+' || event.key === '=') {
+                zoomAt(1.4, innerWidth / 2, innerHeight / 2);
+            } else if (event.key === '-') {
+                zoomAt(1 / 1.4, innerWidth / 2, innerHeight / 2);
+            } else {
+                return;
+            }
+            event.preventDefault();
+            event.stopPropagation();
+        };
+        const resize = () => fit();
+        const close = () => {
+            document.removeEventListener('keydown', keys, true);
+            window.removeEventListener('resize', resize);
+            document.documentElement.classList.remove('zoom-open');
+            overlay.remove();
+            opener?.focus();
+        };
+        document.addEventListener('keydown', keys, true);
+        window.addEventListener('resize', resize);
+        document.documentElement.classList.add('zoom-open');
+        document.body.append(overlay);
+        overlay.focus();
+        show(0);
+    },
     quit: () => {
         const form = document.createElement('form');
         form.method = 'post';
@@ -108,3 +259,20 @@ window.artGrader = {
         setTimeout(check, 1000);
     },
 };
+
+// A button with data-zoom (a JSON list of photo URLs) opens the photos large. Listening on the document keeps it
+// working after Blazor redraws the buttons.
+document.addEventListener('click', event => {
+    const button = event.target.closest('[data-zoom]');
+    if (!button) {
+        return;
+    }
+    event.preventDefault();
+    event.stopPropagation();
+    window.artGrader.zoom(JSON.parse(button.dataset.zoom), {
+        label: button.dataset.zoomLabel ?? '',
+        hint: button.dataset.zoomHint ?? '',
+        previous: button.dataset.zoomPrevious ?? '',
+        next: button.dataset.zoomNext ?? '',
+    }, button);
+});

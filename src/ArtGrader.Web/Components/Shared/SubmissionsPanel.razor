@@ -86,6 +86,7 @@
                             <MudIcon Icon="@Icons.Material.Filled.Check" Size="Size.Small" />
                         }
                     </button>
+                    <WorkZoom Submission="submission" />
                     <a class="work-photo" href="@EditUrl(submission)" title="@T("Open: cover, crop, split off photos")">
                         <WorkPhoto Submission="submission" />
                     </a>
@@ -182,6 +183,7 @@ else
                             <MudIcon Icon="@Icons.Material.Filled.Check" Size="Size.Small" />
                         }
                     </button>
+                    <WorkZoom Submission="submission" />
                     <a class="work-photo" href="@ReviewUrl(submission)">
                         <WorkPhoto Submission="submission" />
                         <GradeStamp Exam="Exam" Submission="submission" />

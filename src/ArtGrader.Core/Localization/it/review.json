@@ -154,5 +154,10 @@
   "Select {0}": "Seleziona {0}",
   "Tick the box on a work to merge or delete it. Shift-click ticks a range.": "Per unire o eliminare, spunta la casella di un lavoro. Maiusc-clic spunta un intervallo.",
   "about 30–60 seconds per work – you can keep working in the meantime.": "circa 30–60 secondi per lavoro – nel frattempo puoi continuare a lavorare.",
-  "locally about 1–3 minutes per work, one after the other – you can keep working in the meantime.": "in locale circa 1–3 minuti per lavoro, uno dopo l'altro – nel frattempo puoi continuare a lavorare."
+  "locally about 1–3 minutes per work, one after the other – you can keep working in the meantime.": "in locale circa 1–3 minuti per lavoro, uno dopo l'altro – nel frattempo puoi continuare a lavorare.",
+  "Enlarge photo": "Ingrandire la foto",
+  "Enlarge the photo of {0}": "Ingrandire la foto di {0}",
+  "Scroll to zoom · drag to move · click to close": "Scorrere per ingrandire · trascinare per spostare · cliccare per chiudere",
+  "Previous photo": "Foto precedente",
+  "Next photo": "Foto successiva"
 }

@@ -1435,6 +1435,95 @@ html:has(.exam-head.compact) {
     opacity: 1;
 }
 
+/* Opens the photos of a work large; see artGrader.zoom. */
+.work-zoom {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 3;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid var(--stroke);
+    background: rgba(255, 255, 255, .9);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-in;
+    opacity: 0;
+    transition: opacity .15s;
+}
+
+.work:hover .work-zoom, .work-zoom:focus-visible {
+    opacity: 1;
+}
+
+.zoom-open, .zoom-open body {
+    overflow: hidden;
+}
+
+.zoom-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(20, 18, 16, .9);
+    cursor: zoom-out;
+    overflow: hidden;
+    touch-action: none;
+    outline: none;
+}
+
+.zoom-overlay.zoomed {
+    cursor: grab;
+}
+
+.zoom-overlay.dragging {
+    cursor: grabbing;
+}
+
+.zoom-overlay img {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-origin: 0 0;
+    user-select: none;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, .5);
+    background: #fff;
+}
+
+.zoom-hint {
+    position: absolute;
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, .55);
+    color: #fff;
+    font-size: .8rem;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.zoom-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    background: rgba(0, 0, 0, .45);
+    color: #fff;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.zoom-arrow.prev { left: 16px; }
+.zoom-arrow.next { right: 16px; }
+
 .work.selected .work-select {
     background: var(--ultramarine);
     border-color: var(--ultramarine);
