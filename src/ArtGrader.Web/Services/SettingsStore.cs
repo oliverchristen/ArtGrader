@@ -77,6 +77,17 @@ public sealed class SettingsStore : IAiSettingsSource, IUpdatePreferences
         }
     }
 
+    public int GradeListPhotoSize => stored.GradeListPhotoSize;
+
+    public void SaveGradeListPhotoSize(int size)
+    {
+        lock (gate)
+        {
+            stored = stored with { GradeListPhotoSize = size };
+            Persist();
+        }
+    }
+
     public void SaveTheme(AppTheme theme)
     {
         lock (gate)
@@ -253,6 +264,7 @@ public sealed class SettingsStore : IAiSettingsSource, IUpdatePreferences
         public AppTheme Theme { get; init; } = AppTheme.Atelier;
         public bool ExportPoints { get; init; } = true;
         public bool ExportJustifications { get; init; }
+        public int GradeListPhotoSize { get; init; } = 64;
         public bool CheckForUpdates { get; init; } = true;
         public string? SkippedVersion { get; init; }
     }

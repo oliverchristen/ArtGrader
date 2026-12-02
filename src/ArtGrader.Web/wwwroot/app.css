@@ -2288,6 +2288,41 @@ table.grades tr:hover td {
     background: var(--ochre-wash);
 }
 
+/* The slider above the grade list sets --photo-size; the photos scale with it. */
+.photo-size {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: .85rem;
+    color: var(--ink-faint);
+}
+
+.photo-size input {
+    width: 220px;
+    accent-color: var(--ochre);
+}
+
+table.grades td.photo {
+    width: var(--photo-size, 64px);
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+table.grades td.photo a {
+    display: block;
+}
+
+table.grades td.photo img,
+table.grades td.photo .placeholder {
+    display: block;
+    width: var(--photo-size, 64px);
+    height: var(--photo-size, 64px);
+    object-fit: cover;
+    border-radius: 4px;
+    background: var(--line);
+}
+
 table.grades td.name a {
     font-family: var(--sans);
     font-weight: 700;

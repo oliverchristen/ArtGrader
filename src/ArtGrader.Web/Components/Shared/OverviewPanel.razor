@@ -47,10 +47,15 @@ else
 
     <section class="sheet">
         <h2 class="sheet-title mb-4">@T("Grade list")</h2>
+        <label class="photo-size">
+            <span>@T("Photo size")</span>
+            <input type="range" min="@MinPhotoSize" max="@MaxPhotoSize" step="4" @bind="photoSize" @bind:event="oninput" @bind:after="RememberPhotoSize" aria-label="@T("Photo size")" />
+        </label>
         <div class="table-wrap">
-            <table class="grades">
+            <table class="grades" style="@($"--photo-size:{photoSize}px")">
                 <thead>
                     <tr>
+                        <th>@T("Photo")</th>
                         <th>@T("Name")</th>
                         @foreach (var (criterion, number) in criteria.Select((c, i) => (c, i + 1)))
                         {
@@ -71,6 +76,18 @@ else
                         var result = GradeCalculator.Calculate(shown, submission);
                         var grade = GradeCalculator.FinalGrade(shown, submission);
                         <tr>
+                            <td class="photo">
+                                <a href="@($"/assignments/{Exam.Id}/works/{submission.Id}")" tabindex="-1">
+                                    @if (submission.Images.Count > 0)
+                                    {
+                                        <img src="@ImageUrls.Covered(submission.Images[0])" alt="@T("Photo of the work by {0}", submission.StudentName)" loading="lazy" />
+                                    }
+                                    else
+                                    {
+                                        <span class="placeholder"></span>
+                                    }
+                                </a>
+                            </td>
                             <td class="name">
                                 <a href="@($"/assignments/{Exam.Id}/works/{submission.Id}")">@submission.StudentName</a>
                                 @if (submission.HasPlaceholderName)
@@ -194,6 +211,7 @@ else
     [Parameter] public EventCallback<int> ShowStep { get; set; }
 
     private readonly Debouncer saver = new();
+    private readonly Debouncer photoSaver = new();
     private GradingSettings settings = new();
 
     /// <summary>The last points in a valid order; saved and used for the grades while the input is not valid.</summary>
@@ -207,14 +225,26 @@ else
     private bool withJustifications;
     private bool withPoints = true;
 
+    private const int MinPhotoSize = 32;
+    private const int MaxPhotoSize = 320;
+    private int photoSize;
+
     protected override void OnInitialized()
     {
+        photoSize = Math.Clamp(Settings.GradeListPhotoSize, MinPhotoSize, MaxPhotoSize);
         withPoints = Settings.ExportPoints;
         withJustifications = Settings.ExportJustifications;
     }
 
     /// <summary>The switches are kept for the next export and for every other assignment.</summary>
     private void RememberExportOptions() => Settings.SaveExportOptions(withPoints, withJustifications);
+
+    /// <summary>The photo size is kept for the next visit and for every other assignment.</summary>
+    private void RememberPhotoSize() => photoSaver.Schedule(() =>
+    {
+        Settings.SaveGradeListPhotoSize(photoSize);
+        return Task.CompletedTask;
+    });
     private decimal? average;
     private decimal? min;
     private decimal? max;
@@ -315,5 +345,9 @@ else
         await Changed.InvokeAsync();
     }
 
-    public ValueTask DisposeAsync() => saver.DisposeAsync();
+    public async ValueTask DisposeAsync()
+    {
+        await saver.DisposeAsync();
+        await photoSaver.DisposeAsync();
+    }
 }
