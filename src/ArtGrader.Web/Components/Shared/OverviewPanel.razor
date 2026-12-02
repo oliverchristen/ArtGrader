@@ -1,4 +1,4 @@
-@* Step 4, «Grades & export»: the results, the grade list, how levels become grades, and the export. *@
+@* Step 4, «Grades & export»: the results, how levels become grades, the grade list, and the export. *@
 @inject ExamRepository Repository
 @inject SettingsStore Settings
 @inject GradingEvents Events
@@ -45,7 +45,37 @@ else
             </div>
         </div>
     </section>
+}
 
+<details class="sheet grade-calc">
+    <summary>
+        <span class="sheet-title">@T("Grade calculation")</span>
+        <span class="muted">@CalculationSummary()</span>
+    </summary>
+    <p class="sheet-sub mt-3">@T("This is how the levels become a grade. Changes apply straight away to all grades on this page.")</p>
+    <div class="points-grid">
+        <div class="point-swatch"><span class="sw" style="background:var(--level-3)"></span><MudNumericField @bind-Value="settings.PointsUebertroffen" @bind-Value:after="SettingsChanged" Immediate="true" Error="@(!settings.HasDescendingPoints)" Label="@T("Exceeded")" Variant="Variant.Text" Min="0" Max="10" /></div>
+        <div class="point-swatch"><span class="sw" style="background:var(--level-2)"></span><MudNumericField @bind-Value="settings.PointsErfuellt" @bind-Value:after="SettingsChanged" Immediate="true" Error="@(!settings.HasDescendingPoints)" Label="@T("Met")" Variant="Variant.Text" Min="0" Max="10" /></div>
+        <div class="point-swatch"><span class="sw" style="background:var(--level-1)"></span><MudNumericField @bind-Value="settings.PointsTeilweise" @bind-Value:after="SettingsChanged" Immediate="true" Error="@(!settings.HasDescendingPoints)" Label="@T("Partly")" Variant="Variant.Text" Min="0" Max="10" /></div>
+        <div class="point-swatch"><span class="sw" style="background:var(--level-0)"></span><MudNumericField @bind-Value="settings.PointsNicht" @bind-Value:after="SettingsChanged" Immediate="true" Error="@(!settings.HasDescendingPoints)" Label="@T("Not met")" Variant="Variant.Text" Min="0" Max="10" /></div>
+    </div>
+    @if (!settings.HasDescendingPoints)
+    {
+        <div class="banner error mt-3">
+            <MudIcon Icon="@Icons.Material.Outlined.ErrorOutline" />
+            <span>@T("Points must decrease from left to right: Exceeded more than Met, Met more than Partly met, Partly met more than Not met. Nothing is saved like this; the grades use the last valid points.")</span>
+        </div>
+    }
+    <MudSelect T="decimal" @bind-Value="settings.RoundingStep" @bind-Value:after="SettingsChanged" Label="@T("Round to")" Variant="Variant.Outlined" Class="mt-4 rounding">
+        <MudSelectItem T="decimal" Value="0.5m">@T("Half grades (4.5)")</MudSelectItem>
+        <MudSelectItem T="decimal" Value="0.25m">@T("Quarter grades (4.25)")</MudSelectItem>
+        <MudSelectItem T="decimal" Value="0.1m">@T("Tenths (4.3)")</MudSelectItem>
+    </MudSelect>
+    <div class="formula">@T("Grade = points ÷ maximum × 5 + 1") &nbsp;·&nbsp; <span class="muted" style="font-style:normal">@Example()</span></div>
+</details>
+
+@if (Exam.Submissions.Count > 0)
+{
     <section class="sheet">
         <h2 class="sheet-title mb-4">@T("Grade list")</h2>
         <label class="photo-size">
@@ -176,37 +206,7 @@ else
             }
         </div>
     </section>
-}
 
-<details class="sheet grade-calc">
-    <summary>
-        <span class="sheet-title">@T("Grade calculation")</span>
-        <span class="muted">@CalculationSummary()</span>
-    </summary>
-    <p class="sheet-sub mt-3">@T("This is how the levels become a grade. Changes apply straight away to all grades on this page.")</p>
-    <div class="points-grid">
-        <div class="point-swatch"><span class="sw" style="background:var(--level-3)"></span><MudNumericField @bind-Value="settings.PointsUebertroffen" @bind-Value:after="SettingsChanged" Immediate="true" Error="@(!settings.HasDescendingPoints)" Label="@T("Exceeded")" Variant="Variant.Text" Min="0" Max="10" /></div>
-        <div class="point-swatch"><span class="sw" style="background:var(--level-2)"></span><MudNumericField @bind-Value="settings.PointsErfuellt" @bind-Value:after="SettingsChanged" Immediate="true" Error="@(!settings.HasDescendingPoints)" Label="@T("Met")" Variant="Variant.Text" Min="0" Max="10" /></div>
-        <div class="point-swatch"><span class="sw" style="background:var(--level-1)"></span><MudNumericField @bind-Value="settings.PointsTeilweise" @bind-Value:after="SettingsChanged" Immediate="true" Error="@(!settings.HasDescendingPoints)" Label="@T("Partly")" Variant="Variant.Text" Min="0" Max="10" /></div>
-        <div class="point-swatch"><span class="sw" style="background:var(--level-0)"></span><MudNumericField @bind-Value="settings.PointsNicht" @bind-Value:after="SettingsChanged" Immediate="true" Error="@(!settings.HasDescendingPoints)" Label="@T("Not met")" Variant="Variant.Text" Min="0" Max="10" /></div>
-    </div>
-    @if (!settings.HasDescendingPoints)
-    {
-        <div class="banner error mt-3">
-            <MudIcon Icon="@Icons.Material.Outlined.ErrorOutline" />
-            <span>@T("Points must decrease from left to right: Exceeded more than Met, Met more than Partly met, Partly met more than Not met. Nothing is saved like this; the grades use the last valid points.")</span>
-        </div>
-    }
-    <MudSelect T="decimal" @bind-Value="settings.RoundingStep" @bind-Value:after="SettingsChanged" Label="@T("Round to")" Variant="Variant.Outlined" Class="mt-4 rounding">
-        <MudSelectItem T="decimal" Value="0.5m">@T("Half grades (4.5)")</MudSelectItem>
-        <MudSelectItem T="decimal" Value="0.25m">@T("Quarter grades (4.25)")</MudSelectItem>
-        <MudSelectItem T="decimal" Value="0.1m">@T("Tenths (4.3)")</MudSelectItem>
-    </MudSelect>
-    <div class="formula">@T("Grade = points ÷ maximum × 5 + 1") &nbsp;·&nbsp; <span class="muted" style="font-style:normal">@Example()</span></div>
-</details>
-
-@if (Exam.Submissions.Count > 0)
-{
     <section class="sheet export-step">
         <h2 class="sheet-title">@T("Export")</h2>
         <p class="sheet-sub">@T("The grade list for your records and the assessment sheets for the class. Both stay on this computer.")</p>
