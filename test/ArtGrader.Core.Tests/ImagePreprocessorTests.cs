@@ -66,14 +66,27 @@ public class ImagePreprocessorTests
     }
 
     [Fact]
-    public async Task Heic_is_rejected_with_a_hint()
+    public async Task Iphone_heic_photo_becomes_an_upright_jpeg()
+    {
+        // Synthetic HEIC: 400×300 sensor pixels, red stripe on the left, EXIF «turn by 90°». Upright, the stripe is on top.
+        await using var heic = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "Fixtures", "upright-photo.heic"));
+
+        var jpeg = await ImagePreprocessor.ToJpegAsync(heic, ImagePreprocessor.ModelMaxSide, TestContext.Current.CancellationToken);
+
+        using var bitmap = SKBitmap.Decode(jpeg);
+        Assert.Equal(300, bitmap.Width);
+        Assert.Equal(400, bitmap.Height);
+        Assert.True(bitmap.GetPixel(150, 20).Red > 180, "The red stripe must be on top.");
+        Assert.True(bitmap.GetPixel(150, 380).Blue > 180, "The bottom must be blue.");
+    }
+
+    [Fact]
+    public async Task Damaged_heic_is_rejected()
     {
         var heic = new byte[64];
         "\0\0\0\u0018ftypheic"u8.ToArray().CopyTo(heic, 0);
 
-        var ex = await Assert.ThrowsAsync<UnsupportedImageException>(() => ImagePreprocessor.ToJpegAsync(new MemoryStream(heic), 1568, TestContext.Current.CancellationToken));
-
-        Assert.Contains("HEIC", ex.Message);
+        await Assert.ThrowsAsync<UnsupportedImageException>(() => ImagePreprocessor.ToJpegAsync(new MemoryStream(heic), 1568, TestContext.Current.CancellationToken));
     }
 
     [Fact]

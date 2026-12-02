@@ -69,7 +69,7 @@
   "The PDF has {0} pages. Please upload no more than {1} pages.": "Il PDF ha {0} paginas. Chargia si maximalmain {1} paginas.",
   "The image is damaged and cannot be read.": "Il maletg è donnegià e na po betg vegnir legì.",
   "HEIC photos (iPhone) are not supported. Please export as JPEG, or on the iPhone choose Settings › Camera › Formats › ‘Most Compatible’.": "Fotos HEIC (iPhone) na vegnan betg sustegnidas. Exportescha sco JPEG u tscherna sin l'iPhone sut Einstellungen › Kamera › Formate «Maximale Kompatibilität».",
-  "This file is not a supported image (JPEG, PNG, WebP, GIF, BMP).": "Questa datoteca n'è betg in maletg sustegnì (JPEG, PNG, WebP, GIF, BMP).",
+  "This file is not a supported image (JPEG, PNG, WebP, GIF, BMP, HEIC).": "Questa datoteca n'è betg in maletg sustegnì (JPEG, PNG, WebP, GIF, BMP, HEIC).",
   "The image could not be made smaller.": "Il maletg n'ha betg pudì vegnir reducì.",
   "The Ollama address ‘{0}’ does not point to this computer. The photos would leave the computer. Please enter an address such as http://localhost:11434.": "L'adressa dad Ollama «{0}» na mussa betg sin quest computer. Uschia bandunassan las fotos il computer. Endatescha in'adressa sco http://localhost:11434.",
   "Please open ArtGrader again": "Avra per plaschair danovamain ArtGrader",

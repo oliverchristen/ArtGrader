@@ -1,3 +1,4 @@
+using ImageMagick;
 using SkiaSharp;
 using static ArtGrader.Core.Localization.Texts;
 
@@ -8,7 +9,7 @@ public static class ImagePreprocessor
     public const int StorageMaxSide = 2400;
     public const int ModelMaxSide = 1568;
 
-    public static readonly IReadOnlyList<string> AcceptedExtensions = [".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp"];
+    public static readonly IReadOnlyList<string> AcceptedExtensions = [".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp", ".heic", ".heif"];
 
     public static async Task<byte[]> ToJpegAsync(Stream input, int maxSide, CancellationToken cancellationToken = default)
     {
@@ -18,13 +19,12 @@ public static class ImagePreprocessor
 
         if (IsHeif(bytes))
         {
-            throw new UnsupportedImageException(
-                T("HEIC photos (iPhone) are not supported. Please export as JPEG, or on the iPhone choose Settings › Camera › Formats › ‘Most Compatible’."));
+            bytes = HeifToJpeg(bytes);
         }
 
         using var data = SKData.CreateCopy(bytes);
         using var codec = SKCodec.Create(data)
-            ?? throw new UnsupportedImageException(T("This file is not a supported image (JPEG, PNG, WebP, GIF, BMP)."));
+            ?? throw new UnsupportedImageException(T("This file is not a supported image (JPEG, PNG, WebP, GIF, BMP, HEIC)."));
 
         using var decoded = SKBitmap.Decode(codec)
             ?? throw new UnsupportedImageException(T("The image is damaged and cannot be read."));
@@ -79,6 +79,28 @@ public static class ImagePreprocessor
             SKEncodedOrigin.LeftBottom => new SKMatrix(0, 1, 0, -1, 0, w, 0, 0, 1),
             _ => SKMatrix.Identity,
         };
+
+    // SkiaSharp cannot read HEIF. iPhones (and Android phones with HEIF switched on) store their photos in it.
+    private static byte[] HeifToJpeg(byte[] heif)
+    {
+        try
+        {
+            using var image = new MagickImage(heif);
+            image.AutoOrient();
+            image.Strip();
+            image.Quality = 95;
+            return image.ToByteArray(MagickFormat.Jpeg);
+        }
+        catch (MagickException)
+        {
+            throw new UnsupportedImageException(T("The image is damaged and cannot be read."));
+        }
+        catch (Exception ex) when (ex is DllNotFoundException or TypeInitializationException or BadImageFormatException)
+        {
+            // Magick.NET has no native library for Intel Macs (osx-x64).
+            throw new UnsupportedImageException(T("HEIC photos (iPhone) are not supported. Please export as JPEG, or on the iPhone choose Settings › Camera › Formats › ‘Most Compatible’."));
+        }
+    }
 
     private static bool IsHeif(byte[] header)
     {

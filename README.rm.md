@@ -164,8 +164,7 @@ ina pagina dad ArtGrader, senza app e senza annunzia.
   en la rait. Tgi che taidla en il WLAN na vesa ni fotos ni la clav. Tgi che po midar il traffic da datas, pudess midar
   la pagina sezza. Cun la clav pon ins mo agiuntar fotos a questa ina prova, betg leger insatge.
 - Betg projectar il code QR a la paraid: tgi che al scanna, po agiuntar fotos uschè ditg che l'access è avert.
-- Sin l'iPhone na van las fotos fatgas cun «Far ina foto» betg en la fototeca. HEIC converta l'iPhone sez en JPEG.
-  Telefonins Android cun il format HEIF activà tramettan fotos ch'ArtGrader n'accepta betg.
+- Sin l'iPhone na van las fotos fatgas cun «Far ina foto» betg en la fototeca.
 
 ## Installaziun (senza enconuschientschas da programmaziun)
 
@@ -274,9 +273,9 @@ ArtGrader e n'als dovra mai, perquai ch'els quintan sin servers externs.
 
 - L'IA vesa mo la foto. Process, skizzas e cumportament da lavur valitescha la persuna d'instrucziun.
 - Far las fotos uschè dretgas, bain illuminadas ed emplenind il format sco pussaivel; detagls sco fotos supplementaras.
-- Fotos dad iPhone en il format HEIC na vegnan betg acceptadas, sch'ellas vegnan tratgas en la fanestra (parameter da
-  la camera «Maximale Kompatibilität» u exportar sco JPEG). Cun «Fotografar cun il telefonin» converta l'iPhone sez
-  las fotos en JPEG.
+- Sin Macs cun processur Intel na vegnan fotos HEIC (iPhone) betg acceptadas, sch'ellas vegnan tratgas en la
+  fanestra (parameter da la camera «Maximale Kompatibilität» u exportar sco JPEG). Cun «Fotografar cun il telefonin»
+  converta l'iPhone sez las fotos en JPEG.
 - PDFs cun scrittiras betg integradas cumparan sco paginas vidas. Exports da Word e PowerPoint èn en urden; quai che
   ArtGrader mussa, vesa er l'IA.
 - Las propostas èn in agid. Duas valitaziuns da la medema lavur pon divergiar per in nivel.

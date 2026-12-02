@@ -158,8 +158,7 @@ sich eine Seite von ArtGrader, ohne App und ohne Anmeldung.
   ins Netz. Wer im WLAN mitliest, sieht weder Fotos noch Schlüssel. Wer den Datenverkehr verändern kann, könnte die
   Seite selbst verändern. Mit dem Schlüssel lassen sich nur Fotos zu dieser einen Prüfung hinzufügen, nichts lesen.
 - Den QR-Code nicht an die Wand projizieren: Wer ihn scannt, kann Fotos hinzufügen, solange der Zugang offen ist.
-- Fotos mit «Foto aufnehmen» landen auf dem iPhone nicht in der Fotomediathek. HEIC wandelt das iPhone selbst in JPEG
-  um. Android-Handys mit eingeschaltetem HEIF-Format senden Fotos, die ArtGrader nicht annimmt.
+- Fotos mit «Foto aufnehmen» landen auf dem iPhone nicht in der Fotomediathek.
 
 ## Installation (ohne Programmierkenntnisse)
 
@@ -267,9 +266,9 @@ blendet ArtGrader aus und verwendet sie nie, weil sie auf fremden Servern rechne
 
 - Die KI sieht nur das Foto. Prozess, Skizzen und Arbeitshaltung beurteilt die Lehrperson.
 - Fotos möglichst gerade, gut beleuchtet und formatfüllend aufnehmen; Details als zusätzliche Fotos.
-- iPhone-Fotos im HEIC-Format werden beim Hineinziehen nicht angenommen (Kamera-Einstellung «Maximale
-  Kompatibilität» oder als JPEG exportieren). Über «Mit dem Handy fotografieren» wandelt das iPhone sie selbst in JPEG
-  um.
+- Auf Macs mit Intel-Prozessor werden HEIC-Fotos (iPhone) beim Hineinziehen nicht angenommen (Kamera-Einstellung
+  «Maximale Kompatibilität» oder als JPEG exportieren). Über «Mit dem Handy fotografieren» wandelt das iPhone sie
+  selbst in JPEG um.
 - PDFs mit nicht eingebetteten Schriften erscheinen als leere Seiten. Exporte aus Word und PowerPoint sind in
   Ordnung; was ArtGrader anzeigt, sieht auch die KI.
 - Die Vorschläge sind ein Hilfsmittel. Zwei Bewertungen derselben Arbeit können um eine Stufe abweichen.

@@ -153,8 +153,7 @@ ArtGrader opens, with no app and no sign-in.
   network. Someone who listens in on the Wi-Fi sees neither photos nor the key. Someone who can change the traffic
   could change the page itself. With the key, one can only add photos to this one assignment, not read anything.
 - Do not project the QR code on the wall: anyone who scans it can add photos while the access is open.
-- On the iPhone, photos taken with «Take photo» do not go into the photo library. The iPhone converts HEIC to JPEG
-  by itself. Android phones with the HEIF format switched on send photos that ArtGrader does not accept.
+- On the iPhone, photos taken with «Take photo» do not go into the photo library.
 
 ## Installation (no programming knowledge needed)
 
@@ -259,8 +258,8 @@ one after the other. PDF pages go to the model as images. ArtGrader hides cloud 
 
 - The AI only sees the photo. The teacher assesses process, sketches and working attitude.
 - Take photos as straight, well lit and frame-filling as possible; details as extra photos.
-- iPhone photos in HEIC format are not accepted when dragged in (camera setting «Most Compatible», or export as JPEG).
-  With «Take photos with the phone» the iPhone converts them to JPEG by itself.
+- On Macs with an Intel processor, HEIC photos (iPhone) are not accepted when dragged in (camera setting «Most
+  Compatible», or export as JPEG). With «Take photos with the phone» the iPhone converts them to JPEG by itself.
 - PDFs with fonts that are not embedded appear as empty pages. Exports from Word and PowerPoint are fine; what
   ArtGrader shows is what the AI sees.
 - The suggestions are an aid. Two assessments of the same work can differ by one level.

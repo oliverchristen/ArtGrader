@@ -72,7 +72,7 @@ else
                     </button>
                 }
                 <label class="add-photo" title="@T("Another photo (detail, back …)")">
-                    <InputFile OnChange="AddPhotosAsync" multiple accept=".jpg,.jpeg,.png,.webp,.gif,.bmp,.heic" aria-label="@T("Add photo")" />
+                    <InputFile OnChange="AddPhotosAsync" multiple accept="@string.Join(",", ImagePreprocessor.AcceptedExtensions)" aria-label="@T("Add photo")" />
                     <MudIcon Icon="@Icons.Material.Outlined.Add" />
                 </label>
             </div>

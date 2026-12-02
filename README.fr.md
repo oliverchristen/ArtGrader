@@ -167,9 +167,7 @@ scanne, et une page d'ArtGrader s'ouvre, sans application et sans connexion.
   épreuve, rien lire.
 - Ne projetez pas le code QR au mur : toute personne qui le scanne peut ajouter des photos tant que l'accès est
   ouvert.
-- Sur l'iPhone, les photos prises avec « Prendre une photo » ne vont pas dans la photothèque. L'iPhone convertit
-  lui-même le HEIC en JPEG. Les téléphones Android avec le format HEIF activé envoient des photos qu'ArtGrader
-  n'accepte pas.
+- Sur l'iPhone, les photos prises avec « Prendre une photo » ne vont pas dans la photothèque.
 
 ## Installation (sans connaissances en programmation)
 
@@ -280,8 +278,9 @@ d'Ollama (noms avec `cloud`) et ne les utilise jamais, car ils tournent sur les 
 
 - L'IA ne voit que la photo. L'enseignant·e évalue le processus, les esquisses et l'attitude de travail.
 - Prenez les photos aussi droites, bien éclairées et cadrées que possible ; les détails en photos supplémentaires.
-- Les photos d'iPhone au format HEIC ne sont pas acceptées quand on les glisse (réglage de l'appareil photo « Le plus
-  compatible », ou export en JPEG). Avec « Photographier avec le téléphone », l'iPhone les convertit lui-même en JPEG.
+- Sur les Mac à processeur Intel, les photos HEIC (iPhone) ne sont pas acceptées quand on les glisse (réglage de
+  l'appareil photo « Le plus compatible », ou export en JPEG). Avec « Photographier avec le téléphone », l'iPhone les
+  convertit lui-même en JPEG.
 - Les PDF dont les polices ne sont pas intégrées apparaissent comme des pages vides. Les exports de Word et de
   PowerPoint conviennent ; ce qu'ArtGrader affiche est ce que l'IA voit.
 - Les propositions sont une aide. Deux évaluations du même travail peuvent différer d'un niveau.

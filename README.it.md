@@ -158,8 +158,7 @@ apre una pagina di ArtGrader, senza app e senza login.
   Chi ascolta nella rete Wi-Fi non vede né le foto né la chiave. Chi può modificare il traffico potrebbe modificare la
   pagina stessa. Con la chiave si possono solo aggiungere foto a questa sola prova, non leggere niente.
 - Non proiettare il codice QR sulla parete: chiunque lo scansiona può aggiungere foto finché l'accesso è aperto.
-- Sull'iPhone, le foto fatte con «Scatta foto» non finiscono nella libreria foto. L'iPhone converte da solo HEIC in
-  JPEG. I telefoni Android con il formato HEIF attivato mandano foto che ArtGrader non accetta.
+- Sull'iPhone, le foto fatte con «Scatta foto» non finiscono nella libreria foto.
 
 ## Installazione (senza conoscenze di programmazione)
 
@@ -265,8 +264,9 @@ l'altro. Le pagine PDF vanno al modello come immagini. ArtGrader nasconde i mode
 
 - L'IA vede solo la foto. Il processo, gli schizzi e l'atteggiamento di lavoro li valuta il/la docente.
 - Scatta le foto il più possibile diritte, ben illuminate e a tutto formato; i dettagli come foto aggiuntive.
-- Le foto iPhone in formato HEIC non vengono accettate quando le trascini dentro (impostazione della fotocamera «Più
-  compatibile», oppure esportale come JPEG). Con «Fotografa con il telefono» l'iPhone le converte da solo in JPEG.
+- Sui Mac con processore Intel, le foto HEIC (iPhone) non vengono accettate quando le trascini dentro (impostazione
+  della fotocamera «Più compatibile», oppure esportale come JPEG). Con «Fotografa con il telefono» l'iPhone le converte
+  da solo in JPEG.
 - I PDF con caratteri non incorporati compaiono come pagine vuote. Le esportazioni da Word e PowerPoint vanno bene;
   ciò che ArtGrader mostra è ciò che vede l'IA.
 - Le proposte sono un aiuto. Due valutazioni dello stesso lavoro possono differire di un livello.

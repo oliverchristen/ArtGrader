@@ -225,7 +225,7 @@ else
 @code {
     private const long MaxImageBytes = 40 * 1024 * 1024;
     private const int MaxFiles = 200;
-    private static readonly string accept = string.Join(",", ImagePreprocessor.AcceptedExtensions) + ",.heic,.heif";
+    private static readonly string accept = string.Join(",", ImagePreprocessor.AcceptedExtensions);
 
     [Parameter, EditorRequired] public Exam Exam { get; set; } = null!;
     [Parameter] public EventCallback Changed { get; set; }
