@@ -261,6 +261,37 @@ window.artGrader = {
     },
 };
 
+// While a file is dragged over the page, the hidden file input on a collapsed document line catches the drop
+// (.dragging-files in app.css). Outside a drag the input lets clicks through, so a click only opens the section.
+(() => {
+    const root = document.documentElement;
+    const clear = () => {
+        root.classList.remove('dragging-files');
+        document.querySelectorAll('.sheet-collapsed-drop.drop-over').forEach(zone => zone.classList.remove('drop-over'));
+    };
+    document.addEventListener('dragover', event => {
+        if (!event.dataTransfer?.types.includes('Files')) {
+            return;
+        }
+        root.classList.add('dragging-files');
+        const zone = event.target.closest?.('.sheet-collapsed-drop');
+        document.querySelectorAll('.sheet-collapsed-drop.drop-over').forEach(other => {
+            if (other !== zone) {
+                other.classList.remove('drop-over');
+            }
+        });
+        zone?.classList.add('drop-over');
+    });
+    document.addEventListener('dragleave', event => {
+        if (!event.relatedTarget) {
+            clear();
+        }
+    });
+    // After the drop is handled by the input, not before, so the input still takes it.
+    document.addEventListener('drop', () => setTimeout(clear));
+    document.addEventListener('dragend', clear);
+})();
+
 // A button with data-zoom (a JSON list of photo URLs) opens the photos large. Listening on the document keeps it
 // working after Blazor redraws the buttons.
 document.addEventListener('click', event => {

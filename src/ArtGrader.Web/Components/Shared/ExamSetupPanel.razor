@@ -140,6 +140,18 @@
             }
         }
 
+        @if (showRubric || (categories.Count == 0 && (HasRubricSource || Exam.RubricFile is not null)))
+        {
+            <DocumentSection Exam="Exam" Kind="DocumentKind.Beurteilung" Title="@T("Assessment sheet")" AnchorId="rubric-sheet"
+                             Sub="@T("Upload, check and redact. Then the AI reads the criteria from it.")"
+                             DropText="@T("Drag the assessment sheet here")" TextLabel="@T("Text of the assessment sheet")" Changed="OnDocumentChanged">
+                <Footer>
+                    <MudButton Class="btn-ink" StartIcon="@Icons.Material.Filled.AutoAwesome" Disabled="@(importing || generating || !HasRubricSource)" OnClick="ImportRubricAsync">
+                        @(importing ? T("The AI is reading …") : T("Read criteria"))
+                    </MudButton>
+                </Footer>
+            </DocumentSection>
+        }
 
         @foreach (var category in categories)
         {
@@ -241,19 +253,6 @@
         @if (categories.Count > 0)
         {
             <MudButton Class="btn-soft mt-5" StartIcon="@Icons.Material.Outlined.PlaylistAdd" OnClick="AddCategory">@T("Category")</MudButton>
-        }
-
-        @if (showRubric || (categories.Count == 0 && (HasRubricSource || Exam.RubricFile is not null)))
-        {
-            <DocumentSection Exam="Exam" Kind="DocumentKind.Beurteilung" Title="@T("Assessment sheet")" AnchorId="rubric-sheet"
-                             Sub="@T("Upload, check and redact. Then the AI reads the criteria from it.")"
-                             DropText="@T("Drag the assessment sheet here")" TextLabel="@T("Text of the assessment sheet")" Changed="OnDocumentChanged">
-                <Footer>
-                    <MudButton Class="btn-ink" StartIcon="@Icons.Material.Filled.AutoAwesome" Disabled="@(importing || generating || !HasRubricSource)" OnClick="ImportRubricAsync">
-                        @(importing ? T("The AI is reading …") : T("Read criteria"))
-                    </MudButton>
-                </Footer>
-            </DocumentSection>
         }
     </section>
 
@@ -596,6 +595,8 @@
             var imported = await RubricImport.ImportAsync(Exam.RubricText, pages, Exam.ExerciseText, grading.LocalOnly, CancellationToken.None);
             await Repository.ReplaceRubricAsync(Exam.Id, imported);
             categories = CopyOf(imported);
+            // The sheet stays open above the criteria read from it.
+            showRubric = true;
             var teacherOnly = categories.SelectMany(c => c.Criteria).Count(k => k.AssessedBy == AssessedBy.Teacher);
             var total = categories.Sum(c => c.Criteria.Count);
             Snackbar.Add(

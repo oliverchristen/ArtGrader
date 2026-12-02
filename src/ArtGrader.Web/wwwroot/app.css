@@ -577,6 +577,28 @@ html:has(.exam-head.compact) {
     background-color: var(--ochre-wash);
 }
 
+.sheet-collapsed-drop {
+    position: relative;
+}
+
+.sheet-collapsed-drop input[type=file] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.dragging-files .sheet-collapsed-drop input[type=file] {
+    pointer-events: auto;
+}
+
+.sheet-collapsed-drop.drop-over .sheet-collapsed {
+    border-style: solid;
+    background-color: var(--ochre-wash);
+}
+
 .sheet.sheet-collapsed .sheet-title {
     margin: 0;
     font-size: 1.1rem;

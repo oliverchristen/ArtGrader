@@ -8,13 +8,17 @@
 
 @if (Collapsible && !open && !HasContent)
 {
-    @* Optional and empty: one line, so that the teacher goes on to the criteria. *@
-    <button type="button" class="sheet sheet-collapsed" id="@AnchorId" @onclick="() => open = true">
-        <MudIcon Icon="@Icons.Material.Outlined.Add" />
-        <span class="sheet-title">@T("Add {0}", Title)</span>
-        <span class="tag">@T("optional")</span>
-        <span class="muted">@Sub</span>
-    </button>
+    @* Optional and empty: one line, so that the teacher goes on to the criteria. A file dropped on the line opens it
+       and is uploaded; the file input only catches a drag (artgrader.js), so that a click just opens the section. *@
+    <div class="sheet-collapsed-drop" id="@AnchorId">
+        <button type="button" class="sheet sheet-collapsed" @onclick="() => open = true" disabled="@busy">
+            <MudIcon Icon="@Icons.Material.Outlined.Add" />
+            <span class="sheet-title">@T("Add {0}", Title)</span>
+            <span class="tag">@T("optional")</span>
+            <span class="muted">@(busy ? T("Reading file …") : Sub)</span>
+        </button>
+        <InputFile OnChange="UploadAsync" accept="@Accept" tabindex="-1" aria-hidden="true" disabled="@busy" />
+    </div>
 }
 else
 {
@@ -165,6 +169,8 @@ else
             using var stream = new MemoryStream();
             await e.File.OpenReadStream(MaxDocumentBytes).CopyToAsync(stream);
             var bytes = stream.ToArray();
+            // Opening a collapsed section removes the input the file was dropped on, so only open it after the read.
+            open = true;
             var content = await Task.Run(() => DocumentContent.Read(e.File.Name, bytes));
             var file = new StoredFile
             {
