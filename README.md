@@ -50,7 +50,7 @@ which data goes where, why the teacher decides and what the school should clarif
      suggested again. If the criteria are replaced (by the AI or an assessment sheet), ArtGrader resets all
      assessments of the assignment after a warning: levels, comments and grades belong to the old criteria. Photos
      and names stay. Changing single criteria by hand keeps the assessments.
-   - «Assess locally only» makes sure that nothing from this assignment goes to the cloud. If a local model is
+   - «Local only – nothing to the cloud» makes sure that nothing from this assignment goes to the cloud. If a local model is
      selected in the settings, everything stays local anyway; ArtGrader then only says so and offers to keep the
      assignment local even after a later change to Claude.
 
@@ -67,7 +67,7 @@ which data goes where, why the teacher decides and what the school should clarif
    ![Capturing works: drag in photos, each work gets a random name](docs/screenshots/en/capture.webp)
 4. **Assess works** – with «Assess … works» the AI suggests a level with a reason for each criterion (Claude: about
    30–60 s per work, three at a time). Then check each work: photo on the left, criteria on the right. Everything
-   from the AI is marked blue with «✦ AI», filled with colour = counts. A click overrides the suggestion. If a work lies between two levels, click the narrow button between them: it counts the points in the middle of both levels. With **Assess without AI** (a switch when you create the assignment and in step 1) the AI does not assess the works: you set every level yourself, and the AI only reads data such as criteria and class lists; where it runs is set under «Data protection» in step 1. Under «Self-assessment» you can enter the grade the student gives themselves; it never counts for the grade. Uncertain
+   from the AI is marked blue with «✦ AI», filled with colour = counts. A click overrides the suggestion. If a work lies between two levels, click the narrow button between them: it counts the points in the middle of both levels. With **Assess without AI** (a switch when you create the assignment and in step 1) the AI does not assess the works: you set every level yourself, and the AI only reads data such as criteria and class lists; where it runs is set under «AI» in step 1. Under «Self-assessment» you can enter the grade the student gives themselves; it never counts for the grade. Uncertain
    assessments are marked yellow. The main button says what it does: «Accept 5 AI levels & next» completes the work and so accepts every AI
    level you did not change, then jumps to the next open work; while a criterion is still open, it reads «Rate the
    open criterion» and leads there. Keys: 1–4 set the level, ↑ ↓ choose the criterion, ← → the work, Enter

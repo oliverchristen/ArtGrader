@@ -1,6 +1,6 @@
 {
   "Data protection": "Datenschutz",
-  "Assess locally only": "Nur lokal bewerten",
+  "Local only – nothing to the cloud": "Nur lokal – nichts in die Cloud",
   "Documents, photos and criteria of this assignment never go online. Works are assessed with the local model.": "Dokumente, Fotos und Kriterien dieser Prüfung gehen nie ins Internet. Bewertet wird mit dem lokalen Modell.",
   "Documents, photos and criteria of this assignment never go online. Works are assessed with the local model ‘{0}’.": "Dokumente, Fotos und Kriterien dieser Prüfung gehen nie ins Internet. Bewertet wird mit dem lokalen Modell «{0}».",
   "Turn on if nothing from this assignment may go to the cloud. The local model is slower and a little less accurate.": "Einschalten, wenn für diese Prüfung nichts in die Cloud gehen darf. Das lokale Modell ist langsamer und etwas weniger genau.",
@@ -40,8 +40,8 @@
   "Remove criterion": "Kriterium entfernen",
   "Once there are criteria, you can add the works.": "Sobald es Kriterien gibt, kannst du die Arbeiten erfassen.",
   "Continue to Add works": "Weiter zu Arbeiten erfassen",
-  "This assignment is now assessed locally only.": "Diese Prüfung wird nur noch lokal bewertet.",
-  "This assignment may be assessed with Claude again.": "Diese Prüfung darf wieder mit Claude bewertet werden.",
+  "Nothing from this assignment goes to the cloud any more.": "Von dieser Prüfung geht nichts mehr in die Cloud.",
+  "This assignment may use Claude again.": "Diese Prüfung darf wieder Claude verwenden.",
   "Please first set up Claude or a local model under ‘Settings’.": "Bitte zuerst unter «Einstellungen» Claude oder ein lokales Modell einrichten.",
   "Replace criteria?": "Kriterien ersetzen?",
   "The current criteria will be replaced by the ones read from the sheet. All assessments of this exam are reset: levels, comments and grades are deleted, the photos stay. The works must then be assessed again.": "Die bisherigen Kriterien werden durch die ausgelesenen ersetzt. Alle Bewertungen dieser Prüfung werden zurückgesetzt: Stufen, Kommentare und Noten werden gelöscht, die Fotos bleiben. Die Arbeiten müssen danach neu bewertet werden.",
@@ -138,7 +138,7 @@
   "{0} photos": "{0} Fotos",
   "{0:0.##} / {1:0.##} points": "{0:0.##} / {1:0.##} Punkte",
   "You can already add photos. Assessing needs criteria.": "Fotos kannst du schon jetzt erfassen. Für die Bewertung braucht es Kriterien.",
-  "Assessed locally": "Wird lokal bewertet",
+  "Runs locally": "Läuft lokal",
   "A local model is selected in Settings, so nothing from this assignment goes to the cloud.": "In den Einstellungen ist ein lokales Modell gewählt. Darum geht nichts von dieser Prüfung in die Cloud.",
   "The local model ‘{0}’ is selected in Settings, so nothing from this assignment goes to the cloud.": "In den Einstellungen ist das lokale Modell «{0}» gewählt. Darum geht nichts von dieser Prüfung in die Cloud.",
   "Stay local even if Claude is chosen later": "Auch lokal bleiben, wenn später Claude gewählt wird",
@@ -168,8 +168,8 @@
   "The assessment sheet without levels and grade, for the students to assess themselves.": "Der Beurteilungsbogen ohne Stufen und Note, damit sich die Klasse selbst einschätzt.",
   "One blank sheet (PDF)": "Ein leerer Bogen (PDF)",
   "One sheet per work, with name and photo (PDF)": "Ein Bogen pro Arbeit, mit Name und Foto (PDF)",
-  "The AI does not assess the works: you set every level yourself. It only reads data: criteria from a sheet, names from a class list, and it can propose criteria. Where it runs is set below under ‘Data protection’.": "Die KI bewertet die Arbeiten nicht: Du setzt jede Stufe selbst. Sie liest nur Daten: Kriterien aus einem Bogen, Namen aus einer Klassenliste, und sie kann Kriterien vorschlagen. Wo sie läuft, legst du unten unter «Datenschutz» fest.",
-  "Turn on to assess the works without AI. The AI then only reads data such as criteria and class lists. Where it runs is set below under ‘Data protection’.": "Einschalten, um die Arbeiten ohne KI zu bewerten. Die KI liest dann nur Daten wie Kriterien und Klassenlisten. Wo sie läuft, legst du unten unter «Datenschutz» fest.",
+  "The AI does not assess the works: you set every level yourself. It only reads data: criteria from a sheet, names from a class list, and it can propose criteria. Where it runs is set below.": "Die KI bewertet die Arbeiten nicht: Du setzt jede Stufe selbst. Sie liest nur Daten: Kriterien aus einem Bogen, Namen aus einer Klassenliste, und sie kann Kriterien vorschlagen. Wo sie läuft, legst du unten fest.",
+  "Turn on to assess the works without AI. The AI then only reads data such as criteria and class lists. Where it runs is set below.": "Einschalten, um die Arbeiten ohne KI zu bewerten. Die KI liest dann nur Daten wie Kriterien und Klassenlisten. Wo sie läuft, legst du unten fest.",
   "Assessing without AI: you set every level yourself.": "Ohne KI bewerten ist eingeschaltet: Du setzt jede Stufe selbst.",
   "The AI may suggest levels again.": "Die KI darf wieder Stufen vorschlagen."
 }

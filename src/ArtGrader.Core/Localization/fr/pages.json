@@ -118,7 +118,7 @@
   "Key removed.": "Clé supprimée.",
   "ArtGrader – to the overview": "ArtGrader – vers l'aperçu",
   "Visual Arts": "Arts visuels",
-  "This assignment is assessed locally only": "Cette épreuve est évaluée uniquement en local",
+  "Nothing from this assignment goes to the cloud": "Rien de cette épreuve ne va dans le cloud",
   "Quit ArtGrader": "Quitter ArtGrader",
   "An unexpected error has occurred.": "Une erreur inattendue s'est produite.",
   "Reload": "Recharger",
@@ -157,5 +157,5 @@
   "Try the demo assignment": "Essayer l'épreuve de démonstration",
   "Five example drawings with finished AI suggestions. You do not need a key for it.": "Cinq dessins d'exemple avec des propositions de l'IA déjà prêtes. Vous n'avez pas besoin de clé pour cela.",
   "Assess without AI": "Évaluer sans IA",
-  "You set every level yourself. The AI only reads data such as criteria and class lists. Where it runs is set in step 1 under ‘Data protection’.": "Vous fixez vous-même chaque niveau. L'IA lit seulement des données comme les critères et les listes de classe. L'endroit où elle tourne se règle à l'étape 1 sous « Protection des données »."
+  "You set every level yourself. The AI only reads data such as criteria and class lists. Where it runs is set in step 1 under ‘AI’.": "Vous fixez vous-même chaque niveau. L'IA lit seulement des données comme les critères et les listes de classe. L'endroit où elle tourne se règle à l'étape 1 sous « IA »."
 }

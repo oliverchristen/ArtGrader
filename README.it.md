@@ -52,7 +52,7 @@ docente e che cosa la scuola dovrebbe chiarire. Si apre in ArtGrader in
      i criteri (con l'IA o con una griglia di valutazione), ArtGrader, dopo un avviso, azzera tutte le valutazioni
      della prova: livelli, commenti e note appartengono ai vecchi criteri. Foto e nomi restano. Se cambi a mano
      singoli criteri, le valutazioni restano.
-   - «Valuta solo in locale» fa in modo che niente di questa prova vada nel cloud. Se nelle impostazioni è scelto un
+   - «Solo in locale – niente nel cloud» fa in modo che niente di questa prova vada nel cloud. Se nelle impostazioni è scelto un
      modello locale, tutto resta comunque in locale; ArtGrader allora lo indica soltanto e propone di tenere la prova
      in locale anche dopo un passaggio successivo a Claude.
 
@@ -69,7 +69,7 @@ docente e che cosa la scuola dovrebbe chiarire. Si apre in ArtGrader in
    ![Aggiungere lavori: trascinare dentro le foto, ogni lavoro riceve un nome casuale](docs/screenshots/it/capture.webp)
 4. **Valuta lavori** – con «Valuta … lavori» l'IA propone per ogni criterio un livello con una motivazione (Claude:
    circa 30–60 s per lavoro, tre alla volta). Poi controlla ogni lavoro: foto a sinistra, criteri a destra. Tutto ciò
-   che viene dall'IA è segnato in blu con «✦ IA», riempito di colore = vale. Un clic sostituisce la proposta. Se un lavoro sta tra due livelli, clicca il pulsante stretto tra di essi: conta i punti a metà dei due livelli. Con **Valutare senza IA** (un interruttore alla creazione della prova e al passo 1) l'IA non valuta i lavori: imposti tu ogni livello, e l'IA legge solo dati come criteri ed elenchi della classe; dove gira lo stabilisci al passo 1 sotto «Protezione dei dati». Sotto «Autovalutazione» inserisci il voto che l'allievo si dà; non conta mai per il voto. Le
+   che viene dall'IA è segnato in blu con «✦ IA», riempito di colore = vale. Un clic sostituisce la proposta. Se un lavoro sta tra due livelli, clicca il pulsante stretto tra di essi: conta i punti a metà dei due livelli. Con **Valutare senza IA** (un interruttore alla creazione della prova e al passo 1) l'IA non valuta i lavori: imposti tu ogni livello, e l'IA legge solo dati come criteri ed elenchi della classe; dove gira lo stabilisci al passo 1 sotto «IA». Sotto «Autovalutazione» inserisci il voto che l'allievo si dà; non conta mai per il voto. Le
    valutazioni incerte sono segnate in giallo. Il pulsante principale dice cosa fa: «Accetta 5 livelli dell'IA e avanti» conclude il lavoro e accetta così ogni
    livello dell'IA che non hai modificato, poi passa al prossimo lavoro aperto; finché un criterio è aperto si
    chiama «Valuta il criterio aperto» e porta lì. Tasti: 1–4 impostano il livello, ↑ ↓ scelgono il criterio, ← →

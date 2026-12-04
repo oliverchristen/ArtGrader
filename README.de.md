@@ -51,7 +51,7 @@ gehen, warum die Lehrperson entscheidet und was die Schule klären sollte. Sie �
      vorschlagen zu lassen. Ersetzt man die Kriterien (durch die KI oder einen Beurteilungsbogen), setzt ArtGrader
      nach einer Warnung alle Bewertungen der Prüfung zurück: Stufen, Kommentare und Noten gehören zu den alten
      Kriterien. Fotos und Namen bleiben. Einzelne Kriterien von Hand ändern lässt die Bewertungen stehen.
-   - «Nur lokal bewerten» legt fest, dass für diese Prüfung nichts in die Cloud geht. Ist in den Einstellungen ein lokales
+   - «Nur lokal – nichts in die Cloud» legt fest, dass für diese Prüfung nichts in die Cloud geht. Ist in den Einstellungen ein lokales
      Modell gewählt, bleibt ohnehin alles lokal; dann zeigt ArtGrader das nur an und bietet an, die Prüfung auch
      nach einem späteren Wechsel zu Claude lokal zu halten.
 
@@ -68,7 +68,7 @@ gehen, warum die Lehrperson entscheidet und was die Schule klären sollte. Sie �
    ![Arbeiten erfassen: Fotos hineinziehen, jede Arbeit bekommt einen Zufallsnamen](docs/screenshots/de/capture.webp)
 4. **Arbeiten bewerten** – Mit «… Arbeiten bewerten» schlägt die KI pro Kriterium eine Stufe mit Begründung vor
    (Claude: ca. 30–60 s pro Arbeit, drei gleichzeitig). Dann jede Arbeit prüfen: Foto links, Kriterien rechts. Alles
-   von der KI ist blau mit «✦ KI» markiert, farbig gefüllt = gilt. Ein Klick übersteuert den Vorschlag. Liegt eine Arbeit zwischen zwei Stufen, den schmalen Knopf dazwischen klicken: er zählt die Punkte in der Mitte beider Stufen. Mit **Ohne KI bewerten** (ein Schalter beim Erstellen der Prüfung und in Schritt 1) bewertet die KI die Arbeiten nicht: Du setzt jede Stufe selbst, und die KI liest nur Daten wie Kriterien und Klassenlisten; wo sie läuft, legst du in Schritt 1 unter «Datenschutz» fest. Unter «Selbsteinschätzung» trägst du die Note ein, die sich die Schülerin oder der Schüler selbst gibt; sie zählt nie für die Note. Unsichere
+   von der KI ist blau mit «✦ KI» markiert, farbig gefüllt = gilt. Ein Klick übersteuert den Vorschlag. Liegt eine Arbeit zwischen zwei Stufen, den schmalen Knopf dazwischen klicken: er zählt die Punkte in der Mitte beider Stufen. Mit **Ohne KI bewerten** (ein Schalter beim Erstellen der Prüfung und in Schritt 1) bewertet die KI die Arbeiten nicht: Du setzt jede Stufe selbst, und die KI liest nur Daten wie Kriterien und Klassenlisten; wo sie läuft, legst du in Schritt 1 unter «KI» fest. Unter «Selbsteinschätzung» trägst du die Note ein, die sich die Schülerin oder der Schüler selbst gibt; sie zählt nie für die Note. Unsichere
    Einschätzungen sind gelb markiert. Der Hauptknopf sagt, was er tut: «5 KI-Stufen übernehmen & weiter» schliesst die Arbeit ab und übernimmt so
    jede KI-Stufe, die du nicht geändert hast, dann springt er zur nächsten offenen Arbeit; ist noch ein Kriterium
    offen, heisst er «Offenes Kriterium bewerten» und führt dorthin. Tasten: 1–4 setzen die Stufe, ↑ ↓ wählen das

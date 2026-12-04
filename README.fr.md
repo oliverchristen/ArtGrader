@@ -54,7 +54,7 @@ décide et ce que l'école devrait clarifier. Il s'ouvre dans ArtGrader sous
      remplacés (par l'IA ou par une grille d'évaluation), ArtGrader réinitialise, après un avertissement, toutes les
      évaluations de l'épreuve : niveaux, commentaires et notes appartiennent aux anciens critères. Les photos et les
      noms restent. Modifier des critères isolés à la main conserve les évaluations.
-   - « Évaluer uniquement en local » garantit que rien de cette épreuve ne va dans le cloud. Si un modèle local est
+   - « Local uniquement – rien dans le cloud » garantit que rien de cette épreuve ne va dans le cloud. Si un modèle local est
      choisi dans les paramètres, tout reste de toute façon en local ; ArtGrader l'indique alors seulement et propose de
      garder l'épreuve en local même après un passage ultérieur à Claude.
 
@@ -73,7 +73,7 @@ décide et ce que l'école devrait clarifier. Il s'ouvre dans ArtGrader sous
 4. **Évaluer les travaux** – avec « Évaluer … travaux », l'IA propose pour chaque critère un niveau avec une
    justification (Claude : environ 30–60 s par travail, trois à la fois). Vérifiez ensuite chaque travail : photo à
    gauche, critères à droite. Tout ce qui vient de l'IA est marqué en bleu avec « ✦ IA », rempli de couleur = compte.
-   Un clic remplace la proposition. Si un travail se situe entre deux niveaux, cliquez sur le bouton étroit entre eux : il compte les points au milieu des deux niveaux. Avec **Évaluer sans IA** (un interrupteur à la création de l'épreuve et à l'étape 1), l'IA n'évalue pas les travaux : vous fixez vous-même chaque niveau, et l'IA lit seulement des données comme les critères et les listes de classe ; l'endroit où elle tourne se règle à l'étape 1 sous « Protection des données ». Sous « Auto-évaluation », vous saisissez la note que l'élève se donne ; elle ne compte jamais pour la note. Les évaluations incertaines sont marquées en jaune. Le bouton principal dit ce
+   Un clic remplace la proposition. Si un travail se situe entre deux niveaux, cliquez sur le bouton étroit entre eux : il compte les points au milieu des deux niveaux. Avec **Évaluer sans IA** (un interrupteur à la création de l'épreuve et à l'étape 1), l'IA n'évalue pas les travaux : vous fixez vous-même chaque niveau, et l'IA lit seulement des données comme les critères et les listes de classe ; l'endroit où elle tourne se règle à l'étape 1 sous « IA ». Sous « Auto-évaluation », vous saisissez la note que l'élève se donne ; elle ne compte jamais pour la note. Les évaluations incertaines sont marquées en jaune. Le bouton principal dit ce
    qu'il fait : « Accepter 5 niveaux de l'IA & suivant » termine le travail et accepte ainsi chaque niveau de l'IA
    que vous n'avez pas modifié, puis passe au prochain travail ouvert ; tant qu'un critère est ouvert, il s'appelle
    « Évaluer le critère ouvert » et y mène. Touches : 1–4 fixent le niveau, ↑ ↓ choisissent le critère, ← → le
