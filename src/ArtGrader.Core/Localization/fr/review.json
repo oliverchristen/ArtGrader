@@ -159,5 +159,14 @@
   "Enlarge the photo of {0}": "Agrandir la photo de {0}",
   "Scroll to zoom · drag to move · click to close": "Faire défiler pour zoomer · glisser pour déplacer · cliquer pour fermer",
   "Previous photo": "Photo précédente",
-  "Next photo": "Photo suivante"
+  "Next photo": "Photo suivante",
+  "Self-assessment": "Auto-évaluation",
+  "Self-assessment: {0:0.0#}": "Auto-évaluation : {0:0.0#}",
+  "SELF-ASSESSMENT": "AUTO-ÉVALUATION",
+  "My comment": "Mon commentaire",
+  "MY GRADE": "MA NOTE",
+  "The student's own grade. Not part of any grade.": "La note que l'élève se donne. Ne compte dans aucune note.",
+  "‘Your feedback’ appears on the assessment sheet (PDF) for the student.": "« Votre retour » apparaît sur la grille d'évaluation (PDF) pour l'élève.",
+  "Prepare the works: enter names and merge photos of the same work.": "Préparez les travaux : saisissez les noms et fusionnez les photos d'un même travail.",
+  "No AI mode: open each work and set the levels yourself.": "Mode sans IA : ouvrez chaque travail et fixez vous-même les niveaux."
 }

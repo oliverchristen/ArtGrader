@@ -155,5 +155,7 @@
   "Fluorescent pink and riso blue on grainy paper, printed a little out of register like a school print.": "Rosa fluo e blu riso su carta granulosa, stampati un po’ fuori registro come una stampa scolastica.",
   "Changes how ArtGrader and the assessment sheets (PDF) look. The assessments and grades stay the same.": "Cambia l'aspetto di ArtGrader e delle griglie di valutazione (PDF). Le valutazioni e le note restano uguali.",
   "Try the demo assignment": "Prova la prova dimostrativa",
-  "Five example drawings with finished AI suggestions. You do not need a key for it.": "Cinque disegni d'esempio con proposte dell'IA già pronte. Non ti serve una chiave."
+  "Five example drawings with finished AI suggestions. You do not need a key for it.": "Cinque disegni d'esempio con proposte dell'IA già pronte. Non ti serve una chiave.",
+  "No AI mode": "Modalità senza IA",
+  "You set every level yourself. The AI only reads data such as criteria and class lists.": "Imposti tu ogni livello. L'IA legge solo dati come criteri ed elenchi della classe."
 }

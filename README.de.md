@@ -68,7 +68,7 @@ gehen, warum die Lehrperson entscheidet und was die Schule klären sollte. Sie �
    ![Arbeiten erfassen: Fotos hineinziehen, jede Arbeit bekommt einen Zufallsnamen](docs/screenshots/de/capture.webp)
 4. **Arbeiten bewerten** – Mit «… Arbeiten bewerten» schlägt die KI pro Kriterium eine Stufe mit Begründung vor
    (Claude: ca. 30–60 s pro Arbeit, drei gleichzeitig). Dann jede Arbeit prüfen: Foto links, Kriterien rechts. Alles
-   von der KI ist blau mit «✦ KI» markiert, farbig gefüllt = gilt. Ein Klick übersteuert den Vorschlag. Liegt eine Arbeit zwischen zwei Stufen, den schmalen Knopf dazwischen klicken: er zählt die Punkte in der Mitte beider Stufen. Unsichere
+   von der KI ist blau mit «✦ KI» markiert, farbig gefüllt = gilt. Ein Klick übersteuert den Vorschlag. Liegt eine Arbeit zwischen zwei Stufen, den schmalen Knopf dazwischen klicken: er zählt die Punkte in der Mitte beider Stufen. Im Modus **Ohne KI** (ein Schalter beim Erstellen der Prüfung und in Schritt 1) bewertet die KI die Arbeiten nicht: Du setzt jede Stufe selbst, und die KI liest nur Daten wie Kriterien und Klassenlisten. Unter «Selbsteinschätzung» trägst du die Note ein, die sich die Schülerin oder der Schüler selbst gibt; sie zählt nie für die Note. Unsichere
    Einschätzungen sind gelb markiert. Der Hauptknopf sagt, was er tut: «5 KI-Stufen übernehmen & weiter» schliesst die Arbeit ab und übernimmt so
    jede KI-Stufe, die du nicht geändert hast, dann springt er zur nächsten offenen Arbeit; ist noch ein Kriterium
    offen, heisst er «Offenes Kriterium bewerten» und führt dorthin. Tasten: 1–4 setzen die Stufe, ↑ ↓ wählen das
@@ -84,6 +84,9 @@ gehen, warum die Lehrperson entscheidet und was die Schule klären sollte. Sie �
    geschrieben, zeigt das PDF die Rückmeldung der KI; ArtGrader kopiert sie nicht in deine Rückmeldung. Das PDF
    vermerkt, dass die Einschätzung mit KI-Unterstützung entstand, mit welchem Modell, und ob die Lehrperson sie
    abgeschlossen hat.
+   Name und Selbsteinschätzung lassen sich auch in der Notenliste ändern. Stufen zwischen zwei Stufen erscheinen in
+   den Exporten wie in der Notenliste (+½, ±, −½). Für die Selbsteinschätzung den Beurteilungsbogen ohne Stufen und
+   Note exportieren: ein leerer Bogen, oder einer pro Arbeit mit Name und Foto.
 
    ![Noten & Export: Ergebnisse, Notenliste mit einem Zeichen pro Stufe und die Notenberechnung](docs/screenshots/de/grades.webp)
 

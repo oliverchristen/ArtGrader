@@ -155,5 +155,7 @@
   "Fluorescent pink and riso blue on grainy paper, printed a little out of register like a school print.": "Leuchtpink und Riso-Blau auf körnigem Papier, leicht versetzt gedruckt wie ein Schuldruck.",
   "Changes how ArtGrader and the assessment sheets (PDF) look. The assessments and grades stay the same.": "Ändert, wie ArtGrader und die Beurteilungsbögen (PDF) aussehen. Beurteilungen und Noten bleiben gleich.",
   "Try the demo assignment": "Demo-Prüfung ausprobieren",
-  "Five example drawings with finished AI suggestions. You do not need a key for it.": "Fünf Beispielzeichnungen mit fertigen Vorschlägen der KI. Dafür brauchst du keinen Schlüssel."
+  "Five example drawings with finished AI suggestions. You do not need a key for it.": "Fünf Beispielzeichnungen mit fertigen Vorschlägen der KI. Dafür brauchst du keinen Schlüssel.",
+  "No AI mode": "Ohne KI",
+  "You set every level yourself. The AI only reads data such as criteria and class lists.": "Du setzt jede Stufe selbst. Die KI liest nur Daten wie Kriterien und Klassenlisten."
 }

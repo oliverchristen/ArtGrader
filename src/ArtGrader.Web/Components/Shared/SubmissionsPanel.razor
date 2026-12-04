@@ -38,7 +38,9 @@
         <div class="banner info mb-4">
             <MudIcon Icon="@Icons.Material.Outlined.VisibilityOff" />
             <span>
-                @(T("Prepare the works before the AI sees them: enter names and merge photos of the same work.") + " "
+                @(Exam.WithoutAi
+                    ? T("Prepare the works: enter names and merge photos of the same work.")
+                    : T("Prepare the works before the AI sees them: enter names and merge photos of the same work.") + " "
                     + (Exam.LocalOnly
                         ? T("If there is a name or signature on the piece, open the work and cover that spot.")
                         : T("If there is a name or signature on the piece, open the work and cover that spot, otherwise the AI will see it.")))
@@ -116,6 +118,13 @@ else
             <span>@T("Set the assessment criteria first.") <a href="javascript:void(0)" @onclick="() => ShowStep.InvokeAsync(0)">@T("Go to step 1")</a></span>
         </div>
     }
+    else if (Exam.WithoutAi)
+    {
+        <div class="banner info mb-4">
+            <MudIcon Icon="@Icons.Material.Outlined.Info" />
+            <span>@T("No AI mode: open each work and set the levels yourself.")</span>
+        </div>
+    }
     else if (!Settings.CanGrade(Exam))
     {
         <div class="banner mb-4">
@@ -137,11 +146,14 @@ else
     else
     {
         <div class="toolbar">
-            <MudButton Class="btn-ink" StartIcon="@Icons.Material.Filled.AutoAwesome" Disabled="@(ungraded.Count == 0 || !CanGrade)"
-                       OnClick="() => GradeAsync(ungraded)">
-                @(ungraded.Count == 0 ? T("All assessed") : T("Assess {0} works", ungraded.Count))
-            </MudButton>
-            @if (selected.Count > 0)
+            @if (!Exam.WithoutAi)
+            {
+                <MudButton Class="btn-ink" StartIcon="@Icons.Material.Filled.AutoAwesome" Disabled="@(ungraded.Count == 0 || !CanGrade)"
+                           OnClick="() => GradeAsync(ungraded)">
+                    @(ungraded.Count == 0 ? T("All assessed") : T("Assess {0} works", ungraded.Count))
+                </MudButton>
+            }
+            @if (selected.Count > 0 && !Exam.WithoutAi)
             {
                 <MudButton Class="btn-soft" StartIcon="@Icons.Material.Outlined.Refresh" Disabled="@(!CanGrade)" OnClick="GradeSelectedAsync">
                     @T("Reassess selection")
@@ -191,10 +203,13 @@ else
                     <WorkName Submission="submission" Renamed="OnRenamed" Suggest="Suggest" />
                     <div class="work-foot">
                         <span class="@($"status s-{submission.Status}")"><span class="dot"></span>@LevelText.Label(submission.Status)</span>
-                        <MudTooltip Text="@(submission.GradedAt is null ? T("Have the AI assess it") : T("Reassess"))">
-                            <MudIconButton Icon="@Icons.Material.Outlined.AutoAwesome" Size="Size.Small"
-                                           Disabled="@(!CanGrade || busy)" OnClick="() => GradeAsync([submission])" aria-label="@T("Assess")" />
-                        </MudTooltip>
+                        @if (!Exam.WithoutAi)
+                        {
+                            <MudTooltip Text="@(submission.GradedAt is null ? T("Have the AI assess it") : T("Reassess"))">
+                                <MudIconButton Icon="@Icons.Material.Outlined.AutoAwesome" Size="Size.Small"
+                                               Disabled="@(!CanGrade || busy)" OnClick="() => GradeAsync([submission])" aria-label="@T("Assess")" />
+                            </MudTooltip>
+                        }
                     </div>
                     @if (submission.Status == SubmissionStatus.Fehler && !string.IsNullOrWhiteSpace(submission.ErrorMessage))
                     {
@@ -213,7 +228,7 @@ else
         }
         else
         {
-            @if (Exam.Submissions.Any(s => s.Status != SubmissionStatus.Abgeschlossen))
+            @if (Exam.Submissions.Any(s => s.Status != SubmissionStatus.Abgeschlossen) && !Exam.WithoutAi)
             {
                 <span class="muted">@T("Have the AI assess the works first.")</span>
             }
@@ -266,9 +281,10 @@ else
 
     private void OnClassListChanged() => classNames = ClassList.Parse(Exam.ClassList);
 
-    /// <summary>The first work that has a suggestion and still waits for the teacher.</summary>
+    /// <summary>The next work to check: one with AI suggestions, or in no AI mode any work not yet completed.</summary>
     private Submission? NextToReview() =>
-        Exam.Submissions.FirstOrDefault(s => s.Status is SubmissionStatus.Vorschlag);
+        Exam.Submissions.FirstOrDefault(s => s.Status is SubmissionStatus.Vorschlag
+            || (Exam.WithoutAi && s.Status is not (SubmissionStatus.Abgeschlossen or SubmissionStatus.InWarteschlange or SubmissionStatus.WirdBewertet)));
 
     private string ReviewUrl(Submission submission) => $"/assignments/{Exam.Id}/works/{submission.Id}";
 

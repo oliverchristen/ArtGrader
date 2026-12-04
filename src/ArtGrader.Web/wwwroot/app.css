@@ -2501,12 +2501,54 @@ table.grades td.photo .placeholder {
     background: var(--line);
 }
 
-table.grades td.name a {
-    font-family: var(--sans);
-    font-weight: 700;
-    font-size: 1rem;
+/* The name can be changed in the grade list too; the icon beside it opens the work. */
+table.grades td.name .name-edit {
+    display: flex;
+    align-items: flex-start;
+    gap: 2px;
+    min-width: 150px;
+}
+
+table.grades td.name .work-name {
+    margin-top: 0;
+    flex: 1;
+}
+
+table.grades td.name .work-name input {
+    font-size: 1rem !important;
+}
+
+table.grades td.name a.open-work {
+    color: var(--ink-faint);
+    padding-top: 8px;
+}
+
+table.grades td.name a.open-work:hover {
     color: var(--ink);
-    text-decoration: none;
+}
+
+table.grades td.self-cell input {
+    width: 4.2em;
+    font: inherit;
+    font-weight: 700;
+    text-align: center;
+    border: 1px dashed var(--line-strong);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--ink);
+    padding: 3px 2px;
+    -moz-appearance: textfield;
+}
+
+table.grades td.self-cell input::-webkit-outer-spin-button,
+table.grades td.self-cell input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+table.grades td.self-cell input:focus {
+    border-style: solid;
+    outline: none;
 }
 
 /* Each level has a sign as well as a colour, so the levels can be told apart without colour vision. */

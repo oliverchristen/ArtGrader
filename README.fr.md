@@ -73,7 +73,7 @@ décide et ce que l'école devrait clarifier. Il s'ouvre dans ArtGrader sous
 4. **Évaluer les travaux** – avec « Évaluer … travaux », l'IA propose pour chaque critère un niveau avec une
    justification (Claude : environ 30–60 s par travail, trois à la fois). Vérifiez ensuite chaque travail : photo à
    gauche, critères à droite. Tout ce qui vient de l'IA est marqué en bleu avec « ✦ IA », rempli de couleur = compte.
-   Un clic remplace la proposition. Si un travail se situe entre deux niveaux, cliquez sur le bouton étroit entre eux : il compte les points au milieu des deux niveaux. Les évaluations incertaines sont marquées en jaune. Le bouton principal dit ce
+   Un clic remplace la proposition. Si un travail se situe entre deux niveaux, cliquez sur le bouton étroit entre eux : il compte les points au milieu des deux niveaux. En **mode sans IA** (un interrupteur à la création de l'épreuve et à l'étape 1), l'IA n'évalue pas les travaux : vous fixez vous-même chaque niveau, et l'IA lit seulement des données comme les critères et les listes de classe. Sous « Auto-évaluation », vous saisissez la note que l'élève se donne ; elle ne compte jamais pour la note. Les évaluations incertaines sont marquées en jaune. Le bouton principal dit ce
    qu'il fait : « Accepter 5 niveaux de l'IA & suivant » termine le travail et accepte ainsi chaque niveau de l'IA
    que vous n'avez pas modifié, puis passe au prochain travail ouvert ; tant qu'un critère est ouvert, il s'appelle
    « Évaluer le critère ouvert » et y mène. Touches : 1–4 fixent le niveau, ↑ ↓ choisissent le critère, ← → le
@@ -89,6 +89,9 @@ décide et ce que l'école devrait clarifier. Il s'ouvre dans ArtGrader sous
    toute la classe). Si vous n'avez pas écrit de retour, le PDF montre celui de l'IA ; ArtGrader ne le copie pas dans
    votre retour. Le PDF indique que l'évaluation a été faite avec l'aide de l'IA, avec quel modèle, et si
    l'enseignant·e l'a terminée.
+   Le nom et l'auto-évaluation se modifient aussi dans la liste de notes. Les niveaux entre deux niveaux apparaissent
+   dans les exports comme dans la liste de notes (+½, ±, −½). Pour l'auto-évaluation, exportez la grille sans niveaux
+   ni note : une grille vierge, ou une par travail avec nom et photo.
 
    ![Notes & export : résultats, liste de notes avec un signe par niveau et le calcul de la note](docs/screenshots/fr/grades.webp)
 

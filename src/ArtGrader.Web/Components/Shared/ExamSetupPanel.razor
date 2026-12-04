@@ -11,6 +11,18 @@
 
 <div class="flow">
     <section class="sheet">
+        <h2 class="sheet-title">@T("Assessment")</h2>
+        <div class="@($"privacy-choice {(grading.WithoutAi ? "on" : "")}")">
+            <MudSwitch T="bool" Value="grading.WithoutAi" ValueChanged="SetWithoutAiAsync" Color="Color.Primary" Label="@T("No AI mode")" />
+            <p>
+                @(grading.WithoutAi
+                    ? T("The AI does not assess the works: you set every level yourself. It only reads data: criteria from a sheet, names from a class list, and it can propose criteria.")
+                    : T("Turn on to assess the works without AI. The AI then only reads data such as criteria and class lists."))
+            </p>
+        </div>
+    </section>
+
+    <section class="sheet">
         <h2 class="sheet-title">@T("Data protection")</h2>
         @if (Settings.Provider == AiProvider.Ollama)
         {
@@ -186,10 +198,13 @@
                                          OnClick="() => RemoveCriterionAsync(category, criterion)">@T("Remove criterion")</MudMenuItem>
                         </MudMenu>
                         <div class="criterion-tools">
-                            <span class="seg" role="radiogroup" aria-label="@T("Who assesses")">
-                                <button type="button" class="@(teacher ? "" : "on")" @onclick="() => SetAssessor(criterion, AssessedBy.Ai)">@T("AI suggests")</button>
-                                <button type="button" class="@(teacher ? "on teacher" : "")" @onclick="() => SetAssessor(criterion, AssessedBy.Teacher)">@T("teacher only")</button>
-                            </span>
+                            @if (!grading.WithoutAi)
+                            {
+                                <span class="seg" role="radiogroup" aria-label="@T("Who assesses")">
+                                    <button type="button" class="@(teacher ? "" : "on")" @onclick="() => SetAssessor(criterion, AssessedBy.Ai)">@T("AI suggests")</button>
+                                    <button type="button" class="@(teacher ? "on teacher" : "")" @onclick="() => SetAssessor(criterion, AssessedBy.Teacher)">@T("teacher only")</button>
+                                </span>
+                            }
                             <span class="weight">
                                 @T("Weight")
                                 <button type="button" @onclick="() => ChangeWeight(criterion, -0.5m)" aria-label="@T("Decrease weight")">−</button>
@@ -296,7 +311,7 @@
             return;
         }
         loadedFor = Exam.Id;
-        grading = new Exam { Id = Exam.Id, LocalOnly = Exam.LocalOnly };
+        grading = new Exam { Id = Exam.Id, LocalOnly = Exam.LocalOnly, WithoutAi = Exam.WithoutAi };
         categories = CopyOf(Exam.Categories);
     }
 
@@ -445,6 +460,14 @@
         await Repository.SetLocalOnlyAsync(Exam.Id, value);
         await Changed.InvokeAsync();
         Snackbar.Add(value ? T("This assignment is now assessed locally only.") : T("This assignment may be assessed with Claude again."), Severity.Success);
+    }
+
+    private async Task SetWithoutAiAsync(bool value)
+    {
+        grading.WithoutAi = value;
+        await Repository.SetWithoutAiAsync(Exam.Id, value);
+        await Changed.InvokeAsync();
+        Snackbar.Add(value ? T("No AI mode is on: you assess the works yourself.") : T("The AI may suggest levels again."), Severity.Success);
     }
 
     private async Task GoNextAsync()

@@ -8,8 +8,13 @@ namespace ArtGrader.Web.Export;
 
 public static class ExcelExporter
 {
-    public static byte[] Create(Exam exam)
+    /// <summary>
+    /// The grade list. Each level appears as in the grade list of the app: its sign on its colour; a level between two
+    /// levels has the stripes of both colours.
+    /// </summary>
+    public static byte[] Create(Exam exam, PdfColors? colors = null)
     {
+        var c = colors ?? PdfColors.Atelier;
         using var workbook = new XLWorkbook();
         var criteria = exam.OrderedCriteria().ToList();
         var categoryNames = exam.Categories.SelectMany(c => c.Criteria.Select(k => (k.Id, c.Name))).ToDictionary(x => x.Id, x => x.Name);
@@ -31,9 +36,12 @@ public static class ExcelExporter
         }
         var pointsColumn = column++;
         var gradeColumn = column++;
+        var selfColumn = column++;
         var statusColumn = column;
         sheet.Cell(headerRow, pointsColumn).Value = T("Points");
         sheet.Cell(headerRow, gradeColumn).Value = T("Grade");
+        sheet.Cell(headerRow, selfColumn).Value = T("Self-assessment");
+        sheet.Cell(headerRow, selfColumn).GetComment().AddText(T("The student's own grade. Not part of any grade."));
         sheet.Cell(headerRow, statusColumn).Value = T("Status");
         sheet.Row(headerRow).Style.Font.Bold = true;
 
@@ -46,7 +54,7 @@ public static class ExcelExporter
                 var assessment = submission.Assessments.FirstOrDefault(a => a.CriterionId == criteria[i].Id);
                 if (assessment?.EffectiveLevel is { } level)
                 {
-                    sheet.Cell(row, i + 2).Value = LevelText.Short(level, assessment.EffectiveBetween);
+                    PaintLevel(sheet.Cell(row, i + 2), level, assessment.EffectiveBetween, c);
                 }
             }
             var result = GradeCalculator.Calculate(exam, submission);
@@ -57,6 +65,11 @@ public static class ExcelExporter
                 sheet.Cell(row, gradeColumn).Value = grade.Value;
                 sheet.Cell(row, gradeColumn).Style.NumberFormat.Format = "0.0#";
             }
+            if (submission.SelfAssessment is { } self)
+            {
+                sheet.Cell(row, selfColumn).Value = self;
+                sheet.Cell(row, selfColumn).Style.NumberFormat.Format = "0.0#";
+            }
             sheet.Cell(row, statusColumn).Value = LevelText.Label(submission.Status);
             row++;
         }
@@ -65,6 +78,15 @@ public static class ExcelExporter
         table.Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
         table.Style.Border.InsideBorder = XLBorderStyleValues.Thin;
         sheet.Columns().AdjustToContents();
+
+        // The key to the signs, below the table.
+        var keyRow = row + 1;
+        foreach (var (level, between) in LevelsWithBetween())
+        {
+            PaintLevel(sheet.Cell(keyRow, 1), level, between, c);
+            sheet.Cell(keyRow, 2).Value = LevelText.Label(level, between);
+            keyRow++;
+        }
 
         var legend = workbook.Worksheets.Add(T("Criteria"));
         legend.Cell(1, 1).Value = T("Code");
@@ -88,5 +110,39 @@ public static class ExcelExporter
         using var stream = new MemoryStream();
         workbook.SaveAs(stream);
         return stream.ToArray();
+    }
+
+    /// <summary>The four levels from the top, each followed by the level between it and the next lower one.</summary>
+    private static IEnumerable<(Level Level, bool Between)> LevelsWithBetween()
+    {
+        foreach (var level in LevelText.AllDescending)
+        {
+            if (level != Level.Uebertroffen)
+            {
+                yield return (level, true);
+            }
+            yield return (level, false);
+        }
+    }
+
+    private static void PaintLevel(IXLCell cell, Level level, bool between, PdfColors c)
+    {
+        between = between && level != Level.Uebertroffen;
+        cell.Value = LevelText.Sign(level, between);
+        cell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+        cell.Style.Font.Bold = true;
+        if (between)
+        {
+            // Stripes of both colours, as the two-coloured dot in the app.
+            cell.Style.Fill.BackgroundColor = XLColor.FromHtml(c.LevelColor(level));
+            cell.Style.Fill.PatternColor = XLColor.FromHtml(c.LevelColor(level + 1));
+            cell.Style.Fill.PatternType = XLFillPatternValues.LightUp;
+            cell.Style.Font.FontColor = XLColor.FromHtml(c.Ink);
+        }
+        else
+        {
+            cell.Style.Fill.BackgroundColor = XLColor.FromHtml(c.LevelColor(level));
+            cell.Style.Font.FontColor = XLColor.FromHtml(c.MarkInk(level));
+        }
     }
 }

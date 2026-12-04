@@ -54,9 +54,12 @@ else
                 {
                     <span class="faint" style="font-size:.85rem">@T("✓ saved")</span>
                 }
-                <MudButton Class="btn-soft" StartIcon="@Icons.Material.Outlined.AutoAwesome" Disabled="@(busy || !Settings.CanGrade(exam))" OnClick="RegradeAsync">
-                    @(submission.GradedAt is null ? T("Get AI suggestion") : T("Reassess"))
-                </MudButton>
+                @if (!exam.WithoutAi)
+                {
+                    <MudButton Class="btn-soft" StartIcon="@Icons.Material.Outlined.AutoAwesome" Disabled="@(busy || !Settings.CanGrade(exam))" OnClick="RegradeAsync">
+                        @(submission.GradedAt is null ? T("Get AI suggestion") : T("Reassess"))
+                    </MudButton>
+                }
                 <MudButton Class="btn-soft" StartIcon="@Icons.Material.Outlined.PictureAsPdf" Target="_blank"
                            Href="@($"/export/{exam.Id}/assessments.pdf?submission={submission.Id}&justifications={Settings.ExportJustifications.ToString().ToLowerInvariant()}&points={Settings.ExportPoints.ToString().ToLowerInvariant()}")">PDF</MudButton>
                 @if (submission.Status == SubmissionStatus.Abgeschlossen)
@@ -152,16 +155,23 @@ else
                     <MudNumericField T="decimal?" Value="submission.FinalGradeOverride" ValueChanged="SetOverrideAsync" Label="@T("Set grade yourself")"
                                      Variant="Variant.Outlined" Margin="Margin.Dense" Min="1" Max="6" Step="0.25m" Clearable="true"
                                      HideSpinButtons="true" Placeholder="@T("e.g. 4.75")" Class="grade-override mt-3" />
+                    <MudNumericField T="decimal?" Value="submission.SelfAssessment" ValueChanged="SetSelfAssessmentAsync" Label="@T("Self-assessment")"
+                                     Variant="Variant.Outlined" Margin="Margin.Dense" Min="1" Max="6" Step="0.25m" Clearable="true"
+                                     HideSpinButtons="true" Placeholder="@T("e.g. 4.75")" Class="grade-override mt-3"
+                                     HelperText="@T("The student's own grade. Not part of any grade.")" />
                 </div>
             </section>
 
             <section class="sheet">
                 <div class="d-flex justify-space-between align-center flex-wrap gap-2 mb-2">
                     <h2 class="sheet-title">@T("Assessment")</h2>
-                    <span class="ai-legend"><span class="ai-mark">@T("✦ AI")</span> @T("= AI suggestion · filled with colour = applies")</span>
+                    @if (!exam.WithoutAi)
+                    {
+                        <span class="ai-legend"><span class="ai-mark">@T("✦ AI")</span> @T("= AI suggestion · filled with colour = applies")</span>
+                    }
                 </div>
                 <div class="d-flex justify-space-between align-center flex-wrap gap-2 mb-2">
-                    <span class="faint" style="font-size:.8rem">@T("The AI's justifications only appear in the PDF if you include them when exporting.")</span>
+                    <span class="faint" style="font-size:.8rem">@(exam.WithoutAi ? "" : T("The AI's justifications only appear in the PDF if you include them when exporting."))</span>
                     <span class="key-hint" aria-hidden="true">@T("Keys: 1–4 level · ↑ ↓ criterion · ← → work · Enter complete")</span>
                 </div>
                 @foreach (var category in exam.Categories)
@@ -244,7 +254,7 @@ else
 
             <section class="sheet">
                 <h2 class="sheet-title">@T("Feedback")</h2>
-                <p class="sheet-sub">@T("‘Your feedback’ appears on the assessment sheet (PDF) for the student. If it stays empty, the AI's feedback appears there instead.")</p>
+                <p class="sheet-sub">@(exam.WithoutAi ? T("‘Your feedback’ appears on the assessment sheet (PDF) for the student.") : T("‘Your feedback’ appears on the assessment sheet (PDF) for the student. If it stays empty, the AI's feedback appears there instead."))</p>
                 @if (!string.IsNullOrWhiteSpace(submission.AiStrengths) || !string.IsNullOrWhiteSpace(submission.AiNextSteps))
                 {
                     <div class="ai-box mb-4">
@@ -533,6 +543,12 @@ else
     private async Task SetOverrideAsync(decimal? value)
     {
         submission!.FinalGradeOverride = value is null ? null : Math.Clamp(value.Value, 1m, 6m);
+        await SaveAsync(complete: submission.Status == SubmissionStatus.Abgeschlossen);
+    }
+
+    private async Task SetSelfAssessmentAsync(decimal? value)
+    {
+        submission!.SelfAssessment = value is null ? null : Math.Clamp(value.Value, 1m, 6m);
         await SaveAsync(complete: submission.Status == SubmissionStatus.Abgeschlossen);
     }
 

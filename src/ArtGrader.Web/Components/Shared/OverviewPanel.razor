@@ -98,6 +98,7 @@ else
                         }
                         <th>@T("Points")</th>
                         <th>@T("Grade")</th>
+                        <th title="@T("The student's own grade. Not part of any grade.")">@T("Self-assessment")</th>
                         <th>@T("Status")</th>
                     </tr>
                 </thead>
@@ -121,11 +122,12 @@ else
                                 }
                             </td>
                             <td class="name">
-                                <a href="@($"/assignments/{Exam.Id}/works/{submission.Id}")">@submission.StudentName</a>
-                                @if (submission.HasPlaceholderName)
-                                {
-                                    <span class="name-hint">@T("random name")</span>
-                                }
+                                <div class="name-edit">
+                                    <WorkName Submission="submission" Renamed="OnRenamed" Suggest="Suggest" />
+                                    <a href="@($"/assignments/{Exam.Id}/works/{submission.Id}")" class="open-work" title="@T("Open the work")" aria-label="@T("Open the work of {0}", submission.StudentName)">
+                                        <MudIcon Icon="@Icons.Material.Outlined.OpenInNew" Size="Size.Small" />
+                                    </a>
+                                </div>
                             </td>
                             @foreach (var criterion in criteria)
                             {
@@ -179,6 +181,10 @@ else
                                     <span class="faint">–</span>
                                 }
                             </td>
+                            <td class="self-cell">
+                                <input type="number" min="1" max="6" step="0.25" placeholder="–" value="@submission.SelfAssessment?.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)"
+                                       @onchange="e => SetSelfAssessmentAsync(submission, e.Value as string)" aria-label="@T("Self-assessment of {0}", submission.StudentName)" />
+                            </td>
                             <td><span class="@($"status s-{submission.Status}")"><span class="dot"></span>@LevelText.Label(submission.Status)</span></td>
                         </tr>
                     }
@@ -217,15 +223,30 @@ else
             <p class="muted mb-3">@T("Not all works are completed yet. Open works appear with a provisional grade.")</p>
         }
         <MudSwitch @bind-Value="withPoints" @bind-Value:after="RememberExportOptions" Color="Color.Primary" Label="@T("Show the points on the assessment sheets")" />
-        <MudSwitch @bind-Value="withJustifications" @bind-Value:after="RememberExportOptions" Color="Color.Primary" Label="@T("Include the AI's justifications in the assessment sheets")" />
+        @if (!Exam.WithoutAi)
+        {
+            <MudSwitch @bind-Value="withJustifications" @bind-Value:after="RememberExportOptions" Color="Color.Primary" Label="@T("Include the AI's justifications in the assessment sheets")" />
+        }
         <p class="faint" style="font-size:.85rem">
-            @T("Always on the assessment sheet: photo, levels, grade and your feedback. If you have not written any, the AI's feedback is shown instead. Justifications only appear for criteria where you accepted the AI's level.")
+            @(Exam.WithoutAi
+                ? T("Always on the assessment sheet: photo, levels, grade, your feedback and the self-assessment.")
+                : T("Always on the assessment sheet: photo, levels, grade and your feedback. If you have not written any, the AI's feedback is shown instead. Justifications only appear for criteria where you accepted the AI's level."))
         </p>
         <div class="next-step">
             <MudButton Class="btn-soft" Size="Size.Large" StartIcon="@Icons.Material.Outlined.GridOn" Href="@($"/export/{Exam.Id}/grades.xlsx")" Target="_blank">@T("Grade list (Excel)")</MudButton>
             <MudButton Class="btn-ink" Size="Size.Large" StartIcon="@Icons.Material.Outlined.PictureAsPdf" Target="_blank"
                        Href="@($"/export/{Exam.Id}/assessments.pdf?justifications={withJustifications.ToString().ToLowerInvariant()}&points={withPoints.ToString().ToLowerInvariant()}")">
                 @T("Assessment sheets (PDF)")
+            </MudButton>
+        </div>
+        <h3 class="sheet-title mt-6" style="font-size:1.1rem">@T("Sheets for the self-assessment")</h3>
+        <p class="sheet-sub">@T("The assessment sheet without levels and grade, for the students to assess themselves.")</p>
+        <div class="d-flex flex-wrap gap-3">
+            <MudButton Class="btn-soft" StartIcon="@Icons.Material.Outlined.Description" Target="_blank" Href="@($"/export/{Exam.Id}/self-assessment.pdf")">
+                @T("One blank sheet (PDF)")
+            </MudButton>
+            <MudButton Class="btn-soft" StartIcon="@Icons.Material.Outlined.PictureAsPdf" Target="_blank" Href="@($"/export/{Exam.Id}/self-assessment.pdf?works=true")">
+                @T("One sheet per work, with name and photo (PDF)")
             </MudButton>
         </div>
     </section>
@@ -287,6 +308,7 @@ else
             settings = Copy(Exam.Settings);
             lastValid = Copy(Exam.Settings);
         }
+        classNames = ClassList.Parse(Exam.ClassList);
         Recalculate();
     }
 
@@ -351,6 +373,33 @@ else
         var points = count * used.PointsErfuellt;
         var grade = GradeCalculator.ToGrade(points, maxPoints, used);
         return T("everything ‘met’ = {0}/{1} points → {2:0.0#}", points, maxPoints, grade);
+    }
+
+    private IReadOnlyList<string> classNames = [];
+
+    private Func<Submission, string?, IReadOnlyList<string>>? Suggest => classNames.Count == 0 ? null : SuggestNames;
+
+    private IReadOnlyList<string> SuggestNames(Submission submission, string? typed) =>
+        ClassList.Suggestions(
+            classNames,
+            Exam.Submissions.Where(s => s.Id != submission.Id && !s.HasPlaceholderName).Select(s => s.StudentName),
+            typed);
+
+    private async Task OnRenamed((Submission Submission, string Name) change)
+    {
+        (change.Submission.StudentName, change.Submission.HasPlaceholderName) = await Repository.RenameSubmissionAsync(change.Submission.Id, change.Name);
+        Events.Raise(Exam.Id, change.Submission.Id);
+    }
+
+    /// <summary>The student's own grade from 1 to 6; an empty field removes it. It never counts for a grade.</summary>
+    private async Task SetSelfAssessmentAsync(Submission submission, string? text)
+    {
+        decimal? grade = decimal.TryParse(text, System.Globalization.NumberStyles.Number, System.Globalization.CultureInfo.InvariantCulture, out var value)
+            ? Math.Clamp(value, 1m, 6m)
+            : null;
+        submission.SelfAssessment = grade;
+        await Repository.SetSelfAssessmentAsync(submission.Id, grade);
+        Events.Raise(Exam.Id, submission.Id);
     }
 
     private static string LevelClass(Level? level, bool between = false) =>

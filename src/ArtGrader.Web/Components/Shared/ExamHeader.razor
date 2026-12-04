@@ -109,7 +109,7 @@
         var works = Exam.Submissions.Count;
         yield return (0, T("Task & criteria"), Exam.OrderedCriteria().Any());
         yield return (1, T("Add works"), works > 0);
-        yield return (2, T("Assess works"), works > 0 && Exam.Submissions.All(s => s.GradedAt is not null));
+        yield return (2, T("Assess works"), works > 0 && Exam.Submissions.All(s => Exam.WithoutAi ? s.Status == SubmissionStatus.Abgeschlossen : s.GradedAt is not null));
         yield return (3, T("Grades & export"), works > 0 && Exam.Submissions.All(s => s.Status == SubmissionStatus.Abgeschlossen));
     }
 

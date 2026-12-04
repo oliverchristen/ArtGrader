@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261204090000_TeacherBetween";
+    public override string LastMigrationId => "20261205090000_NoAiAndSelfAssessment";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -157,6 +157,9 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("TEXT");
 
+                b.Property<bool>("WithoutAi")
+                    .HasColumnType("INTEGER");
+
                 b.HasKey("Id");
 
                 b.ToTable("Exams");
@@ -262,6 +265,9 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<int?>("ModelProvider")
                     .HasColumnType("INTEGER");
+
+                b.Property<decimal?>("SelfAssessment")
+                    .HasColumnType("TEXT");
 
                 b.Property<int>("Status")
                     .HasColumnType("INTEGER");

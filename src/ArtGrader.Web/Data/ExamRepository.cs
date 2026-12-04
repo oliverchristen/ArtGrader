@@ -59,10 +59,10 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
         return exam;
     }
 
-    public async Task<Exam> CreateAsync(string title, string schoolClass, DateOnly date)
+    public async Task<Exam> CreateAsync(string title, string schoolClass, DateOnly date, bool withoutAi = false)
     {
         await using var db = await factory.CreateDbContextAsync();
-        var exam = new Exam { Title = title.Trim(), SchoolClass = schoolClass.Trim(), Date = date };
+        var exam = new Exam { Title = title.Trim(), SchoolClass = schoolClass.Trim(), Date = date, WithoutAi = withoutAi };
         db.Exams.Add(exam);
         await db.SaveChangesAsync();
         return exam;
@@ -96,6 +96,33 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
         await using var db = await factory.CreateDbContextAsync();
         var exam = await db.Exams.FirstAsync(e => e.Id == examId);
         exam.LocalOnly = localOnly;
+        await db.SaveChangesAsync();
+    }
+
+    /// <summary>
+    /// Turns the no AI mode on or off. Works waiting for the AI go back to new: the queue would not assess them anyway.
+    /// </summary>
+    public async Task SetWithoutAiAsync(Guid examId, bool withoutAi)
+    {
+        await using var db = await factory.CreateDbContextAsync();
+        var exam = await db.Exams.Include(e => e.Submissions).FirstAsync(e => e.Id == examId);
+        exam.WithoutAi = withoutAi;
+        if (withoutAi)
+        {
+            foreach (var submission in exam.Submissions.Where(s => s.Status == SubmissionStatus.InWarteschlange))
+            {
+                submission.Status = SubmissionStatus.Neu;
+            }
+        }
+        await db.SaveChangesAsync();
+    }
+
+    /// <summary>The student's own grade; null removes it.</summary>
+    public async Task SetSelfAssessmentAsync(Guid submissionId, decimal? grade)
+    {
+        await using var db = await factory.CreateDbContextAsync();
+        var submission = await db.Submissions.FirstAsync(s => s.Id == submissionId);
+        submission.SelfAssessment = grade;
         await db.SaveChangesAsync();
     }
 
@@ -497,6 +524,7 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
         var submission = await db.Submissions.Include(s => s.Assessments).FirstAsync(s => s.Id == source.Id);
         submission.TeacherComment = source.TeacherComment;
         submission.FinalGradeOverride = source.FinalGradeOverride;
+        submission.SelfAssessment = source.SelfAssessment;
         if (source.StudentName.Trim() != submission.StudentName || string.IsNullOrWhiteSpace(source.StudentName))
         {
             await ApplyNameAsync(db, submission, source.StudentName);

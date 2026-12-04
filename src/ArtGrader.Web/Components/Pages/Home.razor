@@ -103,6 +103,10 @@
             <MudTextField @bind-Value="title" Label="@T("Title")" Placeholder="@T("e.g. City from above")" Variant="Variant.Outlined" Immediate="true" />
             <MudTextField @bind-Value="schoolClass" Label="@T("Class")" Placeholder="@T("e.g. 2b")" Variant="Variant.Outlined" />
             <MudDatePicker @bind-Date="date" Label="@T("Date")" Variant="Variant.Outlined" DateFormat="@T("dd/MM/yyyy")" Culture="@culture" />
+            <div>
+                <MudSwitch @bind-Value="withoutAi" Color="Color.Primary" Label="@T("No AI mode")" />
+                <div class="faint" style="font-size:.85rem">@T("You set every level yourself. The AI only reads data such as criteria and class lists.")</div>
+            </div>
             <MudButton Class="btn-ink mt-1" Disabled="@string.IsNullOrWhiteSpace(title)" OnClick="CreateAsync" StartIcon="@Icons.Material.Filled.Add">
                 @T("Create assignment")
             </MudButton>
@@ -124,6 +128,7 @@
     private string title = "";
     private string schoolClass = "";
     private DateTime? date = DateTime.Today;
+    private bool withoutAi;
 
     private List<ExamSummary> pastSemesters = [];
     private bool openingDemo;
@@ -173,7 +178,7 @@
 
     private async Task CreateAsync()
     {
-        var exam = await Repository.CreateAsync(title, schoolClass, DateOnly.FromDateTime(date ?? DateTime.Today));
+        var exam = await Repository.CreateAsync(title, schoolClass, DateOnly.FromDateTime(date ?? DateTime.Today), withoutAi);
         Navigation.NavigateTo($"/assignments/{exam.Id}");
     }
 }

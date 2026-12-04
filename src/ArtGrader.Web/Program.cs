@@ -205,13 +205,13 @@ app.MapGet("/page/{pageId:guid}", async (Guid pageId, ExamRepository repository,
     return Results.File(ArtGrader.Core.Images.ImageCover.Apply(bytes, page.Covers, page.Crop), "image/jpeg");
 });
 
-app.MapGet("/export/{examId:guid}/grades.xlsx", async (Guid examId, ExamRepository repository) =>
+app.MapGet("/export/{examId:guid}/grades.xlsx", async (Guid examId, ExamRepository repository, SettingsStore settings) =>
 {
     var exam = await repository.GetAsync(examId);
     return exam is null
         ? Results.NotFound()
         : Results.File(
-            ExcelExporter.Create(exam),
+            ExcelExporter.Create(exam, PdfColors.For(settings.Theme)),
             "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             FileName(exam.Title, T("Grades"), "xlsx"));
 });
@@ -230,21 +230,30 @@ app.MapGet(
         {
             return Results.NotFound();
         }
-        var images = new Dictionary<Guid, byte[]>();
-        foreach (var image in selected.SelectMany(s => s.Images.OrderBy(i => i.Order).Take(4)))
-        {
-            if (files.TryResolveExisting(image.RelativePath) is not null)
-            {
-                var covered = ArtGrader.Core.Images.ImageCover.Apply(await files.ReadAsync(image.RelativePath, ct), image.Covers, image.Crop);
-                await using var original = new MemoryStream(covered);
-                images[image.Id] = await ArtGrader.Core.Images.ImagePreprocessor.ToJpegAsync(original, 1200, ct);
-            }
-        }
+        var images = await SheetImagesAsync(selected, files, ct);
         var name = submission is null ? T("Assessments") : selected[0].StudentName;
         return Results.File(
             FeedbackPdf.Create(exam, selected, justifications ?? false, images, points ?? true, PdfColors.For(settings.Theme)),
             "application/pdf",
             FileName(exam.Title, name, "pdf"));
+    });
+
+// The assessment sheet without levels and grade, for the self-assessment: one blank sheet, or one per work.
+app.MapGet(
+    "/export/{examId:guid}/self-assessment.pdf",
+    async (Guid examId, bool? works, ExamRepository repository, FileStore files, SettingsStore settings, CancellationToken ct) =>
+    {
+        var exam = await repository.GetAsync(examId);
+        if (exam is null)
+        {
+            return Results.NotFound();
+        }
+        var selected = works == true ? exam.Submissions : [];
+        var images = await SheetImagesAsync(selected, files, ct);
+        return Results.File(
+            FeedbackPdf.CreateBlank(exam, selected, images, PdfColors.For(settings.Theme)),
+            "application/pdf",
+            FileName(exam.Title, T("Self-assessment"), "pdf"));
     });
 
 app.Lifetime.ApplicationStarted.Register(() =>
@@ -287,4 +296,20 @@ static string FileName(string examTitle, string name, string extension)
         builder.Append(invalid.Contains(c) ? '_' : c);
     }
     return builder.ToString();
+}
+
+// The first photos of each work as they go on the assessment sheet: covered, cropped and made smaller.
+static async Task<Dictionary<Guid, byte[]>> SheetImagesAsync(IEnumerable<ArtGrader.Core.Domain.Submission> submissions, FileStore files, CancellationToken ct)
+{
+    var images = new Dictionary<Guid, byte[]>();
+    foreach (var image in submissions.SelectMany(s => s.Images.OrderBy(i => i.Order).Take(4)))
+    {
+        if (files.TryResolveExisting(image.RelativePath) is not null)
+        {
+            var covered = ArtGrader.Core.Images.ImageCover.Apply(await files.ReadAsync(image.RelativePath, ct), image.Covers, image.Crop);
+            await using var original = new MemoryStream(covered);
+            images[image.Id] = await ArtGrader.Core.Images.ImagePreprocessor.ToJpegAsync(original, 1200, ct);
+        }
+    }
+    return images;
 }

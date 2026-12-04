@@ -120,4 +120,57 @@ public class ExportTests
         Assert.True(rows["Noah"].Cell(6).IsEmpty());
         Assert.Equal(3, workbook.Worksheet("Kriterien").RowsUsed().Count() - 1);
     }
+
+    [Fact]
+    public void Excel_shows_levels_with_their_sign_and_the_self_assessment_beside_the_grade()
+    {
+        var exam = ExampleExam();
+        var noah = exam.Submissions[1];
+        noah.AssessmentFor(exam.OrderedCriteria().First().Id).SetTeacherLevel(Level.Erfuellt, between: true);
+        noah.SelfAssessment = 4.5m;
+
+        using var workbook = new XLWorkbook(new MemoryStream(ExcelExporter.Create(exam)));
+        var sheet = workbook.Worksheet("Noten");
+
+        Assert.Equal("Selbsteinschätzung", sheet.Cell(4, 7).GetString());
+        Assert.Equal("+½", sheet.Cell(6, 2).GetString());
+        Assert.Equal(XLFillPatternValues.LightUp, sheet.Cell(6, 2).Style.Fill.PatternType);
+        Assert.Equal("++", sheet.Cell(5, 3).GetString());
+        Assert.Equal(4.5, sheet.Cell(6, 7).GetDouble());
+        Assert.True(sheet.Cell(5, 7).IsEmpty());
+        // The self-assessment never counts: Noah's grade stays open.
+        Assert.True(sheet.Cell(6, 6).IsEmpty());
+    }
+
+    [Fact]
+    public void Pdf_shows_a_level_between_two_levels_and_the_self_assessment()
+    {
+        var exam = ExampleExam();
+        var zoe = exam.Submissions[0];
+        zoe.AssessmentFor(exam.OrderedCriteria().First().Id).SetTeacherLevel(Level.Teilweise, between: true);
+        zoe.SelfAssessment = 5m;
+
+        var pdf = FeedbackPdf.Create(exam, [zoe], includeJustifications: true);
+
+        Assert.Equal("%PDF", System.Text.Encoding.ASCII.GetString(pdf, 0, 4));
+        Assert.Equal("Selbsteinschätzung: 5.0", FeedbackPdf.SelfAssessmentLine(zoe));
+        Assert.Null(FeedbackPdf.SelfAssessmentLine(exam.Submissions[1]));
+    }
+
+    [Fact]
+    public void Self_assessment_sheets_come_blank_or_one_per_work()
+    {
+        var exam = ExampleExam();
+
+        var blank = FeedbackPdf.CreateBlank(exam);
+        var perWork = FeedbackPdf.CreateBlank(exam, exam.Submissions);
+
+        Assert.Equal("%PDF", System.Text.Encoding.ASCII.GetString(blank, 0, 4));
+        Assert.Equal("%PDF", System.Text.Encoding.ASCII.GetString(perWork, 0, 4));
+        Assert.Equal(1, PageCount(blank));
+        Assert.Equal(2, PageCount(perWork));
+    }
+
+    private static int PageCount(byte[] pdf) =>
+        System.Text.RegularExpressions.Regex.Matches(System.Text.Encoding.Latin1.GetString(pdf), @"/Type\s*/Page[^s]").Count;
 }

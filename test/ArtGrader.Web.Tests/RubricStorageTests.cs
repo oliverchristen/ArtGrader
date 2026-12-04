@@ -35,6 +35,39 @@ public sealed class RubricStorageTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task No_ai_mode_is_kept_and_sends_waiting_works_back_to_new()
+    {
+        var created = await repository.CreateAsync("Ohne KI", "2b", new DateOnly(2026, 12, 5), withoutAi: true);
+        var waiting = await repository.AddSubmissionAsync(exam.Id, "Lena", []);
+        await repository.SetStatusAsync(waiting.Id, SubmissionStatus.InWarteschlange);
+
+        await repository.SetWithoutAiAsync(exam.Id, true);
+
+        Assert.True((await repository.GetAsync(created.Id))!.WithoutAi);
+        var stored = (await repository.GetAsync(exam.Id))!;
+        Assert.True(stored.WithoutAi);
+        Assert.Equal(SubmissionStatus.Neu, stored.Submissions.Single().Status);
+    }
+
+    [Fact]
+    public async Task The_self_assessment_is_stored_and_does_not_change_the_grade()
+    {
+        var work = await repository.AddSubmissionAsync(exam.Id, "Lena", []);
+
+        await repository.SetSelfAssessmentAsync(work.Id, 4.75m);
+        var stored = (await repository.GetAsync(exam.Id))!.Submissions.Single();
+        stored.TeacherComment = "Gut";
+        await repository.SaveReviewAsync(stored, complete: false);
+
+        var reloaded = (await repository.GetAsync(exam.Id))!;
+        Assert.Equal(4.75m, reloaded.Submissions.Single().SelfAssessment);
+        Assert.Null(ArtGrader.Core.Grading.GradeCalculator.FinalGrade(reloaded, reloaded.Submissions.Single()));
+
+        await repository.SetSelfAssessmentAsync(work.Id, null);
+        Assert.Null((await repository.GetAsync(exam.Id))!.Submissions.Single().SelfAssessment);
+    }
+
+    [Fact]
     public async Task The_lehrplan_21_competence_of_a_criterion_is_kept_and_can_be_changed()
     {
         var criterion = new RubricCriterion { Text = "Die Fluchtlinien treffen sich im Fluchtpunkt.", Competence = "BG.2.B.1" };

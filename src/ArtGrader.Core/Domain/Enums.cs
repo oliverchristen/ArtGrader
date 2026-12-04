@@ -52,6 +52,22 @@ public static class LevelText
     public static string Label(Level level, bool between) =>
         between && level != Level.Uebertroffen ? T("between {0} and {1}", Label(level), Label(level + 1)) : Label(level);
 
+    /// <summary>
+    /// The sign of a level, as in the grade list: ++, +, −, −− and between them +½, ±, −½. With the colour it tells the
+    /// levels apart without colour vision.
+    /// </summary>
+    public static string Sign(Level level, bool between = false) =>
+        (level, between && level != Level.Uebertroffen) switch
+        {
+            (Level.Uebertroffen, _) => "++",
+            (Level.Erfuellt, true) => "+½",
+            (Level.Erfuellt, false) => "+",
+            (Level.Teilweise, true) => "±",
+            (Level.Teilweise, false) => "−",
+            (_, true) => "−½",
+            _ => "−−",
+        };
+
     /// <summary>The short level, or the two short levels it lies between, such as «good–very good».</summary>
     public static string Short(Level level, bool between) =>
         between && level != Level.Uebertroffen ? $"{Short(level)}–{Short(level + 1)}" : Short(level);

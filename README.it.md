@@ -69,7 +69,7 @@ docente e che cosa la scuola dovrebbe chiarire. Si apre in ArtGrader in
    ![Aggiungere lavori: trascinare dentro le foto, ogni lavoro riceve un nome casuale](docs/screenshots/it/capture.webp)
 4. **Valuta lavori** – con «Valuta … lavori» l'IA propone per ogni criterio un livello con una motivazione (Claude:
    circa 30–60 s per lavoro, tre alla volta). Poi controlla ogni lavoro: foto a sinistra, criteri a destra. Tutto ciò
-   che viene dall'IA è segnato in blu con «✦ IA», riempito di colore = vale. Un clic sostituisce la proposta. Se un lavoro sta tra due livelli, clicca il pulsante stretto tra di essi: conta i punti a metà dei due livelli. Le
+   che viene dall'IA è segnato in blu con «✦ IA», riempito di colore = vale. Un clic sostituisce la proposta. Se un lavoro sta tra due livelli, clicca il pulsante stretto tra di essi: conta i punti a metà dei due livelli. Nella **modalità senza IA** (un interruttore alla creazione della prova e al passo 1) l'IA non valuta i lavori: imposti tu ogni livello, e l'IA legge solo dati come criteri ed elenchi della classe. Sotto «Autovalutazione» inserisci il voto che l'allievo si dà; non conta mai per il voto. Le
    valutazioni incerte sono segnate in giallo. Il pulsante principale dice cosa fa: «Accetta 5 livelli dell'IA e avanti» conclude il lavoro e accetta così ogni
    livello dell'IA che non hai modificato, poi passa al prossimo lavoro aperto; finché un criterio è aperto si
    chiama «Valuta il criterio aperto» e porta lì. Tasti: 1–4 impostano il livello, ↑ ↓ scelgono il criterio, ← →
@@ -84,6 +84,9 @@ docente e che cosa la scuola dovrebbe chiarire. Si apre in ArtGrader in
    griglie di valutazione in PDF con una foto del lavoro, nota e feedback (una per una o per tutta la classe). Se non
    hai scritto un feedback, il PDF mostra quello dell'IA; ArtGrader non lo copia nel tuo feedback. Il PDF indica che
    la valutazione è stata fatta con il supporto dell'IA, con quale modello, e se il/la docente l'ha conclusa.
+   Nome e autovalutazione si possono cambiare anche nell'elenco delle note. I livelli tra due livelli appaiono nelle
+   esportazioni come nell'elenco delle note (+½, ±, −½). Per l'autovalutazione esporta la griglia senza livelli né
+   voto: una griglia vuota, o una per lavoro con nome e foto.
 
    ![Note ed esportazione: risultati, elenco delle note con un segno per livello e il calcolo delle note](docs/screenshots/it/grades.webp)
 

@@ -11,6 +11,12 @@ public sealed class Exam
     public StoredFile? RubricFile { get; set; }
     public GradingSettings Settings { get; set; } = new();
     public bool LocalOnly { get; set; }
+
+    /// <summary>
+    /// No AI mode: the AI never assesses the works of this assignment; the teacher sets every level. The AI may still
+    /// read data: criteria from a sheet, names from a class list, or propose criteria.
+    /// </summary>
+    public bool WithoutAi { get; set; }
     public string RubricText { get; set; } = "";
     public StoredFile? LessonFile { get; set; }
     public string LessonText { get; set; } = "";
@@ -73,6 +79,9 @@ public sealed class Submission
     public string AiNextSteps { get; set; } = "";
     public string TeacherComment { get; set; } = "";
     public decimal? FinalGradeOverride { get; set; }
+
+    /// <summary>The grade the student gives themselves («Selbsteinschätzung»). Only shown, never part of a grade.</summary>
+    public decimal? SelfAssessment { get; set; }
     public string? ModelId { get; set; }
 
     /// <summary>Whether <see cref="ModelId"/> ran at Anthropic (Claude) or on this computer (Ollama).</summary>

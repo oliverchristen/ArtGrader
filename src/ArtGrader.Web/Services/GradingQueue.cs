@@ -87,6 +87,12 @@ public sealed class GradingQueue(
         {
             return;
         }
+        if (exam.WithoutAi)
+        {
+            // No AI mode: the teacher assesses every work. The mode may have been turned on while the work waited.
+            await repository.SetStatusAsync(submissionId, SubmissionStatus.Neu);
+            return;
+        }
 
         var local = RoutingModelGateway.RunsLocally(settings.Current(), exam.LocalOnly);
         if (local)

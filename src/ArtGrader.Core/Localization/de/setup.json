@@ -159,5 +159,17 @@
   "Show the points on the assessment sheets": "Punkte auf den Beurteilungsbögen zeigen",
   "Turn left by 90°": "Um 90° nach links drehen",
   "Turn right by 90°": "Um 90° nach rechts drehen",
-  "between two levels": "zwischen zwei Stufen"
+  "between two levels": "zwischen zwei Stufen",
+  "Open the work": "Arbeit öffnen",
+  "Open the work of {0}": "Arbeit von {0} öffnen",
+  "Self-assessment of {0}": "Selbsteinschätzung von {0}",
+  "Always on the assessment sheet: photo, levels, grade, your feedback and the self-assessment.": "Immer auf dem Beurteilungsbogen: Foto, Stufen, Note, deine Rückmeldung und die Selbsteinschätzung.",
+  "Sheets for the self-assessment": "Bögen für die Selbsteinschätzung",
+  "The assessment sheet without levels and grade, for the students to assess themselves.": "Der Beurteilungsbogen ohne Stufen und Note, damit sich die Klasse selbst einschätzt.",
+  "One blank sheet (PDF)": "Ein leerer Bogen (PDF)",
+  "One sheet per work, with name and photo (PDF)": "Ein Bogen pro Arbeit, mit Name und Foto (PDF)",
+  "The AI does not assess the works: you set every level yourself. It only reads data: criteria from a sheet, names from a class list, and it can propose criteria.": "Die KI bewertet die Arbeiten nicht: Du setzt jede Stufe selbst. Sie liest nur Daten: Kriterien aus einem Bogen, Namen aus einer Klassenliste, und sie kann Kriterien vorschlagen.",
+  "Turn on to assess the works without AI. The AI then only reads data such as criteria and class lists.": "Einschalten, um die Arbeiten ohne KI zu bewerten. Die KI liest dann nur Daten wie Kriterien und Klassenlisten.",
+  "No AI mode is on: you assess the works yourself.": "Ohne KI ist eingeschaltet: Du bewertest die Arbeiten selbst.",
+  "The AI may suggest levels again.": "Die KI darf wieder Stufen vorschlagen."
 }

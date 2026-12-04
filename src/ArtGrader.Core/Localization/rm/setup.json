@@ -159,5 +159,17 @@
   "Show the points on the assessment sheets": "Mussar ils puncts sin ils fegls da valitaziun",
   "Turn left by 90°": "Volver per 90° a sanestra",
   "Turn right by 90°": "Volver per 90° a dretga",
-  "between two levels": "tranter dus nivels"
+  "between two levels": "tranter dus nivels",
+  "Open the work": "Avrir la lavur",
+  "Open the work of {0}": "Avrir la lavur da {0}",
+  "Self-assessment of {0}": "Autovalitaziun da {0}",
+  "Always on the assessment sheet: photo, levels, grade, your feedback and the self-assessment.": "Adina sin il fegl da valitaziun: foto, nivels, nota, tes feedback e l'autovalitaziun.",
+  "Sheets for the self-assessment": "Fegls per l'autovalitaziun",
+  "The assessment sheet without levels and grade, for the students to assess themselves.": "Il fegl da valitaziun senza nivels e nota, per che la classa sa valitescha sezza.",
+  "One blank sheet (PDF)": "In fegl vid (PDF)",
+  "One sheet per work, with name and photo (PDF)": "In fegl per lavur, cun num e foto (PDF)",
+  "The AI does not assess the works: you set every level yourself. It only reads data: criteria from a sheet, names from a class list, and it can propose criteria.": "L'IA na valitescha betg las lavurs: ti fixeschas mintga nivel sez. Ella legia mo datas: criteris d'in fegl, nums d'ina glista da la classa, ed ella po proponer criteris.",
+  "Turn on to assess the works without AI. The AI then only reads data such as criteria and class lists.": "Activar per valitar las lavurs senza IA. L'IA legia lura mo datas sco criteris e glistas da la classa.",
+  "No AI mode is on: you assess the works yourself.": "Il modus senza IA è activ: ti valiteschas las lavurs sez.",
+  "The AI may suggest levels again.": "L'IA dastga puspè proponer nivels."
 }

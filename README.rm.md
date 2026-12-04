@@ -72,7 +72,7 @@ persuna d'instrucziun decida e tge che la scola duess sclerir. Ella s'avra en Ar
    ![Registrar lavurs: trair las fotos en la fanestra, mintga lavur survegn in num casual](docs/screenshots/rm/capture.webp)
 4. **Valitar lavurs** – cun «Valitar … lavurs» propona l'IA per mintga criteri in nivel cun motivaziun (Claude: circa
    30–60 s per lavur, trais a la giada). Lura controllar mintga lavur: foto a sanestra, criteris a dretga. Tut quai che
-   vegn da l'IA è marcà blau cun «✦ IA», emplenì cun colur = vala. In clic remplazza la proposta. Sche ina lavur è tranter dus nivels, cliccar il buttun stretg tranter els: el quinta ils puncts en il mez dals dus nivels. Valitaziuns
+   vegn da l'IA è marcà blau cun «✦ IA», emplenì cun colur = vala. In clic remplazza la proposta. Sche ina lavur è tranter dus nivels, cliccar il buttun stretg tranter els: el quinta ils puncts en il mez dals dus nivels. En il **modus senza IA** (in cumutader cun crear la prova ed en il pass 1) na valitescha l'IA betg las lavurs: ti fixeschas mintga nivel sez, e l'IA legia mo datas sco criteris e glistas da la classa. Sut «Autovalitaziun» endatas ti la nota che l'scolar u la scolara sa dat sez; ella na quinta mai per la nota. Valitaziuns
    malseguras èn marcadas mellen. Il buttun principal di tge ch'el fa:
    «Acceptar 5 nivels da l'IA & vinavant» termina la lavur ed accepta uschia mintga nivel da l'IA che ti n'has betg
    midà, lura siglia el a la proxima lavur averta; uschè ditg ch'in criteri è avert, ha el num «Valitar il criteri
@@ -89,6 +89,9 @@ persuna d'instrucziun decida e tge che la scola duess sclerir. Ella s'avra en Ar
    ti n'has scrit nagin feedback, mussa il PDF il feedback da l'IA; ArtGrader na copiescha betg quel en tes feedback.
    Il PDF nota che la valitaziun è vegnida fatga cun il sustegn d'in'IA, cun tge model e sche la persuna
    d'instrucziun l'ha terminada.
+   Num ed autovalitaziun sa laschan er midar en la glista da notas. Nivels tranter dus nivels cumparan en ils exports
+   sco en la glista da notas (+½, ±, −½). Per l'autovalitaziun exportar il fegl da valitaziun senza nivels e nota: in
+   fegl vid, u in per lavur cun num e foto.
 
    ![Notas & export: resultats, glista da notas cun in segn per nivel e la calculaziun da la nota](docs/screenshots/rm/grades.webp)
 
