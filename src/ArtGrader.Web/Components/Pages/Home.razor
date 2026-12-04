@@ -104,7 +104,7 @@
             <MudTextField @bind-Value="schoolClass" Label="@T("Class")" Placeholder="@T("e.g. 2b")" Variant="Variant.Outlined" />
             <MudDatePicker @bind-Date="date" Label="@T("Date")" Variant="Variant.Outlined" DateFormat="@T("dd/MM/yyyy")" Culture="@culture" />
             <div>
-                <MudSwitch @bind-Value="withoutAi" Color="Color.Primary" Label="@T("No AI mode")" />
+                <MudSwitch @bind-Value="withoutAi" Color="Color.Primary" Label="@T("Assess without AI")" />
                 <div class="faint" style="font-size:.85rem">@T("You set every level yourself. The AI only reads data such as criteria and class lists.")</div>
             </div>
             <MudButton Class="btn-ink mt-1" Disabled="@string.IsNullOrWhiteSpace(title)" OnClick="CreateAsync" StartIcon="@Icons.Material.Filled.Add">

@@ -13,7 +13,7 @@ public sealed class Exam
     public bool LocalOnly { get; set; }
 
     /// <summary>
-    /// No AI mode: the AI never assesses the works of this assignment; the teacher sets every level. The AI may still
+    /// Assess without AI: the AI never assesses the works of this assignment; the teacher sets every level. The AI may still
     /// read data: criteria from a sheet, names from a class list, or propose criteria.
     /// </summary>
     public bool WithoutAi { get; set; }

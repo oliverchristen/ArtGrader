@@ -100,7 +100,7 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
     }
 
     /// <summary>
-    /// Turns the no AI mode on or off. Works waiting for the AI go back to new: the queue would not assess them anyway.
+    /// Turns «Assess without AI» on or off. Works waiting for the AI go back to new: the queue would not assess them anyway.
     /// </summary>
     public async Task SetWithoutAiAsync(Guid examId, bool withoutAi)
     {

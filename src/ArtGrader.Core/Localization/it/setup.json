@@ -170,6 +170,6 @@
   "One sheet per work, with name and photo (PDF)": "Una griglia per lavoro, con nome e foto (PDF)",
   "The AI does not assess the works: you set every level yourself. It only reads data: criteria from a sheet, names from a class list, and it can propose criteria.": "L'IA non valuta i lavori: imposti tu ogni livello. Legge solo dati: criteri da una griglia, nomi da un elenco della classe, e può proporre criteri.",
   "Turn on to assess the works without AI. The AI then only reads data such as criteria and class lists.": "Attiva per valutare i lavori senza IA. L'IA legge allora solo dati come criteri ed elenchi della classe.",
-  "No AI mode is on: you assess the works yourself.": "La modalità senza IA è attiva: valuti tu i lavori.",
+  "Assessing without AI: you set every level yourself.": "Valutare senza IA è attivo: imposti tu ogni livello.",
   "The AI may suggest levels again.": "L'IA può di nuovo proporre livelli."
 }

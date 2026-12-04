@@ -89,7 +89,7 @@ public sealed class GradingQueue(
         }
         if (exam.WithoutAi)
         {
-            // No AI mode: the teacher assesses every work. The mode may have been turned on while the work waited.
+            // Assessed without AI: the teacher assesses every work. The switch may have been turned on while the work waited.
             await repository.SetStatusAsync(submissionId, SubmissionStatus.Neu);
             return;
         }

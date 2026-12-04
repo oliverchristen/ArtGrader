@@ -122,7 +122,7 @@ else
     {
         <div class="banner info mb-4">
             <MudIcon Icon="@Icons.Material.Outlined.Info" />
-            <span>@T("No AI mode: open each work and set the levels yourself.")</span>
+            <span>@T("Assessed without AI: open each work and set the levels yourself.")</span>
         </div>
     }
     else if (!Settings.CanGrade(Exam))
@@ -281,7 +281,7 @@ else
 
     private void OnClassListChanged() => classNames = ClassList.Parse(Exam.ClassList);
 
-    /// <summary>The next work to check: one with AI suggestions, or in no AI mode any work not yet completed.</summary>
+    /// <summary>The next work to check: one with AI suggestions, or when assessed without AI any work not yet completed.</summary>
     private Submission? NextToReview() =>
         Exam.Submissions.FirstOrDefault(s => s.Status is SubmissionStatus.Vorschlag
             || (Exam.WithoutAi && s.Status is not (SubmissionStatus.Abgeschlossen or SubmissionStatus.InWarteschlange or SubmissionStatus.WirdBewertet)));

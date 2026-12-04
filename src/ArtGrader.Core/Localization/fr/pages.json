@@ -156,6 +156,6 @@
   "Changes how ArtGrader and the assessment sheets (PDF) look. The assessments and grades stay the same.": "Modifie l'apparence d'ArtGrader et des grilles d'évaluation (PDF). Les évaluations et les notes restent les mêmes.",
   "Try the demo assignment": "Essayer l'épreuve de démonstration",
   "Five example drawings with finished AI suggestions. You do not need a key for it.": "Cinq dessins d'exemple avec des propositions de l'IA déjà prêtes. Vous n'avez pas besoin de clé pour cela.",
-  "No AI mode": "Mode sans IA",
+  "Assess without AI": "Évaluer sans IA",
   "You set every level yourself. The AI only reads data such as criteria and class lists.": "Vous fixez vous-même chaque niveau. L'IA lit seulement des données comme les critères et les listes de classe."
 }

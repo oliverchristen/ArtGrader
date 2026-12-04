@@ -13,7 +13,7 @@
     <section class="sheet">
         <h2 class="sheet-title">@T("Assessment")</h2>
         <div class="@($"privacy-choice {(grading.WithoutAi ? "on" : "")}")">
-            <MudSwitch T="bool" Value="grading.WithoutAi" ValueChanged="SetWithoutAiAsync" Color="Color.Primary" Label="@T("No AI mode")" />
+            <MudSwitch T="bool" Value="grading.WithoutAi" ValueChanged="SetWithoutAiAsync" Color="Color.Primary" Label="@T("Assess without AI")" />
             <p>
                 @(grading.WithoutAi
                     ? T("The AI does not assess the works: you set every level yourself. It only reads data: criteria from a sheet, names from a class list, and it can propose criteria.")
@@ -467,7 +467,7 @@
         grading.WithoutAi = value;
         await Repository.SetWithoutAiAsync(Exam.Id, value);
         await Changed.InvokeAsync();
-        Snackbar.Add(value ? T("No AI mode is on: you assess the works yourself.") : T("The AI may suggest levels again."), Severity.Success);
+        Snackbar.Add(value ? T("Assessing without AI: you set every level yourself.") : T("The AI may suggest levels again."), Severity.Success);
     }
 
     private async Task GoNextAsync()
