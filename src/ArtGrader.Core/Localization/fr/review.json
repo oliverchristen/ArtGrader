@@ -80,6 +80,7 @@
   "AI's justification for ‘{0}’": "Justification de l'IA pour « {0} »",
   "AI's justification": "Justification de l'IA",
   "↺ Use the AI suggestion ({0})": "↺ Reprendre la proposition de l'IA ({0})",
+  "↺ Reset the level": "↺ Réinitialiser le niveau",
   "Feedback": "Retour",
   "‘Your feedback’ appears on the assessment sheet (PDF) for the student. If it stays empty, the AI's feedback appears there instead.": "« Votre retour » figure sur la grille d'évaluation (PDF) destinée à l'élève. S'il reste vide, c'est le retour de l'IA qui y figure.",
   "AI suggestion · only for you, not in the PDF": "Proposition de l'IA · pour vous seulement, pas dans le PDF",

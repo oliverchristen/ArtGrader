@@ -31,6 +31,10 @@ public static class GradeCalculator
         return new GradeResult(points, maxPoints, grade, 0) { Provisional = grade };
     }
 
+    /// <summary>A completed work whose grade a reset level takes away is open again.</summary>
+    public static bool StaysComplete(Exam exam, Submission submission) =>
+        submission.Status == SubmissionStatus.Abgeschlossen && FinalGrade(exam, submission) is not null;
+
     public static GradeResult Calculate(Exam exam, Submission submission) =>
         Calculate(
             exam.OrderedCriteria()

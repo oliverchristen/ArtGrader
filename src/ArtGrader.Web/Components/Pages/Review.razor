@@ -247,6 +247,12 @@ else
                                     @T("↺ Use the AI suggestion ({0})", LevelText.Label(assessment.AiLevel.Value))
                                 </button>
                             }
+                            else if (assessment.TeacherLevel is not null && assessment.AiLevel is null)
+                            {
+                                <button type="button" class="revert" @onclick="() => SetLevelAsync(assessment, null)">
+                                    @T("↺ Reset the level")
+                                </button>
+                            }
                         </div>
                     }
                 }
@@ -527,7 +533,7 @@ else
 
     /// <summary>
     /// A click on the AI's level takes the teacher's own level back. A key press for the level that already applies
-    /// changes nothing, so that pressing the same key twice does not undo it. <paramref name="between"/> sets the level
+    /// changes nothing, so that pressing the same key twice does not undo it. A level of null resets the teacher's level. <paramref name="between"/> sets the level
     /// between <paramref name="level"/> and the next higher one.
     /// </summary>
     private async Task SetLevelAsync(CriterionAssessment assessment, Level? level, bool keepAi = false, bool between = false)
@@ -537,13 +543,13 @@ else
             return;
         }
         assessment.SetTeacherLevel(level, between);
-        await SaveAsync(complete: submission!.Status == SubmissionStatus.Abgeschlossen);
+        await SaveAsync(complete: GradeCalculator.StaysComplete(exam!, submission!));
     }
 
     private async Task SetOverrideAsync(decimal? value)
     {
         submission!.FinalGradeOverride = value is null ? null : Math.Clamp(value.Value, 1m, 6m);
-        await SaveAsync(complete: submission.Status == SubmissionStatus.Abgeschlossen);
+        await SaveAsync(complete: GradeCalculator.StaysComplete(exam!, submission));
     }
 
     private async Task SetSelfAssessmentAsync(decimal? value)

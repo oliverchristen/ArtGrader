@@ -161,6 +161,12 @@ else
                                                         </span>
                                                     </MudMenuItem>
                                                 }
+                                                @if (assessment?.TeacherLevel is not null)
+                                                {
+                                                    <MudMenuItem OnClick="() => SetLevelAsync(submission, criterion, null, false)">
+                                                        <span class="level-option">@(assessment.AiLevel is { } aiLevel ? T("↺ Use the AI suggestion ({0})", LevelText.Label(aiLevel)) : T("↺ Reset the level"))</span>
+                                                    </MudMenuItem>
+                                                }
                                             </ChildContent>
                                         </MudMenu>
                                     }
@@ -416,14 +422,17 @@ else
         submission.Status is SubmissionStatus.InWarteschlange or SubmissionStatus.WirdBewertet;
 
     /// <summary>
-    /// The same rule as on the review page: choosing the AI's level takes the teacher's own level back. A completed work
-    /// stays completed.
+    /// The same rule as on the review page: choosing the AI's level takes the teacher's own level back, and a level of
+    /// null resets it. A completed work stays completed while it has a grade.
     /// </summary>
-    private async Task SetLevelAsync(Submission submission, RubricCriterion criterion, Level level, bool between)
+    private async Task SetLevelAsync(Submission submission, RubricCriterion criterion, Level? level, bool between)
     {
         var assessment = submission.AssessmentFor(criterion.Id);
         assessment.SetTeacherLevel(level, between);
-        await Repository.SaveReviewAsync(submission, complete: submission.Status == SubmissionStatus.Abgeschlossen);
+        var complete = GradeCalculator.StaysComplete(Exam, submission);
+        await Repository.SaveReviewAsync(submission, complete);
+        submission.Status = complete ? SubmissionStatus.Abgeschlossen
+            : submission.Status == SubmissionStatus.Abgeschlossen ? SubmissionStatus.Vorschlag : submission.Status;
         Recalculate();
         Events.Raise(Exam.Id, submission.Id);
     }

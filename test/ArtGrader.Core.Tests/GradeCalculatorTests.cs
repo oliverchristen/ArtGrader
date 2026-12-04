@@ -188,4 +188,31 @@ public class GradeCalculatorTests
         Assert.Equal(Level.Uebertroffen, assessment.TeacherLevel);
         Assert.False(assessment.TeacherBetween);
     }
+
+    [Fact]
+    public void A_completed_work_stays_completed_only_while_it_has_a_grade()
+    {
+        var exam = new Exam();
+        var category = new RubricCategory();
+        var criterion = new RubricCriterion();
+        category.Criteria.Add(criterion);
+        exam.Categories.Add(category);
+        exam.Settings = Defaults;
+        var submission = new Submission { Status = SubmissionStatus.Abgeschlossen };
+        var assessment = submission.AssessmentFor(criterion.Id);
+        assessment.SetTeacherLevel(Level.Erfuellt);
+        Assert.True(GradeCalculator.StaysComplete(exam, submission));
+
+        // Without an AI level, the reset leaves the criterion open.
+        assessment.SetTeacherLevel(null);
+        Assert.Null(assessment.EffectiveLevel);
+        Assert.False(GradeCalculator.StaysComplete(exam, submission));
+
+        // A grade the teacher set by hand still makes the work complete.
+        submission.FinalGradeOverride = 5m;
+        Assert.True(GradeCalculator.StaysComplete(exam, submission));
+
+        submission.Status = SubmissionStatus.Vorschlag;
+        Assert.False(GradeCalculator.StaysComplete(exam, submission));
+    }
 }

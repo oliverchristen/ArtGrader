@@ -80,6 +80,7 @@
   "AI's justification for ‘{0}’": "Begründung der KI für «{0}»",
   "AI's justification": "Begründung der KI",
   "↺ Use the AI suggestion ({0})": "↺ Vorschlag der KI übernehmen ({0})",
+  "↺ Reset the level": "↺ Stufe zurücksetzen",
   "Feedback": "Rückmeldung",
   "‘Your feedback’ appears on the assessment sheet (PDF) for the student. If it stays empty, the AI's feedback appears there instead.": "«Deine Rückmeldung» steht im Beurteilungsbogen (PDF) für die Schülerin oder den Schüler. Bleibt sie leer, steht dort die Rückmeldung der KI.",
   "AI suggestion · only for you, not in the PDF": "Vorschlag der KI · nur für dich, nicht im PDF",
