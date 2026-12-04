@@ -63,10 +63,14 @@ public static class FirewallRules
 /// it does not even ask. ArtGrader reads the firewall without special rights and, when the teacher agrees, adds the
 /// rule through the Windows administrator prompt.
 /// </summary>
-public sealed class WindowsFirewall(ILogger<WindowsFirewall> logger)
+/// <param name="readTimeout">
+/// How long a read may take. The first read on a fresh Windows loads the firewall module in PowerShell, which on a CI
+/// runner can take longer than the default.
+/// </param>
+public sealed class WindowsFirewall(ILogger<WindowsFirewall> logger, TimeSpan? readTimeout = null)
 {
     public const string RuleName = "ArtGrader";
-    private static readonly TimeSpan ReadTimeout = TimeSpan.FromSeconds(30);
+    private static readonly TimeSpan DefaultReadTimeout = TimeSpan.FromSeconds(30);
     private static readonly TimeSpan ChangeTimeout = TimeSpan.FromMinutes(2);
     private const int Cancelled = 1223;
 
@@ -127,7 +131,7 @@ public sealed class WindowsFirewall(ILogger<WindowsFirewall> logger)
             start.RedirectStandardError = true;
             using var process = Process.Start(start)!;
             using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-            timeout.CancelAfter(ReadTimeout);
+            timeout.CancelAfter(readTimeout ?? DefaultReadTimeout);
             var output = process.StandardOutput.ReadToEndAsync(timeout.Token);
             var errors = process.StandardError.ReadToEndAsync(timeout.Token);
             await process.WaitForExitAsync(timeout.Token);

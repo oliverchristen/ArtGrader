@@ -100,7 +100,8 @@ public class WindowsFirewallTests
             Assert.Skip("Only Windows needs a firewall rule.");
         }
 
-        var state = await new WindowsFirewall(NullLogger<WindowsFirewall>.Instance)
+        // A fresh CI runner loads the firewall module slowly; this test checks that the read works, not how fast it is.
+        var state = await new WindowsFirewall(NullLogger<WindowsFirewall>.Instance, readTimeout: TimeSpan.FromMinutes(3))
             .CheckAsync(Environment.ProcessPath!, TestContext.Current.CancellationToken);
 
         Assert.NotNull(state);
