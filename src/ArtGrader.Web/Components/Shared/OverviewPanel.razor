@@ -2,6 +2,7 @@
 @inject ExamRepository Repository
 @inject SettingsStore Settings
 @inject GradingEvents Events
+@inject IJSRuntime JS
 @implements IAsyncDisposable
 
 @if (Exam.Submissions.Count == 0)
@@ -83,7 +84,7 @@ else
             <input type="range" min="@MinPhotoSize" max="@MaxPhotoSize" step="4" @bind="photoSize" @bind:event="oninput" @bind:after="RememberPhotoSize" aria-label="@T("Photo size")" />
         </label>
         <div class="table-wrap">
-            <table class="grades" style="@($"--photo-size:{photoSize}px")">
+            <table class="grades" @ref="gradeTable" style="@($"--photo-size:{photoSize}px")">
                 <thead>
                     <tr>
                         <th>@T("Photo")</th>
@@ -275,6 +276,9 @@ else
     private Exam shown = new();
 
     private List<RubricCriterion> criteria = [];
+    private ElementReference gradeTable;
+    private IJSObjectReference? stickyHead;
+    private string? stuckTable;
     private bool withJustifications;
     private bool withPoints = true;
 
@@ -455,9 +459,45 @@ else
         await Changed.InvokeAsync();
     }
 
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (Exam.Submissions.Count == 0 || gradeTable.Id == stuckTable)
+        {
+            return;
+        }
+        await ReleaseHeadAsync();
+        try
+        {
+            stickyHead = await JS.InvokeAsync<IJSObjectReference>("artGrader.stickTableHead", gradeTable);
+            stuckTable = gradeTable.Id;
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException)
+        {
+        }
+    }
+
+    private async Task ReleaseHeadAsync()
+    {
+        if (stickyHead is null)
+        {
+            return;
+        }
+        try
+        {
+            await stickyHead.InvokeVoidAsync("dispose");
+            await stickyHead.DisposeAsync();
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException)
+        {
+        }
+        stickyHead = null;
+        stuckTable = null;
+    }
+
     public async ValueTask DisposeAsync()
     {
         await saver.DisposeAsync();
         await photoSaver.DisposeAsync();
+        await ReleaseHeadAsync();
     }
 }

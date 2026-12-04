@@ -52,6 +52,45 @@ window.artGrader = {
             },
         };
     },
+    // The column header of the grade list stays below the exam header while rows of the list are in view, and goes
+    // with the last row when that scrolls away. Sticky positioning cannot do this: the list scrolls sideways in its own
+    // box, and a sticky header sticks to that box, not to the window.
+    stickTableHead: table => {
+        const examHead = document.querySelector('.exam-head');
+        const apply = () => {
+            const head = table.tHead;
+            const last = table.tBodies[0]?.rows[table.tBodies[0].rows.length - 1];
+            if (!table.isConnected || !head || !last) {
+                return;
+            }
+            const stickAt = examHead ? examHead.getBoundingClientRect().bottom : 0;
+            // Only the cells move, so the row group still has its place in the table.
+            const rect = head.getBoundingClientRect();
+            const end = last.getBoundingClientRect().bottom - rect.height;
+            const offset = Math.max(0, Math.min(stickAt, end) - rect.top);
+            // Set on every call: Blazor may render new cells, which start without the transform.
+            head.classList.toggle('stuck', offset > 0);
+            for (const cell of head.querySelectorAll('th')) {
+                cell.style.transform = offset > 0 ? `translateY(${offset}px)` : '';
+            }
+        };
+        // The exam header folds in an animation frame after the scroll event; its new size comes back here.
+        const resized = new ResizeObserver(apply);
+        resized.observe(table);
+        if (examHead) {
+            resized.observe(examHead);
+        }
+        window.addEventListener('scroll', apply, { passive: true });
+        window.addEventListener('resize', apply);
+        apply();
+        return {
+            dispose: () => {
+                resized.disconnect();
+                window.removeEventListener('scroll', apply);
+                window.removeEventListener('resize', apply);
+            },
+        };
+    },
     // The keys of the review page. Keys typed into a field, keys with Ctrl, Alt or Cmd, and keys while a dialog is open
     // stay with the page. Enter on a button or link stays with that button or link, except on a level button: after a
     // click on a level, Enter completes the work.

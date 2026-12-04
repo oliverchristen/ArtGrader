@@ -2424,6 +2424,14 @@ table.grades th {
     white-space: nowrap;
 }
 
+/* Moved down by artgrader.js (stickTableHead) while the list scrolls under the exam header. */
+table.grades thead.stuck th {
+    position: relative;
+    z-index: 3;
+    background: var(--card);
+    box-shadow: 0 10px 12px -12px rgba(0, 0, 0, .35);
+}
+
 table.grades td {
     padding: 9px 10px;
     border-bottom: 1px dashed var(--line);
