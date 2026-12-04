@@ -157,5 +157,5 @@
   "Try the demo assignment": "Demo-Prüfung ausprobieren",
   "Five example drawings with finished AI suggestions. You do not need a key for it.": "Fünf Beispielzeichnungen mit fertigen Vorschlägen der KI. Dafür brauchst du keinen Schlüssel.",
   "Assess without AI": "Ohne KI bewerten",
-  "You set every level yourself. The AI only reads data such as criteria and class lists.": "Du setzt jede Stufe selbst. Die KI liest nur Daten wie Kriterien und Klassenlisten."
+  "You set every level yourself. The AI only reads data such as criteria and class lists. Where it runs is set in step 1 under ‘Data protection’.": "Du setzt jede Stufe selbst. Die KI liest nur Daten wie Kriterien und Klassenlisten. Wo sie läuft, legst du in Schritt 1 unter «Datenschutz» fest."
 }

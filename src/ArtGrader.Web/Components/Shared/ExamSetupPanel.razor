@@ -16,8 +16,8 @@
             <MudSwitch T="bool" Value="grading.WithoutAi" ValueChanged="SetWithoutAiAsync" Color="Color.Primary" Label="@T("Assess without AI")" />
             <p>
                 @(grading.WithoutAi
-                    ? T("The AI does not assess the works: you set every level yourself. It only reads data: criteria from a sheet, names from a class list, and it can propose criteria.")
-                    : T("Turn on to assess the works without AI. The AI then only reads data such as criteria and class lists."))
+                    ? T("The AI does not assess the works: you set every level yourself. It only reads data: criteria from a sheet, names from a class list, and it can propose criteria. Where it runs is set below under ‘Data protection’.")
+                    : T("Turn on to assess the works without AI. The AI then only reads data such as criteria and class lists. Where it runs is set below under ‘Data protection’."))
             </p>
         </div>
     </section>

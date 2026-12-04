@@ -168,8 +168,8 @@
   "The assessment sheet without levels and grade, for the students to assess themselves.": "La grille d'évaluation sans niveaux ni note, pour que les élèves s'auto-évaluent.",
   "One blank sheet (PDF)": "Une grille vierge (PDF)",
   "One sheet per work, with name and photo (PDF)": "Une grille par travail, avec nom et photo (PDF)",
-  "The AI does not assess the works: you set every level yourself. It only reads data: criteria from a sheet, names from a class list, and it can propose criteria.": "L'IA n'évalue pas les travaux : vous fixez vous-même chaque niveau. Elle lit seulement des données : les critères d'une grille, les noms d'une liste de classe, et elle peut proposer des critères.",
-  "Turn on to assess the works without AI. The AI then only reads data such as criteria and class lists.": "Activez pour évaluer les travaux sans IA. L'IA lit alors seulement des données comme les critères et les listes de classe.",
+  "The AI does not assess the works: you set every level yourself. It only reads data: criteria from a sheet, names from a class list, and it can propose criteria. Where it runs is set below under ‘Data protection’.": "L'IA n'évalue pas les travaux : vous fixez vous-même chaque niveau. Elle lit seulement des données : les critères d'une grille, les noms d'une liste de classe, et elle peut proposer des critères. L'endroit où elle tourne se règle ci-dessous sous « Protection des données ».",
+  "Turn on to assess the works without AI. The AI then only reads data such as criteria and class lists. Where it runs is set below under ‘Data protection’.": "Activez pour évaluer les travaux sans IA. L'IA lit alors seulement des données comme les critères et les listes de classe. L'endroit où elle tourne se règle ci-dessous sous « Protection des données ».",
   "Assessing without AI: you set every level yourself.": "Évaluer sans IA est activé : vous fixez vous-même chaque niveau.",
   "The AI may suggest levels again.": "L'IA peut à nouveau proposer des niveaux."
 }
