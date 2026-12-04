@@ -131,27 +131,28 @@ else
                             {
                                 var assessment = submission.Assessments.FirstOrDefault(a => a.CriterionId == criterion.Id);
                                 var level = assessment?.EffectiveLevel;
-                                var levelText = level is { } shownLevel ? LevelText.Label(shownLevel) : T("open");
+                                var between = assessment?.EffectiveBetween ?? false;
+                                var levelText = level is { } shownLevel ? LevelText.Label(shownLevel, between) : T("open");
                                 <td>
                                     @if (IsBusy(submission))
                                     {
-                                        <span class="@($"lv-dot {LevelClass(level)}")" role="img" aria-label="@levelText" title="@levelText"></span>
+                                        <span class="@($"lv-dot {LevelClass(level, between)}")" role="img" aria-label="@levelText" title="@levelText"></span>
                                     }
                                     else
                                     {
                                         <MudMenu Dense="true" AnchorOrigin="Origin.BottomCenter" TransformOrigin="Origin.TopCenter" Class="level-menu">
                                             <ActivatorContent>
-                                                <button type="button" class="@($"lv-dot lv-edit {LevelClass(level)}")" @onclick="context.ToggleAsync" title="@T("{0} – click to change", levelText)"
+                                                <button type="button" class="@($"lv-dot lv-edit {LevelClass(level, between)}")" @onclick="context.ToggleAsync" title="@T("{0} – click to change", levelText)"
                                                         aria-label="@T("{0}, {1}: {2}. Change the level", submission.StudentName, criterion.Text, levelText)"></button>
                                             </ActivatorContent>
                                             <ChildContent>
-                                                @foreach (var option in LevelText.AllDescending)
+                                                @foreach (var (option, optionBetween) in LevelOptions)
                                                 {
-                                                    <MudMenuItem OnClick="() => SetLevelAsync(submission, criterion, option)">
-                                                        <span class="level-option">
-                                                            <i class="@($"lv-dot lv-{(int)option}")"></i>
-                                                            <span class="@(option == level ? "chosen" : "")">@LevelText.Label(option)</span>
-                                                            @if (assessment?.AiLevel == option)
+                                                    <MudMenuItem OnClick="() => SetLevelAsync(submission, criterion, option, optionBetween)">
+                                                        <span class="@($"level-option {(optionBetween ? "between" : "")}")">
+                                                            <i class="@($"lv-dot {LevelClass(option, optionBetween)}")"></i>
+                                                            <span class="@(option == level && optionBetween == between ? "chosen" : "")">@LevelText.Label(option, optionBetween)</span>
+                                                            @if (assessment?.AiLevel == option && !optionBetween)
                                                             {
                                                                 <span class="ai-mark">@T("✦ AI")</span>
                                                             }
@@ -189,6 +190,7 @@ else
             {
                 <span><i class="@($"lv-dot lv-{(int)level}")"></i>@LevelText.Label(level)</span>
             }
+            <span><i class="lv-dot lv-1 lv-between"></i>@T("between two levels")</span>
             <span><i class="lv-dot none"></i>@T("open")</span>
             <span>✎ @T("grade set by you")</span>
             <span>≈ @T("provisional")</span>
@@ -351,7 +353,14 @@ else
         return T("everything ‘met’ = {0}/{1} points → {2:0.0#}", points, maxPoints, grade);
     }
 
-    private static string LevelClass(Level? level) => level is { } value ? $"lv-{(int)value}" : "none";
+    private static string LevelClass(Level? level, bool between = false) =>
+        level is { } value ? $"lv-{(int)value}{(between ? " lv-between" : "")}" : "none";
+
+    /// <summary>The four levels from the top, each with the level between it and the next higher one before it.</summary>
+    private static readonly (Level Level, bool Between)[] LevelOptions =
+        LevelText.AllDescending
+            .SelectMany(l => l == Level.Uebertroffen ? new[] { (l, false) } : new[] { (l, true), (l, false) })
+            .ToArray();
 
     /// <summary>While the AI assesses a work, its levels are about to change and cannot be set here.</summary>
     private static bool IsBusy(Submission submission) =>
@@ -361,10 +370,10 @@ else
     /// The same rule as on the review page: choosing the AI's level takes the teacher's own level back. A completed work
     /// stays completed.
     /// </summary>
-    private async Task SetLevelAsync(Submission submission, RubricCriterion criterion, Level level)
+    private async Task SetLevelAsync(Submission submission, RubricCriterion criterion, Level level, bool between)
     {
         var assessment = submission.AssessmentFor(criterion.Id);
-        assessment.TeacherLevel = level == assessment.AiLevel ? null : level;
+        assessment.SetTeacherLevel(level, between);
         await Repository.SaveReviewAsync(submission, complete: submission.Status == SubmissionStatus.Abgeschlossen);
         Recalculate();
         Events.Raise(Exam.Id, submission.Id);

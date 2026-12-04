@@ -74,5 +74,6 @@
   "The Ollama address ‘{0}’ does not point to this computer. The photos would leave the computer. Please enter an address such as http://localhost:11434.": "Die Ollama-Adresse «{0}» zeigt nicht auf diesen Computer. Damit würden die Fotos den Computer verlassen. Bitte eine Adresse wie http://localhost:11434 eintragen.",
   "Please open ArtGrader again": "Bitte ArtGrader neu öffnen",
   "So that nobody else can get to your exams, ArtGrader only opens through the app itself.": "Damit niemand sonst an deine Prüfungen kommt, öffnet sich ArtGrader nur über das Programm selbst.",
-  "Double-click the ArtGrader icon. The browser then opens by itself.": "Doppelklicke das ArtGrader-Symbol. Der Browser öffnet sich dann von selbst."
+  "Double-click the ArtGrader icon. The browser then opens by itself.": "Doppelklicke das ArtGrader-Symbol. Der Browser öffnet sich dann von selbst.",
+  "between {0} and {1}": "zwischen {0} und {1}"
 }

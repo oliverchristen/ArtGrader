@@ -43,10 +43,10 @@ public static class ExcelExporter
             sheet.Cell(row, 1).Value = submission.StudentName;
             for (var i = 0; i < criteria.Count; i++)
             {
-                var level = submission.Assessments.FirstOrDefault(a => a.CriterionId == criteria[i].Id)?.EffectiveLevel;
-                if (level is not null)
+                var assessment = submission.Assessments.FirstOrDefault(a => a.CriterionId == criteria[i].Id);
+                if (assessment?.EffectiveLevel is { } level)
                 {
-                    sheet.Cell(row, i + 2).Value = LevelText.Short(level.Value);
+                    sheet.Cell(row, i + 2).Value = LevelText.Short(level, assessment.EffectiveBetween);
                 }
             }
             var result = GradeCalculator.Calculate(exam, submission);

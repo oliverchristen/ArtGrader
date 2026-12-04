@@ -74,5 +74,6 @@
   "The Ollama address ‘{0}’ does not point to this computer. The photos would leave the computer. Please enter an address such as http://localhost:11434.": "L'adressa dad Ollama «{0}» na mussa betg sin quest computer. Uschia bandunassan las fotos il computer. Endatescha in'adressa sco http://localhost:11434.",
   "Please open ArtGrader again": "Avra per plaschair danovamain ArtGrader",
   "So that nobody else can get to your exams, ArtGrader only opens through the app itself.": "Per che nagin auter na possia acceder a tias provas, s'avra ArtGrader mo tras il program sez.",
-  "Double-click the ArtGrader icon. The browser then opens by itself.": "Fa in clic dubel sin il simbol dad ArtGrader. Il navigatur s'avra lura sez."
+  "Double-click the ArtGrader icon. The browser then opens by itself.": "Fa in clic dubel sin il simbol dad ArtGrader. Il navigatur s'avra lura sez.",
+  "between {0} and {1}": "tranter {0} e {1}"
 }

@@ -59,6 +59,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
         {
             assessment.HasOne<RubricCriterion>().WithMany().HasForeignKey(a => a.CriterionId).OnDelete(DeleteBehavior.Cascade);
             assessment.Ignore(a => a.EffectiveLevel);
+            assessment.Ignore(a => a.EffectiveBetween);
         });
     }
 }

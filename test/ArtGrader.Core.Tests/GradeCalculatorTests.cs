@@ -145,4 +145,47 @@ public class GradeCalculatorTests
 
         Assert.Equal(6m, GradeCalculator.Calculate(exam, submission).Grade);
     }
+
+    [Fact]
+    public void A_level_between_two_levels_gets_the_points_in_the_middle()
+    {
+        var settings = new GradingSettings();
+        Assert.Equal(5.5m, settings.PointsFor(Level.Erfuellt, between: true));
+        Assert.Equal(3.5m, settings.PointsFor(Level.Nicht, between: true));
+        Assert.Equal(6m, settings.PointsFor(Level.Uebertroffen, between: true));
+
+        // 3/2/1/0 points: between «met» and «exceeded» is 2.5 of 3 points, so 1 + 2.5 / 3 * 5 = 5.17 → 5.
+        var result = GradeCalculator.Calculate([new GradeInput(Guid.NewGuid(), 1m, Level.Erfuellt, Between: true)], Defaults);
+        Assert.Equal(2.5m, result.Points);
+        Assert.Equal(5m, result.Grade);
+    }
+
+    [Fact]
+    public void Only_the_teacher_sets_a_level_between_two_levels()
+    {
+        var exam = new Exam();
+        var category = new RubricCategory();
+        var criterion = new RubricCriterion();
+        category.Criteria.Add(criterion);
+        exam.Categories.Add(category);
+        exam.Settings = ZeroToThree(0.5m);
+        var submission = new Submission();
+        var assessment = submission.AssessmentFor(criterion.Id);
+        assessment.AiLevel = Level.Teilweise;
+
+        assessment.SetTeacherLevel(Level.Teilweise, between: true);
+        Assert.Equal(Level.Teilweise, assessment.TeacherLevel);
+        Assert.True(assessment.EffectiveBetween);
+        Assert.Equal(1.5m, GradeCalculator.Calculate(exam, submission).Points);
+
+        // Back to the AI's whole level: the teacher's level is taken back.
+        assessment.SetTeacherLevel(Level.Teilweise);
+        Assert.Null(assessment.TeacherLevel);
+        Assert.False(assessment.TeacherBetween);
+
+        // Nothing lies above «exceeded».
+        assessment.SetTeacherLevel(Level.Uebertroffen, between: true);
+        Assert.Equal(Level.Uebertroffen, assessment.TeacherLevel);
+        Assert.False(assessment.TeacherBetween);
+    }
 }

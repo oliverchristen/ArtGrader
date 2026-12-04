@@ -2,7 +2,7 @@ using ArtGrader.Core.Domain;
 
 namespace ArtGrader.Core.Grading;
 
-public sealed record GradeInput(Guid CriterionId, decimal Weight, Level? Level);
+public sealed record GradeInput(Guid CriterionId, decimal Weight, Level? Level, bool Between = false);
 
 public sealed record GradeResult(decimal Points, decimal MaxPoints, decimal? Grade, int MissingCount)
 {
@@ -17,7 +17,7 @@ public static class GradeCalculator
     {
         var list = inputs.Where(i => i.Weight > 0).ToList();
         var maxPoints = list.Sum(i => i.Weight * settings.MaxLevelPoints);
-        var points = list.Where(i => i.Level is not null).Sum(i => i.Weight * settings.PointsFor(i.Level!.Value));
+        var points = list.Where(i => i.Level is not null).Sum(i => i.Weight * settings.PointsFor(i.Level!.Value, i.Between));
         var missing = list.Count(i => i.Level is null);
 
         if (maxPoints <= 0 || missing > 0)
@@ -34,10 +34,11 @@ public static class GradeCalculator
     public static GradeResult Calculate(Exam exam, Submission submission) =>
         Calculate(
             exam.OrderedCriteria()
-                .Select(c => new GradeInput(
-                    c.Id,
-                    c.Weight,
-                    submission.Assessments.FirstOrDefault(a => a.CriterionId == c.Id)?.EffectiveLevel)),
+                .Select(c =>
+                {
+                    var assessment = submission.Assessments.FirstOrDefault(a => a.CriterionId == c.Id);
+                    return new GradeInput(c.Id, c.Weight, assessment?.EffectiveLevel, assessment?.EffectiveBetween ?? false);
+                }),
             exam.Settings);
 
     public static decimal ToGrade(decimal points, decimal maxPoints, GradingSettings settings)

@@ -68,7 +68,7 @@ gehen, warum die Lehrperson entscheidet und was die Schule klären sollte. Sie �
    ![Arbeiten erfassen: Fotos hineinziehen, jede Arbeit bekommt einen Zufallsnamen](docs/screenshots/de/capture.webp)
 4. **Arbeiten bewerten** – Mit «… Arbeiten bewerten» schlägt die KI pro Kriterium eine Stufe mit Begründung vor
    (Claude: ca. 30–60 s pro Arbeit, drei gleichzeitig). Dann jede Arbeit prüfen: Foto links, Kriterien rechts. Alles
-   von der KI ist blau mit «✦ KI» markiert, farbig gefüllt = gilt. Ein Klick übersteuert den Vorschlag. Unsichere
+   von der KI ist blau mit «✦ KI» markiert, farbig gefüllt = gilt. Ein Klick übersteuert den Vorschlag. Liegt eine Arbeit zwischen zwei Stufen, den schmalen Knopf dazwischen klicken: er zählt die Punkte in der Mitte beider Stufen. Unsichere
    Einschätzungen sind gelb markiert. Der Hauptknopf sagt, was er tut: «5 KI-Stufen übernehmen & weiter» schliesst die Arbeit ab und übernimmt so
    jede KI-Stufe, die du nicht geändert hast, dann springt er zur nächsten offenen Arbeit; ist noch ein Kriterium
    offen, heisst er «Offenes Kriterium bewerten» und führt dorthin. Tasten: 1–4 setzen die Stufe, ↑ ↓ wählen das

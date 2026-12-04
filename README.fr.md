@@ -73,7 +73,7 @@ décide et ce que l'école devrait clarifier. Il s'ouvre dans ArtGrader sous
 4. **Évaluer les travaux** – avec « Évaluer … travaux », l'IA propose pour chaque critère un niveau avec une
    justification (Claude : environ 30–60 s par travail, trois à la fois). Vérifiez ensuite chaque travail : photo à
    gauche, critères à droite. Tout ce qui vient de l'IA est marqué en bleu avec « ✦ IA », rempli de couleur = compte.
-   Un clic remplace la proposition. Les évaluations incertaines sont marquées en jaune. Le bouton principal dit ce
+   Un clic remplace la proposition. Si un travail se situe entre deux niveaux, cliquez sur le bouton étroit entre eux : il compte les points au milieu des deux niveaux. Les évaluations incertaines sont marquées en jaune. Le bouton principal dit ce
    qu'il fait : « Accepter 5 niveaux de l'IA & suivant » termine le travail et accepte ainsi chaque niveau de l'IA
    que vous n'avez pas modifié, puis passe au prochain travail ouvert ; tant qu'un critère est ouvert, il s'appelle
    « Évaluer le critère ouvert » et y mène. Touches : 1–4 fixent le niveau, ↑ ↓ choisissent le critère, ← → le

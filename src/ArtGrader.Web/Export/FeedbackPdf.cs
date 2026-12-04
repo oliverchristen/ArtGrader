@@ -230,7 +230,7 @@ public static class FeedbackPdf
                         cell.Item().Text(criterion.Text);
                         if (includeJustifications
                             && assessment is { AiJustification.Length: > 0 }
-                            && (assessment.TeacherLevel is null || assessment.TeacherLevel == assessment.AiLevel))
+                            && KeepsAiLevel(assessment))
                         {
                             cell.Item().PaddingTop(2).Row(justification =>
                             {
@@ -240,11 +240,21 @@ public static class FeedbackPdf
                             });
                         }
                     });
+                    var between = assessment?.EffectiveBetween ?? false;
                     foreach (var level in LevelText.AllDescending)
                     {
                         var chosen = assessment?.EffectiveLevel == level;
                         var cell = table.Cell().Element(x => BodyCell(x, c)).AlignCenter().AlignMiddle();
-                        if (chosen && FromAi(assessment!))
+                        if (between)
+                        {
+                            // Between two levels: a smaller mark in both columns, as a teacher ticks the line between them on paper.
+                            if (chosen || assessment!.EffectiveLevel + 1 == level)
+                            {
+                                cell.Width(14).Height(14).Background(c.LevelColor(level)).CornerRadius(7)
+                                    .AlignCenter().AlignMiddle().Text("X").FontSize(7).Bold().FontColor(c.MarkInk(level));
+                            }
+                        }
+                        else if (chosen && FromAi(assessment!))
                         {
                             // The teacher kept the AI's level: a blue ring around the mark, like the dashed blue border in the app.
                             cell.Width(24).Height(24).Border(1.5f).BorderColor(c.Ai).CornerRadius(12).Padding(2)
@@ -270,6 +280,10 @@ public static class FeedbackPdf
     /// <summary>The level comes from the AI and the teacher did not change it.</summary>
     private static bool FromAi(CriterionAssessment assessment) => assessment.TeacherLevel is null && assessment.AiLevel is not null;
 
+    /// <summary>The level is still the AI's, so its justification still fits.</summary>
+    private static bool KeepsAiLevel(CriterionAssessment assessment) =>
+        assessment.TeacherLevel is null || (assessment.TeacherLevel == assessment.AiLevel && !assessment.EffectiveBetween);
+
     /// <summary>
     /// The line that explains the AI marks. Only with the AI's justifications: without them the teacher wants a sheet
     /// without AI details; the notice in the footer still says that AI helped.
@@ -280,7 +294,7 @@ public static class FeedbackPdf
     private static bool HasAiContent(Submission submission, bool includeJustifications) =>
         submission.Assessments.Any(FromAi)
         || (string.IsNullOrWhiteSpace(submission.TeacherComment) && !string.IsNullOrWhiteSpace(submission.AiOverallComment))
-        || (includeJustifications && submission.Assessments.Any(a => a.AiJustification.Length > 0 && (a.TeacherLevel is null || a.TeacherLevel == a.AiLevel)));
+        || (includeJustifications && submission.Assessments.Any(a => a.AiJustification.Length > 0 && KeepsAiLevel(a)));
 
     private static IContainer HeaderCell(IContainer container, PdfColors c) =>
         container.BorderBottom(1).BorderColor(c.Ink).PaddingVertical(4).PaddingHorizontal(4);

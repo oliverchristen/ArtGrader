@@ -187,8 +187,21 @@ else
                             <div class="levels" role="radiogroup" aria-label="@criterion.Text">
                                 @foreach (var (level, key) in LevelText.AllDescending.Select((l, i) => (l, i + 1)))
                                 {
-                                    var chosen = assessment.EffectiveLevel == level;
+                                    var chosen = assessment.EffectiveLevel == level && !assessment.EffectiveBetween;
                                     var ai = assessment.AiLevel == level;
+                                    if (level != Level.Uebertroffen)
+                                    {
+                                        // Between this level and the next higher one, for a work the teacher cannot place on one level.
+                                        var betweenChosen = assessment.EffectiveLevel == level && assessment.EffectiveBetween;
+                                        var betweenText = LevelText.Label(level, between: true);
+                                        <button type="button" role="radio" aria-checked="@(betweenChosen ? "true" : "false")"
+                                                class="@($"between lv-{(int)level} {(betweenChosen ? "chosen" : "")}")"
+                                                style="@($"--lower:var(--level-{(int)level});--upper:var(--level-{(int)level + 1})")"
+                                                title="@betweenText" aria-label="@betweenText"
+                                                @onclick="() => ClickLevelAsync(criterion, assessment, level, between: true)">
+                                            <span class="between-mark" aria-hidden="true"></span>
+                                        </button>
+                                    }
                                     <button type="button" role="radio" aria-checked="@(chosen ? "true" : "false")"
                                             aria-keyshortcuts="@(isCurrent ? key.ToString() : null)"
                                             class="@($"lv-{(int)level} {(chosen ? "chosen" : "")} {(ai ? "ai" : "")}")"
@@ -218,7 +231,7 @@ else
                                     }
                                 </div>
                             }
-                            @if (assessment.TeacherLevel is not null && assessment.AiLevel is not null && assessment.TeacherLevel != assessment.AiLevel)
+                            @if (assessment.TeacherLevel is not null && assessment.AiLevel is not null && (assessment.TeacherLevel != assessment.AiLevel || assessment.EffectiveBetween))
                             {
                                 <button type="button" class="revert" @onclick="() => SetLevelAsync(assessment, null)">
                                     @T("↺ Use the AI suggestion ({0})", LevelText.Label(assessment.AiLevel.Value))
@@ -419,10 +432,10 @@ else
         }
     }
 
-    private async Task ClickLevelAsync(RubricCriterion criterion, CriterionAssessment assessment, Level level)
+    private async Task ClickLevelAsync(RubricCriterion criterion, CriterionAssessment assessment, Level level, bool between = false)
     {
         currentCriterion = criterion.Id;
-        await SetLevelAsync(assessment, level);
+        await SetLevelAsync(assessment, level, between: between);
     }
 
     /// <summary>
@@ -504,15 +517,16 @@ else
 
     /// <summary>
     /// A click on the AI's level takes the teacher's own level back. A key press for the level that already applies
-    /// changes nothing, so that pressing the same key twice does not undo it.
+    /// changes nothing, so that pressing the same key twice does not undo it. <paramref name="between"/> sets the level
+    /// between <paramref name="level"/> and the next higher one.
     /// </summary>
-    private async Task SetLevelAsync(CriterionAssessment assessment, Level? level, bool keepAi = false)
+    private async Task SetLevelAsync(CriterionAssessment assessment, Level? level, bool keepAi = false, bool between = false)
     {
-        if (keepAi && assessment.EffectiveLevel == level)
+        if (keepAi && assessment.EffectiveLevel == level && !assessment.EffectiveBetween)
         {
             return;
         }
-        assessment.TeacherLevel = level is not null && level == assessment.AiLevel ? null : level;
+        assessment.SetTeacherLevel(level, between);
         await SaveAsync(complete: submission!.Status == SubmissionStatus.Abgeschlossen);
     }
 

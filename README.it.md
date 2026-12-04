@@ -69,7 +69,7 @@ docente e che cosa la scuola dovrebbe chiarire. Si apre in ArtGrader in
    ![Aggiungere lavori: trascinare dentro le foto, ogni lavoro riceve un nome casuale](docs/screenshots/it/capture.webp)
 4. **Valuta lavori** – con «Valuta … lavori» l'IA propone per ogni criterio un livello con una motivazione (Claude:
    circa 30–60 s per lavoro, tre alla volta). Poi controlla ogni lavoro: foto a sinistra, criteri a destra. Tutto ciò
-   che viene dall'IA è segnato in blu con «✦ IA», riempito di colore = vale. Un clic sostituisce la proposta. Le
+   che viene dall'IA è segnato in blu con «✦ IA», riempito di colore = vale. Un clic sostituisce la proposta. Se un lavoro sta tra due livelli, clicca il pulsante stretto tra di essi: conta i punti a metà dei due livelli. Le
    valutazioni incerte sono segnate in giallo. Il pulsante principale dice cosa fa: «Accetta 5 livelli dell'IA e avanti» conclude il lavoro e accetta così ogni
    livello dell'IA che non hai modificato, poi passa al prossimo lavoro aperto; finché un criterio è aperto si
    chiama «Valuta il criterio aperto» e porta lì. Tasti: 1–4 impostano il livello, ↑ ↓ scelgono il criterio, ← →

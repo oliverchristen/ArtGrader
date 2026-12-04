@@ -2093,8 +2093,9 @@ button.frame {
 
 .levels {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
+    /* Four levels, and between each two a narrow button for a work that lies between them. */
+    grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1fr) 16px minmax(0, 1fr) 16px minmax(0, 1fr);
+    gap: 6px;
     margin-top: 10px;
 }
 
@@ -2180,9 +2181,47 @@ button.frame {
 .levels button.chosen.lv-1 .s { color: rgba(20, 20, 20, .7); }
 .levels button.chosen.lv-0 { background: var(--level-0); }
 
+/* Between two levels: a narrow bar in both colours, filled when chosen. */
+.levels button.between {
+    min-height: 0;
+    padding: 0;
+    border: 1.5px dashed var(--line-strong);
+    background: transparent;
+    align-self: center;
+    height: 34px;
+}
+
+.levels button.between .between-mark {
+    width: 6px;
+    height: 22px;
+    border-radius: 999px;
+    background: linear-gradient(to bottom, var(--upper) 50%, var(--lower) 50%);
+    opacity: .55;
+}
+
+.levels button.between:hover .between-mark {
+    opacity: 1;
+}
+
+.levels button.between.chosen {
+    border: 1.5px solid var(--stroke);
+    background: linear-gradient(to right, var(--upper) 50%, var(--lower) 50%);
+    height: 52px;
+}
+
+.levels button.between.chosen .between-mark {
+    background: rgba(255, 255, 255, .8);
+    opacity: 1;
+}
+
 @media (max-width: 520px) {
     .levels {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: minmax(0, 1fr) 12px minmax(0, 1fr) 12px minmax(0, 1fr) 12px minmax(0, 1fr);
+        gap: 3px;
+    }
+
+    .levels button .s {
+        display: none;
     }
 }
 
@@ -2496,6 +2535,18 @@ table.grades td.name a {
 .lv-dot.lv-1::after { content: "−"; }
 .lv-dot.lv-0::after { content: "−−"; }
 .lv-dot.none { background: transparent; border: 1.5px dashed var(--line-strong); }
+/* Between a level and the next higher one: both colours, and a sign between both signs. */
+.lv-dot.lv-between.lv-2 { background: linear-gradient(135deg, var(--level-3) 50%, var(--level-2) 50%); color: var(--ink); }
+.lv-dot.lv-between.lv-1 { background: linear-gradient(135deg, var(--level-2) 50%, var(--level-1) 50%); color: var(--ink); }
+.lv-dot.lv-between.lv-0 { background: linear-gradient(135deg, var(--level-1) 50%, var(--level-0) 50%); color: var(--ink); }
+.lv-dot.lv-between.lv-2::after { content: "+½"; }
+.lv-dot.lv-between.lv-1::after { content: "±"; }
+.lv-dot.lv-between.lv-0::after { content: "−½"; }
+
+.level-option.between {
+    font-size: .85em;
+    padding-left: 12px;
+}
 
 .crit-head-label {
     cursor: help;

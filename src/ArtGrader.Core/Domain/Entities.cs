@@ -132,5 +132,23 @@ public sealed class CriterionAssessment
     public Confidence? AiConfidence { get; set; }
     public Level? TeacherLevel { get; set; }
 
+    /// <summary>
+    /// The teacher could not decide between two levels: the work lies between <see cref="TeacherLevel"/> and the next
+    /// higher level and gets the points in the middle of both. Only the teacher sets it; the AI suggests whole levels.
+    /// </summary>
+    public bool TeacherBetween { get; set; }
+
     public Level? EffectiveLevel => TeacherLevel ?? AiLevel;
+
+    /// <summary>The effective level lies between <see cref="EffectiveLevel"/> and the next higher level.</summary>
+    public bool EffectiveBetween => TeacherLevel is not null && TeacherBetween && TeacherLevel != Level.Uebertroffen;
+
+    /// <summary>The teacher sets a level: a whole level, or one between it and the next higher level.</summary>
+    public void SetTeacherLevel(Level? level, bool between = false)
+    {
+        between = between && level is not null && level != Level.Uebertroffen;
+        // Choosing the AI's own level takes the teacher's level back.
+        TeacherLevel = level is not null && level == AiLevel && !between ? null : level;
+        TeacherBetween = TeacherLevel is not null && between;
+    }
 }

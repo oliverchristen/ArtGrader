@@ -48,6 +48,14 @@ public static class LevelText
             _ => level.ToString(),
         };
 
+    /// <summary>The level, or the two levels it lies between.</summary>
+    public static string Label(Level level, bool between) =>
+        between && level != Level.Uebertroffen ? T("between {0} and {1}", Label(level), Label(level + 1)) : Label(level);
+
+    /// <summary>The short level, or the two short levels it lies between, such as «good–very good».</summary>
+    public static string Short(Level level, bool between) =>
+        between && level != Level.Uebertroffen ? $"{Short(level)}–{Short(level + 1)}" : Short(level);
+
     public static string Short(Level level) =>
         level switch
         {

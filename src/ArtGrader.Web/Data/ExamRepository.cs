@@ -512,6 +512,7 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
                 db.Assessments.Add(assessment);
             }
             assessment.TeacherLevel = sourceAssessment.TeacherLevel;
+            assessment.TeacherBetween = sourceAssessment.TeacherBetween;
         }
         if (complete)
         {
