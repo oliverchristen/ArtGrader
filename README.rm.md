@@ -95,10 +95,10 @@ persuna d'instrucziun decida e tge che la scola duess sclerir. Ella s'avra en Ar
 
    ![Notas & export: resultats, glista da notas cun in segn per nivel e la calculaziun da la nota](docs/screenshots/rm/grades.webp)
 
-ArtGrader exista per tudestg, franzos, talian, rumantsch (Rumantsch Grischun) ed englais (**Parameters → Lingua**). La
-lingua vala er per ils fegls da valitaziun e per ils texts che l'IA scriva. Datas e cifras cumparan en il format
-svizzer da la lingua respectiva. Las translaziuns franzosa, taliana e rumantscha èn fatgas a maschina e duessan vegnir
-controlladas d'ina persuna da lingua materna.
+ArtGrader exista per tudestg, franzos, talian, rumantsch (Rumantsch Grischun) ed englais (**simbol da lingua** sura a
+dretga). La lingua vala er per ils fegls da valitaziun e per ils texts che l'IA scriva. Datas e cifras cumparan en il
+format svizzer da la lingua respectiva. Las translaziuns franzosa, taliana e rumantscha èn fatgas a maschina e duessan
+vegnir controlladas d'ina persuna da lingua materna.
 
 Sut **Parameters → Design** datti quatter designs: «Atelier» cun colurs vivas sin palpiri alv, «Harald Naegeli» cun
 lingias nairas spraiadas sin betun grisch, en undrament al Sprayer da Turitg, «Marcaturs» cun violet, salmun, menta e

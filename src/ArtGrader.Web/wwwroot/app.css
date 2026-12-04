@@ -3093,7 +3093,7 @@ code {
     background: var(--ultramarine);
 }
 
-.quit-button.mud-icon-button {
+.topbar-icon.mud-icon-button {
     border: 1.5px solid var(--stroke);
     padding: 6px;
 }
@@ -3101,6 +3101,24 @@ code {
 .quit-button.mud-icon-button:hover {
     background: var(--terracotta);
     color: #fff;
+}
+
+/* The language menu of the top bar opens on hover. */
+.language-menu .language-option.chosen {
+    font-weight: 700;
+}
+
+.language-menu .language-option.chosen::after {
+    content: " ✓";
+}
+
+.language-menu .language-note {
+    max-width: 220px;
+    margin: 6px 16px 8px;
+    padding-top: 6px;
+    border-top: 1px solid var(--line);
+    font-size: .74rem;
+    color: var(--ink-faint);
 }
 
 /* ---------- Reconnect overlay ---------- */

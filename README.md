@@ -88,10 +88,10 @@ which data goes where, why the teacher decides and what the school should clarif
 
    ![Grades & export: results, the grade list with a sign per level, and the grade calculation](docs/screenshots/en/grades.webp)
 
-ArtGrader is available in German, French, Italian, Romansh (Rumantsch Grischun) and English (**Settings →
-Language**). The language also applies to the assessment sheets and to the texts the AI writes. Dates and numbers
-appear in the Swiss format of each language. The French, Italian and Romansh translations are machine-made and
-should be checked by a native speaker.
+ArtGrader is available in German, French, Italian, Romansh (Rumantsch Grischun) and English (**language icon** at the
+top right). The language also applies to the assessment sheets and to the texts the AI writes. Dates and numbers appear
+in the Swiss format of each language. The French, Italian and Romansh translations are machine-made and should be
+checked by a native speaker.
 
 Under **Settings → Theme** there are four designs: «Atelier» with strong colours on white paper, «Harald Naegeli»
 with black spray lines on grey concrete, a homage to the Sprayer of Zurich, «Marker» with violet, salmon, mint and

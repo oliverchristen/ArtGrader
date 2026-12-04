@@ -90,10 +90,10 @@ docente e che cosa la scuola dovrebbe chiarire. Si apre in ArtGrader in
 
    ![Note ed esportazione: risultati, elenco delle note con un segno per livello e il calcolo delle note](docs/screenshots/it/grades.webp)
 
-ArtGrader è disponibile in tedesco, francese, italiano, romancio (Rumantsch Grischun) e inglese (**Impostazioni →
-Lingua**). La lingua vale anche per le griglie di valutazione e per i testi che scrive l'IA. Date e numeri compaiono
-nel formato svizzero di ogni lingua. Le traduzioni in francese, italiano e romancio sono fatte automaticamente e
-dovrebbero essere controllate da una persona di madrelingua.
+ArtGrader è disponibile in tedesco, francese, italiano, romancio (Rumantsch Grischun) e inglese (**icona della lingua**
+in alto a destra). La lingua vale anche per le griglie di valutazione e per i testi che scrive l'IA. Date e numeri
+compaiono nel formato svizzero di ogni lingua. Le traduzioni in francese, italiano e romancio sono fatte automaticamente
+e dovrebbero essere controllate da una persona di madrelingua.
 
 In **Impostazioni → Tema** ci sono quattro temi: «Atelier» con colori forti su carta bianca, «Harald Naegeli» con
 linee nere a spray su cemento grigio, un omaggio allo Sprayer di Zurigo, «Marcatori» con viola, salmone, menta e verde

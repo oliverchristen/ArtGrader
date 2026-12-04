@@ -91,10 +91,10 @@ gehen, warum die Lehrperson entscheidet und was die Schule klären sollte. Sie �
    ![Noten & Export: Ergebnisse, Notenliste mit einem Zeichen pro Stufe und die Notenberechnung](docs/screenshots/de/grades.webp)
 
 ArtGrader gibt es auf Deutsch, Französisch, Italienisch, Rätoromanisch (Rumantsch Grischun) und Englisch
-(**Einstellungen → Sprache**). Die Sprache gilt auch für die Beurteilungsbögen und für die Texte, die die KI schreibt.
+(**Sprachsymbol** oben rechts). Die Sprache gilt auch für die Beurteilungsbögen und für die Texte, die die KI schreibt.
 Daten und Zahlen erscheinen im Schweizer Format der jeweiligen Sprache. Die französische, italienische und
-rätoromanische Übersetzung ist maschinell erstellt und sollte von jemandem mit der Sprache als Muttersprache
-geprüft werden.
+rätoromanische Übersetzung ist maschinell erstellt und sollte von jemandem mit der Sprache als Muttersprache geprüft
+werden.
 
 Unter **Einstellungen → Design** gibt es vier Designs: «Atelier» mit kräftigen Farben auf weissem Papier,
 «Harald Naegeli» mit schwarzen Spraylinien auf grauem Beton, eine Hommage an den Sprayer von Zürich, «Marker» mit

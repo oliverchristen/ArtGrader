@@ -5,6 +5,8 @@
 @inject GradingQueue Queue
 @inject IDialogService Dialogs
 @inject IJSRuntime JS
+@inject ExamRepository Repository
+@inject NavigationManager Navigation
 @implements IDisposable
 
 <MudThemeProvider Theme="Themes.MudThemeFor(Settings.Theme)" />
@@ -22,13 +24,28 @@
             </span>
         </a>
         <span class="topbar-spacer"></span>
+        <MudMenu ActivationEvent="MouseEvent.MouseOver" AnchorOrigin="Origin.BottomRight" TransformOrigin="Origin.TopRight" Dense="true" PopoverClass="language-menu">
+            <ActivatorContent>
+                <MudIconButton Icon="@Icons.Material.Outlined.Translate" Class="topbar-icon" aria-label="@T("Language: {0}", CurrentLanguageName)" />
+            </ActivatorContent>
+            <ChildContent>
+                @foreach (var (language, name) in Language.All)
+                {
+                    var on = Settings.Language == language;
+                    <MudMenuItem OnClick="() => SetLanguageAsync(language)" aria-checked="@(on ? "true" : "false")" role="menuitemradio">
+                        <span class="@($"language-option {(on ? "chosen" : "")}")">@name</span>
+                    </MudMenuItem>
+                }
+                <p class="language-note">@T("Applies to ArtGrader, the assessment sheets and the texts the AI writes.")</p>
+            </ChildContent>
+        </MudMenu>
         <a href="/settings" class="@($"provider-pill {(Ready ? "" : "warn")} {(LocalOnly ? "local-only" : "")}")" title="@(LocalOnly ? T("Nothing from this assignment goes to the cloud") : T("Settings"))">
             <span class="dot"></span>
             <span class="label">@ProviderLabel()</span>
             <MudIcon Icon="@Icons.Material.Outlined.Tune" Size="Size.Small" />
         </a>
         <MudTooltip Text="@T("Quit ArtGrader")">
-            <MudIconButton Icon="@Icons.Material.Outlined.PowerSettingsNew" Class="quit-button" OnClick="QuitAsync" aria-label="@T("Quit ArtGrader")" />
+            <MudIconButton Icon="@Icons.Material.Outlined.PowerSettingsNew" Class="topbar-icon quit-button" OnClick="QuitAsync" aria-label="@T("Quit ArtGrader")" />
         </MudTooltip>
     </div>
 </header>
@@ -65,6 +82,20 @@
         catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException)
         {
         }
+    }
+
+    private static string CurrentLanguageName => Language.All.First(l => l.Language == Language.Current).Name;
+
+    /// <summary>The page is loaded again, so that every part of it, the layout included, is drawn in the new language.</summary>
+    private async Task SetLanguageAsync(AppLanguage language)
+    {
+        if (language == Settings.Language)
+        {
+            return;
+        }
+        Settings.SaveLanguage(language);
+        await Repository.TranslatePlaceholderNamesAsync();
+        Navigation.NavigateTo(Navigation.Uri, forceLoad: true);
     }
 
     private bool LocalOnly => Current.Value?.LocalOnly == true;

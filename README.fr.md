@@ -95,8 +95,8 @@ décide et ce que l'école devrait clarifier. Il s'ouvre dans ArtGrader sous
 
    ![Notes & export : résultats, liste de notes avec un signe par niveau et le calcul de la note](docs/screenshots/fr/grades.webp)
 
-ArtGrader existe en allemand, français, italien, romanche (Rumantsch Grischun) et anglais (**Paramètres →
-Langue**). La langue s'applique aussi aux grilles d'évaluation et aux textes que l'IA écrit. Les dates et les nombres
+ArtGrader existe en allemand, français, italien, romanche (Rumantsch Grischun) et anglais (**icône de langue** en haut à
+droite). La langue s'applique aussi aux grilles d'évaluation et aux textes que l'IA écrit. Les dates et les nombres
 apparaissent au format suisse de chaque langue. Les traductions française, italienne et romanche sont faites par une
 machine et devraient être vérifiées par une personne de langue maternelle.
 

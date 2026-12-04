@@ -2,7 +2,6 @@
 @using ArtGrader.Core.Ai
 @using ArtGrader.Core.Storage
 @inject SettingsStore Settings
-@inject ExamRepository Repository
 @inject OllamaGateway Ollama
 @inject AppPaths Paths
 @inject ISnackbar Snackbar
@@ -20,20 +19,6 @@
 </div>
 
 <div class="flow">
-    <section class="sheet">
-        <h2 class="sheet-title">@T("Language")</h2>
-        <p class="sheet-sub">@T("Applies to ArtGrader, the assessment sheets and the texts the AI writes.")</p>
-        <div class="choice-grid" role="radiogroup" aria-label="@T("Language")">
-            @foreach (var (language, name) in Language.All)
-            {
-                var on = Settings.Language == language;
-                <button type="button" role="radio" aria-checked="@on" class="@($"choice {(on ? "on" : "")}")" @onclick="() => SetLanguage(language)">
-                    <span class="c-title">@name</span>
-                </button>
-            }
-        </div>
-    </section>
-
     <section class="sheet">
         <h2 class="sheet-title">@T("Theme")</h2>
         <p class="sheet-sub">@T("Changes how ArtGrader and the assessment sheets (PDF) look. The assessments and grades stay the same.")</p>
@@ -361,18 +346,6 @@
         }
         Settings.SaveTheme(theme);
         // Reload so the page and the components pick up the new colours.
-        Navigation.NavigateTo(Navigation.Uri, forceLoad: true);
-    }
-
-    private async Task SetLanguage(AppLanguage language)
-    {
-        if (language == Settings.Language)
-        {
-            return;
-        }
-        Settings.SaveLanguage(language);
-        await Repository.TranslatePlaceholderNamesAsync();
-        // Reload so every part of the page, including the layout, is drawn in the new language.
         Navigation.NavigateTo(Navigation.Uri, forceLoad: true);
     }
 
