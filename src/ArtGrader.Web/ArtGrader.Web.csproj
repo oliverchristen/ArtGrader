@@ -7,7 +7,7 @@
     <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
     <AssemblyName>ArtGrader</AssemblyName>
     <RootNamespace>ArtGrader.Web</RootNamespace>
-    <Version>0.20.2</Version>
+    <Version>0.20.3</Version>
   </PropertyGroup>
 
   <PropertyGroup Condition="$(RuntimeIdentifier.StartsWith('win'))">
