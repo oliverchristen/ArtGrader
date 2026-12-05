@@ -14,6 +14,12 @@
       "groupSlug": "all"
     },
     {
+      "description": "NuGet packages and the .NET SDK: wait 3 days after a release before the update.",
+      "matchDatasources": ["nuget", "dotnet-version"],
+      "minimumReleaseAge": "3 days",
+      "internalChecksFilter": "strict"
+    },
+    {
       "description": "SDK in global.json: only follow updates of the same major version (net11).",
       "matchManagers": ["nuget"],
       "matchDepNames": ["dotnet-sdk"],
