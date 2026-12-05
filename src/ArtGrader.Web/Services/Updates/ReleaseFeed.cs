@@ -34,7 +34,7 @@ public static partial class ReleaseFeed
 
     /// <summary>
     /// The newest release that is newer than <paramref name="current"/> and has a package for this platform. Pre-releases
-    /// count, because all releases of ArtGrader so far are pre-releases. A package must come from the release downloads of
+    /// count, because the releases of ArtGrader up to 0.20.2 are pre-releases. A package must come from the release downloads of
     /// the repository and have a SHA-256 checksum, so that the download can be checked.
     /// </summary>
     public static AppRelease? Newest(string json, Version current, string runtimeId)

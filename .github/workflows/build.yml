@@ -40,7 +40,8 @@ jobs:
 
   # A tag v0.3 publishes the packages of this build on the GitHub release v0.3. The update check in ArtGrader reads these
   # releases, so the tag and the version in ArtGrader.Web.csproj must agree. Otherwise ArtGrader offers its own version
-  # again and again.
+  # again and again. The release is a full release marked as the latest one: GitHub marks only full releases as latest,
+  # and the newest version must show as latest.
   release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: build
@@ -72,6 +73,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if ! gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
-            gh release create "$GITHUB_REF_NAME" --prerelease --generate-notes --title "ArtGrader ${GITHUB_REF_NAME#v}"
+            gh release create "$GITHUB_REF_NAME" --latest --generate-notes --title "ArtGrader ${GITHUB_REF_NAME#v}"
           fi
           gh release upload "$GITHUB_REF_NAME" artifacts/*.zip --clobber

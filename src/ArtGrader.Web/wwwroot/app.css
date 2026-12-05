@@ -2598,7 +2598,9 @@ table.grades td.self-cell input:focus {
 .lv-dot.lv-between.lv-2 { background: linear-gradient(to right, var(--level-3) 50%, var(--level-2) 50%); }
 .lv-dot.lv-between.lv-1 { background: linear-gradient(to right, var(--level-2) 50%, var(--level-1) 50%); }
 .lv-dot.lv-between.lv-0 { background: linear-gradient(to right, var(--level-1) 50%, var(--level-0) 50%); }
-.lv-dot.lv-between::after { content: none; }
+/* No sign, but an invisible character: without text a dot has no baseline and sits higher than the others. */
+.lv-dot.lv-between::after,
+.lv-dot.none::after { content: "\200b"; }
 
 .level-option.between {
     font-size: .85em;
