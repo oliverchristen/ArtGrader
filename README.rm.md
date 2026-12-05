@@ -89,8 +89,8 @@ persuna d'instrucziun decida e tge che la scola duess sclerir. Ella s'avra en Ar
    ti n'has scrit nagin feedback, mussa il PDF il feedback da l'IA; ArtGrader na copiescha betg quel en tes feedback.
    Il PDF nota che la valitaziun è vegnida fatga cun il sustegn d'in'IA, cun tge model e sche la persuna
    d'instrucziun l'ha terminada.
-   Num ed autovalitaziun sa laschan er midar en la glista da notas. Nivels tranter dus nivels cumparan en ils exports
-   sco en la glista da notas (+½, ±, −½). Per l'autovalitaziun exportar il fegl da valitaziun senza nivels e nota: in
+   Num ed autovalitaziun sa laschan er midar en la glista da notas. In nivel tranter dus nivels è in punct en omaduas
+   colurs, il nivel pli aut a sanestra, sco en il PDF; l'export Excel mussa omadus segns, per exempel ++/+. Per l'autovalitaziun exportar il fegl da valitaziun senza nivels e nota: in
    fegl vid, u in per lavur cun num e foto.
 
    ![Notas & export: resultats, glista da notas cun in segn per nivel e la calculaziun da la nota](docs/screenshots/rm/grades.webp)

@@ -84,8 +84,8 @@ gehen, warum die Lehrperson entscheidet und was die Schule klären sollte. Sie �
    geschrieben, zeigt das PDF die Rückmeldung der KI; ArtGrader kopiert sie nicht in deine Rückmeldung. Das PDF
    vermerkt, dass die Einschätzung mit KI-Unterstützung entstand, mit welchem Modell, und ob die Lehrperson sie
    abgeschlossen hat.
-   Name und Selbsteinschätzung lassen sich auch in der Notenliste ändern. Stufen zwischen zwei Stufen erscheinen in
-   den Exporten wie in der Notenliste (+½, ±, −½). Für die Selbsteinschätzung den Beurteilungsbogen ohne Stufen und
+   Name und Selbsteinschätzung lassen sich auch in der Notenliste ändern. Eine Stufe zwischen zwei Stufen ist ein Punkt in
+   beiden Farben, die höhere Stufe links, wie im PDF; der Excel-Export zeigt beide Zeichen, zum Beispiel ++/+. Für die Selbsteinschätzung den Beurteilungsbogen ohne Stufen und
    Note exportieren: ein leerer Bogen, oder einer pro Arbeit mit Name und Foto.
 
    ![Noten & Export: Ergebnisse, Notenliste mit einem Zeichen pro Stufe und die Notenberechnung](docs/screenshots/de/grades.webp)

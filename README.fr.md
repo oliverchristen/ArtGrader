@@ -89,8 +89,8 @@ décide et ce que l'école devrait clarifier. Il s'ouvre dans ArtGrader sous
    toute la classe). Si vous n'avez pas écrit de retour, le PDF montre celui de l'IA ; ArtGrader ne le copie pas dans
    votre retour. Le PDF indique que l'évaluation a été faite avec l'aide de l'IA, avec quel modèle, et si
    l'enseignant·e l'a terminée.
-   Le nom et l'auto-évaluation se modifient aussi dans la liste de notes. Les niveaux entre deux niveaux apparaissent
-   dans les exports comme dans la liste de notes (+½, ±, −½). Pour l'auto-évaluation, exportez la grille sans niveaux
+   Le nom et l'auto-évaluation se modifient aussi dans la liste de notes. Un niveau entre deux niveaux est un point des
+   deux couleurs, le niveau supérieur à gauche, comme dans le PDF ; l'export Excel montre les deux signes, par exemple ++/+. Pour l'auto-évaluation, exportez la grille sans niveaux
    ni note : une grille vierge, ou une par travail avec nom et photo.
 
    ![Notes & export : résultats, liste de notes avec un signe par niveau et le calcul de la note](docs/screenshots/fr/grades.webp)

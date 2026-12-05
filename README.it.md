@@ -84,8 +84,8 @@ docente e che cosa la scuola dovrebbe chiarire. Si apre in ArtGrader in
    griglie di valutazione in PDF con una foto del lavoro, nota e feedback (una per una o per tutta la classe). Se non
    hai scritto un feedback, il PDF mostra quello dell'IA; ArtGrader non lo copia nel tuo feedback. Il PDF indica che
    la valutazione è stata fatta con il supporto dell'IA, con quale modello, e se il/la docente l'ha conclusa.
-   Nome e autovalutazione si possono cambiare anche nell'elenco delle note. I livelli tra due livelli appaiono nelle
-   esportazioni come nell'elenco delle note (+½, ±, −½). Per l'autovalutazione esporta la griglia senza livelli né
+   Nome e autovalutazione si possono cambiare anche nell'elenco delle note. Un livello tra due livelli è un punto nei due
+   colori, il livello superiore a sinistra, come nel PDF; l'esportazione Excel mostra i due segni, per esempio ++/+. Per l'autovalutazione esporta la griglia senza livelli né
    voto: una griglia vuota, o una per lavoro con nome e foto.
 
    ![Note ed esportazione: risultati, elenco delle note con un segno per livello e il calcolo delle note](docs/screenshots/it/grades.webp)

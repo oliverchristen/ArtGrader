@@ -133,7 +133,7 @@ public class ExportTests
         var sheet = workbook.Worksheet("Noten");
 
         Assert.Equal("Selbsteinschätzung", sheet.Cell(4, 7).GetString());
-        Assert.Equal("+½", sheet.Cell(6, 2).GetString());
+        Assert.Equal("++/+", sheet.Cell(6, 2).GetString());
         Assert.Equal(XLFillPatternValues.LightUp, sheet.Cell(6, 2).Style.Fill.PatternType);
         Assert.Equal("++", sheet.Cell(5, 3).GetString());
         Assert.Equal(4.5, sheet.Cell(6, 7).GetDouble());

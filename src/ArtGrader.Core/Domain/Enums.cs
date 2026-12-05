@@ -53,20 +53,20 @@ public static class LevelText
         between && level != Level.Uebertroffen ? T("between {0} and {1}", Label(level), Label(level + 1)) : Label(level);
 
     /// <summary>
-    /// The sign of a level, as in the grade list: ++, +, −, −− and between them +½, ±, −½. With the colour it tells the
-    /// levels apart without colour vision.
+    /// The sign of a level, as in the grade list: ++, +, −, −−. With the colour it tells the levels apart without colour
+    /// vision. Between two levels it is both signs, the higher one first, as in «++/+»: own signs such as «+½» or «±»
+    /// confused the teachers.
     /// </summary>
     public static string Sign(Level level, bool between = false) =>
-        (level, between && level != Level.Uebertroffen) switch
-        {
-            (Level.Uebertroffen, _) => "++",
-            (Level.Erfuellt, true) => "+½",
-            (Level.Erfuellt, false) => "+",
-            (Level.Teilweise, true) => "±",
-            (Level.Teilweise, false) => "−",
-            (_, true) => "−½",
-            _ => "−−",
-        };
+        between && level != Level.Uebertroffen
+            ? $"{Sign(level + 1)}/{Sign(level)}"
+            : level switch
+            {
+                Level.Uebertroffen => "++",
+                Level.Erfuellt => "+",
+                Level.Teilweise => "−",
+                _ => "−−",
+            };
 
     /// <summary>The short level, or the two short levels it lies between, such as «good–very good».</summary>
     public static string Short(Level level, bool between) =>

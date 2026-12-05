@@ -82,8 +82,8 @@ which data goes where, why the teacher decides and what the school should clarif
    a photo of the work, grade and feedback (one by one or for the whole class). If you did not write any feedback, the
    PDF shows the AI's feedback; ArtGrader does not copy it into your feedback. The PDF notes that the assessment was
    made with AI support, with which model, and whether the teacher finished it.
-   Name and self-assessment can also be changed in the grade list. Levels between two levels appear in the exports
-   like in the grade list (+½, ±, −½). For the self-assessment, export the assessment sheet without levels and grade:
+   Name and self-assessment can also be changed in the grade list. A level between two levels is a dot in both
+   colours, the higher level on the left, as in the PDF; the Excel export shows both signs, for example ++/+. For the self-assessment, export the assessment sheet without levels and grade:
    one blank sheet, or one per work with name and photo.
 
    ![Grades & export: results, the grade list with a sign per level, and the grade calculation](docs/screenshots/en/grades.webp)

@@ -2594,13 +2594,11 @@ table.grades td.self-cell input:focus {
 .lv-dot.lv-1::after { content: "−"; }
 .lv-dot.lv-0::after { content: "−−"; }
 .lv-dot.none { background: transparent; border: 1.5px dashed var(--line-strong); }
-/* Between a level and the next higher one: both colours, and a sign between both signs. */
-.lv-dot.lv-between.lv-2 { background: linear-gradient(135deg, var(--level-3) 50%, var(--level-2) 50%); color: var(--ink); }
-.lv-dot.lv-between.lv-1 { background: linear-gradient(135deg, var(--level-2) 50%, var(--level-1) 50%); color: var(--ink); }
-.lv-dot.lv-between.lv-0 { background: linear-gradient(135deg, var(--level-1) 50%, var(--level-0) 50%); color: var(--ink); }
-.lv-dot.lv-between.lv-2::after { content: "+½"; }
-.lv-dot.lv-between.lv-1::after { content: "±"; }
-.lv-dot.lv-between.lv-0::after { content: "−½"; }
+/* Between a level and the next higher one: both colours, the higher one on the left as in the PDF, and no sign. */
+.lv-dot.lv-between.lv-2 { background: linear-gradient(to right, var(--level-3) 50%, var(--level-2) 50%); }
+.lv-dot.lv-between.lv-1 { background: linear-gradient(to right, var(--level-2) 50%, var(--level-1) 50%); }
+.lv-dot.lv-between.lv-0 { background: linear-gradient(to right, var(--level-1) 50%, var(--level-0) 50%); }
+.lv-dot.lv-between::after { content: none; }
 
 .level-option.between {
     font-size: .85em;
