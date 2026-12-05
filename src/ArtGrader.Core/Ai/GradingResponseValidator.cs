@@ -41,7 +41,8 @@ public static class GradingResponseValidator
                     criterionId,
                     ParseLevel(item.Level),
                     (item.Justification ?? "").Trim(),
-                    ParseConfidence(item.Confidence)));
+                    ParseConfidence(item.Confidence),
+                    item.Between == true && ParseLevel(item.Level) != Level.Uebertroffen));
         }
 
         var missing = keys.Keys.Where(k => !seen.Contains(k)).ToList();
@@ -89,5 +90,5 @@ public static class GradingResponseValidator
         List<string>? Strengths,
         List<string>? NextSteps);
 
-    private sealed record CriterionDto(string? CriterionId, string? Level, string? Justification, string? Confidence);
+    private sealed record CriterionDto(string? CriterionId, string? Level, string? Justification, string? Confidence, bool? Between);
 }

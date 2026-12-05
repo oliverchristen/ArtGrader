@@ -161,7 +161,7 @@ public class GradeCalculatorTests
     }
 
     [Fact]
-    public void Only_the_teacher_sets_a_level_between_two_levels()
+    public void The_teacher_sets_a_level_between_two_levels()
     {
         var exam = new Exam();
         var category = new RubricCategory();
@@ -187,6 +187,44 @@ public class GradeCalculatorTests
         assessment.SetTeacherLevel(Level.Uebertroffen, between: true);
         Assert.Equal(Level.Uebertroffen, assessment.TeacherLevel);
         Assert.False(assessment.TeacherBetween);
+    }
+
+    [Fact]
+    public void The_ai_suggests_a_level_between_two_levels_until_the_teacher_chooses_another()
+    {
+        var exam = new Exam();
+        var category = new RubricCategory();
+        var criterion = new RubricCriterion();
+        category.Criteria.Add(criterion);
+        exam.Categories.Add(category);
+        exam.Settings = ZeroToThree(0.5m);
+        var submission = new Submission();
+        var assessment = submission.AssessmentFor(criterion.Id);
+        assessment.AiLevel = Level.Teilweise;
+        assessment.AiBetween = true;
+
+        Assert.True(assessment.EffectiveBetween);
+        Assert.Equal(1.5m, GradeCalculator.Calculate(exam, submission).Points);
+
+        // The AI's whole level is not its suggestion: the teacher's level stays.
+        assessment.SetTeacherLevel(Level.Teilweise);
+        Assert.Equal(Level.Teilweise, assessment.TeacherLevel);
+        Assert.False(assessment.EffectiveBetween);
+        Assert.Equal(1m, GradeCalculator.Calculate(exam, submission).Points);
+
+        // Back to the AI's level between two levels: the teacher's level is taken back.
+        assessment.SetTeacherLevel(Level.Teilweise, between: true);
+        Assert.Null(assessment.TeacherLevel);
+        Assert.True(assessment.EffectiveBetween);
+    }
+
+    [Fact]
+    public void Nothing_lies_above_exceeded_also_for_the_ai()
+    {
+        var assessment = new CriterionAssessment { AiLevel = Level.Uebertroffen, AiBetween = true };
+
+        Assert.False(assessment.EffectiveBetween);
+        Assert.True(assessment.AiSuggests(Level.Uebertroffen, between: false));
     }
 
     [Fact]

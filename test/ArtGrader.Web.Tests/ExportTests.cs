@@ -149,8 +149,10 @@ public class ExportTests
         var zoe = exam.Submissions[0];
         zoe.AssessmentFor(exam.OrderedCriteria().First().Id).SetTeacherLevel(Level.Teilweise, between: true);
         zoe.SelfAssessment = 5m;
+        var noah = exam.Submissions[1].AssessmentFor(exam.OrderedCriteria().First().Id);
+        noah.AiBetween = true;
 
-        var pdf = FeedbackPdf.Create(exam, [zoe], includeJustifications: true);
+        var pdf = FeedbackPdf.Create(exam, exam.Submissions, includeJustifications: true);
 
         Assert.Equal("%PDF", System.Text.Encoding.ASCII.GetString(pdf, 0, 4));
         Assert.Equal("Selbsteinschätzung: 5.0", FeedbackPdf.SelfAssessmentLine(zoe));

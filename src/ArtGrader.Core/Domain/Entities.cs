@@ -1,4 +1,4 @@
-namespace ArtGrader.Core.Domain;
+﻿namespace ArtGrader.Core.Domain;
 
 public sealed class Exam
 {
@@ -137,27 +137,42 @@ public sealed class CriterionAssessment
     public Guid SubmissionId { get; set; }
     public Guid CriterionId { get; set; }
     public Level? AiLevel { get; set; }
+
+    /// <summary>
+    /// The AI could not place the work on one level: it lies between <see cref="AiLevel"/> and the next higher level.
+    /// </summary>
+    public bool AiBetween { get; set; }
+
     public string AiJustification { get; set; } = "";
     public Confidence? AiConfidence { get; set; }
     public Level? TeacherLevel { get; set; }
 
     /// <summary>
     /// The teacher could not decide between two levels: the work lies between <see cref="TeacherLevel"/> and the next
-    /// higher level and gets the points in the middle of both. Only the teacher sets it; the AI suggests whole levels.
+    /// higher level and gets the points in the middle of both.
     /// </summary>
     public bool TeacherBetween { get; set; }
 
     public Level? EffectiveLevel => TeacherLevel ?? AiLevel;
 
     /// <summary>The effective level lies between <see cref="EffectiveLevel"/> and the next higher level.</summary>
-    public bool EffectiveBetween => TeacherLevel is not null && TeacherBetween && TeacherLevel != Level.Uebertroffen;
+    public bool EffectiveBetween =>
+        TeacherLevel is not null
+            ? TeacherBetween && TeacherLevel != Level.Uebertroffen
+            : AiLevel is not null && AiBetween && AiLevel != Level.Uebertroffen;
+
+    /// <summary>The AI's suggestion lies between <see cref="AiLevel"/> and the next higher level.</summary>
+    public bool AiSuggestsBetween => AiLevel is not null && AiBetween && AiLevel != Level.Uebertroffen;
+
+    /// <summary>The AI suggested exactly this level: the whole level, or the one between it and the next higher level.</summary>
+    public bool AiSuggests(Level level, bool between) => AiLevel == level && AiSuggestsBetween == between;
 
     /// <summary>The teacher sets a level: a whole level, or one between it and the next higher level.</summary>
     public void SetTeacherLevel(Level? level, bool between = false)
     {
         between = between && level is not null && level != Level.Uebertroffen;
         // Choosing the AI's own level takes the teacher's level back.
-        TeacherLevel = level is not null && level == AiLevel && !between ? null : level;
+        TeacherLevel = level is not null && AiSuggests(level.Value, between) ? null : level;
         TeacherBetween = TeacherLevel is not null && between;
     }
 }

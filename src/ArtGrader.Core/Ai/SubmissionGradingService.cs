@@ -32,7 +32,7 @@ public sealed record GradingContext(
             lessonPages);
 }
 
-public sealed record CriterionSuggestion(Guid CriterionId, Level Level, string Justification, Confidence Confidence);
+public sealed record CriterionSuggestion(Guid CriterionId, Level Level, string Justification, Confidence Confidence, bool Between = false);
 
 public sealed record GradingSuggestion(
     string Description,

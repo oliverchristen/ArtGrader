@@ -159,6 +159,7 @@ public sealed class GradingQueue(
                 db.Assessments.Add(assessment);
             }
             assessment.AiLevel = item.Level;
+            assessment.AiBetween = item.Between;
             assessment.AiJustification = item.Justification;
             assessment.AiConfidence = item.Confidence;
         }

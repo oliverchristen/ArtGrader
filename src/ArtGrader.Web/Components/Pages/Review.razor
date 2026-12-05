@@ -198,14 +198,15 @@ else
                                 @foreach (var (level, key) in LevelText.AllDescending.Select((l, i) => (l, i + 1)))
                                 {
                                     var chosen = assessment.EffectiveLevel == level && !assessment.EffectiveBetween;
-                                    var ai = assessment.AiLevel == level;
+                                    var ai = assessment.AiSuggests(level, between: false);
                                     if (level != Level.Uebertroffen)
                                     {
                                         // Between this level and the next higher one, for a work the teacher cannot place on one level.
                                         var betweenChosen = assessment.EffectiveLevel == level && assessment.EffectiveBetween;
+                                        var betweenAi = assessment.AiSuggests(level, between: true);
                                         var betweenText = LevelText.Label(level, between: true);
                                         <button type="button" role="radio" aria-checked="@(betweenChosen ? "true" : "false")"
-                                                class="@($"between lv-{(int)level} {(betweenChosen ? "chosen" : "")}")"
+                                                class="@($"between lv-{(int)level} {(betweenChosen ? "chosen" : "")} {(betweenAi ? "ai" : "")}")"
                                                 style="@($"--lower:var(--level-{(int)level});--upper:var(--level-{(int)level + 1})")"
                                                 title="@betweenText" aria-label="@betweenText"
                                                 @onclick="() => ClickLevelAsync(criterion, assessment, level, between: true)">
@@ -231,7 +232,7 @@ else
                                 var long_ = assessment.AiJustification.Length > FoldedLength;
                                 var unfolded = !long_ || expanded.Contains(criterion.Id);
                                 <div class="ai-box why">
-                                    <div class="ai-label"><span class="ai-mark">@T("✦ AI")</span> @(assessment.AiLevel is { } aiLevel ? T("AI's justification for ‘{0}’", LevelText.Label(aiLevel)) : T("AI's justification"))</div>
+                                    <div class="ai-label"><span class="ai-mark">@T("✦ AI")</span> @(assessment.AiLevel is { } aiLevel ? T("AI's justification for ‘{0}’", LevelText.Label(aiLevel, assessment.AiSuggestsBetween)) : T("AI's justification"))</div>
                                     <p class="@(unfolded ? "" : "folded")">@assessment.AiJustification</p>
                                     @if (long_)
                                     {
@@ -241,10 +242,10 @@ else
                                     }
                                 </div>
                             }
-                            @if (assessment.TeacherLevel is not null && assessment.AiLevel is not null && (assessment.TeacherLevel != assessment.AiLevel || assessment.EffectiveBetween))
+                            @if (assessment.TeacherLevel is not null && assessment.AiLevel is not null)
                             {
                                 <button type="button" class="revert" @onclick="() => SetLevelAsync(assessment, null)">
-                                    @T("↺ Use the AI suggestion ({0})", LevelText.Label(assessment.AiLevel.Value))
+                                    @T("↺ Use the AI suggestion ({0})", LevelText.Label(assessment.AiLevel.Value, assessment.AiSuggestsBetween))
                                 </button>
                             }
                             else if (assessment.TeacherLevel is not null && assessment.AiLevel is null)
@@ -538,7 +539,7 @@ else
     /// </summary>
     private async Task SetLevelAsync(CriterionAssessment assessment, Level? level, bool keepAi = false, bool between = false)
     {
-        if (keepAi && assessment.EffectiveLevel == level && !assessment.EffectiveBetween)
+        if (keepAi && assessment.EffectiveLevel == level && assessment.EffectiveBetween == between)
         {
             return;
         }

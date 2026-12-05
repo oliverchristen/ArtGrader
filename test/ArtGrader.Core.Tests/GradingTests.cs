@@ -48,6 +48,20 @@ public class GradingResponseValidatorTests
     }
 
     [Fact]
+    public void Level_between_two_levels_is_read_and_never_above_exceeded()
+    {
+        var json = Json(
+            new { criterionId = "K1", level = "teilweise", between = true, justification = "", confidence = "mittel" },
+            new { criterionId = "K2", level = "uebertroffen", between = true, justification = "", confidence = "mittel" });
+
+        var result = GradingResponseValidator.Parse(json, Keys);
+
+        Assert.True(result.Criteria[0].Between);
+        Assert.False(result.Criteria[1].Between);
+        Assert.False(GradingResponseValidator.Parse(Json(C("K1"), C("K2")), Keys).Criteria[0].Between);
+    }
+
+    [Fact]
     public void Missing_criterion_is_rejected()
     {
         var ex = Assert.Throws<ModelException>(() => GradingResponseValidator.Parse(Json(C("K1")), Keys));

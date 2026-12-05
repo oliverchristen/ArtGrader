@@ -155,7 +155,7 @@ else
                                                         <span class="@($"level-option {(optionBetween ? "between" : "")}")">
                                                             <i class="@($"lv-dot {LevelClass(option, optionBetween)}")"></i>
                                                             <span class="@(option == level && optionBetween == between ? "chosen" : "")">@LevelText.Label(option, optionBetween)</span>
-                                                            @if (assessment?.AiLevel == option && !optionBetween)
+                                                            @if (assessment?.AiSuggests(option, optionBetween) == true)
                                                             {
                                                                 <span class="ai-mark">@T("✦ AI")</span>
                                                             }
@@ -165,7 +165,7 @@ else
                                                 @if (assessment?.TeacherLevel is not null)
                                                 {
                                                     <MudMenuItem OnClick="() => SetLevelAsync(submission, criterion, null, false)">
-                                                        <span class="level-option">@(assessment.AiLevel is { } aiLevel ? T("↺ Use the AI suggestion ({0})", LevelText.Label(aiLevel)) : T("↺ Reset the level"))</span>
+                                                        <span class="level-option">@(assessment.AiLevel is { } aiLevel ? T("↺ Use the AI suggestion ({0})", LevelText.Label(aiLevel, assessment.AiSuggestsBetween)) : T("↺ Reset the level"))</span>
                                                     </MudMenuItem>
                                                 }
                                             </ChildContent>

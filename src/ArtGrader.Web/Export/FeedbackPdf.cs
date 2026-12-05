@@ -283,7 +283,7 @@ public static class FeedbackPdf
                 header.Cell().Element(x => HeaderCell(x, c)).AlignBottom().Text(T("Criterion")).Bold();
                 foreach (var level in LevelText.AllDescending)
                 {
-                    header.Cell().Element(x => HeaderCell(x, c)).Column(cell =>
+                    header.Cell().Element(x => LevelSeparator(x, level, c)).Element(x => HeaderCell(x, c)).Column(cell =>
                     {
                         cell.Item().AlignCenter().Width(22).Height(4).Background(c.LevelColor(level)).CornerRadius(2);
                         cell.Item().PaddingTop(3).AlignCenter().Text(LevelText.Label(level)).FontSize(7.5f).Bold();
@@ -294,8 +294,12 @@ public static class FeedbackPdf
 
             foreach (var category in exam.Categories.OrderBy(c => c.Order))
             {
-                table.Cell().ColumnSpan(5).PaddingTop(6).PaddingBottom(3).PaddingHorizontal(4)
+                table.Cell().PaddingTop(6).PaddingBottom(3).PaddingHorizontal(4)
                     .Text(category.Name).Bold().Italic().FontSize(10).FontColor(c.Accent);
+                foreach (var level in LevelText.AllDescending)
+                {
+                    table.Cell().Element(x => LevelSeparator(x, level, c));
+                }
                 foreach (var criterion in category.Criteria.OrderBy(k => k.Order))
                 {
                     var assessment = submission.Assessments.FirstOrDefault(a => a.CriterionId == criterion.Id);
@@ -325,40 +329,66 @@ public static class FeedbackPdf
                         }
                         if (between && assessment!.EffectiveLevel + 1 == level)
                         {
-                            // Between two levels: one cell over both columns, the mark on the line between them, in both
-                            // colours and with the sign, as in the grade list of the app.
+                            // Between two levels: one cell over both columns, with the mark on the line between them.
+                            // The mark is the same circle as for a whole level, its left half in the colour of the
+                            // higher level and its right half in the colour of the lower level.
                             var lower = assessment.EffectiveLevel!.Value;
-                            table.Cell().ColumnSpan(2).Element(x => BodyCell(x, c)).AlignCenter().AlignMiddle()
-                                .Width(26).Height(18).Layers(layers =>
+                            table.Cell().ColumnSpan(2).Element(x => LevelSeparator(x, level, c)).BorderBottom(0.5f).BorderColor(c.Line)
+                                .Layers(layers =>
                                 {
-                                    layers.Layer().Row(halves =>
+                                    layers.Layer().Row(columns =>
                                     {
-                                        halves.RelativeItem().Height(18).Background(c.LevelColor(level)).CornerRadiusTopLeft(9).CornerRadiusBottomLeft(9);
-                                        halves.RelativeItem().Height(18).Background(c.LevelColor(lower)).CornerRadiusTopRight(9).CornerRadiusBottomRight(9);
+                                        columns.RelativeItem().BorderRight(0.5f).BorderColor(c.Line);
+                                        columns.RelativeItem();
                                     });
-                                    layers.PrimaryLayer().AlignCenter().AlignMiddle()
-                                        .Text(LevelText.Sign(lower, between: true)).FontSize(8).Bold().FontColor(c.Ink);
+                                    layers.PrimaryLayer().PaddingVertical(4).AlignCenter().AlignMiddle()
+                                        .Element(x => Mark(x, level, lower, FromAi(assessment), c));
                                 });
                             continue;
                         }
-                        var cell = table.Cell().Element(x => BodyCell(x, c)).AlignCenter().AlignMiddle();
-                        if (chosen && FromAi(assessment!))
+                        var cell = table.Cell().Element(x => LevelSeparator(x, level, c)).Element(x => BodyCell(x, c)).AlignCenter().AlignMiddle();
+                        if (chosen)
                         {
-                            // The teacher kept the AI's level: a blue ring around the mark, like the dashed blue border in the app.
-                            cell.Width(24).Height(24).Border(1.5f).BorderColor(c.Ai).CornerRadius(12).Padding(2)
-                                .Background(c.LevelColor(level)).CornerRadius(10)
-                                .AlignCenter().AlignMiddle().Text("X").FontSize(9).Bold().FontColor(c.MarkInk(level));
-                        }
-                        else if (chosen)
-                        {
-                            cell.Width(18).Height(18).Background(c.LevelColor(level)).CornerRadius(9)
-                                .AlignCenter().AlignMiddle().Text("X").FontSize(9).Bold().FontColor(c.MarkInk(level));
+                            cell.Element(x => Mark(x, level, level, FromAi(assessment!), c));
                         }
                     }
                 }
             }
         });
     }
+
+    /// <summary>
+    /// The cross on a level: a circle in the colour of the level. Between two levels its left half has the colour of
+    /// the higher level and its right half the colour of the lower one. When the teacher kept the AI's level, a blue
+    /// ring goes around the mark, like the dashed blue border in the app.
+    /// </summary>
+    private static void Mark(IContainer container, Level upper, Level lower, bool fromAi, PdfColors c)
+    {
+        const float size = 18;
+        var ink = upper == lower ? c.MarkInk(upper) : c.Ink;
+        if (fromAi)
+        {
+            container = container.Width(size + 6).Height(size + 6).Border(1.5f).BorderColor(c.Ai).CornerRadius((size + 6) / 2).Padding(2)
+                .AlignCenter().AlignMiddle();
+        }
+        container.Width(size).Height(size).Layers(layers =>
+        {
+            layers.Layer().Background(c.LevelColor(lower)).CornerRadius(size / 2);
+            if (upper != lower)
+            {
+                layers.Layer().Row(halves =>
+                {
+                    halves.RelativeItem().Background(c.LevelColor(upper)).CornerRadiusTopLeft(size / 2).CornerRadiusBottomLeft(size / 2);
+                    halves.RelativeItem();
+                });
+            }
+            layers.PrimaryLayer().AlignCenter().AlignMiddle().Text("X").FontSize(9).Bold().FontColor(ink);
+        });
+    }
+
+    /// <summary>A thin vertical line between two level columns; none on the left of the first level.</summary>
+    private static IContainer LevelSeparator(IContainer container, Level level, PdfColors c) =>
+        level == LevelText.AllDescending.First() ? container : container.BorderLeft(0.5f).BorderColor(c.Line);
 
     /// <summary>The small blue «KI» / «AI» tag that marks what the AI wrote or suggested.</summary>
     private static void AiBadge(IContainer container, PdfColors c) =>
@@ -370,7 +400,7 @@ public static class FeedbackPdf
 
     /// <summary>The level is still the AI's, so its justification still fits.</summary>
     private static bool KeepsAiLevel(CriterionAssessment assessment) =>
-        assessment.TeacherLevel is null || (assessment.TeacherLevel == assessment.AiLevel && !assessment.EffectiveBetween);
+        assessment.TeacherLevel is null || assessment.AiSuggests(assessment.TeacherLevel.Value, assessment.EffectiveBetween);
 
     /// <summary>
     /// The line that explains the AI marks. Only with the AI's justifications: without them the teacher wants a sheet

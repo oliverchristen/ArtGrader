@@ -35,6 +35,11 @@ public static class Prompts
           erfüllt, deutliche Mängel), «nicht» (ungenügend: Kriterium nicht oder kaum erfüllt).
         - Nutze die ganze Skala. Vergib «uebertroffen» nur, wenn die Arbeit für Sek-I-Niveau wirklich heraussticht,
           und «nicht» nur, wenn das Kriterium kaum erkennbar umgesetzt wurde.
+        - Halbe Stufen: Liegt die Arbeit bei einem Kriterium deutlich zwischen zwei Stufen, setze «level» auf die
+          tiefere der beiden Stufen und «between» auf true (z. B. «teilweise» mit «between» true = zwischen
+          «teilweise» und «erfuellt»). Sonst setze «between» auf false. Nutze halbe Stufen nur, wenn keine der beiden
+          Stufen passt, nicht als Ausweg bei Unsicherheit; dafür gibt es «confidence». Bei «uebertroffen» ist
+          «between» immer false.
         - Miss die Arbeit am Niveau von Jugendlichen von 12 bis 15 Jahren, nicht an professionellen Massstäben.
         - Beurteile nur, was auf den Fotos sichtbar ist. Die Fotoqualität (Licht, Schatten, schräger
           Aufnahmewinkel, Wellen im Papier, Klebeband, Hintergrund) zählt nicht gegen die Schülerin oder den Schüler.

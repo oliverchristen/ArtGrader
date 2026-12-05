@@ -2236,6 +2236,15 @@ button.frame {
     content: "✦ IA";
 }
 
+/* The between bar is narrow: the AI badge sits centred above it and shows only the star. */
+.levels button.between.ai::after {
+    content: "✦";
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 1px 5px;
+}
+
 /* ---------- Everything that comes from the AI: blue box with a "✦ AI" label ---------- */
 
 .ai-box {

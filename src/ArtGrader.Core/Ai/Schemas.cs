@@ -36,6 +36,7 @@ internal static class Schemas
                         {
                             ["criterionId"] = Str(),
                             ["level"] = Enum("uebertroffen", "erfuellt", "teilweise", "nicht"),
+                            ["between"] = Bool("true: die Arbeit liegt zwischen «level» und der nächsthöheren Stufe."),
                             ["justification"] = Str(),
                             ["confidence"] = Enum("hoch", "mittel", "tief"),
                         })),
@@ -71,6 +72,8 @@ internal static class Schemas
         }
         return node;
     }
+
+    private static JsonObject Bool(string description) => new() { ["type"] = "boolean", ["description"] = description };
 
     private static JsonObject Enum(params string[] values)
     {
