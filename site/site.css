@@ -75,11 +75,16 @@ main {
   gap: 5rem;
 }
 
-section { display: grid; gap: 1.25rem; }
+section { display: grid; gap: 1.25rem; min-width: 0; }
 
 .hero { padding-top: 2.5rem; justify-items: start; }
 .eyebrow { color: var(--ink-soft); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .85rem; }
 .lead { font-size: 1.25rem; color: var(--ink-soft); max-width: 44rem; }
+
+.quick { display: grid; gap: 1rem; width: 100%; max-width: 44rem; margin-top: .5rem; }
+.quick > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem; }
+.quick > div[hidden] { display: none; }
+.quick pre { font-size: 1rem; box-shadow: 5px 5px 0 var(--ochre); }
 
 .downloads { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .5rem; }
 
@@ -158,12 +163,12 @@ section { display: grid; gap: 1.25rem; }
 .card-link span { color: var(--ink-soft); }
 
 .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 2rem 3rem; }
-.two > div { display: grid; gap: .75rem; align-content: start; }
+.two > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; align-content: start; min-width: 0; }
 
 h4 { margin: .5rem 0 0; font-size: 1rem; }
 
 .command { position: relative; }
-.command pre { padding-right: 5.5rem; }
+.command pre { padding-right: 5.5rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .copy {
   position: absolute;
   top: .5rem;

@@ -178,6 +178,25 @@ scanne, et une page d'ArtGrader s'ouvre, sans application et sans connexion.
 
 ## Installation (sans connaissances en programmation)
 
+Le plus simple est une commande. Elle télécharge la version la plus récente, l'installe pour votre compte
+utilisateur sans droits d'administrateur et démarre ArtGrader.
+
+- **Windows :** ouvrez PowerShell (menu Démarrer → tapez « PowerShell »), collez cette ligne et appuyez sur Entrée.
+  ArtGrader est ensuite dans le menu Démarrer et peut être supprimé sous Paramètres → Applications.
+
+  ```powershell
+  irm https://oliverchristen.github.io/ArtGrader/install.ps1 | iex
+  ```
+
+- **Mac :** ouvrez le Terminal (Applications → Utilitaires), collez cette ligne et appuyez sur Entrée. ArtGrader est
+  ensuite dans « Applications » de votre dossier de départ et dans le Dock.
+
+  ```sh
+  curl -fsSL https://oliverchristen.github.io/ArtGrader/install.sh | bash
+  ```
+
+Ou à la main avec le fichier ZIP :
+
 1. Sous [Releases](https://github.com/oliverchristen/ArtGrader/releases), téléchargez le fichier ZIP pour votre
    système dans la version la plus récente, tout en haut, et décompressez-le :
    - Windows : `ArtGrader-win-x64.zip`
@@ -202,8 +221,8 @@ scanne, et une page d'ArtGrader s'ouvre, sans application et sans connexion.
    qu'aucune évaluation n'est en cours, ArtGrader se ferme de lui-même.
 5. Sous **Paramètres**, choisissez Claude ou un modèle local (voir plus bas). Pour Claude, saisissez une clé API.
 
-Une commande peut faire les étapes 1 et 2 à la place. Sous Windows avec winget, intégré à Windows 10 et 11 (dans
-PowerShell ou le Terminal) :
+Des gestionnaires de paquets peuvent aussi faire les étapes 1 et 2. Sous Windows avec winget, intégré à Windows 10
+et 11 (dans PowerShell ou le Terminal) :
 
 ```powershell
 winget install OliverChristen.ArtGrader

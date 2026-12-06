@@ -176,6 +176,25 @@ ina pagina dad ArtGrader, senza app e senza annunzia.
 
 ## Installaziun (senza enconuschientschas da programmaziun)
 
+Il pli simpel è in cumond. El telechargia la versiun la pli nova, l'installescha per Voss conto d'utilisader senza
+dretgs d'administratur ed avra ArtGrader.
+
+- **Windows:** avrir PowerShell (menu da start → endatar «PowerShell»), encollar questa lingia e smatgar Enter.
+  ArtGrader è lura en il menu da start e sa lascha allontanar sut Parameters → Apps.
+
+  ```powershell
+  irm https://oliverchristen.github.io/ArtGrader/install.ps1 | iex
+  ```
+
+- **Mac:** avrir il Terminal (Programme → Dienstprogramme), encollar questa lingia e smatgar Enter. ArtGrader è lura
+  sut «Programme» en l'ordinatur d'utilisader ed en il Dock.
+
+  ```sh
+  curl -fsSL https://oliverchristen.github.io/ArtGrader/install.sh | bash
+  ```
+
+U a maun cun la datoteca ZIP:
+
 1. Sut [Releases](https://github.com/oliverchristen/ArtGrader/releases) telechargiar tar la versiun la pli nova
    survart la datoteca ZIP per tes sistem e la decumprimer:
    - Windows: `ArtGrader-win-x64.zip`
@@ -199,8 +218,8 @@ ina pagina dad ArtGrader, senza app e senza annunzia.
    cursa nagina valitaziun, terminescha ArtGrader sez.
 5. Sut **Parameters** tscherner Claude u in model local (guarda sutvart). Per Claude endatar ina clav API.
 
-In cumond po far empè ils pass 1 e 2. Sin Windows cun winget, che fa part da Windows 10 ed 11 (en PowerShell u en il
-Terminal):
+Er administraturs da pachets pon far ils pass 1 e 2. Sin Windows cun winget, che fa part da Windows 10 ed 11 (en
+PowerShell u en il Terminal):
 
 ```powershell
 winget install OliverChristen.ArtGrader

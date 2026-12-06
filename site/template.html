@@ -28,12 +28,17 @@
     <p class="eyebrow">{{eyebrow}}</p>
     <h1>{{hero_title}}</h1>
     <p class="lead">{{hero_lead}}</p>
-    <div class="downloads">
-      <a class="btn" data-os="win" href="https://github.com/oliverchristen/ArtGrader/releases/latest/download/ArtGrader-win-x64.zip">{{dl_win}}</a>
-      <a class="btn" data-os="mac" href="https://github.com/oliverchristen/ArtGrader/releases/latest/download/ArtGrader-osx-arm64.zip">{{dl_mac_arm}}</a>
-      <a class="btn" data-os="mac" href="https://github.com/oliverchristen/ArtGrader/releases/latest/download/ArtGrader-osx-x64.zip">{{dl_mac_intel}}</a>
+    <div class="quick">
+      <div data-os="win">
+        <p><b>Windows:</b> {{cmd_win}}</p>
+        <div class="command"><pre><code>irm https://oliverchristen.github.io/ArtGrader/install.ps1 | iex</code></pre><button type="button" class="copy">{{copy}}</button></div>
+      </div>
+      <div data-os="mac">
+        <p><b>macOS:</b> {{cmd_mac}}</p>
+        <div class="command"><pre><code>curl -fsSL https://oliverchristen.github.io/ArtGrader/install.sh | bash</code></pre><button type="button" class="copy">{{copy}}</button></div>
+      </div>
     </div>
-    <p class="meta">{{dl_meta}} · <a href="#install">{{dl_cmd}}</a></p>
+    <p class="meta">{{dl_meta}} · {{cmd_note}} <a href="#install">{{dl_cmd}}</a></p>
     <figure class="shot hero-shot">
       <img src="../screenshots/{{lang}}/review.webp" alt="{{review_alt}}">
       <figcaption>{{shot_note}}</figcaption>
@@ -87,18 +92,28 @@
     <div class="two">
       <div>
         <h3>Windows</h3>
+        <p>{{cmd_win}}</p>
+        <div class="command"><pre><code>irm https://oliverchristen.github.io/ArtGrader/install.ps1 | iex</code></pre><button type="button" class="copy">{{copy}}</button></div>
+        <p>{{cmd_win_after}}</p>
+        <h4>{{or_winget}}</h4>
         <p>{{install_winget}}</p>
         <div class="command"><pre><code>winget install OliverChristen.ArtGrader</code></pre><button type="button" class="copy">{{copy}}</button></div>
         <p>{{install_winget_start}}</p>
         <h4>{{install_zip}}</h4>
+        <p><a href="https://github.com/oliverchristen/ArtGrader/releases/latest/download/ArtGrader-win-x64.zip">{{dl_win}}</a></p>
         <p>{{install_win}}</p>
       </div>
       <div>
         <h3>macOS</h3>
+        <p>{{cmd_mac}}</p>
+        <div class="command"><pre><code>curl -fsSL https://oliverchristen.github.io/ArtGrader/install.sh | bash</code></pre><button type="button" class="copy">{{copy}}</button></div>
+        <p>{{cmd_mac_after}}</p>
+        <h4>{{or_brew}}</h4>
         <p>{{install_brew}}</p>
         <div class="command"><pre><code>brew tap oliverchristen/artgrader https://github.com/oliverchristen/ArtGrader
 brew install --cask artgrader</code></pre><button type="button" class="copy">{{copy}}</button></div>
         <h4>{{install_zip}}</h4>
+        <p><a href="https://github.com/oliverchristen/ArtGrader/releases/latest/download/ArtGrader-osx-arm64.zip">{{dl_mac_arm}}</a> · <a href="https://github.com/oliverchristen/ArtGrader/releases/latest/download/ArtGrader-osx-x64.zip">{{dl_mac_intel}}</a></p>
         <p>{{install_mac}}</p>
       </div>
     </div>
@@ -112,11 +127,11 @@ brew install --cask artgrader</code></pre><button type="button" class="copy">{{c
   {{translation_note}}
 </footer>
 <script>
-  // Highlights the download for the system of the visitor; the other downloads stay available.
+  // At the top, only the command for the system of the visitor; the installation section shows both.
   const os = /Mac/.test(navigator.platform) ? "mac" : /Win/.test(navigator.platform) ? "win" : null;
   if (os) {
-    for (const a of document.querySelectorAll(".downloads .btn")) {
-      a.classList.toggle("other", a.dataset.os !== os);
+    for (const block of document.querySelectorAll(".quick [data-os]")) {
+      block.hidden = block.dataset.os !== os;
     }
   }
   for (const button of document.querySelectorAll(".command .copy")) {

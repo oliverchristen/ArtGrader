@@ -55,12 +55,19 @@
     "install_more": "Alle Schritte im README",
     "footer_text": "ArtGrader ist gratis und quelloffen (AGPL-3.0). Diese Website setzt keine Cookies und zählt keine Besuche.",
     "translation_note": "",
-    "dl_cmd": "Oder mit winget oder Homebrew installieren",
+    "dl_cmd": "Andere Wege",
     "install_winget": "Mit winget, das in Windows 10 und 11 eingebaut ist. In PowerShell oder im Terminal eingeben:",
     "install_zip": "Oder mit der ZIP-Datei",
     "copy": "Kopieren",
     "copied": "Kopiert",
-    "install_winget_start": "Danach startet der Befehl <code>artgrader</code> ArtGrader; winget macht keinen Eintrag im Startmenü."
+    "install_winget_start": "Danach startet der Befehl <code>artgrader</code> ArtGrader; winget macht keinen Eintrag im Startmenü.",
+    "cmd_win": "PowerShell öffnen (Startmenü → «PowerShell» eingeben), diese Zeile einfügen und Enter drücken:",
+    "cmd_mac": "Das Terminal öffnen (Programme → Dienstprogramme), diese Zeile einfügen und Enter drücken:",
+    "cmd_note": "Installiert für Ihr Benutzerkonto, ohne Administratorrechte.",
+    "cmd_win_after": "Der Befehl lädt ArtGrader herunter, installiert es in Ihrem Benutzerordner, fügt es dem Startmenü hinzu und startet es. Entfernen können Sie es unter Einstellungen → Apps.",
+    "cmd_mac_after": "Der Befehl lädt die Version für Ihren Mac (Apple-Chip oder Intel) herunter, installiert sie unter «Programme» in Ihrem Benutzerordner, fügt sie dem Dock hinzu und startet sie.",
+    "or_winget": "Oder mit winget",
+    "or_brew": "Oder mit Homebrew"
   },
   "en": {
     "html_lang": "en",
@@ -118,12 +125,19 @@
     "install_more": "All steps in the README",
     "footer_text": "ArtGrader is free and open source (AGPL-3.0). This website sets no cookies and does not count visits.",
     "translation_note": "",
-    "dl_cmd": "Or install with winget or Homebrew",
+    "dl_cmd": "Other ways",
     "install_winget": "With winget, which is part of Windows 10 and 11. Type in PowerShell or the Terminal:",
     "install_zip": "Or with the ZIP file",
     "copy": "Copy",
     "copied": "Copied",
-    "install_winget_start": "Then the command <code>artgrader</code> starts ArtGrader; winget makes no entry in the Start menu."
+    "install_winget_start": "Then the command <code>artgrader</code> starts ArtGrader; winget makes no entry in the Start menu.",
+    "cmd_win": "Open PowerShell (Start menu → type «PowerShell»), paste this line and press Enter:",
+    "cmd_mac": "Open the Terminal (Applications → Utilities), paste this line and press Enter:",
+    "cmd_note": "Installs for your user account, without administrator rights.",
+    "cmd_win_after": "The command downloads ArtGrader, installs it in your user folder, adds it to the Start menu and starts it. You can remove it under Settings → Apps.",
+    "cmd_mac_after": "The command downloads the version for your Mac (Apple chip or Intel), installs it in «Applications» in your home folder, adds it to the Dock and starts it.",
+    "or_winget": "Or with winget",
+    "or_brew": "Or with Homebrew"
   },
   "fr": {
     "html_lang": "fr-CH",
@@ -181,12 +195,19 @@
     "install_more": "Toutes les étapes dans le README",
     "footer_text": "ArtGrader est gratuit et open source (AGPL-3.0). Ce site ne pose pas de cookies et ne compte pas les visites.",
     "translation_note": "<p>Cette traduction a été faite par une machine ; les corrections sont les bienvenues.</p>",
-    "dl_cmd": "Ou installer avec winget ou Homebrew",
+    "dl_cmd": "Autres façons",
     "install_winget": "Avec winget, intégré à Windows 10 et 11. Tapez dans PowerShell ou le Terminal :",
     "install_zip": "Ou avec le fichier ZIP",
     "copy": "Copier",
     "copied": "Copié",
-    "install_winget_start": "Ensuite, la commande <code>artgrader</code> démarre ArtGrader ; winget ne crée pas d'entrée dans le menu Démarrer."
+    "install_winget_start": "Ensuite, la commande <code>artgrader</code> démarre ArtGrader ; winget ne crée pas d'entrée dans le menu Démarrer.",
+    "cmd_win": "Ouvrez PowerShell (menu Démarrer → tapez « PowerShell »), collez cette ligne et appuyez sur Entrée :",
+    "cmd_mac": "Ouvrez le Terminal (Applications → Utilitaires), collez cette ligne et appuyez sur Entrée :",
+    "cmd_note": "S'installe pour votre compte utilisateur, sans droits d'administrateur.",
+    "cmd_win_after": "La commande télécharge ArtGrader, l'installe dans votre dossier utilisateur, l'ajoute au menu Démarrer et le démarre. Vous pouvez le supprimer sous Paramètres → Applications.",
+    "cmd_mac_after": "La commande télécharge la version pour votre Mac (puce Apple ou Intel), l'installe dans « Applications » de votre dossier de départ, l'ajoute au Dock et la démarre.",
+    "or_winget": "Ou avec winget",
+    "or_brew": "Ou avec Homebrew"
   },
   "it": {
     "html_lang": "it-CH",
@@ -244,12 +265,19 @@
     "install_more": "Tutti i passi nel README",
     "footer_text": "ArtGrader è gratuito e open source (AGPL-3.0). Questo sito non usa cookie e non conta le visite.",
     "translation_note": "<p>Questa traduzione è stata fatta automaticamente; le correzioni sono benvenute.</p>",
-    "dl_cmd": "Oppure installa con winget o Homebrew",
+    "dl_cmd": "Altri modi",
     "install_winget": "Con winget, integrato in Windows 10 e 11. Digita in PowerShell o nel Terminale:",
     "install_zip": "Oppure con il file ZIP",
     "copy": "Copia",
     "copied": "Copiato",
-    "install_winget_start": "Poi il comando <code>artgrader</code> avvia ArtGrader; winget non crea una voce nel menu Start."
+    "install_winget_start": "Poi il comando <code>artgrader</code> avvia ArtGrader; winget non crea una voce nel menu Start.",
+    "cmd_win": "Apri PowerShell (menu Start → digita «PowerShell»), incolla questa riga e premi Invio:",
+    "cmd_mac": "Apri il Terminale (Applicazioni → Utility), incolla questa riga e premi Invio:",
+    "cmd_note": "Si installa per il tuo account utente, senza diritti di amministratore.",
+    "cmd_win_after": "Il comando scarica ArtGrader, lo installa nella tua cartella utente, lo aggiunge al menu Start e lo avvia. Puoi rimuoverlo in Impostazioni → App.",
+    "cmd_mac_after": "Il comando scarica la versione per il tuo Mac (chip Apple o Intel), la installa in «Applicazioni» nella tua cartella Inizio, la aggiunge al Dock e la avvia.",
+    "or_winget": "Oppure con winget",
+    "or_brew": "Oppure con Homebrew"
   },
   "rm": {
     "html_lang": "rm",
@@ -307,11 +335,18 @@
     "install_more": "Tut ils pass en il README",
     "footer_text": "ArtGrader è gratuit ed open source (AGPL-3.0). Questa website na metta nagins cookies e na dumbra naginas visitas.",
     "translation_note": "<p>Questa translaziun è vegnida fatga a maschina; correcturas da persunas da lingua materna rumantscha èn bainvegnidas.</p>",
-    "dl_cmd": "U installar cun winget u Homebrew",
+    "dl_cmd": "Autras vias",
     "install_winget": "Cun winget, che fa part da Windows 10 ed 11. Endatai en PowerShell u en il Terminal:",
     "install_zip": "U cun la datoteca ZIP",
     "copy": "Copiar",
     "copied": "Copià",
-    "install_winget_start": "Lura avra il cumond <code>artgrader</code> ArtGrader; winget na fa nagina endataziun en il menu da start."
+    "install_winget_start": "Lura avra il cumond <code>artgrader</code> ArtGrader; winget na fa nagina endataziun en il menu da start.",
+    "cmd_win": "Avrir PowerShell (menu da start → endatar «PowerShell»), encollar questa lingia e smatgar Enter:",
+    "cmd_mac": "Avrir il Terminal (Programme → Dienstprogramme), encollar questa lingia e smatgar Enter:",
+    "cmd_note": "S'installescha per Voss conto d'utilisader, senza dretgs d'administratur.",
+    "cmd_win_after": "Il cumond telechargia ArtGrader, l'installescha en Voss ordinatur d'utilisader, l'agiunscha al menu da start e l'avra. Allontanar al pudais Vus sut Parameters → Apps.",
+    "cmd_mac_after": "Il cumond telechargia la versiun per Voss Mac (chip dad Apple u Intel), l'installescha sut «Programme» en Voss ordinatur d'utilisader, l'agiunscha al Dock e l'avra.",
+    "or_winget": "U cun winget",
+    "or_brew": "U cun Homebrew"
   }
 }
