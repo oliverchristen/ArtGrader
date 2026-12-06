@@ -1,5 +1,4 @@
 using System.Net;
-using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -69,7 +68,7 @@ public sealed class OllamaGateway(HttpClient http, IAiSettingsSource settingsSou
                     ["role"] = "user",
                     ["content"] = text.ToString().Trim(),
                     ["images"] = new JsonArray(
-                        images.Select(i => (JsonNode)JsonValue.Create(i)!).ToArray()
+                        images.Select(i => (JsonNode)JsonValue.Create(i)).ToArray()
                     ),
                 }
             ),
@@ -166,14 +165,13 @@ public sealed class OllamaGateway(HttpClient http, IAiSettingsSource settingsSou
         CancellationToken cancellationToken
     )
     {
-        using var request = new HttpRequestMessage(HttpMethod.Post, Endpoint(baseUrl, "/api/pull"))
-        {
-            Content = new StringContent(
-                new JsonObject { ["model"] = model, ["stream"] = true }.ToJsonString(),
-                Encoding.UTF8,
-                "application/json"
-            ),
-        };
+        using var content = new StringContent(
+            new JsonObject { ["model"] = model, ["stream"] = true }.ToJsonString(),
+            Encoding.UTF8,
+            "application/json"
+        );
+        using var request = new HttpRequestMessage(HttpMethod.Post, Endpoint(baseUrl, "/api/pull"));
+        request.Content = content;
         HttpResponseMessage response;
         try
         {

@@ -1,4 +1,6 @@
-﻿namespace ArtGrader.Core.Domain;
+﻿using ArtGrader.Core.Ai;
+
+namespace ArtGrader.Core.Domain;
 
 public sealed class Exam
 {
@@ -86,7 +88,7 @@ public sealed class Submission
     public string? ModelId { get; set; }
 
     /// <summary>Whether <see cref="ModelId"/> ran at Anthropic (Claude) or on this computer (Ollama).</summary>
-    public ArtGrader.Core.Ai.AiProvider? ModelProvider { get; set; }
+    public AiProvider? ModelProvider { get; set; }
     public DateTimeOffset? GradedAt { get; set; }
     public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.Now;
 

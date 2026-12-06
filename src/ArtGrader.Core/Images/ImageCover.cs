@@ -19,8 +19,10 @@ public static class ImageCover
         using var bitmap = SKBitmap.Decode(image)
             ?? throw new UnsupportedImageException(T("The image is damaged and cannot be read."));
         using (var canvas = new SKCanvas(bitmap))
-        using (var paint = new SKPaint { Color = SKColors.Black, Style = SKPaintStyle.Fill })
+        using (var paint = new SKPaint())
         {
+            paint.Color = SKColors.Black;
+            paint.Style = SKPaintStyle.Fill;
             foreach (var area in areas)
             {
                 canvas.DrawRect(ToPixels(area, bitmap.Width, bitmap.Height), paint);

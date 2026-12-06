@@ -139,9 +139,9 @@ else
         Navigation.NavigateTo(ExamUrl);
     }
 
-    private async Task RenameAsync(string name)
+    private async Task RenameAsync(string? name)
     {
-        (submission!.StudentName, submission.HasPlaceholderName) = await Repository.RenameSubmissionAsync(SubmissionId, name);
+        (submission!.StudentName, submission.HasPlaceholderName) = await Repository.RenameSubmissionAsync(SubmissionId, name ?? "");
         Events.Raise(ExamId, SubmissionId);
     }
 

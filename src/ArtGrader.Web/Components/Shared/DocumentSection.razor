@@ -1,10 +1,12 @@
 ﻿@using ArtGrader.Core.Documents
+@using ArtGrader.Core.Ai
 @using ArtGrader.Core.Images
+@using ArtGrader.Web.PhoneUpload
 @inject ExamRepository Repository
 @inject FileStore Files
 @inject ISnackbar Snackbar
 @inject SettingsStore Settings
-@inject ArtGrader.Core.Ai.LocalRedactionFinder RedactionFinder
+@inject LocalRedactionFinder RedactionFinder
 
 @if (Collapsible && !open && !HasContent)
 {
@@ -147,11 +149,11 @@ else
 
     protected override async Task OnInitializedAsync() => localModel = await RedactionFinder.AvailableModelAsync(CancellationToken.None);
 
-    private static ArtGrader.Web.PhoneUpload.PhoneTarget PhoneTargetOf(DocumentKind kind) => kind switch
+    private static PhoneTarget PhoneTargetOf(DocumentKind kind) => kind switch
     {
-        DocumentKind.Task => ArtGrader.Web.PhoneUpload.PhoneTarget.Task,
-        DocumentKind.Rubric => ArtGrader.Web.PhoneUpload.PhoneTarget.Rubric,
-        _ => ArtGrader.Web.PhoneUpload.PhoneTarget.Lesson,
+        DocumentKind.Task => PhoneTarget.Task,
+        DocumentKind.Rubric => PhoneTarget.Rubric,
+        _ => PhoneTarget.Lesson,
     };
 
     private static string DocType(StoredFile? file) =>

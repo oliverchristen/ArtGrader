@@ -4,7 +4,7 @@
 @inject CurrentExam Current
 @inject GradingQueue Queue
 @inject IDialogService Dialogs
-@inject IJSRuntime JS
+@inject IJSRuntime Js
 @inject ExamRepository Repository
 @inject NavigationManager Navigation
 @implements IDisposable
@@ -106,7 +106,7 @@
         }
         try
         {
-            await JS.InvokeVoidAsync("artGrader.quit");
+            await Js.InvokeVoidAsync("artGrader.quit");
         }
         catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException)
         {

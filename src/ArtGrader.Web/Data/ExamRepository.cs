@@ -1,4 +1,6 @@
-﻿using ArtGrader.Core.Domain;
+﻿using ArtGrader.Core.Ai;
+using ArtGrader.Core.Domain;
+using ArtGrader.Core.Localization;
 using Microsoft.EntityFrameworkCore;
 
 namespace ArtGrader.Web.Data;
@@ -50,7 +52,10 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
                     .Select(c => c.RelativePath)
             );
         }
-        return exams.OrderByDescending(e => e.Date).ThenBy(e => e.Title).ToList();
+        return exams
+            .OrderByDescending(e => e.Date)
+            .ThenBy(e => e.Title, StringComparer.CurrentCulture)
+            .ToList();
     }
 
     public async Task<Exam?> GetAsync(Guid id)
@@ -264,7 +269,7 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
                 .SetProperty(s => s.TeacherComment, "")
                 .SetProperty(s => s.FinalGradeOverride, (decimal?)null)
                 .SetProperty(s => s.ModelId, (string?)null)
-                .SetProperty(s => s.ModelProvider, (ArtGrader.Core.Ai.AiProvider?)null)
+                .SetProperty(s => s.ModelProvider, (AiProvider?)null)
                 .SetProperty(s => s.GradedAt, (DateTimeOffset?)null)
         );
     }
@@ -273,9 +278,8 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
     {
         await using var db = await factory.CreateDbContextAsync();
         var images = await db
-            .Images.Where(i =>
-                db.Submissions.Any(s => s.Id == i.SubmissionId && examIds.Contains(s.ExamId))
-            )
+            .Submissions.Where(s => examIds.Contains(s.ExamId))
+            .SelectMany(s => s.Images)
             .ToListAsync();
         db.Images.RemoveRange(images);
         await db.SaveChangesAsync();
@@ -624,10 +628,7 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
                 var submission in exam.Where(s => s.HasPlaceholderName).OrderBy(s => s.CreatedAt)
             )
             {
-                var translated = Pseudonyms.Translate(
-                    submission.StudentName,
-                    ArtGrader.Core.Localization.Language.Current
-                );
+                var translated = Pseudonyms.Translate(submission.StudentName, Language.Current);
                 submission.StudentName =
                     translated is not null && !taken.Contains(translated)
                         ? translated

@@ -1,12 +1,13 @@
 ﻿@page "/settings"
 @using ArtGrader.Core.Ai
 @using ArtGrader.Core.Storage
+@using ArtGrader.Web.Services.Updates
 @inject SettingsStore Settings
 @inject OllamaGateway Ollama
 @inject AppPaths Paths
 @inject ISnackbar Snackbar
 @inject ModelDownloads Downloads
-@inject ArtGrader.Web.Services.Updates.Updater Updates
+@inject Updater Updates
 @implements IAsyncDisposable
 
 <PageTitle>@T("Settings") · ArtGrader</PageTitle>
@@ -113,7 +114,7 @@
                                 <span class="model-text">@entry.Description</span>
                                 <span class="model-facts">
                                     <span>⏱ @T("{0} min per work", effort == "high" ? entry.MinutesWithThinking : entry.MinutesFast)</span>
-                                    <span>@entry.DownloadGb.ToString("0.#") GB</span>
+                                    <span>@entry.DownloadGb.ToString("0.#", Language.Culture) GB</span>
                                     <span>@T("{0} GB memory or more", entry.MinMemoryGb)</span>
                                 </span>
                             </button>
@@ -148,7 +149,7 @@
                             <button type="button" role="radio" aria-checked="@(ollamaModel == other.Name)" class="model-pick" @onclick="() => PickModel(other.Name)">
                                 <span class="model-head"><span class="model-title">@T("Other model")</span><code>@other.Name</code></span>
                                 <span class="model-text">@T("Installed by you. Must be able to understand images (vision).")</span>
-                                <span class="model-facts"><span>@((other.SizeBytes / 1_000_000_000.0).ToString("0.#")) GB</span></span>
+                                <span class="model-facts"><span>@((other.SizeBytes / 1_000_000_000.0).ToString("0.#", Language.Culture)) GB</span></span>
                             </button>
                             <div class="model-action"><span class="ok-line"><MudIcon Icon="@Icons.Material.Filled.CheckCircle" Size="Size.Small" /> @T("installed")</span></div>
                         </div>
@@ -181,7 +182,7 @@
                         <div class="model-pick" style="cursor:default">
                             <span class="model-head"><span class="model-title">@T("Fast variant for ‘{0}’", selectedModel.Title)</span><code>@fastVariant</code></span>
                             <span class="model-text">@T("This model cannot switch off thinking. Fast mode needs a second variant. Until it is downloaded, the model still thinks.")</span>
-                            <span class="model-facts"><span>@selectedModel.DownloadGb.ToString("0.#") GB</span></span>
+                            <span class="model-facts"><span>@selectedModel.DownloadGb.ToString("0.#", Language.Culture) GB</span></span>
                         </div>
                         <div class="model-action">
                             @if (fastDownload is { Error: { } fastError })
@@ -302,10 +303,10 @@
         {
             switch (await Updates.CheckAsync(manual: true, CancellationToken.None))
             {
-                case ArtGrader.Web.Services.Updates.UpdateCheckOutcome.Available:
+                case UpdateCheckOutcome.Available:
                     Snackbar.Add(T("A new version is available. See the notice at the top."), Severity.Info);
                     break;
-                case ArtGrader.Web.Services.Updates.UpdateCheckOutcome.UpToDate:
+                case UpdateCheckOutcome.UpToDate:
                     Snackbar.Add(T("ArtGrader is up to date."), Severity.Success);
                     break;
                 default:

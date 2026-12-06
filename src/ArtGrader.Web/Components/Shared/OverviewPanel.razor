@@ -2,7 +2,7 @@
 @inject ExamRepository Repository
 @inject SettingsStore Settings
 @inject GradingEvents Events
-@inject IJSRuntime JS
+@inject IJSRuntime Js
 @implements IAsyncDisposable
 
 @if (Exam.Submissions.Count == 0)
@@ -21,7 +21,7 @@ else
         <div class="stats stats-inline">
             <div class="stat">
                 <div class="k">@T("Average")</div>
-                <div class="v">@(average?.ToString("0.00") ?? "–")</div>
+                <div class="v">@(average?.ToString("0.00", Language.Culture) ?? "–")</div>
                 <div class="faint" style="font-size:.8rem">@(provisionalOnly ? T("provisional") : T("{0} final grades", finalCount))</div>
             </div>
             <div class="stat">
@@ -173,15 +173,15 @@ else
                                     }
                                 </td>
                             }
-                            <td class="muted">@result.Points.ToString("0.##") / @result.MaxPoints.ToString("0.##")</td>
+                            <td class="muted">@result.Points.ToString("0.##", Language.Culture) / @result.MaxPoints.ToString("0.##", Language.Culture)</td>
                             <td class="grade-cell">
                                 @if (grade is not null)
                                 {
-                                    @grade.Value.ToString("0.0#")@(submission.FinalGradeOverride is not null ? " ✎" : "")
+                                    @grade.Value.ToString("0.0#", Language.Culture)@(submission.FinalGradeOverride is not null ? " ✎" : "")
                                 }
                                 else if (result.Provisional is not null)
                                 {
-                                    <span class="faint" title="@T("provisional")">≈ @result.Provisional.Value.ToString("0.0#")</span>
+                                    <span class="faint" title="@T("provisional")">≈ @result.Provisional.Value.ToString("0.0#", Language.Culture)</span>
                                 }
                                 else
                                 {
@@ -468,7 +468,7 @@ else
         await ReleaseHeadAsync();
         try
         {
-            stickyHead = await JS.InvokeAsync<IJSObjectReference>("artGrader.stickTableHead", gradeTable);
+            stickyHead = await Js.InvokeAsync<IJSObjectReference>("artGrader.stickTableHead", gradeTable);
             stuckTable = gradeTable.Id;
         }
         catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException)

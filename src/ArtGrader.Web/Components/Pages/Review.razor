@@ -1,15 +1,13 @@
 ﻿@page "/assignments/{ExamId:guid}/works/{SubmissionId:guid}"
-@using ArtGrader.Core.Images
 @using ArtGrader.Core.Ai
 @inject ExamRepository Repository
 @inject GradingEvents Events
 @inject GradingQueue Queue
-@inject FileStore Files
 @inject ISnackbar Snackbar
 @inject SettingsStore Settings
 @inject NavigationManager Navigation
 @inject CurrentExam Current
-@inject IJSRuntime JS
+@inject IJSRuntime Js
 @implements IAsyncDisposable
 
 <PageTitle>@(submission?.StudentName ?? T("Work")) · ArtGrader</PageTitle>
@@ -121,7 +119,7 @@ else
         <div>
             <section class="sheet grade-card">
                 <div class="@($"grade-stamp {(grade is null ? "provisional" : "")}")">
-                    @(grade?.ToString("0.0#") ?? result.Provisional?.ToString("0.0#") ?? "–")
+                    @(grade?.ToString("0.0#", Language.Culture) ?? result.Provisional?.ToString("0.0#", Language.Culture) ?? "–")
                     <small>@(grade is null ? T("provisional") : T("Grade"))</small>
                 </div>
                 <div class="grade-facts">
@@ -229,12 +227,12 @@ else
                             </div>
                             @if (!string.IsNullOrWhiteSpace(assessment.AiJustification))
                             {
-                                var long_ = assessment.AiJustification.Length > FoldedLength;
-                                var unfolded = !long_ || expanded.Contains(criterion.Id);
+                                var isLong = assessment.AiJustification.Length > FoldedLength;
+                                var unfolded = !isLong || expanded.Contains(criterion.Id);
                                 <div class="ai-box why">
                                     <div class="ai-label"><span class="ai-mark">@T("✦ AI")</span> @(assessment.AiLevel is { } aiLevel ? T("AI's justification for ‘{0}’", LevelText.Label(aiLevel, assessment.AiSuggestsBetween)) : T("AI's justification"))</div>
                                     <p class="@(unfolded ? "" : "folded")">@assessment.AiJustification</p>
-                                    @if (long_)
+                                    @if (isLong)
                                     {
                                         <button type="button" class="fold-toggle" aria-expanded="@(unfolded ? "true" : "false")" @onclick="() => ToggleFold(criterion.Id)">
                                             @(unfolded ? T("Show less") : T("Show more"))
@@ -361,7 +359,7 @@ else
             keys = DotNetObjectReference.Create(this);
             try
             {
-                keyListener = await JS.InvokeAsync<IJSObjectReference>("artGrader.listenToReviewKeys", keys);
+                keyListener = await Js.InvokeAsync<IJSObjectReference>("artGrader.listenToReviewKeys", keys);
             }
             catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException)
             {
@@ -527,7 +525,7 @@ else
         StateHasChanged();
         try
         {
-            await JS.InvokeVoidAsync("artGrader.reveal", $"crit-{criterionId}");
+            await Js.InvokeVoidAsync("artGrader.reveal", $"crit-{criterionId}");
         }
         catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException)
         {
@@ -561,15 +559,15 @@ else
         await SaveAsync(complete: submission.Status == SubmissionStatus.Completed);
     }
 
-    private async Task SetCommentAsync(string value)
+    private async Task SetCommentAsync(string? value)
     {
         submission!.TeacherComment = value ?? "";
         await SaveAsync(complete: submission.Status == SubmissionStatus.Completed);
     }
 
-    private async Task RenameAsync(string name)
+    private async Task RenameAsync(string? name)
     {
-        submission!.StudentName = name;
+        submission!.StudentName = name ?? "";
         await SaveAsync(complete: submission.Status == SubmissionStatus.Completed);
     }
 

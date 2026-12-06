@@ -18,7 +18,7 @@ public static class ExcelExporter
         using var workbook = new XLWorkbook();
         var criteria = exam.OrderedCriteria().ToList();
         var categoryNames = exam
-            .Categories.SelectMany(c => c.Criteria.Select(k => (k.Id, c.Name)))
+            .Categories.SelectMany(category => category.Criteria.Select(k => (k.Id, category.Name)))
             .ToDictionary(x => x.Id, x => x.Name);
 
         var sheet = workbook.Worksheets.Add(T("Grades"));

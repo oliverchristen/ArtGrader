@@ -94,7 +94,7 @@ internal static class Fonts
             var face =
                 rune.Value < 0x20 || probe.ContainsGlyph(rune.Value)
                     ? lato
-                    : Fallback(rune.Value, style) ?? lato;
+                    : Fallback(rune.Value, style);
             if (typeface is not null && face != typeface)
             {
                 runs.Add((current.ToString(), typeface));
@@ -110,7 +110,7 @@ internal static class Fonts
         return runs;
     }
 
-    private static SKTypeface? Fallback(int codepoint, TextStyle style) =>
+    private static SKTypeface Fallback(int codepoint, TextStyle style) =>
         Fallbacks.GetOrAdd((codepoint, style.Bold, style.Italic), key =>
             SKFontManager.Default.MatchCharacter(
                 null,
@@ -141,14 +141,14 @@ internal static class Fonts
     }
 
     [ThreadStatic]
-    private static Dictionary<SKTypeface, SKShaper>? shapers;
+    private static Dictionary<SKTypeface, SKShaper>? _shapers;
 
     private static SKShaper Shaper(SKTypeface typeface)
     {
-        shapers ??= [];
-        if (!shapers.TryGetValue(typeface, out var shaper))
+        _shapers ??= [];
+        if (!_shapers.TryGetValue(typeface, out var shaper))
         {
-            shapers[typeface] = shaper = new SKShaper(typeface);
+            _shapers[typeface] = shaper = new SKShaper(typeface);
         }
         return shaper;
     }
@@ -158,7 +158,9 @@ internal static class Fonts
 
     public static void Draw(SKCanvas canvas, string text, float x, float baseline, TextStyle style)
     {
-        using var paint = new SKPaint { Color = style.Color, IsAntialias = true };
+        using var paint = new SKPaint();
+        paint.Color = style.Color;
+        paint.IsAntialias = true;
         var use = FontUse.Current;
         foreach (var (run, typeface) in Runs(text, style))
         {

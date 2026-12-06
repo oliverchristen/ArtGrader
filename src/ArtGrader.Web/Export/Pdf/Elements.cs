@@ -85,12 +85,10 @@ internal sealed class Background(SKColor color, Corners corners) : Wrapper
 
     public override void Draw(SKCanvas canvas, SKRect area)
     {
-        using var paint = new SKPaint
-        {
-            Color = color,
-            IsAntialias = true,
-            Style = SKPaintStyle.Fill,
-        };
+        using var paint = new SKPaint();
+        paint.Color = color;
+        paint.IsAntialias = true;
+        paint.Style = SKPaintStyle.Fill;
         if (corners.IsZero)
         {
             canvas.DrawRect(area, paint);
@@ -125,23 +123,19 @@ internal sealed class Border(
         Child.Draw(canvas, area);
         if (radius > 0)
         {
-            using var stroke = new SKPaint
-            {
-                Color = color,
-                IsAntialias = true,
-                Style = SKPaintStyle.Stroke,
-                StrokeWidth = top,
-            };
+            using var stroke = new SKPaint();
+            stroke.Color = color;
+            stroke.IsAntialias = true;
+            stroke.Style = SKPaintStyle.Stroke;
+            stroke.StrokeWidth = top;
             var inner = radius - top / 2;
             canvas.DrawRoundRect(SKRect.Inflate(area, -top / 2, -top / 2), inner, inner, stroke);
             return;
         }
-        using var paint = new SKPaint
-        {
-            Color = color,
-            IsAntialias = true,
-            Style = SKPaintStyle.Fill,
-        };
+        using var paint = new SKPaint();
+        paint.Color = color;
+        paint.IsAntialias = true;
+        paint.Style = SKPaintStyle.Fill;
         if (left > 0)
         {
             canvas.DrawRect(

@@ -17,7 +17,7 @@ public static class Texts
         .Where(l => l != AppLanguage.En)
         .ToFrozenDictionary(l => l, l => new Lazy<FrozenDictionary<string, string>>(() => Load(l)));
 
-    private static readonly Dictionary<AppLanguage, IReadOnlyList<string>> conflicts = [];
+    private static readonly Dictionary<AppLanguage, IReadOnlyList<string>> Conflicts = [];
 
     /// <summary>The text in the current language.</summary>
     public static string T(string english) =>
@@ -44,9 +44,9 @@ public static class Texts
     public static IReadOnlyList<string> ConflictsOf(AppLanguage language)
     {
         _ = Tables[language].Value;
-        lock (conflicts)
+        lock (Conflicts)
         {
-            return conflicts.GetValueOrDefault(language, []);
+            return Conflicts.GetValueOrDefault(language, []);
         }
     }
 
@@ -81,9 +81,9 @@ public static class Texts
                 merged[english] = translated;
             }
         }
-        lock (conflicts)
+        lock (Conflicts)
         {
-            conflicts[language] = found;
+            Conflicts[language] = found;
         }
         return merged.ToFrozenDictionary(StringComparer.Ordinal);
     }

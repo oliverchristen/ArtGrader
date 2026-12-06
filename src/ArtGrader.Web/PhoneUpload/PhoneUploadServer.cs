@@ -7,7 +7,6 @@ using ArtGrader.Web.Data;
 using ArtGrader.Web.Services;
 using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.AspNetCore.Hosting.Server.Features;
-using Microsoft.AspNetCore.Http.Features;
 using Microsoft.EntityFrameworkCore;
 using static ArtGrader.Core.Localization.Texts;
 

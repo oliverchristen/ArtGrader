@@ -3,7 +3,7 @@
 <div class="@($"work-name {(Submission.HasPlaceholderName ? "placeholder-name" : "")}")">
     @if (Suggest is null)
     {
-        <MudTextField T="string" Value="Submission.StudentName" ValueChanged="@(v => Renamed.InvokeAsync((Submission, v)))" DebounceInterval="1000"
+        <MudTextField T="string" Value="Submission.StudentName" ValueChanged="@(v => Renamed.InvokeAsync((Submission, v ?? "")))" DebounceInterval="1000"
                       Variant="Variant.Text" Margin="Margin.Dense" Placeholder="@T("Name")" aria-label="@T("Name")" />
     }
     else

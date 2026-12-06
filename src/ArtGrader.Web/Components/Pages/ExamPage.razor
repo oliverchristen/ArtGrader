@@ -5,7 +5,7 @@
 @inject IDialogService Dialogs
 @inject FileStore Files
 @inject CurrentExam Current
-@inject IJSRuntime JS
+@inject IJSRuntime Js
 @implements IAsyncDisposable
 
 <PageTitle>@(exam?.Title ?? T("Assignment")) · ArtGrader</PageTitle>
@@ -52,7 +52,7 @@ else
         Current.RememberStep(Id, tab);
         try
         {
-            await JS.InvokeVoidAsync("scrollTo", 0, 0);
+            await Js.InvokeVoidAsync("scrollTo", 0, 0);
         }
         catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException)
         {

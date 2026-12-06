@@ -1,5 +1,6 @@
 @using ArtGrader.Core.Ai
 @using ArtGrader.Core.Images
+@using ArtGrader.Web.PhoneUpload
 @inject ExamRepository Repository
 @inject ClassListReader Reader
 @inject ISnackbar Snackbar
@@ -37,7 +38,7 @@ else
                 else if (localModel is not null)
                 {
                     <div class="dropzone compact">
-                        <InputFile OnChange="ReadPhotoAsync" accept="@accept" aria-label="@T("Read photo of the class list")" />
+                        <InputFile OnChange="ReadPhotoAsync" accept="@Accept" aria-label="@T("Read photo of the class list")" />
                         <div class="d-flex align-center gap-3">
                             <MudIcon Icon="@Icons.Material.Outlined.PhotoCamera" />
                             <div>
@@ -46,7 +47,7 @@ else
                             </div>
                         </div>
                     </div>
-                    <PhoneUploadPanel Exam="Exam" Target="ArtGrader.Web.PhoneUpload.PhoneTarget.ClassList" />
+                    <PhoneUploadPanel Exam="Exam" Target="PhoneTarget.ClassList" />
                 }
                 else if (checkedModel)
                 {
@@ -62,7 +63,7 @@ else
 }
 
 @code {
-    private static readonly string accept = string.Join(",", ImagePreprocessor.AcceptedExtensions);
+    private static readonly string Accept = string.Join(",", ImagePreprocessor.AcceptedExtensions);
 
     [Parameter, EditorRequired] public Exam Exam { get; set; } = null!;
 
@@ -108,7 +109,7 @@ else
         }
     }
 
-    private async Task SaveAsync(string value)
+    private async Task SaveAsync(string? value)
     {
         text = saved = value ?? "";
         Exam.ClassList = text;

@@ -6,13 +6,13 @@
 @if (grade is not null)
 {
     <span class="@($"stamp {(Submission.Status == SubmissionStatus.Completed ? "final" : "")}")" title="@T("{0:0.##} / {1:0.##} points", result.Points, result.MaxPoints)">
-        @grade.Value.ToString("0.0#")<small>@T("Grade")</small>
+        @grade.Value.ToString("0.0#", Language.Culture)<small>@T("Grade")</small>
     </span>
 }
 else if (result.Provisional is not null)
 {
     <span class="stamp provisional" title="@(result.MissingCount == 1 ? T("Provisional – 1 criterion still open") : T("Provisional – {0} criteria still open", result.MissingCount))">
-        @result.Provisional.Value.ToString("0.0#")<small>@T("provisional")</small>
+        @result.Provisional.Value.ToString("0.0#", Language.Culture)<small>@T("provisional")</small>
     </span>
 }
 

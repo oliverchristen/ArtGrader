@@ -74,7 +74,7 @@ public static class AppReplacer
         if (!OperatingSystem.IsWindows())
         {
             // The package may lose the execute rights on the way; without them macOS cannot start ArtGrader.
-            const UnixFileMode Executable =
+            const UnixFileMode executable =
                 UnixFileMode.UserRead
                 | UnixFileMode.UserWrite
                 | UnixFileMode.UserExecute
@@ -84,11 +84,11 @@ public static class AppReplacer
                 | UnixFileMode.OtherExecute;
             File.SetUnixFileMode(
                 Path.Combine(bundle, "Contents", "MacOS", "ArtGrader"),
-                Executable
+                executable
             );
             File.SetUnixFileMode(
                 Path.Combine(bundle, "Contents", "Resources", "app", "ArtGrader"),
-                Executable
+                executable
             );
         }
     }
@@ -97,7 +97,7 @@ public static class AppReplacer
     // fails with "access denied". Without the bundle in its place ArtGrader would not start, so try again for a while.
     private static void RestoreBundle(string old, string bundle)
     {
-        const int Attempts = 10;
+        const int attempts = 10;
         for (var attempt = 1; ; attempt++)
         {
             try
@@ -110,7 +110,7 @@ public static class AppReplacer
                 return;
             }
             catch (Exception ex)
-                when (ex is IOException or UnauthorizedAccessException && attempt < Attempts)
+                when (ex is IOException or UnauthorizedAccessException && attempt < attempts)
             {
                 Thread.Sleep(TimeSpan.FromMilliseconds(100 * attempt));
             }

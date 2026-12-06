@@ -101,12 +101,13 @@ public static class SingleInstance
     public const string PingPath = "/api/ping";
     public const string PingAnswer = "ArtGrader";
 
+    private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(2) };
+
     public static async Task<bool> IsRunningAsync(string url)
     {
-        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(2) };
         try
         {
-            return await http.GetStringAsync(url.TrimEnd('/') + PingPath) == PingAnswer;
+            return await Http.GetStringAsync(url.TrimEnd('/') + PingPath) == PingAnswer;
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
         {

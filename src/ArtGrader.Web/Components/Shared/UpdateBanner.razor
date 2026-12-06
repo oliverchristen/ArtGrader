@@ -2,7 +2,7 @@
 @inject Updater Updates
 @inject GradingQueue Queue
 @inject IDialogService Dialogs
-@inject IJSRuntime JS
+@inject IJSRuntime Js
 @implements IDisposable
 
 @if (Updates.Offer is { } offer)
@@ -82,7 +82,7 @@
             reloading = true;
             try
             {
-                await JS.InvokeVoidAsync("artGrader.reloadAfterUpdate");
+                await Js.InvokeVoidAsync("artGrader.reloadAfterUpdate");
             }
             catch (Exception ex) when (ex is JSDisconnectedException or TaskCanceledException)
             {

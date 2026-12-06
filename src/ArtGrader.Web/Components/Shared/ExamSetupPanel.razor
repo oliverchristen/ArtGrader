@@ -6,7 +6,7 @@
 @inject ISnackbar Snackbar
 @inject IDialogService Dialogs
 @inject SettingsStore Settings
-@inject IJSRuntime JS
+@inject IJSRuntime Js
 @implements IAsyncDisposable
 
 <div class="flow">
@@ -166,7 +166,7 @@
         {
             <div class="category" @key="category.Id">
                 <div class="category-head">
-                    <MudTextField T="string" Value="category.Name" ValueChanged="@(v => { category.Name = v; RubricChanged(); })" Immediate="true"
+                    <MudTextField T="string" Value="category.Name" ValueChanged="@(v => { category.Name = v ?? ""; RubricChanged(); })" Immediate="true"
                                   Variant="Variant.Text" Class="flex-grow-1 category-name" Placeholder="@T("Category")" />
                     <MudIconButton Icon="@Icons.Material.Outlined.ArrowUpward" Size="Size.Small" Disabled="@(categories.IndexOf(category) == 0)"
                                    OnClick="() => Move(categories, category, -1)" aria-label="@T("Move category up")" />
@@ -183,7 +183,7 @@
                     var panel = competencePanels.GetValueOrDefault(criterion.Id);
                     var open = competencePanels.ContainsKey(criterion.Id);
                     <div class="@($"criterion {(teacher ? "teacher" : "")}")" @key="criterion.Id">
-                        <MudTextField T="string" Value="criterion.Text" ValueChanged="@(v => { criterion.Text = v; RubricChanged(); })" Immediate="true"
+                        <MudTextField T="string" Value="criterion.Text" ValueChanged="@(v => { criterion.Text = v ?? ""; RubricChanged(); })" Immediate="true"
                                       Variant="Variant.Text" Lines="1" Sizing="InputSizing.Auto" MaxLines="6" Placeholder="@T("Criterion")" Underline="false" />
                         <MudMenu Icon="@Icons.Material.Outlined.MoreVert" Size="Size.Small" Dense="true" AriaLabel="@T("More")"
                                  AnchorOrigin="Origin.BottomRight" TransformOrigin="Origin.TopRight">
@@ -205,7 +205,7 @@
                             <span class="weight">
                                 @T("Weight")
                                 <button type="button" @onclick="() => ChangeWeight(criterion, -0.5m)" aria-label="@T("Decrease weight")">−</button>
-                                <b>@criterion.Weight.ToString("0.#")×</b>
+                                <b>@criterion.Weight.ToString("0.#", Language.Culture)×</b>
                                 <button type="button" @onclick="() => ChangeWeight(criterion, 0.5m)" aria-label="@T("Increase weight")">+</button>
                             </span>
                             @if (competence is not null)
@@ -501,7 +501,7 @@
             scrollToRubric = false;
             try
             {
-                await JS.InvokeVoidAsync("artGrader.scrollToId", "rubric-sheet");
+                await Js.InvokeVoidAsync("artGrader.scrollToId", "rubric-sheet");
             }
             catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException)
             {

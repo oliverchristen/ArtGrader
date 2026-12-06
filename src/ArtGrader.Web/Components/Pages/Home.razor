@@ -83,7 +83,7 @@
                         <div class="exam-body">
                             <h3 class="exam-title">@exam.Title</h3>
                             <div class="exam-meta">
-                                @(string.IsNullOrWhiteSpace(exam.SchoolClass) ? "" : T("Class {0} · ", exam.SchoolClass))@exam.Date.ToString(T("d MMMM yyyy"), culture)
+                                @(string.IsNullOrWhiteSpace(exam.SchoolClass) ? "" : T("Class {0} · ", exam.SchoolClass))@exam.Date.ToString(T("d MMMM yyyy"), Culture)
                             </div>
                             <div class="progress-line"><span style="@($"width:{share.ToString("0", System.Globalization.CultureInfo.InvariantCulture)}%")"></span></div>
                             <div class="progress-label">
@@ -102,7 +102,7 @@
         <MudStack Spacing="3">
             <MudTextField @bind-Value="title" Label="@T("Title")" Placeholder="@T("e.g. City from above")" Variant="Variant.Outlined" Immediate="true" />
             <MudTextField @bind-Value="schoolClass" Label="@T("Class")" Placeholder="@T("e.g. 2b")" Variant="Variant.Outlined" />
-            <MudDatePicker @bind-Date="date" Label="@T("Date")" Variant="Variant.Outlined" DateFormat="@T("dd/MM/yyyy")" Culture="@culture" />
+            <MudDatePicker @bind-Date="date" Label="@T("Date")" Variant="Variant.Outlined" DateFormat="@T("dd/MM/yyyy")" Culture="@Culture" />
             <div>
                 <MudSwitch @bind-Value="withoutAi" Color="Color.Primary" Label="@T("Assess without AI")" />
                 <div class="faint" style="font-size:.85rem">@T("You set every level yourself. The AI only reads data such as criteria and class lists. Where it runs is set in step 1 under ‘AI’.")</div>
@@ -122,7 +122,7 @@
 </div>
 
 @code {
-    private static System.Globalization.CultureInfo culture => Language.Culture;
+    private static System.Globalization.CultureInfo Culture => Language.Culture;
     private static string SettingsLink => $"<a href=\"/settings\">{T("Settings")}</a>";
     private List<ExamSummary>? exams;
     private string title = "";

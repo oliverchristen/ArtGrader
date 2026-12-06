@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text;
 
 namespace ArtGrader.Web.Services;
@@ -33,7 +34,7 @@ public sealed class FileLoggerProvider : ILoggerProvider
     private void Write(string category, LogLevel level, string message, Exception? exception)
     {
         var line = new StringBuilder()
-            .Append(DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"))
+            .Append(DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture))
             .Append(" [")
             .Append(level)
             .Append("] ")

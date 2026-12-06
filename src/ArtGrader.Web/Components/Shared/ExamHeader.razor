@@ -3,7 +3,7 @@
 @inject ExamRepository Repository
 @inject CurrentExam Current
 @inject NavigationManager Navigation
-@inject IJSRuntime JS
+@inject IJSRuntime Js
 @implements IAsyncDisposable
 
 <div class="@($"exam-head {(Work is null ? "" : "compact")}")" @ref="head">
@@ -35,7 +35,7 @@
                 </label>
                 <label class="meta-chip">
                     <MudIcon Icon="@Icons.Material.Outlined.Event" Size="Size.Small" />
-                    <input type="date" value="@date.ToString("yyyy-MM-dd")" @onchange="OnDateChanged" aria-label="@T("Date")" />
+                    <input type="date" value="@date.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture)" @onchange="OnDateChanged" aria-label="@T("Date")" />
                 </label>
             </div>
         </div>
@@ -175,7 +175,7 @@
         }
         try
         {
-            folding = await JS.InvokeAsync<IJSObjectReference>("artGrader.foldExamHead", head);
+            folding = await Js.InvokeAsync<IJSObjectReference>("artGrader.foldExamHead", head);
         }
         catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException)
         {

@@ -49,17 +49,19 @@ public static class FeedbackPdf
     {
         using var photos = new Photos(images);
         return Generate(
-            submissions.Select(submission =>
-                ComposeSheet(
-                    exam,
-                    submission,
-                    includeJustifications,
-                    photos,
-                    includePoints,
-                    colors ?? PdfColors.Atelier,
-                    blank: false
+            submissions
+                .Select(submission =>
+                    ComposeSheet(
+                        exam,
+                        submission,
+                        includeJustifications,
+                        photos,
+                        includePoints,
+                        colors ?? PdfColors.Atelier,
+                        blank: false
+                    )
                 )
-            )
+                .ToList()
         );
     }
 
@@ -77,17 +79,19 @@ public static class FeedbackPdf
         using var photos = new Photos(images);
         var works = submissions?.ToList() is { Count: > 0 } list ? list : [new Submission()];
         return Generate(
-            works.Select(submission =>
-                ComposeSheet(
-                    exam,
-                    submission,
-                    false,
-                    photos,
-                    false,
-                    colors ?? PdfColors.Atelier,
-                    blank: true
+            works
+                .Select(submission =>
+                    ComposeSheet(
+                        exam,
+                        submission,
+                        false,
+                        photos,
+                        false,
+                        colors ?? PdfColors.Atelier,
+                        blank: true
+                    )
                 )
-            )
+                .ToList()
         );
     }
 
@@ -400,7 +404,9 @@ public static class FeedbackPdf
                             .Item()
                             .AlignCenter()
                             .Text(
-                                grade is null ? "–" : grade.Value.ToString("0.0#"),
+                                grade is null
+                                    ? "–"
+                                    : grade.Value.ToString("0.0#", Language.Culture),
                                 text with
                                 {
                                     Size = 26,

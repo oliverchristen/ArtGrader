@@ -11,7 +11,7 @@
 {
     @* Step 2: capture the works. Everything here happens before the AI sees anything. *@
     <div class="dropzone">
-        <InputFile OnChange="UploadAsync" multiple accept="@accept" disabled="@uploading" aria-label="@T("Upload photos")" />
+        <InputFile OnChange="UploadAsync" multiple accept="@Accept" disabled="@uploading" aria-label="@T("Upload photos")" />
         @if (uploading)
         {
             <div class="dz-title">@T("Preparing photos …")</div>
@@ -242,7 +242,7 @@ else
 @code {
     private const long MaxImageBytes = 40 * 1024 * 1024;
     private const int MaxFiles = 200;
-    private static readonly string accept = string.Join(",", ImagePreprocessor.AcceptedExtensions);
+    private static readonly string Accept = string.Join(",", ImagePreprocessor.AcceptedExtensions);
 
     [Parameter, EditorRequired] public Exam Exam { get; set; } = null!;
     [Parameter] public EventCallback Changed { get; set; }

@@ -184,9 +184,9 @@ else
         }
     }
 
-    private void ChooseAddress(string chosen)
+    private void ChooseAddress(string? chosen)
     {
-        address = chosen;
+        address = chosen ?? "";
         if (session is not null)
         {
             Show(session);

@@ -28,7 +28,7 @@ internal static class FontSubset
     private const ushort MoreComponents = 0x20;
     private const ushort ArgsAreWords = 0x01;
     private const ushort HasScale = 0x08;
-    private const ushort HasXYScale = 0x40;
+    private const ushort HasXyScale = 0x40;
     private const ushort HasTwoByTwo = 0x80;
 
     /// <summary>The font with only the given glyphs, or null if it is not a single TrueType font with outlines.</summary>
@@ -125,7 +125,7 @@ internal static class FontSubset
             {
                 position += 2;
             }
-            else if ((flags & HasXYScale) != 0)
+            else if ((flags & HasXyScale) != 0)
             {
                 position += 4;
             }

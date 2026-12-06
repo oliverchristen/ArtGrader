@@ -1,5 +1,5 @@
 ﻿@using ArtGrader.Core.Images
-@inject IJSRuntime JS
+@inject IJSRuntime Js
 
 @* The tools and the photo are in one box, so that the sticky tools stop at the end of the photo. *@
 <div class="cover-editor">
@@ -153,7 +153,7 @@
     {
         try
         {
-            var size = await JS.InvokeAsync<double[]>("artGrader.size", surface);
+            var size = await Js.InvokeAsync<double[]>("artGrader.size", surface);
             (width, height) = (size[0], size[1]);
         }
         catch (Exception ex) when (ex is JSException or JSDisconnectedException or TaskCanceledException)
