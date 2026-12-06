@@ -286,9 +286,12 @@ ArtGrader e n'als dovra mai, perquai ch'els quintan sin servers externs.
 ## Licenza e responsabladad
 
 ArtGrader è gratuit ed il code da funtauna è avert. El stat sut la
-[PolyForm Noncommercial License 1.0.0](LICENSE.md): tuts dastgan utilisar, midar e dar vinavant ArtGrader per intents
-betg commerzials, er scolas ed autras instituziuns publicas. Tgi che venda ArtGrader, al integrescha en in product che
-custa u gudogna autramain daners cun el, dovra in'atgna permissiun.
+[GNU Affero General Public License 3.0](LICENSE) (AGPL-3.0): tuts dastgan utilisar, midar e dar vinavant
+ArtGrader, er per intents commerzials. Tgi che dat vinavant ina versiun midada u la metta a disposiziun ad auters via
+ina rait, sto dar ad els er il code da funtauna da questa versiun sut la medema licenza. Las versiuns fin a 0.20.3
+stevan sut la PolyForm Noncommercial License 1.0.0.
+
+Copyright © 2026 Oliver Christen
 
 ArtGrader vegn purschì uschia sco ch'el è, senza garanzia e senza responsabladad, uschè lunsch che la lescha permetta
 quai. Quai vala er per la protecziun da datas: la scola e la persuna d'instrucziun decidan sezzas, sch'ellas

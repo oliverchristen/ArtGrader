@@ -1,10 +1,9 @@
-﻿using ArtGrader.Core.Domain;
+﻿﻿using ArtGrader.Core.Domain;
 using ArtGrader.Core.Ai;
 using ArtGrader.Core.Grading;
 using ArtGrader.Core.Localization;
-using QuestPDF.Fluent;
-using QuestPDF.Helpers;
-using QuestPDF.Infrastructure;
+using ArtGrader.Web.Export.Pdf;
+using SkiaSharp;
 using static ArtGrader.Core.Localization.Texts;
 
 namespace ArtGrader.Web.Export;
@@ -12,6 +11,9 @@ namespace ArtGrader.Web.Export;
 public static class FeedbackPdf
 {
     private const float PhotoColumnWidth = 160;
+
+    /// <summary>The page margin: 1.2 cm.</summary>
+    private const float Margin = 1.2f * 72 / 2.54f;
 
     /// <summary>Declares the AI use and names the model; null if no AI assessed the work.</summary>
     public static string? AiNoticeFor(Submission submission) =>
@@ -36,23 +38,12 @@ public static class FeedbackPdf
         bool includeJustifications,
         IReadOnlyDictionary<Guid, byte[]>? images = null,
         bool includePoints = true,
-        PdfColors? colors = null) =>
-        Build(exam, submissions, includeJustifications, images, includePoints, colors).GeneratePdf();
-
-    public static IDocument Build(
-        Exam exam,
-        IEnumerable<Submission> submissions,
-        bool includeJustifications,
-        IReadOnlyDictionary<Guid, byte[]>? images = null,
-        bool includePoints = true,
-        PdfColors? colors = null) =>
-        Document.Create(container =>
-        {
-            foreach (var submission in submissions)
-            {
-                container.Page(page => ComposePage(page, exam, submission, includeJustifications, images, includePoints, colors ?? PdfColors.Atelier, blank: false));
-            }
-        });
+        PdfColors? colors = null)
+    {
+        using var photos = new Photos(images);
+        return Generate(submissions.Select(submission =>
+            ComposeSheet(exam, submission, includeJustifications, photos, includePoints, colors ?? PdfColors.Atelier, blank: false)));
+    }
 
     /// <summary>
     /// The assessment sheet without levels, grade and feedback, for the students to assess themselves. Without works one
@@ -62,128 +53,177 @@ public static class FeedbackPdf
         Exam exam,
         IEnumerable<Submission>? submissions = null,
         IReadOnlyDictionary<Guid, byte[]>? images = null,
-        PdfColors? colors = null) =>
-        BuildBlank(exam, submissions, images, colors).GeneratePdf();
+        PdfColors? colors = null)
+    {
+        using var photos = new Photos(images);
+        var works = submissions?.ToList() is { Count: > 0 } list ? list : [new Submission()];
+        return Generate(works.Select(submission =>
+            ComposeSheet(exam, submission, false, photos, false, colors ?? PdfColors.Atelier, blank: true)));
+    }
 
-    public static IDocument BuildBlank(
-        Exam exam,
-        IEnumerable<Submission>? submissions = null,
-        IReadOnlyDictionary<Guid, byte[]>? images = null,
-        PdfColors? colors = null) =>
-        Document.Create(container =>
+    private static byte[] Generate(IEnumerable<Sheet> sheets) => PdfDocument.Generate(sheets, Margin, contentTop: 12, spacing: 12);
+
+    /// <summary>
+    /// The photos of the works, decoded once for the whole document. A photo is made smaller to 288 dpi at the size it
+    /// has on the sheet, so that the PDF stays small.
+    /// </summary>
+    private sealed class Photos(IReadOnlyDictionary<Guid, byte[]>? images) : IDisposable
+    {
+        private const float Dpi = 288;
+        private readonly Dictionary<Guid, SKImage?> decoded = [];
+        private readonly Dictionary<(Guid, float, float), SKImage> scaled = [];
+
+        public bool Has(Guid id) => Original(id) is not null;
+
+        private SKImage? Original(Guid id)
         {
-            foreach (var submission in submissions?.ToList() is { Count: > 0 } works ? works : [new Submission()])
+            if (!decoded.TryGetValue(id, out var image))
             {
-                container.Page(page => ComposePage(page, exam, submission, false, images, false, colors ?? PdfColors.Atelier, blank: true));
+                image = images is not null && images.TryGetValue(id, out var bytes) ? SKImage.FromEncodedData(bytes) : null;
+                decoded[id] = image;
             }
-        });
+            return image;
+        }
 
-    private static void ComposePage(
-        PageDescriptor page,
+        /// <summary>The photo for an area of the given size in points.</summary>
+        public SKImage For(Guid id, float width, float height)
+        {
+            var original = Original(id) ?? throw new InvalidOperationException($"The photo {id} is missing.");
+            var scale = Math.Min(width / original.Width, height / original.Height) * Dpi / 72;
+            if (scale >= 1)
+            {
+                return original;
+            }
+            if (!scaled.TryGetValue((id, width, height), out var image))
+            {
+                var info = new SKImageInfo(
+                    Math.Max(1, (int)Math.Round(original.Width * scale)),
+                    Math.Max(1, (int)Math.Round(original.Height * scale)),
+                    SKColorType.Rgba8888,
+                    SKAlphaType.Premul);
+                using var bitmap = new SKBitmap(info);
+                using (var pixmap = bitmap.PeekPixels())
+                {
+                    original.ScalePixels(pixmap, new SKSamplingOptions(SKCubicResampler.Mitchell));
+                }
+                using var small = SKImage.FromBitmap(bitmap);
+                using var jpeg = small.Encode(SKEncodedImageFormat.Jpeg, 75);
+                image = SKImage.FromEncodedData(jpeg);
+                scaled[(id, width, height)] = image;
+            }
+            return image;
+        }
+
+        public void Dispose()
+        {
+            foreach (var image in decoded.Values.Concat(scaled.Values))
+            {
+                image?.Dispose();
+            }
+        }
+    }
+
+    private static TextStyle Style(PdfColors c, float size = 9f) => new(size, SKColor.Parse(c.Ink));
+
+    private static SKColor Color(string hex) => SKColor.Parse(hex);
+
+    private static Sheet ComposeSheet(
         Exam exam,
         Submission submission,
         bool includeJustifications,
-        IReadOnlyDictionary<Guid, byte[]>? images,
+        Photos images,
         bool includePoints,
         PdfColors c,
         bool blank)
     {
-        page.Size(PageSizes.A4);
-        page.Margin(1.2f, Unit.Centimetre);
-        page.DefaultTextStyle(t => t.FontSize(9f).FontColor(c.Ink));
+        var sheet = new Sheet();
+        var text = Style(c);
 
-        page.Header().PaddingBottom(10).BorderBottom(1).BorderColor(c.Line).Row(row =>
+        sheet.HeaderSlot().PaddingBottom(10).BorderBottom(1, c.Line).Row(0, row =>
         {
-            row.RelativeItem().Column(column =>
+            row.RelativeItem().Column(0, column =>
             {
-                column.Item().Text(blank ? T("SELF-ASSESSMENT") : T("ASSESSMENT")).FontSize(7.5f).Bold().LetterSpacing(0.15f).FontColor(c.Accent);
-                column.Item().Text(exam.Title).FontSize(17).Bold();
+                column.Item().Text(blank ? T("SELF-ASSESSMENT") : T("ASSESSMENT"), text with { Size = 7.5f, Bold = true, LetterSpacing = 0.15f, Color = Color(c.Accent) });
+                column.Item().Text(exam.Title, text with { Size = 17, Bold = true });
             });
-            row.AutoItem().AlignBottom().AlignRight().Text(t =>
+            var place = string.IsNullOrWhiteSpace(exam.SchoolClass) ? "" : T("Class {0}  ·  ", exam.SchoolClass);
+            row.AutoItem().AlignBottom().AlignRight()
+                .Text(place + exam.Date.ToString(T("dd/MM/yyyy"), Language.Culture), text with { Color = Color(c.InkSoft) });
+        });
+
+        sheet.Item().Row(0, row =>
+        {
+            var photos = submission.Images
+                .OrderBy(i => i.Order)
+                .Select(i => i.Id)
+                .Where(images.Has)
+                .ToList();
+            if (photos.Count > 0)
             {
-                t.DefaultTextStyle(s => s.FontColor(c.InkSoft));
-                if (!string.IsNullOrWhiteSpace(exam.SchoolClass))
+                row.ConstantItem(PhotoColumnWidth).Column(6, photoColumn => ComposePhotos(photoColumn, images, photos, c));
+                row.ConstantItem(16);
+            }
+            row.RelativeItem().Column(blank ? 0 : 8, summary =>
+            {
+                if (blank)
                 {
-                    t.Span(T("Class {0}  ·  ", exam.SchoolClass));
+                    ComposeBlankSummary(summary, submission, c);
                 }
-                t.Span(exam.Date.ToString(T("dd/MM/yyyy"), Language.Culture));
+                else
+                {
+                    ComposeSummary(summary, exam, submission, includePoints, c);
+                }
             });
         });
 
-        page.Content().PaddingTop(12).Column(column =>
+        sheet.Item(ComposeTable(exam, blank ? new Submission() : submission, includeJustifications && !blank, c));
+
+        if (blank)
         {
-            column.Spacing(12);
-            column.Item().Row(row =>
+            sheet.Item().Column(0, own =>
             {
-                var photos = submission.Images
-                    .OrderBy(i => i.Order)
-                    .Select(i => images is not null && images.TryGetValue(i.Id, out var bytes) ? bytes : null)
-                    .OfType<byte[]>()
-                    .ToList();
-                if (photos.Count > 0)
-                {
-                    row.ConstantItem(PhotoColumnWidth).Column(photoColumn => ComposePhotos(photoColumn, photos, c));
-                    row.ConstantItem(16);
-                }
-                row.RelativeItem().Column(summary =>
-                {
-                    if (blank)
-                    {
-                        ComposeBlankSummary(summary, submission, c);
-                    }
-                    else
-                    {
-                        ComposeSummary(summary, exam, submission, includePoints, c);
-                    }
-                });
+                own.Item().Text(T("My comment"), text with { Size = 9.5f, Bold = true });
+                own.Item().PaddingTop(4).Height(90).Border(0.75f, c.Line, radius: 6);
             });
-
-            column.Item().Element(container => ComposeTable(container, exam, blank ? new Submission() : submission, includeJustifications && !blank, c));
-
-            if (blank)
+        }
+        else if (ShowsAiLegend(submission, includeJustifications))
+        {
+            sheet.Item().Row(0, legend =>
             {
-                column.Item().Column(own =>
-                {
-                    own.Item().Text(T("My comment")).Bold().FontSize(9.5f);
-                    own.Item().PaddingTop(4).Height(90).Border(0.75f).BorderColor(c.Line).CornerRadius(6);
-                });
-            }
-            else if (ShowsAiLegend(submission, includeJustifications))
-            {
-                column.Item().Row(legend =>
-                {
-                    legend.AutoItem().AlignMiddle().Element(x => AiBadge(x, c));
-                    legend.ConstantItem(5);
-                    legend.RelativeItem().AlignMiddle()
-                        .Text(T("Suggested by the AI: texts marked like this and levels with a blue ring."))
-                        .FontSize(7.5f).FontColor(c.AiInk);
-                });
-            }
-        });
+                AiBadge(legend.AutoItem().AlignMiddle(), c);
+                legend.ConstantItem(5);
+                legend.RelativeItem().AlignMiddle()
+                    .Text(T("Suggested by the AI: texts marked like this and levels with a blue ring."), text with { Size = 7.5f, Color = Color(c.AiInk) });
+            });
+        }
 
-        page.Footer().Column(footer =>
+        sheet.FooterSlot().Column(0, footer =>
         {
             if (!blank && AiNoticeFor(submission) is { } notice)
             {
-                footer.Item().PaddingBottom(4).AlignCenter().Text(notice).FontSize(7.5f).FontColor(c.InkSoft);
+                footer.Item().PaddingBottom(4).AlignCenter().Text(notice, text with { Size = 7.5f, Color = Color(c.InkSoft) });
             }
-            footer.Item().AlignCenter().Text(T("Visual Arts")).FontSize(7).FontColor(c.InkSoft);
+            footer.Item().AlignCenter().Text(T("Visual Arts"), text with { Size = 7, Color = Color(c.InkSoft) });
         });
+
+        return sheet;
     }
 
-    private static void ComposePhotos(ColumnDescriptor column, IReadOnlyList<byte[]> photos, PdfColors c)
+    private static void ComposePhotos(ColumnItems column, Photos images, IReadOnlyList<Guid> photos, PdfColors c)
     {
-        column.Spacing(6);
-        column.Item().Background("#ffffff").Border(0.5f).BorderColor(c.Line).Padding(4)
-            .MaxHeight(210).Image(photos[0]).FitArea();
+        const float padding = 4, height = 210;
+        column.Item().Background("#ffffff").Border(0.5f, c.Line).Padding(padding).MaxHeight(height)
+            .Image(images.For(photos[0], PhotoColumnWidth - 2 * padding, height));
         if (photos.Count > 1)
         {
-            column.Item().Row(row =>
+            const float spacing = 4, thumbnailPadding = 2, thumbnailHeight = 48;
+            const float thumbnailWidth = (PhotoColumnWidth - 2 * spacing) / 3 - 2 * thumbnailPadding;
+            column.Item().Row(spacing, row =>
             {
-                row.Spacing(4);
                 foreach (var photo in photos.Skip(1).Take(3))
                 {
-                    row.RelativeItem().Border(0.5f).BorderColor(c.Line).Padding(2).Height(48).Image(photo).FitArea();
+                    row.RelativeItem().Border(0.5f, c.Line).Padding(thumbnailPadding).Height(thumbnailHeight)
+                        .Image(images.For(photo, thumbnailWidth, thumbnailHeight));
                 }
                 for (var i = photos.Count - 1; i < 3; i++)
                 {
@@ -193,32 +233,32 @@ public static class FeedbackPdf
         }
     }
 
-    private static void ComposeSummary(ColumnDescriptor column, Exam exam, Submission submission, bool includePoints, PdfColors c)
+    private static void ComposeSummary(ColumnItems column, Exam exam, Submission submission, bool includePoints, PdfColors c)
     {
         var grade = GradeCalculator.FinalGrade(exam, submission);
+        var text = Style(c);
+        var soft = text with { Color = Color(c.InkSoft) };
 
-        column.Spacing(8);
-        column.Item().Row(row =>
+        column.Item().Row(0, row =>
         {
-            row.RelativeItem().Column(name =>
+            row.RelativeItem().Column(0, name =>
             {
-                name.Item().Text(T("Name")).FontSize(7.5f).FontColor(c.InkSoft);
-                name.Item().Text(submission.StudentName).FontSize(16).Bold().Italic();
+                name.Item().Text(T("Name"), soft with { Size = 7.5f });
+                name.Item().Text(submission.StudentName, text with { Size = 16, Bold = true, Italic = true });
                 if (PointsLine(exam, submission, includePoints) is { } points)
                 {
-                    name.Item().PaddingTop(4).Text(points).FontColor(c.InkSoft);
+                    name.Item().PaddingTop(4).Text(points, soft);
                 }
                 if (SelfAssessmentLine(submission) is { } self)
                 {
-                    name.Item().PaddingTop(2).Text(self).FontColor(c.InkSoft);
+                    name.Item().PaddingTop(2).Text(self, soft);
                 }
             });
-            row.ConstantItem(78).Height(78).Border(2.5f).BorderColor(c.Grade).CornerRadius(39)
-                .AlignCenter().AlignMiddle().Column(stamp =>
+            row.ConstantItem(78).Height(78).Border(2.5f, c.Grade, radius: 39)
+                .AlignCenter().AlignMiddle().Column(0, stamp =>
                 {
-                    stamp.Item().AlignCenter().Text(grade is null ? "–" : grade.Value.ToString("0.0#"))
-                        .FontSize(26).Bold().FontColor(c.Grade);
-                    stamp.Item().AlignCenter().Text(T("GRADE")).FontSize(6.5f).Bold().LetterSpacing(0.15f).FontColor(c.Grade);
+                    stamp.Item().AlignCenter().Text(grade is null ? "–" : grade.Value.ToString("0.0#"), text with { Size = 26, Bold = true, Color = Color(c.Grade) });
+                    stamp.Item().AlignCenter().Text(T("GRADE"), text with { Size = 6.5f, Bold = true, LetterSpacing = 0.15f, Color = Color(c.Grade) });
                 });
         });
 
@@ -226,135 +266,124 @@ public static class FeedbackPdf
         var comment = fromAi ? submission.AiOverallComment : submission.TeacherComment;
         if (!string.IsNullOrWhiteSpace(comment))
         {
-            column.Item().Background(fromAi ? c.AiWash : c.Paper).CornerRadius(6).Padding(10).Column(feedback =>
+            column.Item().Background(fromAi ? c.AiWash : c.Paper, radius: 6).Padding(10).Column(0, feedback =>
             {
-                feedback.Item().Row(head =>
+                feedback.Item().Row(0, head =>
                 {
                     if (fromAi)
                     {
-                        head.AutoItem().AlignMiddle().Element(x => AiBadge(x, c));
+                        AiBadge(head.AutoItem().AlignMiddle(), c);
                         head.ConstantItem(5);
                     }
-                    head.AutoItem().AlignMiddle().Text(T("Feedback")).Bold().FontSize(9.5f).FontColor(fromAi ? c.Ai : c.Ink);
+                    head.AutoItem().AlignMiddle().Text(T("Feedback"), text with { Size = 9.5f, Bold = true, Color = Color(fromAi ? c.Ai : c.Ink) });
                 });
-                feedback.Item().PaddingTop(3).Text(comment).LineHeight(1.35f).FontColor(fromAi ? c.AiInk : c.Ink);
+                feedback.Item().PaddingTop(3).Text(comment, text with { LineHeight = 1.35f, Color = Color(fromAi ? c.AiInk : c.Ink) });
             });
         }
     }
 
     /// <summary>For the self-assessment: the name (or a line to write it on) and an empty circle for the own grade.</summary>
-    private static void ComposeBlankSummary(ColumnDescriptor column, Submission submission, PdfColors c)
+    private static void ComposeBlankSummary(ColumnItems column, Submission submission, PdfColors c)
     {
-        column.Item().Row(row =>
+        var text = Style(c);
+        column.Item().Row(0, row =>
         {
-            row.RelativeItem().Column(name =>
+            row.RelativeItem().Column(0, name =>
             {
-                name.Item().Text(T("Name")).FontSize(7.5f).FontColor(c.InkSoft);
+                name.Item().Text(T("Name"), text with { Size = 7.5f, Color = Color(c.InkSoft) });
                 if (string.IsNullOrWhiteSpace(submission.StudentName))
                 {
-                    name.Item().PaddingTop(22).PaddingRight(20).BorderBottom(0.75f).BorderColor(c.InkSoft);
+                    name.Item().PaddingTop(22).PaddingRight(20).BorderBottom(0.75f, c.InkSoft);
                 }
                 else
                 {
-                    name.Item().Text(submission.StudentName).FontSize(16).Bold().Italic();
+                    name.Item().Text(submission.StudentName, text with { Size = 16, Bold = true, Italic = true });
                 }
             });
-            row.ConstantItem(78).Height(78).Border(2.5f).BorderColor(c.Grade).CornerRadius(39)
+            row.ConstantItem(78).Height(78).Border(2.5f, c.Grade, radius: 39)
                 .AlignCenter().AlignBottom().PaddingBottom(12)
-                .Text(T("MY GRADE")).FontSize(6.5f).Bold().LetterSpacing(0.15f).FontColor(c.Grade);
+                .Text(T("MY GRADE"), text with { Size = 6.5f, Bold = true, LetterSpacing = 0.15f, Color = Color(c.Grade) });
         });
     }
 
-    private static void ComposeTable(IContainer container, Exam exam, Submission submission, bool includeJustifications, PdfColors c)
+    private static Table ComposeTable(Exam exam, Submission submission, bool includeJustifications, PdfColors c)
     {
-        container.Table(table =>
+        var text = Style(c);
+        var table = new Table([6, .. LevelText.AllDescending.Select(_ => 1.1f)]);
+
+        HeaderCell(table.HeaderCell(), c).AlignBottom().Text(T("Criterion"), text with { Bold = true });
+        foreach (var level in LevelText.AllDescending)
         {
-            table.ColumnsDefinition(columns =>
+            HeaderCell(LevelSeparator(table.HeaderCell(), level, c), c).Column(0, cell =>
             {
-                columns.RelativeColumn(6);
-                foreach (var _ in LevelText.AllDescending)
-                {
-                    columns.RelativeColumn(1.1f);
-                }
+                cell.Item().AlignCenter().Width(22).Height(4).Background(c.LevelColor(level), radius: 2);
+                cell.Item().PaddingTop(3).AlignCenter().Text(LevelText.Label(level), text with { Size = 7.5f, Bold = true });
+                cell.Item().AlignCenter().Text(LevelText.Short(level), text with { Size = 6.5f, Color = Color(c.InkSoft) });
             });
+        }
 
-            table.Header(header =>
+        foreach (var category in exam.Categories.OrderBy(k => k.Order))
+        {
+            table.Cell().PaddingTop(6).PaddingBottom(3).PaddingHorizontal(4)
+                .Text(category.Name, text with { Size = 10, Bold = true, Italic = true, Color = Color(c.Accent) });
+            foreach (var level in LevelText.AllDescending)
             {
-                header.Cell().Element(x => HeaderCell(x, c)).AlignBottom().Text(T("Criterion")).Bold();
-                foreach (var level in LevelText.AllDescending)
-                {
-                    header.Cell().Element(x => LevelSeparator(x, level, c)).Element(x => HeaderCell(x, c)).Column(cell =>
-                    {
-                        cell.Item().AlignCenter().Width(22).Height(4).Background(c.LevelColor(level)).CornerRadius(2);
-                        cell.Item().PaddingTop(3).AlignCenter().Text(LevelText.Label(level)).FontSize(7.5f).Bold();
-                        cell.Item().AlignCenter().Text(LevelText.Short(level)).FontSize(6.5f).FontColor(c.InkSoft);
-                    });
-                }
-            });
-
-            foreach (var category in exam.Categories.OrderBy(c => c.Order))
+                LevelSeparator(table.Cell(), level, c);
+            }
+            foreach (var criterion in category.Criteria.OrderBy(k => k.Order))
             {
-                table.Cell().PaddingTop(6).PaddingBottom(3).PaddingHorizontal(4)
-                    .Text(category.Name).Bold().Italic().FontSize(10).FontColor(c.Accent);
-                foreach (var level in LevelText.AllDescending)
+                var assessment = submission.Assessments.FirstOrDefault(a => a.CriterionId == criterion.Id);
+                BodyCell(table.Cell(), c).Column(0, cell =>
                 {
-                    table.Cell().Element(x => LevelSeparator(x, level, c));
-                }
-                foreach (var criterion in category.Criteria.OrderBy(k => k.Order))
-                {
-                    var assessment = submission.Assessments.FirstOrDefault(a => a.CriterionId == criterion.Id);
-                    table.Cell().Element(x => BodyCell(x, c)).Column(cell =>
+                    cell.Item().Text(criterion.Text, text);
+                    if (includeJustifications
+                        && assessment is { AiJustification.Length: > 0 }
+                        && KeepsAiLevel(assessment))
                     {
-                        cell.Item().Text(criterion.Text);
-                        if (includeJustifications
-                            && assessment is { AiJustification.Length: > 0 }
-                            && KeepsAiLevel(assessment))
+                        cell.Item().PaddingTop(2).Row(0, justification =>
                         {
-                            cell.Item().PaddingTop(2).Row(justification =>
+                            AiBadge(justification.AutoItem().PaddingTop(1), c);
+                            justification.ConstantItem(4);
+                            justification.RelativeItem().Text(assessment.AiJustification, text with { Size = 7.5f, Italic = true, Color = Color(c.AiInk) });
+                        });
+                    }
+                });
+                var between = assessment?.EffectiveBetween ?? false;
+                foreach (var level in LevelText.AllDescending)
+                {
+                    var chosen = assessment?.EffectiveLevel == level;
+                    if (between && chosen)
+                    {
+                        // Already drawn with the higher level, across both columns.
+                        continue;
+                    }
+                    if (between && assessment!.EffectiveLevel + 1 == level)
+                    {
+                        // Between two levels: one cell over both columns, with the mark on the line between them.
+                        // The mark is the same circle as for a whole level, its left half in the colour of the
+                        // higher level and its right half in the colour of the lower level.
+                        var lower = assessment.EffectiveLevel!.Value;
+                        LevelSeparator(table.Cell(span: 2), level, c).BorderBottom(0.5f, c.Line)
+                            .Layers(layers =>
                             {
-                                justification.AutoItem().PaddingTop(1).Element(x => AiBadge(x, c));
-                                justification.ConstantItem(4);
-                                justification.RelativeItem().Text(assessment.AiJustification).FontSize(7.5f).Italic().FontColor(c.AiInk);
-                            });
-                        }
-                    });
-                    var between = assessment?.EffectiveBetween ?? false;
-                    foreach (var level in LevelText.AllDescending)
-                    {
-                        var chosen = assessment?.EffectiveLevel == level;
-                        if (between && chosen)
-                        {
-                            // Already drawn with the higher level, across both columns.
-                            continue;
-                        }
-                        if (between && assessment!.EffectiveLevel + 1 == level)
-                        {
-                            // Between two levels: one cell over both columns, with the mark on the line between them.
-                            // The mark is the same circle as for a whole level, its left half in the colour of the
-                            // higher level and its right half in the colour of the lower level.
-                            var lower = assessment.EffectiveLevel!.Value;
-                            table.Cell().ColumnSpan(2).Element(x => LevelSeparator(x, level, c)).BorderBottom(0.5f).BorderColor(c.Line)
-                                .Layers(layers =>
+                                layers.Layer().Row(0, columns =>
                                 {
-                                    layers.Layer().Row(columns =>
-                                    {
-                                        columns.RelativeItem().BorderRight(0.5f).BorderColor(c.Line);
-                                        columns.RelativeItem();
-                                    });
-                                    layers.PrimaryLayer().PaddingVertical(4).AlignCenter().AlignMiddle()
-                                        .Element(x => Mark(x, level, lower, FromAi(assessment), c));
+                                    columns.RelativeItem().BorderRight(0.5f, c.Line);
+                                    columns.RelativeItem();
                                 });
-                            continue;
-                        }
-                        var cell = table.Cell().Element(x => LevelSeparator(x, level, c)).Element(x => BodyCell(x, c)).AlignCenter().AlignMiddle();
-                        if (chosen)
-                        {
-                            cell.Element(x => Mark(x, level, level, FromAi(assessment!), c));
-                        }
+                                Mark(layers.PrimaryLayer().PaddingVertical(4).AlignCenter().AlignMiddle(), level, lower, FromAi(assessment), c);
+                            });
+                        continue;
+                    }
+                    var cell = BodyCell(LevelSeparator(table.Cell(), level, c), c).AlignCenter().AlignMiddle();
+                    if (chosen)
+                    {
+                        Mark(cell, level, level, FromAi(assessment!), c);
                     }
                 }
             }
-        });
+        }
+        return table;
     }
 
     /// <summary>
@@ -362,38 +391,38 @@ public static class FeedbackPdf
     /// the higher level and its right half the colour of the lower one. When the teacher kept the AI's level, a blue
     /// ring goes around the mark, like the dashed blue border in the app.
     /// </summary>
-    private static void Mark(IContainer container, Level upper, Level lower, bool fromAi, PdfColors c)
+    private static void Mark(Slot slot, Level upper, Level lower, bool fromAi, PdfColors c)
     {
         const float size = 18;
         var ink = upper == lower ? c.MarkInk(upper) : c.Ink;
         if (fromAi)
         {
-            container = container.Width(size + 6).Height(size + 6).Border(1.5f).BorderColor(c.Ai).CornerRadius((size + 6) / 2).Padding(2)
+            slot = slot.Width(size + 6).Height(size + 6).Border(1.5f, c.Ai, radius: (size + 6) / 2).Padding(2)
                 .AlignCenter().AlignMiddle();
         }
-        container.Width(size).Height(size).Layers(layers =>
+        slot.Width(size).Height(size).Layers(layers =>
         {
-            layers.Layer().Background(c.LevelColor(lower)).CornerRadius(size / 2);
+            layers.Layer().Background(c.LevelColor(lower), radius: size / 2);
             if (upper != lower)
             {
-                layers.Layer().Row(halves =>
+                layers.Layer().Row(0, halves =>
                 {
-                    halves.RelativeItem().Background(c.LevelColor(upper)).CornerRadiusTopLeft(size / 2).CornerRadiusBottomLeft(size / 2);
+                    halves.RelativeItem().Background(c.LevelColor(upper), new Corners(size / 2, 0, 0, size / 2));
                     halves.RelativeItem();
                 });
             }
-            layers.PrimaryLayer().AlignCenter().AlignMiddle().Text("X").FontSize(9).Bold().FontColor(ink);
+            layers.PrimaryLayer().AlignCenter().AlignMiddle().Text("X", Style(c) with { Bold = true, Color = Color(ink) });
         });
     }
 
     /// <summary>A thin vertical line between two level columns; none on the left of the first level.</summary>
-    private static IContainer LevelSeparator(IContainer container, Level level, PdfColors c) =>
-        level == LevelText.AllDescending.First() ? container : container.BorderLeft(0.5f).BorderColor(c.Line);
+    private static Slot LevelSeparator(Slot slot, Level level, PdfColors c) =>
+        level == LevelText.AllDescending.First() ? slot : slot.BorderLeft(0.5f, c.Line);
 
     /// <summary>The small blue «KI» / «AI» tag that marks what the AI wrote or suggested.</summary>
-    private static void AiBadge(IContainer container, PdfColors c) =>
-        container.Background(c.Ai).CornerRadius(3).PaddingHorizontal(3).PaddingVertical(0.5f)
-            .Text(T("AI")).FontSize(6).Bold().LetterSpacing(0.05f).FontColor("#ffffff");
+    private static void AiBadge(Slot slot, PdfColors c) =>
+        slot.Background(c.Ai, radius: 3).PaddingHorizontal(3).PaddingVertical(0.5f)
+            .Text(T("AI"), Style(c, 6) with { Bold = true, LetterSpacing = 0.05f, Color = SKColors.White });
 
     /// <summary>The level comes from the AI and the teacher did not change it.</summary>
     private static bool FromAi(CriterionAssessment assessment) => assessment.TeacherLevel is null && assessment.AiLevel is not null;
@@ -414,9 +443,9 @@ public static class FeedbackPdf
         || (string.IsNullOrWhiteSpace(submission.TeacherComment) && !string.IsNullOrWhiteSpace(submission.AiOverallComment))
         || (includeJustifications && submission.Assessments.Any(a => a.AiJustification.Length > 0 && KeepsAiLevel(a)));
 
-    private static IContainer HeaderCell(IContainer container, PdfColors c) =>
-        container.BorderBottom(1).BorderColor(c.Ink).PaddingVertical(4).PaddingHorizontal(4);
+    private static Slot HeaderCell(Slot slot, PdfColors c) =>
+        slot.BorderBottom(1, c.Ink).PaddingVertical(4).PaddingHorizontal(4);
 
-    private static IContainer BodyCell(IContainer container, PdfColors c) =>
-        container.BorderBottom(0.5f).BorderColor(c.Line).PaddingVertical(4).PaddingHorizontal(4);
+    private static Slot BodyCell(Slot slot, PdfColors c) =>
+        slot.BorderBottom(0.5f, c.Line).PaddingVertical(4).PaddingHorizontal(4);
 }

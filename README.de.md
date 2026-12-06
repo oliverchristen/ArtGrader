@@ -279,9 +279,12 @@ blendet ArtGrader aus und verwendet sie nie, weil sie auf fremden Servern rechne
 ## Lizenz und Haftung
 
 ArtGrader ist kostenlos und der Quellcode ist offen. Er steht unter der
-[PolyForm Noncommercial License 1.0.0](LICENSE.md): Alle dürfen ArtGrader für nicht-kommerzielle Zwecke nutzen,
-verändern und weitergeben, auch Schulen und andere öffentliche Einrichtungen. Wer ArtGrader verkauft, in ein
-kostenpflichtiges Produkt einbaut oder sonst damit Geld verdient, braucht eine eigene Erlaubnis.
+[GNU Affero General Public License 3.0](LICENSE) (AGPL-3.0): Alle dürfen ArtGrader nutzen, verändern und
+weitergeben, auch für kommerzielle Zwecke. Wer eine veränderte Fassung weitergibt oder anderen über ein Netzwerk zur
+Verfügung stellt, muss ihnen auch den Quellcode dieser Fassung unter derselben Lizenz geben. Die Versionen bis 0.20.3
+standen unter der PolyForm Noncommercial License 1.0.0.
+
+Copyright © 2026 Oliver Christen
 
 ArtGrader wird so angeboten, wie es ist, ohne Gewährleistung und ohne Haftung, soweit das Gesetz es zulässt. Das gilt
 auch für den Datenschutz: Die Schule und die Lehrperson entscheiden selbst, ob und wie sie ArtGrader einsetzen, und

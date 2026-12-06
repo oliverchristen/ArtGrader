@@ -5,3 +5,4 @@
 *.jpeg binary
 build/mac/ArtGrader text eol=lf
 *.heic binary
+*.ttf binary

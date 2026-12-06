@@ -291,10 +291,12 @@ d'Ollama (noms avec `cloud`) et ne les utilise jamais, car ils tournent sur les 
 ## Licence et responsabilité
 
 ArtGrader est gratuit et son code source est ouvert. Il est placé sous la
-[PolyForm Noncommercial License 1.0.0](LICENSE.md) : tout le monde peut utiliser, modifier et transmettre ArtGrader à
-des fins non commerciales, y compris les écoles et les autres institutions publiques. Quiconque vend ArtGrader,
-l'intègre dans un produit payant ou gagne de l'argent avec lui d'une autre manière a besoin d'une autorisation
-propre.
+[GNU Affero General Public License 3.0](LICENSE) (AGPL-3.0) : tout le monde peut utiliser, modifier et
+transmettre ArtGrader, y compris à des fins commerciales. Quiconque transmet une version modifiée ou la met à
+disposition d'autres personnes via un réseau doit aussi leur fournir le code source de cette version sous la même
+licence. Les versions jusqu'à 0.20.3 étaient placées sous la PolyForm Noncommercial License 1.0.0.
+
+Copyright © 2026 Oliver Christen
 
 ArtGrader est proposé tel quel, sans garantie et sans responsabilité, dans la mesure où la loi le permet. Cela vaut
 aussi pour la protection des données : l'école et l'enseignant·e décident eux-mêmes s'ils utilisent ArtGrader et

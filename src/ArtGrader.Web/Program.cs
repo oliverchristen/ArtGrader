@@ -12,8 +12,6 @@ using Microsoft.EntityFrameworkCore;
 using MudBlazor.Services;
 using static ArtGrader.Core.Localization.Texts;
 
-QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
-
 var builder = WebApplication.CreateBuilder(new WebApplicationOptions
 {
     Args = args,

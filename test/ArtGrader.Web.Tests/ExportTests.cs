@@ -7,8 +7,6 @@ namespace ArtGrader.Web.Tests;
 
 public class ExportTests
 {
-    static ExportTests() => QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
-
     private static Exam ExampleExam()
     {
         var exam = new Exam
@@ -171,6 +169,31 @@ public class ExportTests
         Assert.Equal("%PDF", System.Text.Encoding.ASCII.GetString(perWork, 0, 4));
         Assert.Equal(1, PageCount(blank));
         Assert.Equal(2, PageCount(perWork));
+    }
+
+    [Fact]
+    public void Pdf_carries_only_the_glyphs_it_uses_and_stays_small()
+    {
+        var pdf = FeedbackPdf.CreateBlank(ExampleExam());
+
+        // The four Lato files together have 2.7 MB; embedded whole, one sheet had more than 1 MB.
+        Assert.InRange(pdf.Length, 1000, 150_000);
+    }
+
+    [Fact]
+    public void A_long_rubric_goes_on_on_a_second_page()
+    {
+        var exam = ExampleExam();
+        var longList = new RubricCategory { Name = "Lange Liste", Order = 2 };
+        for (var i = 0; i < 40; i++)
+        {
+            longList.Criteria.Add(new RubricCriterion { Text = $"Kriterium {i} mit einem Text, der eine ganze Zeile füllt und darum umbricht.", Order = i });
+        }
+        exam.Categories.Add(longList);
+
+        var pdf = FeedbackPdf.Create(exam, exam.Submissions.Take(1), includeJustifications: true);
+
+        Assert.Equal(2, PageCount(pdf));
     }
 
     private static int PageCount(byte[] pdf) =>

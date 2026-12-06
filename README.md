@@ -270,9 +270,12 @@ one after the other. PDF pages go to the model as images. ArtGrader hides cloud 
 ## Licence and liability
 
 ArtGrader is free and its source code is open. It is under the
-[PolyForm Noncommercial License 1.0.0](LICENSE.md): everyone may use, change and pass on ArtGrader for
-non-commercial purposes, schools and other public institutions included. Anyone who sells ArtGrader, builds it into a
-paid product or otherwise makes money with it needs a permission of their own.
+[GNU Affero General Public License 3.0](LICENSE) (AGPL-3.0): everyone may use, change and pass on ArtGrader, also
+for commercial purposes. Anyone who passes on a changed version, or offers it to others over a network, must also give
+them the source code of that version under the same licence. The versions up to 0.20.3 were under the PolyForm
+Noncommercial License 1.0.0.
+
+Copyright © 2026 Oliver Christen
 
 ArtGrader is offered as it is, without warranty and without liability, as far as the law allows. This also applies
 to data protection: the school and the teacher decide themselves whether and how they use ArtGrader, and are
@@ -284,13 +287,17 @@ teacher's task.
 
 ## For developers
 
-- .NET 11, Blazor Web App (Interactive Server), MudBlazor, EF Core + SQLite, Anthropic C# SDK, SkiaSharp,
-  PDFtoImage (PDFium), DocumentFormat.OpenXml, ClosedXML, QuestPDF, QRCoder.
+- .NET 11, Blazor Web App (Interactive Server), MudBlazor, EF Core + SQLite, Anthropic C# SDK, SkiaSharp with
+  HarfBuzz, PDFtoImage (PDFium), DocumentFormat.OpenXml, ClosedXML, QRCoder.
 - `src/ArtGrader.Core` – domain, grade calculation, preparation of documents and images, redaction, AI connection
   (`IModelGateway` with `AnthropicClaudeGateway` and `OllamaGateway`, chosen through `RoutingModelGateway`;
   `LocalRedactionFinder` always uses Ollama).
 - `src/ArtGrader.Web` – user interface, storage, queue, exports.
-- Font: DM Sans is in `wwwroot/fonts` (SIL Open Font License), so that the app runs offline.
+- Fonts: DM Sans is in `wwwroot/fonts` (SIL Open Font License), so that the app runs offline. The PDF sheets use Lato
+  from `src/ArtGrader.Web/Export/Fonts` (SIL Open Font License).
+- PDF sheets: `Export/FeedbackPdf.cs` composes the sheet with a small layout kit in `Export/Pdf` (boxes, rows,
+  columns, text, a table that breaks between rows) and SkiaSharp writes the PDF. HarfBuzz shapes the text (kerning).
+  Because SkiaSharp embeds whole font files, `FontSubset` keeps only the glyphs that the document uses.
 - `test/` – xUnit tests (without real API calls).
 - README: `README.md` is the main version. `README.de.md`, `README.fr.md`, `README.it.md` and `README.rm.md`
   translate the part above the marker `<!-- developers -->`; this part stays in English only. The screenshots are in
@@ -364,5 +371,6 @@ dotnet run --project src/ArtGrader.Web            # http://localhost:5080
 
 ### Licences of the libraries
 
-QuestPDF runs under the Community licence (free for individuals, non-profits and organisations with less than
-USD 1 million of annual revenue). All other libraries are under MIT, Apache or BSD licences.
+All libraries are under MIT, Apache-2.0 or BSD licences; SQLite is in the public domain. All of them can be used in
+an AGPL-3.0 program. The fonts DM Sans and Lato are under the SIL Open Font License 1.1; the app ships the licence of
+Lato as `Licenses/Lato-OFL.txt`.

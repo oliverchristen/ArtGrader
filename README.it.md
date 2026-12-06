@@ -277,9 +277,12 @@ l'altro. Le pagine PDF vanno al modello come immagini. ArtGrader nasconde i mode
 ## Licenza e responsabilità
 
 ArtGrader è gratuito e il suo codice sorgente è aperto. È sotto la
-[PolyForm Noncommercial License 1.0.0](LICENSE.md): tutti possono usare, modificare e passare ad altri ArtGrader per
-scopi non commerciali, scuole e altri enti pubblici compresi. Chi vende ArtGrader, lo integra in un prodotto a
-pagamento o ci guadagna in altro modo ha bisogno di un permesso proprio.
+[GNU Affero General Public License 3.0](LICENSE) (AGPL-3.0): tutti possono usare, modificare e passare ad altri
+ArtGrader, anche per scopi commerciali. Chi passa ad altri una versione modificata o la mette a disposizione di altri
+tramite una rete deve fornire anche il codice sorgente di questa versione con la stessa licenza. Le versioni fino alla
+0.20.3 erano sotto la PolyForm Noncommercial License 1.0.0.
+
+Copyright © 2026 Oliver Christen
 
 ArtGrader è offerto così com'è, senza garanzia e senza responsabilità, nella misura consentita dalla legge. Questo vale
 anche per la protezione dei dati: la scuola e il/la docente decidono da soli se e come usare ArtGrader, e sono

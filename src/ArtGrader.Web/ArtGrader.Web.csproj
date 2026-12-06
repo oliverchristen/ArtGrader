@@ -40,7 +40,7 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.0.0" />
     <PackageReference Include="MudBlazor" Version="9.14.0" />
     <PackageReference Include="QRCoder" Version="1.9.0" />
-    <PackageReference Include="QuestPDF" Version="2026.9.2" />
+    <PackageReference Include="SkiaSharp.HarfBuzz" Version="4.158.0" />
   </ItemGroup>
 
   <ItemGroup>
@@ -59,6 +59,13 @@
     <Content Remove="Demo\**" />
     <None Remove="Demo\**" />
     <EmbeddedResource Include="Demo\*.json;Demo\*.jpg" LogicalName="%(Filename)%(Extension)" WithCulture="false" />
+  </ItemGroup>
+
+  <!-- The font of the PDF sheets (see Export/Pdf/TextElement.cs), with its licence next to the app. -->
+  <ItemGroup>
+    <None Remove="Export\Fonts\**" />
+    <EmbeddedResource Include="Export\Fonts\*.ttf" LogicalName="%(Filename)%(Extension)" WithCulture="false" />
+    <Content Include="Export\Fonts\OFL.txt" Link="Licenses\Lato-OFL.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
   </ItemGroup>
 
   <!-- The encryption of the phone page (see PhoneUpload/PhonePage.cs), inlined into the page. -->
