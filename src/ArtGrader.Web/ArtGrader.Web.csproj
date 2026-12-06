@@ -7,6 +7,11 @@
     <AssemblyName>ArtGrader</AssemblyName>
     <RootNamespace>ArtGrader.Web</RootNamespace>
     <Version>1.1.2</Version>
+    <!-- The file properties of the exe. SignPath checks the product name and version before it signs. -->
+    <Product>ArtGrader</Product>
+    <Description>ArtGrader</Description>
+    <Copyright>Copyright © Oliver Christen. AGPL-3.0.</Copyright>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
 
   <PropertyGroup Condition="$(RuntimeIdentifier.StartsWith('win'))">
