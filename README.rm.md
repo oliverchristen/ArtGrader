@@ -25,7 +25,8 @@ chantuns, stgalims da scola u sistems da notas na correspunda ArtGrader forsa be
 
 Per la direcziun da scola: ina survista descriva senza expressiuns tecnicas tge datas che van nua, pertge che la
 persuna d'instrucziun decida e tge che la scola duess sclerir. Ella s'avra en ArtGrader sut
-**Parameters → Protecziun da datas → Survista per la direcziun da scola**.
+**Parameters → Protecziun da datas → Survista per la direcziun da scola**. Ella è er sin la [website](https://oliverchristen.github.io/ArtGrader/),
+per che la direcziun da scola e las persunas responsablas per l'ICT la possian leger senza ArtGrader.
 
 ## Co che quai funcziuna
 

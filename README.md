@@ -22,7 +22,8 @@ or grading systems, ArtGrader may therefore not fit without changes.
 
 For the school leadership: an overview describes without technical terms
 which data goes where, why the teacher decides and what the school should clarify. It opens in ArtGrader under
-**Settings → Data protection → Overview for school leadership**.
+**Settings → Data protection → Overview for school leadership**. It is also on the [website](https://oliverchristen.github.io/ArtGrader/), so the school
+leadership and the ICT officers can read it without ArtGrader.
 
 ## How it works
 
@@ -373,6 +374,9 @@ dotnet run --project src/ArtGrader.Web            # http://localhost:5080
   `build/mac/Info.plist` by hand. Then update the winget manifests in `build/winget/manifest` and submit them to
   microsoft/winget-pkgs (see `build/winget/README.md`). The Homebrew cask (`Casks/artgrader.rb`) always installs the
   newest release and needs no change.
+- Website: `site/build.py` builds it from `site/` (template, texts in `texts.json`, CSS), the screenshots and the
+  overview for school management in `docs/`. The workflow `pages.yml` publishes it on GitHub Pages after each change
+  on `main`. Local preview: `python site/build.py` and `python -m http.server -d _site`.
 - Schema changes: `dotnet ef migrations add <Name> --project src/ArtGrader.Web --output-dir Data/Migrations`.
   Migrations are applied automatically at the start.
 - The keys for the API key (ASP.NET Data Protection) are bound to the user with DPAPI on Windows, and through a key

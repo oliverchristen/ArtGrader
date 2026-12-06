@@ -22,7 +22,8 @@ Länder, Kantone, Schulstufen oder Notensysteme passt ArtGrader deshalb möglich
 
 Für die Schulleitung: Die Übersicht «ArtGrader für die Schulleitung» beschreibt ohne Technik, welche Daten wohin
 gehen, warum die Lehrperson entscheidet und was die Schule klären sollte. Sie öffnet sich in ArtGrader unter
-**Einstellungen → Datenschutz → Übersicht für die Schulleitung**.
+**Einstellungen → Datenschutz → Übersicht für die Schulleitung**. Sie steht auch auf der [Website](https://oliverchristen.github.io/ArtGrader/), damit
+Schulleitung und ICT-Verantwortliche sie ohne ArtGrader lesen können.
 
 ## So funktioniert es
 

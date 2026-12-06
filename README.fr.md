@@ -24,7 +24,8 @@ pays, cantons, degrés scolaires ou systèmes de notes, ArtGrader ne convient do
 
 Pour la direction d'école : un aperçu décrit sans termes techniques quelles données vont où, pourquoi l'enseignant·e
 décide et ce que l'école devrait clarifier. Il s'ouvre dans ArtGrader sous
-**Paramètres → Protection des données → Aperçu pour la direction d'école**.
+**Paramètres → Protection des données → Aperçu pour la direction d'école**. Il est aussi sur le [site web](https://oliverchristen.github.io/ArtGrader/),
+pour que la direction d'école et les responsables ICT puissent le lire sans ArtGrader.
 
 ## Comment ça marche
 

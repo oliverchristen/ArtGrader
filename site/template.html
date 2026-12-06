@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="{{html_lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{meta_description}}">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css">
+{{alternates}}
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{meta_description}}">
+<meta property="og:image" content="{{base_url}}screenshots/{{lang}}/review.webp">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="../favicon.svg" alt="" width="32" height="32"> ArtGrader</a>
+  <nav aria-label="{{nav_label}}">
+    <a href="#how">{{nav_how}}</a>
+    <a href="#privacy">{{nav_privacy}}</a>
+    <a href="#install">{{nav_install}}</a>
+  </nav>
+  <nav class="langs" aria-label="{{languages_label}}">{{language_links}}</nav>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">{{eyebrow}}</p>
+    <h1>{{hero_title}}</h1>
+    <p class="lead">{{hero_lead}}</p>
+    <div class="downloads">
+      <a class="btn" data-os="win" href="https://github.com/oliverchristen/ArtGrader/releases/latest/download/ArtGrader-win-x64.zip">{{dl_win}}</a>
+      <a class="btn" data-os="mac" href="https://github.com/oliverchristen/ArtGrader/releases/latest/download/ArtGrader-osx-arm64.zip">{{dl_mac_arm}}</a>
+      <a class="btn" data-os="mac" href="https://github.com/oliverchristen/ArtGrader/releases/latest/download/ArtGrader-osx-x64.zip">{{dl_mac_intel}}</a>
+    </div>
+    <p class="meta">{{dl_meta}} · <a href="#install">{{dl_help}}</a></p>
+    <figure class="shot hero-shot">
+      <img src="../screenshots/{{lang}}/review.webp" alt="{{review_alt}}">
+      <figcaption>{{shot_note}}</figcaption>
+    </figure>
+  </section>
+
+  <section class="points">
+    <div><h2>{{p1_title}}</h2><p>{{p1_text}}</p></div>
+    <div><h2>{{p2_title}}</h2><p>{{p2_text}}</p></div>
+    <div><h2>{{p3_title}}</h2><p>{{p3_text}}</p></div>
+  </section>
+
+  <section id="how" class="how">
+    <h2>{{how_title}}</h2>
+    <ol class="steps">
+      <li><div><h3>{{s1_title}}</h3><p>{{s1_text}}</p></div><img src="../screenshots/{{lang}}/criteria.webp" alt="{{s1_title}}" loading="lazy"></li>
+      <li><div><h3>{{s2_title}}</h3><p>{{s2_text}}</p></div><img src="../screenshots/{{lang}}/capture.webp" alt="{{s2_title}}" loading="lazy"></li>
+      <li><div><h3>{{s3_title}}</h3><p>{{s3_text}}</p></div><img src="../screenshots/{{lang}}/review.webp" alt="{{s3_title}}" loading="lazy"></li>
+      <li><div><h3>{{s4_title}}</h3><p>{{s4_text}}</p></div><img src="../screenshots/{{lang}}/grades.webp" alt="{{s4_title}}" loading="lazy"></li>
+    </ol>
+  </section>
+
+  <section id="privacy" class="privacy">
+    <h2>{{privacy_title}}</h2>
+    <p>{{privacy_text}}</p>
+    <ul class="checks">
+      <li>{{privacy_c1}}</li>
+      <li>{{privacy_c2}}</li>
+      <li>{{privacy_c3}}</li>
+      <li>{{privacy_c4}}</li>
+    </ul>
+    <a class="card-link" href="../school-management.{{lang}}.html">
+      <b>{{overview_title}}</b>
+      <span>{{overview_text}}</span>
+    </a>
+  </section>
+
+  <section class="two">
+    <div>
+      <h2>{{swiss_title}}</h2>
+      <p>{{swiss_text}}</p>
+    </div>
+    <div>
+      <h2>{{costs_title}}</h2>
+      <p>{{costs_text}}</p>
+    </div>
+  </section>
+
+  <section id="install" class="install">
+    <h2>{{install_title}}</h2>
+    <div class="two">
+      <div>
+        <h3>Windows</h3>
+        <p>{{install_win}}</p>
+      </div>
+      <div>
+        <h3>macOS</h3>
+        <p>{{install_mac}}</p>
+        <p>{{install_brew}}</p>
+        <pre><code>brew tap oliverchristen/artgrader https://github.com/oliverchristen/ArtGrader
+brew install --cask artgrader</code></pre>
+      </div>
+    </div>
+    <p>{{install_update}} <a href="https://github.com/oliverchristen/ArtGrader/blob/main/{{readme}}#{{readme_install_anchor}}">{{install_more}}</a></p>
+  </section>
+</main>
+
+<footer>
+  <p>{{footer_text}}</p>
+  <p><a href="https://github.com/oliverchristen/ArtGrader">GitHub</a> · <a href="https://github.com/oliverchristen/ArtGrader/blob/main/{{readme}}">README</a> · <a href="https://github.com/oliverchristen/ArtGrader/blob/main/LICENSE">AGPL-3.0</a></p>
+  {{translation_note}}
+</footer>
+<script>
+  // Highlights the download for the system of the visitor; the other downloads stay available.
+  const os = /Mac/.test(navigator.platform) ? "mac" : /Win/.test(navigator.platform) ? "win" : null;
+  if (os) {
+    for (const a of document.querySelectorAll(".downloads .btn")) {
+      a.classList.toggle("other", a.dataset.os !== os);
+    }
+  }
+</script>
+</body>
+</html>

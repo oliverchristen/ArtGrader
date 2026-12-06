@@ -482,3 +482,6 @@ $RECYCLE.BIN/
 *.swp
 
 artifacts/
+
+# The project website, built by site/build.py
+_site/

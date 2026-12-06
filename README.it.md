@@ -24,7 +24,8 @@ paesi, cantoni, livelli scolastici o sistemi di note, ArtGrader quindi può non 
 
 Per la direzione scolastica: una panoramica descrive senza termini tecnici quali dati vanno dove, perché decide il/la
 docente e che cosa la scuola dovrebbe chiarire. Si apre in ArtGrader in
-**Impostazioni → Protezione dei dati → Panoramica per la direzione scolastica**.
+**Impostazioni → Protezione dei dati → Panoramica per la direzione scolastica**. È anche sul [sito web](https://oliverchristen.github.io/ArtGrader/),
+perché la direzione scolastica e i responsabili ICT la possano leggere senza ArtGrader.
 
 ## Come funziona
 
