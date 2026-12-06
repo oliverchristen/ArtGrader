@@ -78,6 +78,12 @@ jobs:
           ARTGRADER_NO_BROWSER: '1'
         run: bash < site/install.sh
 
+      - name: Check the installation
+        run: |
+          app="$HOME/Applications/ArtGrader.app"
+          test -f "$app/Contents/Resources/AppIcon.icns" || { echo "The app icon is missing." >&2; exit 1; }
+          defaults read com.apple.dock persistent-apps | grep -q "Applications/ArtGrader.app" || { echo "The Dock entry is missing." >&2; exit 1; }
+
       - name: Check that ArtGrader answers
         run: |
           for i in $(seq 1 60); do
