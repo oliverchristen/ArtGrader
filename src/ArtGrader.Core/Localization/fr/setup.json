@@ -71,6 +71,7 @@
   "The local model is reading …": "Le modèle local lit …",
   "Check with local model": "Vérifier avec le modèle local",
   "Redact all": "Tout noircir",
+  "Added to ‘Always redact’: {0}": "Ajouté à « Toujours noircir » : {0}",
   "Runs only on this computer. This can take up to a minute.": "S'exécute uniquement sur cet ordinateur. Cela peut prendre jusqu'à une minute.",
   "Redact": "Noircir",
   "Nothing found. Please read through it yourself anyway.": "Rien trouvé. Veuillez tout de même relire vous-même.",

@@ -26,6 +26,18 @@ public static partial class RedactionSuggestions
         return Merge(hits);
     }
 
+    /// <summary>
+    /// The passages from the local model among the redacted hits that are not on the list yet. The teacher redacted
+    /// them, so they are personal data that the list should find the next time without the model.
+    /// </summary>
+    public static IReadOnlyList<string> NewTerms(IEnumerable<RedactionHit> redacted, IEnumerable<string> terms, IEnumerable<(string Text, string Reason)> modelPassages) =>
+        modelPassages.Select(p => p.Text.Trim())
+            .Where(p => p.Length >= 2 && p != Marker)
+            .Where(p => redacted.Any(h => string.Equals(h.Text, p, StringComparison.OrdinalIgnoreCase)))
+            .Where(p => !terms.Any(t => string.Equals(t.Trim(), p, StringComparison.OrdinalIgnoreCase)))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
     public static string Apply(string text, IEnumerable<RedactionHit> hits)
     {
         foreach (var hit in hits.OrderByDescending(h => h.Start))

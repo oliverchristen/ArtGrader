@@ -50,6 +50,18 @@ public class RedactionSuggestionTests
         Assert.DoesNotContain("Musterwil", text.Replace("Altmusterwilbach", ""));
     }
 
+    [Fact]
+    public void Passages_of_the_local_model_that_the_teacher_redacts_become_new_terms()
+    {
+        string[] terms = ["Musterwil"];
+        (string, string)[] model = [("Lindengut", "Schulhaus"), ("S. Beispiel", "Name"), ("musterwil", "Ort")];
+        var hits = RedactionSuggestions.Find(Exercise, terms, model);
+
+        var learned = RedactionSuggestions.NewTerms(hits.Where(h => h.Text != "S. Beispiel"), terms, model);
+
+        Assert.Equal(["Lindengut"], learned);
+    }
+
     private sealed class ClaudeSelected : IAiSettingsSource
     {
         public AiSettings Current() =>

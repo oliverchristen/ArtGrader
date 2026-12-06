@@ -82,7 +82,8 @@ else
     else
     {
         <RedactableText Value="@Text" ValueChanged="SaveTextAsync" Label="@(TextLabel ?? T("Text"))" Rows="@Rows" Placeholder="@Placeholder"
-                        Terms="Settings.RedactTerms" CheckWithModel="@(localModel is null ? null : CheckWithModelAsync)" />
+                        Terms="Settings.RedactTerms" CheckWithModel="@(localModel is null ? null : CheckWithModelAsync)"
+                        TermsLearned="terms => Settings.SaveRedactTerms(Settings.RedactTerms.Concat(terms))" />
     }
 
     <div class="d-flex justify-space-between align-center flex-wrap gap-2 mt-3">

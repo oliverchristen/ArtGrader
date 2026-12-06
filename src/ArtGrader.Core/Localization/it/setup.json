@@ -71,6 +71,7 @@
   "The local model is reading …": "Il modello locale sta leggendo …",
   "Check with local model": "Controlla con il modello locale",
   "Redact all": "Oscura tutto",
+  "Added to ‘Always redact’: {0}": "Aggiunto a «Oscura sempre»: {0}",
   "Runs only on this computer. This can take up to a minute.": "Funziona solo su questo computer. Può richiedere fino a un minuto.",
   "Redact": "Oscura",
   "Nothing found. Please read through it yourself anyway.": "Non è stato trovato nulla. Rileggi comunque il testo.",

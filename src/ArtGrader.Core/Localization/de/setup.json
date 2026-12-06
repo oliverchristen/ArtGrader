@@ -71,6 +71,7 @@
   "The local model is reading …": "Das lokale Modell liest …",
   "Check with local model": "Mit lokalem Modell prüfen",
   "Redact all": "Alle schwärzen",
+  "Added to ‘Always redact’: {0}": "Zu «Immer schwärzen» hinzugefügt: {0}",
   "Runs only on this computer. This can take up to a minute.": "Läuft nur auf diesem Computer. Das kann bis zu einer Minute dauern.",
   "Redact": "Schwärzen",
   "Nothing found. Please read through it yourself anyway.": "Keine Stellen gefunden. Bitte trotzdem selbst durchlesen.",
