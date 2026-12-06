@@ -121,22 +121,22 @@ public sealed class PhoneSession
 
     public static bool IsValidWork(string? work) =>
         work is { Length: >= 8 and <= 32 }
-        && work.All(c => c is (>= 'a' and <= 'z') or (>= '0' and <= '9'));
+        && work.All(c => c is >= 'a' and <= 'z' or >= '0' and <= '9');
 
     /// <summary>Decrypts one photo. Each envelope is accepted once only, so a recorded upload cannot be sent again.</summary>
     public PhonePhoto Open(string work, ReadOnlySpan<byte> envelope, DateTimeOffset now)
     {
         if (IsEnded(now))
         {
-            return new(PhonePhotoStatus.Ended);
+            return new PhonePhoto(PhonePhotoStatus.Ended);
         }
         if (!IsValidWork(work))
         {
-            return new(PhonePhotoStatus.InvalidWork);
+            return new PhonePhoto(PhonePhotoStatus.InvalidWork);
         }
         if (PhotoCount >= MaxPhotos)
         {
-            return new(PhonePhotoStatus.Full);
+            return new PhonePhoto(PhonePhotoStatus.Full);
         }
         byte[] jpeg;
         try
@@ -149,17 +149,17 @@ public sealed class PhoneSession
         }
         catch (CryptographicException)
         {
-            return new(PhonePhotoStatus.Rejected);
+            return new PhonePhoto(PhonePhotoStatus.Rejected);
         }
         lock (gate)
         {
             if (!seenNonces.Add(Convert.ToHexString(envelope[..PhoneUploadCrypto.NonceSize])))
             {
-                return new(PhonePhotoStatus.Replayed);
+                return new PhonePhoto(PhonePhotoStatus.Replayed);
             }
             lastActivity = now;
         }
-        return new(PhonePhotoStatus.Accepted, jpeg);
+        return new PhonePhoto(PhonePhotoStatus.Accepted, jpeg);
     }
 
     /// <summary>The work that earlier photos of the same work on the phone went into.</summary>

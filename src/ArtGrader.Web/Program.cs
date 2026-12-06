@@ -295,7 +295,7 @@ app.MapGet(
         }
         var selected = submission is null
             ? exam.Submissions
-            : exam.Submissions.Where(s => s.Id == submission).ToList();
+            : [.. exam.Submissions.Where(s => s.Id == submission)];
         if (selected.Count == 0)
         {
             return Results.NotFound();
@@ -382,6 +382,7 @@ app.Lifetime.ApplicationStarted.Register(() =>
 });
 
 app.Run();
+return;
 
 static string FileName(string examTitle, string name, string extension)
 {
@@ -406,20 +407,21 @@ static async Task<Dictionary<Guid, byte[]>> SheetImagesAsync(
     var images = new Dictionary<Guid, byte[]>();
     foreach (var image in submissions.SelectMany(s => s.Images.OrderBy(i => i.Order).Take(4)))
     {
-        if (files.TryResolveExisting(image.RelativePath) is not null)
+        if (files.TryResolveExisting(image.RelativePath) is null)
         {
-            var covered = ArtGrader.Core.Images.ImageCover.Apply(
-                await files.ReadAsync(image.RelativePath, ct),
-                image.Covers,
-                image.Crop
-            );
-            await using var original = new MemoryStream(covered);
-            images[image.Id] = await ArtGrader.Core.Images.ImagePreprocessor.ToJpegAsync(
-                original,
-                1200,
-                ct
-            );
+            continue;
         }
+        var covered = ArtGrader.Core.Images.ImageCover.Apply(
+            await files.ReadAsync(image.RelativePath, ct),
+            image.Covers,
+            image.Crop
+        );
+        await using var original = new MemoryStream(covered);
+        images[image.Id] = await ArtGrader.Core.Images.ImagePreprocessor.ToJpegAsync(
+            original,
+            1200,
+            ct
+        );
     }
     return images;
 }

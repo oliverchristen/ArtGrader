@@ -17,6 +17,7 @@
             <span class="topbar-spacer"></span>
             <MudButton Class="btn-quiet" Size="Size.Small" OnClick="() => mode = Mode.View">@T("Cancel")</MudButton>
             break;
+        case Mode.View:
         default:
             <MudButton Class="btn-soft" Size="Size.Small" StartIcon="@Icons.Material.Outlined.Rectangle" OnClick="() => Start(Mode.Cover)">@(CoverLabel ?? T("Cover name or signature"))</MudButton>
             <MudButton Class="btn-soft" Size="Size.Small" StartIcon="@Icons.Material.Outlined.Crop" OnClick="() => Start(Mode.Crop)">@T("Crop")</MudButton>
@@ -43,8 +44,8 @@
     <div class="@($"cover-box {(mode == Mode.View ? "" : "editing")}")">
         <img src="@Src" alt="@Alt" @onclick="() => zoomed = mode == Mode.View && !zoomed"
              role="@(mode == Mode.View ? "button" : null)" tabindex="@(mode == Mode.View ? "0" : null)"
-             aria-pressed="@(mode == Mode.View ? (zoomed ? "true" : "false") : null)"
-             title="@(mode == Mode.View ? (zoomed ? T("Zoom out") : T("Zoom in")) : null)"
+             aria-pressed="@(mode == Mode.View ? zoomed ? "true" : "false" : null)"
+             title="@(mode == Mode.View ? zoomed ? T("Zoom out") : T("Zoom in") : null)"
              @onkeydown="ZoomKey" />
         @foreach (var cover in Covers)
         {
@@ -108,14 +109,15 @@
 
     protected override void OnParametersSet()
     {
-        if (shownItem != ItemId)
+        if (shownItem == ItemId)
         {
-            shownItem = ItemId;
-            mode = Mode.View;
-            zoomed = false;
-            start = null;
-            draft = null;
+            return;
         }
+        shownItem = ItemId;
+        mode = Mode.View;
+        zoomed = false;
+        start = null;
+        draft = null;
     }
 
     private void ZoomKey(KeyboardEventArgs e)
@@ -187,20 +189,20 @@
         draft = null;
         if (mode == Mode.Crop)
         {
-            if (area.Width >= 0.05 && area.Height >= 0.05)
+            if (area is { Width: >= 0.05, Height: >= 0.05 })
             {
                 // A crop is one rectangle: apply it on release, no «Fertig» needed.
                 await SaveAsync(Covers, area);
                 mode = Mode.View;
             }
         }
-        else if (area.Width >= 0.01 && area.Height >= 0.01)
+        else if (area is { Width: >= 0.01, Height: >= 0.01 })
         {
             await SaveAsync([.. Covers, area], Crop);
         }
     }
 
-    private Task RemoveLastAsync() => SaveAsync(Covers.Take(Covers.Count - 1).ToList(), Crop);
+    private Task RemoveLastAsync() => SaveAsync([.. Covers.Take(Covers.Count - 1)], Crop);
 
     private Task RemoveCropAsync() => SaveAsync(Covers, null);
 

@@ -187,7 +187,7 @@ else
                                 {
                                     <span class="tag teacher">@T("Teacher")</span>
                                 }
-                                else if (assessment.AiConfidence == Confidence.Low && assessment.TeacherLevel is null)
+                                else if (assessment is { AiConfidence: Confidence.Low, TeacherLevel: null })
                                 {
                                     <span class="tag unsure">@T("AI unsure")</span>
                                 }
@@ -401,7 +401,7 @@ else
             ? null
             : exam.OrderedCriteria().FirstOrDefault(c => c.Weight > 0 && submission.Assessments.FirstOrDefault(a => a.CriterionId == c.Id)?.EffectiveLevel is null);
 
-    private string OpenText(int count) =>
+    private static string OpenText(int count) =>
         count == 1 ? T("1 criterion still open for you.") : T("{0} criteria still open for you.", count);
 
     /// <summary>
@@ -431,11 +431,12 @@ else
         var result = GradeCalculator.Calculate(exam!, submission!);
         if ((submission!.FinalGradeOverride ?? result.Grade) is null)
         {
-            if (FirstOpenCriterion() is { } open)
+            if (FirstOpenCriterion() is not { } open)
             {
-                currentCriterion = open.Id;
-                await RevealAsync(open.Id);
+                return;
             }
+            currentCriterion = open.Id;
+            await RevealAsync(open.Id);
             return;
         }
         await CompleteAsync();

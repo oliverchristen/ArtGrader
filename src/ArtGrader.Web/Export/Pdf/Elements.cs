@@ -271,9 +271,12 @@ internal sealed class Column(float spacing) : Element
     {
         float width = 0,
             height = 0;
-        foreach (var item in Items)
+        foreach (
+            var size in Items.Select(item =>
+                item.Measure(new SKSize(available.Width, float.PositiveInfinity))
+            )
+        )
         {
-            var size = item.Measure(new SKSize(available.Width, float.PositiveInfinity));
             width = Math.Max(width, size.Width);
             height += size.Height;
         }

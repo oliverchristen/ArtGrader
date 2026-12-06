@@ -331,19 +331,18 @@ else
             Categories = Exam.Categories,
             Submissions = Exam.Submissions,
         };
-        criteria = shown.OrderedCriteria().ToList();
+        criteria = [.. shown.OrderedCriteria()];
         var finals = shown.Submissions.Select(s => GradeCalculator.FinalGrade(shown, s)).OfType<decimal>().ToList();
         finalCount = finals.Count;
         var grades = finals.Count > 0
             ? finals
-            : shown.Submissions.Select(s => GradeCalculator.Calculate(shown, s).Provisional).OfType<decimal>().ToList();
+            : [.. shown.Submissions.Select(s => GradeCalculator.Calculate(shown, s).Provisional).OfType<decimal>()];
         provisionalOnly = finals.Count == 0 && grades.Count > 0;
         average = grades.Count == 0 ? null : grades.Average();
         min = grades.Count == 0 ? null : grades.Min();
         max = grades.Count == 0 ? null : grades.Max();
-        histogram = Enumerable.Range(1, 6)
-            .Select(g => (g.ToString(), grades.Count(x => Math.Round(x, MidpointRounding.AwayFromZero) == g)))
-            .ToList();
+        histogram = [.. Enumerable.Range(1, 6)
+            .Select(g => (g.ToString(), grades.Count(x => Math.Round(x, MidpointRounding.AwayFromZero) == g)))];
         histogramMax = histogram.Max(h => h.Count);
     }
 
@@ -417,9 +416,8 @@ else
 
     /// <summary>The four levels from the top, each with the level between it and the next higher one before it.</summary>
     private static readonly (Level Level, bool Between)[] LevelOptions =
-        LevelText.AllDescending
-            .SelectMany(l => l == Level.Exceeded ? new[] { (l, false) } : new[] { (l, true), (l, false) })
-            .ToArray();
+        [.. LevelText.AllDescending
+            .SelectMany(l => l == Level.Exceeded ? new[] { (l, false) } : new[] { (l, true), (l, false) })];
 
     /// <summary>While the AI assesses a work, its levels are about to change and cannot be set here.</summary>
     private static bool IsBusy(Submission submission) =>

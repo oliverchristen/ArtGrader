@@ -34,30 +34,26 @@ public sealed record FirewallSnapshot(
 public static class FirewallRules
 {
     /// <summary>Whether a phone in a connected network can reach ArtGrader.</summary>
-    public static FirewallState Evaluate(FirewallSnapshot snapshot)
+    public static FirewallState Evaluate(FirewallSnapshot snapshot) =>
+        snapshot.Networks.Select(ProfileOf).Distinct().Any(profile => Blocks(snapshot, profile))
+            ? FirewallState.Blocked
+            : FirewallState.Open;
+
+    private static bool Blocks(FirewallSnapshot snapshot, string profile)
     {
-        foreach (var profile in snapshot.Networks.Select(ProfileOf).Distinct())
+        var setting = snapshot.Profiles.FirstOrDefault(p =>
+            p.Name.Equals(profile, StringComparison.OrdinalIgnoreCase)
+        );
+        if (setting is not { Enabled: true })
         {
-            var setting = snapshot.Profiles.FirstOrDefault(p =>
-                p.Name.Equals(profile, StringComparison.OrdinalIgnoreCase)
-            );
-            if (setting is null || !setting.Enabled)
-            {
-                continue;
-            }
-            var rules = snapshot
-                .Rules.Where(r => r.Enabled && r.Inbound && Covers(r, profile))
-                .ToList();
-            // As in Windows, a block rule wins over an allow rule.
-            if (
-                rules.Any(r => !r.Allow)
-                || (!setting.AllowsInboundByDefault && !rules.Any(r => r.Allow))
-            )
-            {
-                return FirewallState.Blocked;
-            }
+            return false;
         }
-        return FirewallState.Open;
+        var rules = snapshot
+            .Rules.Where(r => r is { Enabled: true, Inbound: true } && Covers(r, profile))
+            .ToList();
+        // As in Windows, a block rule wins over an allow rule.
+        return rules.Any(r => !r.Allow)
+            || (!setting.AllowsInboundByDefault && !rules.Any(r => r.Allow));
     }
 
     // Network categories are Public, Private and DomainAuthenticated; the profiles are Public, Private and Domain.
@@ -152,12 +148,12 @@ public sealed class WindowsFirewall(ILogger<WindowsFirewall> logger, TimeSpan? r
             var output = process.StandardOutput.ReadToEndAsync(timeout.Token);
             var errors = process.StandardError.ReadToEndAsync(timeout.Token);
             await process.WaitForExitAsync(timeout.Token);
-            if (process.ExitCode != 0)
+            if (process.ExitCode == 0)
             {
-                logger.LogWarning("Reading the firewall failed: {Error}", (await errors).Trim());
-                return null;
+                return FirewallRules.Evaluate(Parse(await output));
             }
-            return FirewallRules.Evaluate(Parse(await output));
+            logger.LogWarning("Reading the firewall failed: {Error}", (await errors).Trim());
+            return null;
         }
         catch (Exception ex)
             when (ex
@@ -226,9 +222,9 @@ public sealed class WindowsFirewall(ILogger<WindowsFirewall> logger, TimeSpan? r
         "'" + text.Replace("'", "''", StringComparison.Ordinal) + "'";
 
     // ConvertTo-Json writes a list with one entry as the entry itself.
-    private static IEnumerable<JsonElement> Items(JsonElement root, string name) =>
+    private static List<JsonElement> Items(JsonElement root, string name) =>
         !root.TryGetProperty(name, out var value) || value.ValueKind == JsonValueKind.Null ? []
-        : value.ValueKind == JsonValueKind.Array ? value.EnumerateArray().ToList()
+        : value.ValueKind == JsonValueKind.Array ? [.. value.EnumerateArray()]
         : [value];
 
     private static string Text(JsonElement element, string name) =>

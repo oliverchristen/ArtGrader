@@ -263,7 +263,7 @@ else
 
     protected override void OnParametersSet()
     {
-        ungraded = Exam.Submissions.Where(s => s.Status is SubmissionStatus.New or SubmissionStatus.Failed && s.Images.Count > 0).ToList();
+        ungraded = [.. Exam.Submissions.Where(s => s.Status is SubmissionStatus.New or SubmissionStatus.Failed && s.Images.Count > 0)];
         running = Exam.Submissions.Count(s => s.Status is SubmissionStatus.Queued or SubmissionStatus.Grading);
         selected.IntersectWith(Exam.Submissions.Select(s => s.Id));
         classNames = ClassList.Parse(Exam.ClassList);
@@ -403,7 +403,7 @@ else
     }
 
     private Task GradeSelectedAsync() =>
-        GradeAsync(Exam.Submissions.Where(s => selected.Contains(s.Id) && s.Status is not (SubmissionStatus.Queued or SubmissionStatus.Grading)).ToList());
+        GradeAsync([.. Exam.Submissions.Where(s => selected.Contains(s.Id) && s.Status is not (SubmissionStatus.Queued or SubmissionStatus.Grading))]);
 
     private async Task MergeAsync()
     {
@@ -424,7 +424,7 @@ else
         {
             return;
         }
-        await Repository.MergeSubmissionsAsync(target.Id, ordered.Skip(1).Select(s => s.Id).ToList());
+        await Repository.MergeSubmissionsAsync(target.Id, [.. ordered.Skip(1).Select(s => s.Id)]);
         selected.Clear();
         await Changed.InvokeAsync();
     }
@@ -444,10 +444,8 @@ else
         }
         foreach (var id in selected.ToList())
         {
-            foreach (var image in await Repository.DeleteSubmissionAsync(id))
-            {
-                Files.Delete(image.RelativePath);
-            }
+            var images = await Repository.DeleteSubmissionAsync(id);
+            images.ForEach(image => Files.Delete(image.RelativePath));
         }
         selected.Clear();
         await Changed.InvokeAsync();

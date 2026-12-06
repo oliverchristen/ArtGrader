@@ -47,11 +47,6 @@ internal static class FontSubset
         }
         var longOffsets = BinaryPrimitives.ReadInt16BigEndian(head.AsSpan(50)) == 1;
         var count = BinaryPrimitives.ReadUInt16BigEndian(maxp.AsSpan(4));
-        uint Offset(int glyph) =>
-            longOffsets
-                ? BinaryPrimitives.ReadUInt32BigEndian(loca.AsSpan(glyph * 4))
-                : BinaryPrimitives.ReadUInt16BigEndian(loca.AsSpan(glyph * 2)) * 2u;
-
         var keep = new HashSet<ushort> { 0 };
         var pending = new Stack<ushort>(glyphs.Where(g => g < count));
         while (pending.TryPop(out var glyph))
@@ -62,16 +57,17 @@ internal static class FontSubset
             }
             var start = Offset(glyph);
             if (
-                Offset(glyph + 1) - start >= 10
-                && BinaryPrimitives.ReadInt16BigEndian(glyf.AsSpan((int)start)) < 0
+                Offset(glyph + 1) - start < 10
+                || BinaryPrimitives.ReadInt16BigEndian(glyf.AsSpan((int)start)) >= 0
             )
             {
-                foreach (var component in Components(glyf, (int)start + 10))
+                continue;
+            }
+            foreach (var component in Components(glyf, (int)start + 10))
+            {
+                if (component < count && !keep.Contains(component))
                 {
-                    if (component < count && !keep.Contains(component))
-                    {
-                        pending.Push(component);
-                    }
+                    pending.Push(component);
                 }
             }
         }
@@ -81,14 +77,15 @@ internal static class FontSubset
         for (var glyph = 0; glyph < count; glyph++)
         {
             BinaryPrimitives.WriteUInt32BigEndian(newLoca.AsSpan(glyph * 4), (uint)newGlyf.Length);
-            if (keep.Contains((ushort)glyph))
+            if (!keep.Contains((ushort)glyph))
             {
-                var start = (int)Offset(glyph);
-                newGlyf.Write(glyf, start, (int)Offset(glyph + 1) - start);
-                while (newGlyf.Length % 4 != 0)
-                {
-                    newGlyf.WriteByte(0);
-                }
+                continue;
+            }
+            var start = (int)Offset(glyph);
+            newGlyf.Write(glyf, start, (int)Offset(glyph + 1) - start);
+            while (newGlyf.Length % 4 != 0)
+            {
+                newGlyf.WriteByte(0);
             }
         }
         BinaryPrimitives.WriteUInt32BigEndian(newLoca.AsSpan(count * 4), (uint)newGlyf.Length);
@@ -111,6 +108,11 @@ internal static class FontSubset
             tables.Remove(tag);
         }
         return Write(tables);
+
+        uint Offset(int glyph) =>
+            longOffsets
+                ? BinaryPrimitives.ReadUInt32BigEndian(loca.AsSpan(glyph * 4))
+                : BinaryPrimitives.ReadUInt16BigEndian(loca.AsSpan(glyph * 2)) * 2u;
     }
 
     private static IEnumerable<ushort> Components(byte[] glyf, int position)
@@ -150,7 +152,7 @@ internal static class FontSubset
             var tag = System.Text.Encoding.ASCII.GetString(record[..4]);
             var offset = (int)BinaryPrimitives.ReadUInt32BigEndian(record[8..]);
             var length = (int)BinaryPrimitives.ReadUInt32BigEndian(record[12..]);
-            tables[tag] = font.AsSpan(offset, length).ToArray();
+            tables[tag] = [.. font.AsSpan(offset, length)];
         }
         return tables;
     }

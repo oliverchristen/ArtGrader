@@ -24,7 +24,7 @@
                 <MudButton Class="btn-ink" StartIcon="@Icons.Material.Outlined.Shield" Disabled="@opening" OnClick="AllowAsync">
                     @(opening ? T("Waiting for Windows …") : T("Allow"))
                 </MudButton>
-                <MudButton Class="btn-quiet" Disabled="@opening" OnClick="() => StartAsync()">@T("Continue anyway")</MudButton>
+                <MudButton Class="btn-quiet" Disabled="@opening" OnClick="StartAsync">@T("Continue anyway")</MudButton>
                 <MudButton Class="btn-quiet" Disabled="@opening" OnClick="() => { firewallBlocked = false; firewallMessage = null; }">@T("Cancel")</MudButton>
             </div>
         </div>
@@ -103,7 +103,7 @@ else
 
     private async Task OpenAsync()
     {
-        addresses = LanAddresses.Find().Select(a => a.ToString()).ToList();
+        addresses = [.. LanAddresses.Find().Select(a => a.ToString())];
         if (addresses.Count == 0)
         {
             Snackbar.Add(T("This computer is not connected to a local network. Connect it to the same WLAN as the phone."), Severity.Warning);
@@ -139,6 +139,7 @@ else
             case FirewallChange.Cancelled:
                 firewallMessage = T("Not allowed. Without the confirmation the phone cannot reach ArtGrader.");
                 break;
+            case FirewallChange.Failed:
             default:
                 firewallMessage = T("Windows did not allow the change. On a school computer, ask the IT department.");
                 break;
@@ -169,7 +170,7 @@ else
         session = current;
         if (addresses.Count == 0)
         {
-            addresses = LanAddresses.Find().Select(a => a.ToString()).ToList();
+            addresses = [.. LanAddresses.Find().Select(a => a.ToString())];
         }
         if (!addresses.Contains(address))
         {

@@ -42,18 +42,19 @@ public static class LanAddresses
 
     /// <summary>The usable addresses, the most likely one first.</summary>
     public static IReadOnlyList<IPAddress> Choose(IEnumerable<NetworkCandidate> candidates) =>
-        candidates
-            .Where(c => IsPrivate(c.Address))
-            .Where(c =>
-                !VirtualNames.Any(v =>
-                    c.InterfaceName.Contains(v, StringComparison.OrdinalIgnoreCase)
+        [
+            .. candidates
+                .Where(c => IsPrivate(c.Address))
+                .Where(c =>
+                    !VirtualNames.Any(v =>
+                        c.InterfaceName.Contains(v, StringComparison.OrdinalIgnoreCase)
+                    )
                 )
-            )
-            .OrderByDescending(c => c.HasGateway)
-            .ThenByDescending(c => c.Type == NetworkInterfaceType.Wireless80211)
-            .Select(c => c.Address)
-            .Distinct()
-            .ToList();
+                .OrderByDescending(c => c.HasGateway)
+                .ThenByDescending(c => c.Type == NetworkInterfaceType.Wireless80211)
+                .Select(c => c.Address)
+                .Distinct(),
+        ];
 
     public static IReadOnlyList<IPAddress> Find()
     {

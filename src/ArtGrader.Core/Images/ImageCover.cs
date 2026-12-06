@@ -80,7 +80,6 @@ public static class ImageCover
 
     public static CoverArea Normalize(double x1, double y1, double x2, double y2)
     {
-        static double Clamp(double v) => Math.Clamp(v, 0, 1);
         var left = Clamp(Math.Min(x1, x2));
         var top = Clamp(Math.Min(y1, y2));
         return new CoverArea
@@ -90,6 +89,8 @@ public static class ImageCover
             Width = Clamp(Math.Max(x1, x2)) - left,
             Height = Clamp(Math.Max(y1, y2)) - top,
         };
+
+        static double Clamp(double v) => Math.Clamp(v, 0, 1);
     }
 
     private static SKRect ToPixels(CoverArea area, int width, int height)

@@ -33,11 +33,9 @@ public sealed class AppPaths
     public static string DefaultRoot()
     {
         var overridden = Environment.GetEnvironmentVariable("ARTGRADER_DATA");
-        if (!string.IsNullOrWhiteSpace(overridden))
-        {
-            return overridden;
-        }
-        return Path.Combine(PlatformBaseFolder(), AppFolderName);
+        return !string.IsNullOrWhiteSpace(overridden)
+            ? overridden
+            : Path.Combine(PlatformBaseFolder(), AppFolderName);
     }
 
     public static string PlatformBaseFolder()

@@ -164,11 +164,13 @@ public sealed class SettingsStore : IAiSettingsSource, IUpdatePreferences
         {
             stored = stored with
             {
-                RedactTerms = terms
-                    .Select(t => t.Trim())
-                    .Where(t => t.Length >= 2)
-                    .Distinct(StringComparer.OrdinalIgnoreCase)
-                    .ToList(),
+                RedactTerms =
+                [
+                    .. terms
+                        .Select(t => t.Trim())
+                        .Where(t => t.Length >= 2)
+                        .Distinct(StringComparer.OrdinalIgnoreCase),
+                ],
             };
             Persist();
         }

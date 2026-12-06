@@ -64,10 +64,7 @@ public static class DocxTextExtractor
                 case Text text:
                     builder.Append(text.Text);
                     break;
-                case TabChar:
-                    builder.Append(' ');
-                    break;
-                case Break:
+                case TabChar or Break:
                     builder.Append(' ');
                     break;
             }

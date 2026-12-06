@@ -109,11 +109,9 @@ public sealed class FileStore(AppPaths paths)
         var full = Path.GetFullPath(
             Path.Combine(root, relativePath.Replace('/', Path.DirectorySeparatorChar))
         );
-        if (!full.StartsWith(root, StringComparison.Ordinal))
-        {
-            throw new UnauthorizedAccessException("Pfad ausserhalb des Datenordners.");
-        }
-        return full;
+        return full.StartsWith(root, StringComparison.Ordinal)
+            ? full
+            : throw new UnauthorizedAccessException("Pfad ausserhalb des Datenordners.");
     }
 
     private static string ToUrlPath(string relative) =>

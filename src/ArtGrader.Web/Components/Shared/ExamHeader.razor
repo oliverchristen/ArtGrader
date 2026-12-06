@@ -96,12 +96,13 @@
     protected override void OnParametersSet()
     {
         // While an edit waits to be saved, keep what the teacher typed instead of the reloaded values.
-        if (!saver.IsPending)
+        if (saver.IsPending)
         {
-            title = Exam.Title;
-            schoolClass = Exam.SchoolClass;
-            date = Exam.Date;
+            return;
         }
+        title = Exam.Title;
+        schoolClass = Exam.SchoolClass;
+        date = Exam.Date;
     }
 
     private IEnumerable<(int Index, string Title, bool Done)> Steps()
@@ -146,11 +147,12 @@
 
     private void OnDateChanged(ChangeEventArgs e)
     {
-        if (DateOnly.TryParse(e.Value?.ToString(), System.Globalization.CultureInfo.InvariantCulture, out var value))
+        if (!DateOnly.TryParse(e.Value?.ToString(), System.Globalization.CultureInfo.InvariantCulture, out var value))
         {
-            date = value;
-            ScheduleSave();
+            return;
         }
+        date = value;
+        ScheduleSave();
     }
 
     private void ScheduleSave() => saver.Schedule(() => InvokeAsync(SaveAsync));

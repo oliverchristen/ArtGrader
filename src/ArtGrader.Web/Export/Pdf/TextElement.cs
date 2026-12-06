@@ -101,7 +101,7 @@ internal static class Fonts
                 current.Clear();
             }
             typeface = face;
-            current.Append(rune.ToString());
+            current.Append(rune);
         }
         if (typeface is not null)
         {

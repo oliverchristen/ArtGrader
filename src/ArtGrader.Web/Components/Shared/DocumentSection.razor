@@ -145,7 +145,7 @@ else
 
     private string? localModel;
 
-    protected override void OnParametersSet() => pages = Exam.PagesOf(Kind).ToList();
+    protected override void OnParametersSet() => pages = [.. Exam.PagesOf(Kind)];
 
     protected override async Task OnInitializedAsync() => localModel = await RedactionFinder.AvailableModelAsync(CancellationToken.None);
 

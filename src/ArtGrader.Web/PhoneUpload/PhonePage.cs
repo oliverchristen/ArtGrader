@@ -178,65 +178,65 @@ public static class PhonePage
         var nextButton = works
             ? $"""<button class="button" id="next" type="button" disabled>{Encode(T("Next work"))}{NextIcon}</button>"""
             : "";
-        return $$"""
+        return $"""
             <!doctype html>
-            <html lang="{{Language.HtmlLang}}">
+            <html lang="{Language.HtmlLang}">
             <head>
               <meta charset="utf-8" />
               <meta name="viewport" content="width=device-width, initial-scale=1" />
               <meta name="referrer" content="no-referrer" />
               <title>ArtGrader</title>
-              <link rel="icon" href="{{Icon.Value}}" type="image/svg+xml" />
-              <style>{{Head(colors)}}</style>
+              <link rel="icon" href="{Icon.Value}" type="image/svg+xml" />
+              <style>{Head(colors)}</style>
             </head>
             <body>
-              {{TopBar()}}
+              {TopBar()}
               <main>
                 <section class="sheet">
-                  <div class="eyebrow">{{Encode(T("Photos from the phone"))}}</div>
-                  <h1>{{Encode(heading)}}</h1>
-                  <p class="lede">{{Encode(intro)}}</p>
-                  {{workLine}}
+                  <div class="eyebrow">{Encode(T("Photos from the phone"))}</div>
+                  <h1>{Encode(heading)}</h1>
+                  <p class="lede">{Encode(intro)}</p>
+                  {workLine}
                   <div class="actions">
-                    <label class="button primary">{{CameraIcon}}{{Encode(
+                    <label class="button primary">{CameraIcon}{Encode(
                 T("Take photo")
-            )}}<input id="camera" type="file" accept="image/jpeg" capture="environment" /></label>
-                    <label class="button">{{ImageIcon}}{{Encode(
+            )}<input id="camera" type="file" accept="image/jpeg" capture="environment" /></label>
+                    <label class="button">{ImageIcon}{Encode(
                 T("Choose from photos")
-            )}}<input id="library" type="file" accept="image/jpeg" multiple /></label>
-                    {{nextButton}}
+            )}<input id="library" type="file" accept="image/jpeg" multiple /></label>
+                    {nextButton}
                   </div>
-                  <div class="status" id="status" role="status" aria-live="polite"><span class="dot">{{CheckIcon}}</span><span id="status-text"></span></div>
+                  <div class="status" id="status" role="status" aria-live="polite"><span class="dot">{CheckIcon}</span><span id="status-text"></span></div>
                   <div class="photos" id="photos"></div>
                 </section>
               </main>
-              <script>{{Crypto.Value}}</script>
-              <script>{{Script(texts, config)}}</script>
+              <script>{Crypto.Value}</script>
+              <script>{Script(texts, config)}</script>
             </body>
             </html>
             """;
     }
 
     public static string Ended(PageColors? colors = null) =>
-        $$"""
+        $"""
         <!doctype html>
-        <html lang="{{Language.HtmlLang}}">
+        <html lang="{Language.HtmlLang}">
         <head>
           <meta charset="utf-8" />
           <meta name="viewport" content="width=device-width, initial-scale=1" />
           <title>ArtGrader</title>
-          <link rel="icon" href="{{Icon.Value}}" type="image/svg+xml" />
-          <style>{{Head(colors)}}</style>
+          <link rel="icon" href="{Icon.Value}" type="image/svg+xml" />
+          <style>{Head(colors)}</style>
         </head>
         <body>
-          {{TopBar()}}
+          {TopBar()}
           <main>
             <section class="sheet">
-              <div class="eyebrow">{{Encode(T("Photos from the phone"))}}</div>
-              <h1>{{Encode(T("This connection has ended"))}}</h1>
-              <p class="lede">{{Encode(
+              <div class="eyebrow">{Encode(T("Photos from the phone"))}</div>
+              <h1>{Encode(T("This connection has ended"))}</h1>
+              <p class="lede">{Encode(
             T("The connection to ArtGrader has ended. Scan the QR code on the computer again.")
-        )}}</p>
+        )}</p>
             </section>
           </main>
         </body>

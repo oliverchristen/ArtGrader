@@ -95,11 +95,12 @@ public sealed class Submission
     public CriterionAssessment AssessmentFor(Guid criterionId)
     {
         var assessment = Assessments.FirstOrDefault(a => a.CriterionId == criterionId);
-        if (assessment is null)
+        if (assessment is not null)
         {
-            assessment = new CriterionAssessment { SubmissionId = Id, CriterionId = criterionId };
-            Assessments.Add(assessment);
+            return assessment;
         }
+        assessment = new CriterionAssessment { SubmissionId = Id, CriterionId = criterionId };
+        Assessments.Add(assessment);
         return assessment;
     }
 }

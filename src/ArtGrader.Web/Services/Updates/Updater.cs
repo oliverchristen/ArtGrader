@@ -355,11 +355,12 @@ public sealed class Updater(
     private void ReportProgress(long done, long total)
     {
         var percent = total <= 0 ? 0 : (int)(done * 100 / total);
-        if (percent != Percent)
+        if (percent == Percent)
         {
-            Percent = percent;
-            Changed?.Invoke();
+            return;
         }
+        Percent = percent;
+        Changed?.Invoke();
     }
 
     private void SetState(UpdateState state, UpdateFailure failure)

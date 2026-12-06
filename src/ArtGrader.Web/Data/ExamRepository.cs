@@ -52,10 +52,12 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
                     .Select(c => c.RelativePath)
             );
         }
-        return exams
-            .OrderByDescending(e => e.Date)
-            .ThenBy(e => e.Title, StringComparer.CurrentCulture)
-            .ToList();
+        return
+        [
+            .. exams
+                .OrderByDescending(e => e.Date)
+                .ThenBy(e => e.Title, StringComparer.CurrentCulture),
+        ];
     }
 
     public async Task<Exam?> GetAsync(Guid id)
@@ -72,22 +74,29 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
             .Include(e => e.Pages)
             .AsSplitQuery()
             .FirstOrDefaultAsync(e => e.Id == id);
-        if (exam is not null)
+        if (exam is null)
         {
-            exam.Categories = exam.Categories.OrderBy(c => c.Order).ToList();
-            foreach (var category in exam.Categories)
-            {
-                category.Criteria = category.Criteria.OrderBy(k => k.Order).ToList();
-            }
-            exam.Pages = exam.Pages.OrderBy(p => p.Kind).ThenBy(p => p.Order).ToList();
-            exam.Submissions = exam
-                .Submissions.OrderBy(s => s.StudentName, StringComparer.CurrentCultureIgnoreCase)
-                .ToList();
-            foreach (var submission in exam.Submissions)
-            {
-                submission.Images = submission.Images.OrderBy(i => i.Order).ToList();
-            }
+            return null;
         }
+
+        exam.Categories = [.. exam.Categories.OrderBy(c => c.Order)];
+        foreach (var category in exam.Categories)
+        {
+            category.Criteria = [.. category.Criteria.OrderBy(k => k.Order)];
+        }
+        exam.Pages = [.. exam.Pages.OrderBy(p => p.Kind).ThenBy(p => p.Order)];
+        exam.Submissions =
+        [
+            .. exam.Submissions.OrderBy(
+                s => s.StudentName,
+                StringComparer.CurrentCultureIgnoreCase
+            ),
+        ];
+        foreach (var submission in exam.Submissions)
+        {
+            submission.Images = [.. submission.Images.OrderBy(i => i.Order)];
+        }
+
         return exam;
     }
 
@@ -283,7 +292,7 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
             .ToListAsync();
         db.Images.RemoveRange(images);
         await db.SaveChangesAsync();
-        return images.Select(i => i.RelativePath).ToList();
+        return [.. images.Select(i => i.RelativePath)];
     }
 
     public async Task DeleteExamAsync(Guid id)
@@ -378,7 +387,7 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
     {
         await using var db = await factory.CreateDbContextAsync();
         var image = await db.Images.FirstAsync(i => i.Id == imageId);
-        image.Covers = covers.Select(Copy).ToList();
+        image.Covers = [.. covers.Select(Copy)];
         image.Crop = crop is null ? null : Copy(crop);
         await db.SaveChangesAsync();
     }
@@ -394,7 +403,7 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
         await using var db = await factory.CreateDbContextAsync();
         var image = await db.Images.FirstAsync(i => i.Id == imageId);
         image.RelativePath = relativePath;
-        image.Covers = covers.Select(Copy).ToList();
+        image.Covers = [.. covers.Select(Copy)];
         image.Crop = crop is null ? null : Copy(crop);
         await db.SaveChangesAsync();
     }
@@ -410,7 +419,7 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
         await using var db = await factory.CreateDbContextAsync();
         var page = await db.Pages.FirstAsync(p => p.Id == pageId);
         page.RelativePath = relativePath;
-        page.Covers = covers.Select(Copy).ToList();
+        page.Covers = [.. covers.Select(Copy)];
         page.Crop = crop is null ? null : Copy(crop);
         await db.SaveChangesAsync();
     }
@@ -423,7 +432,7 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
     {
         await using var db = await factory.CreateDbContextAsync();
         var page = await db.Pages.FirstAsync(p => p.Id == pageId);
-        page.Covers = covers.Select(Copy).ToList();
+        page.Covers = [.. covers.Select(Copy)];
         page.Crop = crop is null ? null : Copy(crop);
         await db.SaveChangesAsync();
     }
@@ -454,6 +463,7 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
                 exam.RubricFile = file;
                 exam.RubricText = text;
                 break;
+            case DocumentKind.Lesson:
             default:
                 exam.LessonFile = file;
                 exam.LessonText = text;
@@ -474,7 +484,7 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
             )
         );
         await db.SaveChangesAsync();
-        return old.Select(p => p.RelativePath).ToList();
+        return [.. old.Select(p => p.RelativePath)];
     }
 
     public async Task SetDocumentTextAsync(Guid examId, DocumentKind kind, string text)
@@ -489,6 +499,7 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
             case DocumentKind.Rubric:
                 exam.RubricText = text;
                 break;
+            case DocumentKind.Lesson:
             default:
                 exam.LessonText = text;
                 break;

@@ -99,17 +99,17 @@
 
     protected override void OnParametersSet()
     {
-        if (Value != lastValue)
+        if (Value == lastValue)
         {
-            lastValue = Value;
-            text = Value;
+            return;
         }
+        lastValue = Value;
+        text = Value;
     }
 
     private List<IGrouping<string, RedactionHit>> Suggestions() =>
-        RedactionSuggestions.Find(text, Terms, modelPassages)
-            .GroupBy(h => h.Text, StringComparer.OrdinalIgnoreCase)
-            .ToList();
+        [.. RedactionSuggestions.Find(text, Terms, modelPassages)
+            .GroupBy(h => h.Text, StringComparer.OrdinalIgnoreCase)];
 
     private void OnInput(ChangeEventArgs e)
     {

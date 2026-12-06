@@ -84,14 +84,16 @@ public sealed class LocalRedactionFinder(OllamaGateway ollama, IAiSettingsSource
         try
         {
             var passages = JsonNode.Parse(response.Json)?["passages"]?.AsArray() ?? [];
-            return passages
-                .Select(p => ((string?)p?["text"] ?? "", (string?)p?["reason"] ?? ""))
-                .Where(p =>
-                    p.Item1.Trim().Length >= 2
-                    && text.Contains(p.Item1.Trim(), StringComparison.OrdinalIgnoreCase)
-                )
-                .Select(p => (p.Item1.Trim(), p.Item2.Trim()))
-                .ToList();
+            return
+            [
+                .. passages
+                    .Select(p => ((string?)p?["text"] ?? "", (string?)p?["reason"] ?? ""))
+                    .Where(p =>
+                        p.Item1.Trim().Length >= 2
+                        && text.Contains(p.Item1.Trim(), StringComparison.OrdinalIgnoreCase)
+                    )
+                    .Select(p => (p.Item1.Trim(), p.Item2.Trim())),
+            ];
         }
         catch (Exception ex) when (ex is JsonException or InvalidOperationException)
         {

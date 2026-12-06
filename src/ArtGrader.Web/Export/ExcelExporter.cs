@@ -143,17 +143,16 @@ public static class ExcelExporter
         cell.Value = LevelText.Sign(level, between);
         cell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
         cell.Style.Font.Bold = true;
+        cell.Style.Fill.BackgroundColor = XLColor.FromHtml(c.LevelColor(level));
         if (between)
         {
             // Stripes of both colours, as the two-coloured dot in the app.
-            cell.Style.Fill.BackgroundColor = XLColor.FromHtml(c.LevelColor(level));
             cell.Style.Fill.PatternColor = XLColor.FromHtml(c.LevelColor(level + 1));
             cell.Style.Fill.PatternType = XLFillPatternValues.LightUp;
             cell.Style.Font.FontColor = XLColor.FromHtml(c.Ink);
         }
         else
         {
-            cell.Style.Fill.BackgroundColor = XLColor.FromHtml(c.LevelColor(level));
             cell.Style.Font.FontColor = XLColor.FromHtml(c.MarkInk(level));
         }
     }

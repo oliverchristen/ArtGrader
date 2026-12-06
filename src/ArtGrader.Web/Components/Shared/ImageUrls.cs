@@ -20,7 +20,7 @@ public static class ImageUrls
     public static string Percent(double value) =>
         (value * 100).ToString("0.###", CultureInfo.InvariantCulture) + "%";
 
-    private static string Version(IReadOnlyCollection<CoverArea> covers, CoverArea? crop)
+    private static string Version(List<CoverArea> covers, CoverArea? crop)
     {
         var hash = new HashCode();
         foreach (var area in covers.Append(crop).OfType<CoverArea>())

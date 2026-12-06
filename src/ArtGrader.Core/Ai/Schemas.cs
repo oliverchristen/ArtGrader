@@ -93,11 +93,7 @@ internal static class Schemas
 
     private static JsonObject Enum(params string[] values)
     {
-        var array = new JsonArray();
-        foreach (var value in values)
-        {
-            array.Add(value);
-        }
+        JsonArray array = [.. values.Select(JsonNode (value) => value)];
         return new JsonObject { ["type"] = "string", ["enum"] = array };
     }
 }

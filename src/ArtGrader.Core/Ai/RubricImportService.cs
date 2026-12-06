@@ -127,17 +127,17 @@ public sealed class RubricImportService(IModelGateway claude)
                 Order = categoryIndex,
             };
             var criterionIndex = 0;
-            foreach (var criterion in category.Criteria ?? [])
+            foreach (
+                var criterion in (category.Criteria ?? []).Where(c =>
+                    !string.IsNullOrWhiteSpace(c.Text)
+                )
+            )
             {
-                if (string.IsNullOrWhiteSpace(criterion.Text))
-                {
-                    continue;
-                }
                 entity.Criteria.Add(
                     new RubricCriterion
                     {
                         CategoryId = entity.Id,
-                        Text = criterion.Text.Trim(),
+                        Text = criterion.Text!.Trim(),
                         Order = criterionIndex++,
                         AssessedBy =
                             criterion.AssessedBy == "teacher" ? AssessedBy.Teacher : AssessedBy.Ai,
@@ -145,18 +145,17 @@ public sealed class RubricImportService(IModelGateway claude)
                     }
                 );
             }
-            if (entity.Criteria.Count > 0)
+            if (entity.Criteria.Count == 0)
             {
-                categories.Add(entity);
-                categoryIndex++;
+                continue;
             }
+            categories.Add(entity);
+            categoryIndex++;
         }
 
-        if (categories.Count == 0)
-        {
-            throw new ModelException(T("No assessment criteria were found in the document."));
-        }
-        return categories;
+        return categories.Count == 0
+            ? throw new ModelException(T("No assessment criteria were found in the document."))
+            : categories;
     }
 
     private sealed record RubricDto(List<CategoryDto>? Categories);

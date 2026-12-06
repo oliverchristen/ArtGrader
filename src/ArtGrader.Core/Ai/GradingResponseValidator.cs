@@ -101,7 +101,7 @@ public static class GradingResponseValidator
         };
 
     private static List<string> Clean(List<string>? items) =>
-        (items ?? []).Select(s => s.Trim()).Where(s => s.Length > 0).ToList();
+        [.. (items ?? []).Select(s => s.Trim()).Where(s => s.Length > 0)];
 
     private sealed record GradingDto(
         string? Description,

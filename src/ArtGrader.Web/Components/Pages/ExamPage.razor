@@ -103,9 +103,10 @@ else
         }
     }
 
-    public async ValueTask DisposeAsync()
+    public ValueTask DisposeAsync()
     {
         Events.SubmissionChanged -= OnSubmissionChanged;
         Current.Clear(Id);
+        return ValueTask.CompletedTask;
     }
 }

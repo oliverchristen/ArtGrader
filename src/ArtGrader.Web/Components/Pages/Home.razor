@@ -139,7 +139,7 @@
     {
         exams = await Repository.ListAsync();
         var today = DateOnly.FromDateTime(DateTime.Today);
-        pastSemesters = exams.Where(e => e.PhotoCount > 0 && Semester.HasEnded(e.Date, today)).ToList();
+        pastSemesters = [.. exams.Where(e => e.PhotoCount > 0 && Semester.HasEnded(e.Date, today))];
     }
 
     private async Task DeletePastPhotosAsync()
@@ -154,7 +154,7 @@
         {
             return;
         }
-        foreach (var path in await Repository.DeletePhotosAsync(pastSemesters.Select(e => e.Id).ToList()))
+        foreach (var path in await Repository.DeletePhotosAsync([.. pastSemesters.Select(e => e.Id)]))
         {
             Files.Delete(path);
         }

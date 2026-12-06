@@ -313,13 +313,13 @@
     }
 
     private static List<RubricCategory> CopyOf(IEnumerable<RubricCategory> source) =>
-        source.Select(c => new RubricCategory
+        [.. source.Select(c => new RubricCategory
             {
                 Id = c.Id,
                 ExamId = c.ExamId,
                 Name = c.Name,
                 Order = c.Order,
-                Criteria = c.Criteria.Select(k => new RubricCriterion
+                Criteria = [.. c.Criteria.Select(k => new RubricCriterion
                 {
                     Id = k.Id,
                     CategoryId = k.CategoryId,
@@ -328,9 +328,8 @@
                     AssessedBy = k.AssessedBy,
                     Competence = k.Competence,
                     Order = k.Order,
-                }).ToList(),
-            })
-            .ToList();
+                })],
+            })];
 
     private void ToggleCompetence(RubricCriterion criterion, CompetencePanel panel)
     {
@@ -643,7 +642,7 @@
         categories.Add(category);
     }
 
-    private void AddCriterion(RubricCategory category)
+    private static void AddCriterion(RubricCategory category)
     {
         // An empty criterion is not saved until it has text, so there is nothing to save yet.
         category.Criteria.Add(new RubricCriterion { CategoryId = category.Id });

@@ -39,12 +39,13 @@ public static class ModelNames
     public static IReadOnlyList<(string Model, int Works)> Used(
         IEnumerable<Submission> submissions
     ) =>
-        submissions
-            .Select(Describe)
-            .OfType<string>()
-            .GroupBy(m => m)
-            .Select(g => (g.Key, g.Count()))
-            .OrderByDescending(m => m.Item2)
-            .ThenBy(m => m.Key, StringComparer.Ordinal)
-            .ToList();
+        [
+            .. submissions
+                .Select(Describe)
+                .OfType<string>()
+                .GroupBy(m => m)
+                .Select(g => (g.Key, g.Count()))
+                .OrderByDescending(m => m.Item2)
+                .ThenBy(m => m.Key, StringComparer.Ordinal),
+        ];
 }

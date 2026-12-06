@@ -11,28 +11,31 @@ namespace ArtGrader.Web.Services;
 
 public static class KeyLock
 {
-    public static IDataProtectionBuilder LockKeysToUser(this IDataProtectionBuilder builder)
+    extension(IDataProtectionBuilder builder)
     {
-        if (OperatingSystem.IsWindows())
+        public IDataProtectionBuilder LockKeysToUser()
         {
-            builder.ProtectKeysWithDpapi();
+            if (OperatingSystem.IsWindows())
+            {
+                builder.ProtectKeysWithDpapi();
+            }
+            else if (OperatingSystem.IsMacOS())
+            {
+                builder.Services.AddSingleton<IUserSecretStore, MacKeychainSecretStore>();
+                builder.LockKeysWith();
+            }
+            return builder;
         }
-        else if (OperatingSystem.IsMacOS())
-        {
-            builder.Services.AddSingleton<IUserSecretStore, MacKeychainSecretStore>();
-            builder.LockKeysWith();
-        }
-        return builder;
-    }
 
-    public static IDataProtectionBuilder LockKeysWith(this IDataProtectionBuilder builder)
-    {
-        builder
-            .Services.AddOptions<KeyManagementOptions>()
-            .Configure<IUserSecretStore>(
-                (options, store) => options.XmlEncryptor = new UserSecretXmlEncryptor(store)
-            );
-        return builder;
+        public IDataProtectionBuilder LockKeysWith()
+        {
+            builder
+                .Services.AddOptions<KeyManagementOptions>()
+                .Configure<IUserSecretStore>(
+                    (options, store) => options.XmlEncryptor = new UserSecretXmlEncryptor(store)
+                );
+            return builder;
+        }
     }
 
     public static int RemovePlaintextKeys(

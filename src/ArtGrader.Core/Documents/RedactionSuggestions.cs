@@ -74,26 +74,24 @@ public static partial class RedactionSuggestions
         IEnumerable<string> terms,
         IEnumerable<(string Text, string Reason)> modelPassages
     ) =>
-        modelPassages
-            .Select(p => p.Text.Trim())
-            .Where(p => p.Length >= 2 && !IsMarker(p))
-            .Where(p =>
-                redacted.Any(h => string.Equals(h.Text, p, StringComparison.OrdinalIgnoreCase))
-            )
-            .Where(p =>
-                !terms.Any(t => string.Equals(t.Trim(), p, StringComparison.OrdinalIgnoreCase))
-            )
-            .Distinct(StringComparer.OrdinalIgnoreCase)
-            .ToList();
+        [
+            .. modelPassages
+                .Select(p => p.Text.Trim())
+                .Where(p => p.Length >= 2 && !IsMarker(p))
+                .Where(p =>
+                    redacted.Any(h => string.Equals(h.Text, p, StringComparison.OrdinalIgnoreCase))
+                )
+                .Where(p =>
+                    !terms.Any(t => string.Equals(t.Trim(), p, StringComparison.OrdinalIgnoreCase))
+                )
+                .Distinct(StringComparer.OrdinalIgnoreCase),
+        ];
 
-    public static string Apply(string text, IEnumerable<RedactionHit> hits)
-    {
-        foreach (var hit in hits.OrderByDescending(h => h.Start))
-        {
-            text = text[..hit.Start] + Marker + text[(hit.Start + hit.Length)..];
-        }
-        return text;
-    }
+    public static string Apply(string text, IEnumerable<RedactionHit> hits) =>
+        hits.OrderByDescending(h => h.Start)
+            .Aggregate(text, (redacted, hit) =>
+                redacted[..hit.Start] + Marker + redacted[(hit.Start + hit.Length)..]
+            );
 
     private static IEnumerable<RedactionHit> Occurrences(string text, string term, string reason)
     {

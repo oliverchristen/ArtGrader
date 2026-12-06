@@ -13,7 +13,7 @@ public sealed class ModelDownloads(
 
     public event Action? Changed;
 
-    public bool IsBusy => running.Values.Any(s => !s.Done && s.Error is null);
+    public bool IsBusy => running.Values.Any(s => s is { Done: false, Error: null });
 
     public DownloadState? Get(string model) =>
         running.TryGetValue(model, out var state) ? state : null;
@@ -35,11 +35,12 @@ public sealed class ModelDownloads(
         var progress = new Progress<PullProgress>(p =>
         {
             state.Progress = p;
-            if (DateTime.UtcNow - lastReport > TimeSpan.FromMilliseconds(500))
+            if (DateTime.UtcNow - lastReport <= TimeSpan.FromMilliseconds(500))
             {
-                lastReport = DateTime.UtcNow;
-                Changed?.Invoke();
+                return;
             }
+            lastReport = DateTime.UtcNow;
+            Changed?.Invoke();
         });
         try
         {

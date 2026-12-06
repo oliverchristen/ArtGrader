@@ -295,11 +295,12 @@ public static partial class Pseudonyms
             {
                 for (var p = 0; p < pigments.Length; p++)
                 {
-                    if (NameOf(from, a, p) == bare)
+                    if (NameOf(from, a, p) != bare)
                     {
-                        var translated = NameOf(to, a, p);
-                        return number.Length == 0 ? translated : $"{translated} {number}";
+                        continue;
                     }
+                    var translated = NameOf(to, a, p);
+                    return number.Length == 0 ? translated : $"{translated} {number}";
                 }
             }
         }

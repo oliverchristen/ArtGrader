@@ -71,26 +71,24 @@ public static class AppReplacer
             RestoreBundle(old, bundle);
             throw;
         }
-        if (!OperatingSystem.IsWindows())
+        if (OperatingSystem.IsWindows())
         {
-            // The package may lose the execute rights on the way; without them macOS cannot start ArtGrader.
-            const UnixFileMode executable =
-                UnixFileMode.UserRead
-                | UnixFileMode.UserWrite
-                | UnixFileMode.UserExecute
-                | UnixFileMode.GroupRead
-                | UnixFileMode.GroupExecute
-                | UnixFileMode.OtherRead
-                | UnixFileMode.OtherExecute;
-            File.SetUnixFileMode(
-                Path.Combine(bundle, "Contents", "MacOS", "ArtGrader"),
-                executable
-            );
-            File.SetUnixFileMode(
-                Path.Combine(bundle, "Contents", "Resources", "app", "ArtGrader"),
-                executable
-            );
+            return;
         }
+        // The package may lose the execute rights on the way; without them macOS cannot start ArtGrader.
+        const UnixFileMode executable =
+            UnixFileMode.UserRead
+            | UnixFileMode.UserWrite
+            | UnixFileMode.UserExecute
+            | UnixFileMode.GroupRead
+            | UnixFileMode.GroupExecute
+            | UnixFileMode.OtherRead
+            | UnixFileMode.OtherExecute;
+        File.SetUnixFileMode(Path.Combine(bundle, "Contents", "MacOS", "ArtGrader"), executable);
+        File.SetUnixFileMode(
+            Path.Combine(bundle, "Contents", "Resources", "app", "ArtGrader"),
+            executable
+        );
     }
 
     // A virus scanner or the search index can hold a folder that was just renamed for a moment, and then moving it back

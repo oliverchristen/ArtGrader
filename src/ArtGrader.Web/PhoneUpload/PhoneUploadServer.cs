@@ -77,10 +77,7 @@ public sealed class PhoneUploadServer(
         try
         {
             session?.End();
-            if (app is null)
-            {
-                app = await StartServerAsync(cancellationToken);
-            }
+            app ??= await StartServerAsync(cancellationToken);
             var opened = new PhoneSession(examId, clock.GetUtcNow()) { Target = target };
             Volatile.Write(ref session, opened);
             logger.PhoneUploadOpen(Port);
@@ -173,10 +170,8 @@ public sealed class PhoneUploadServer(
             });
         builder.Services.AddRoutingCore();
         var server = builder.Build();
-        server.MapGet("/m/{id}", (HttpContext context, string id) => PageAsync(context, id));
-        server.MapPost("/m/{id}/photo", (HttpContext context, string id) =>
-            ReceiveAsync(context, id)
-        );
+        server.MapGet("/m/{id}", PageAsync);
+        server.MapPost("/m/{id}/photo", ReceiveAsync);
         try
         {
             await server.StartAsync(cancellationToken);
@@ -212,12 +207,12 @@ public sealed class PhoneUploadServer(
         context.Response.Headers.ContentSecurityPolicy =
             "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; font-src data:; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'";
         context.Response.ContentType = "text/html; charset=utf-8";
-        if (current is null || current.Id != id)
+        if (current is not null && current.Id == id)
         {
-            context.Response.StatusCode = StatusCodes.Status404NotFound;
-            return context.Response.WriteAsync(PhonePage.Ended(Colors));
+            return context.Response.WriteAsync(PhonePage.Html(current.Id, current.Target, Colors));
         }
-        return context.Response.WriteAsync(PhonePage.Html(current.Id, current.Target, Colors));
+        context.Response.StatusCode = StatusCodes.Status404NotFound;
+        return context.Response.WriteAsync(PhonePage.Ended(Colors));
     }
 
     private async Task ReceiveAsync(HttpContext context, string id)
@@ -292,6 +287,8 @@ public sealed class PhoneUploadServer(
                         )
                     );
                     return;
+                case PhonePhotoStatus.InvalidWork:
+                case PhonePhotoStatus.Rejected:
                 default:
                     await AnswerAsync(
                         context,

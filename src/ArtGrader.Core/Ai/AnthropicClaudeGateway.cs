@@ -26,8 +26,7 @@ public sealed class AnthropicClaudeGateway(IAiSettingsSource settingsSource) : I
 
         var client = new AnthropicClient { ApiKey = settings.ApiKey, MaxRetries = 3 };
 
-        var content = new List<BetaContentBlockParam>();
-        content.AddRange(request.SharedContext.Select(ToBlock));
+        List<BetaContentBlockParam> content = [.. request.SharedContext.Select(ToBlock)];
         if (content.Count > 0 && content[^1].TryPickText(out var lastShared))
         {
             content[^1] = lastShared with { CacheControl = new BetaCacheControlEphemeral() };
@@ -98,15 +97,14 @@ public sealed class AnthropicClaudeGateway(IAiSettingsSource settingsSource) : I
         }
 
         var stopReason = response.StopReason?.ToString();
-        if (stopReason is "refusal")
+        switch (stopReason)
         {
-            throw new ModelException(
-                T("Claude declined to assess this. Please assess the work yourself.")
-            );
-        }
-        if (stopReason is "max_tokens")
-        {
-            throw new ModelException(T("Claude's answer was cut off. Please try again."));
+            case "refusal":
+                throw new ModelException(
+                    T("Claude declined to assess this. Please assess the work yourself.")
+                );
+            case "max_tokens":
+                throw new ModelException(T("Claude's answer was cut off. Please try again."));
         }
 
         var text = new StringBuilder();

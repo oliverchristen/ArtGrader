@@ -50,7 +50,7 @@ public static partial class ReleaseFeed
         var name = AssetName(runtimeId);
         var currentVersion = Normalize(current);
         return releases
-            .Where(r => !r.Draft && r.TagName is not null)
+            .Where(r => r is { Draft: false, TagName: not null })
             .Select(r => ToRelease(r, name))
             .OfType<AppRelease>()
             .Where(r => r.Version > currentVersion)

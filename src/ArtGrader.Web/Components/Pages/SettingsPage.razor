@@ -309,6 +309,7 @@
                 case UpdateCheckOutcome.UpToDate:
                     Snackbar.Add(T("ArtGrader is up to date."), Severity.Success);
                     break;
+                case UpdateCheckOutcome.Failed:
                 default:
                     Snackbar.Add(T("GitHub could not be reached. Check the internet connection."), Severity.Warning);
                     break;
@@ -407,7 +408,7 @@
         try
         {
             var all = await Ollama.ListModelsAsync(ollamaUrl, CancellationToken.None);
-            models = all.Where(m => !m.Cloud).ToList();
+            models = [.. all.Where(m => !m.Cloud)];
             hiddenCloudModels = all.Count(m => m.Cloud);
             if (ollamaModel is not null && all.Any(m => m.Cloud && m.Name == ollamaModel))
             {

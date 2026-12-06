@@ -15,7 +15,7 @@ internal sealed class Table(params float[] weights)
 
     public Slot Cell(int span = 1) => Add(body, span);
 
-    private Slot Add(List<(Element, int)> cells, int span)
+    private static Slot Add(List<(Element, int)> cells, int span)
     {
         var index = cells.Count;
         cells.Add((new Empty(), span));
@@ -34,12 +34,13 @@ internal sealed class Table(params float[] weights)
         {
             row.Cells.Add((column, span, content));
             column += span;
-            if (column >= weights.Length)
+            if (column < weights.Length)
             {
-                yield return row;
-                row = new TableRow(weights);
-                column = 0;
+                continue;
             }
+            yield return row;
+            row = new TableRow(weights);
+            column = 0;
         }
         if (row.Cells.Count > 0)
         {

@@ -60,6 +60,7 @@ public sealed class OllamaGateway(HttpClient http, IAiSettingsSource settingsSou
             ["stream"] = false,
             ["format"] = request.Schema.DeepClone(),
             ["keep_alive"] = "15m",
+            ["think"] = think,
             ["options"] = new JsonObject { ["num_ctx"] = ContextTokens, ["temperature"] = 0.2 },
             ["messages"] = new JsonArray(
                 new JsonObject { ["role"] = "system", ["content"] = request.SystemPrompt },
@@ -68,12 +69,11 @@ public sealed class OllamaGateway(HttpClient http, IAiSettingsSource settingsSou
                     ["role"] = "user",
                     ["content"] = text.ToString().Trim(),
                     ["images"] = new JsonArray(
-                        images.Select(i => (JsonNode)JsonValue.Create(i)).ToArray()
+                        images.Select(JsonNode (i) => JsonValue.Create(i)).ToArray()
                     ),
                 }
             ),
         };
-        body["think"] = think;
 
         await oneAtATime.WaitAsync(cancellationToken);
         try
@@ -132,16 +132,18 @@ public sealed class OllamaGateway(HttpClient http, IAiSettingsSource settingsSou
                 Endpoint(baseUrl, "/api/tags"),
                 cancellationToken
             );
-            return (tags?.Models ?? [])
-                .Select(m => new OllamaModelInfo(
-                    m.Name,
-                    m.Size,
-                    !string.IsNullOrEmpty(m.RemoteHost)
-                        || !string.IsNullOrEmpty(m.RemoteModel)
-                        || IsCloudName(m.Name)
-                ))
-                .OrderBy(m => m.Name, StringComparer.OrdinalIgnoreCase)
-                .ToList();
+            return
+            [
+                .. (tags?.Models ?? [])
+                    .Select(m => new OllamaModelInfo(
+                        m.Name,
+                        m.Size,
+                        !string.IsNullOrEmpty(m.RemoteHost)
+                            || !string.IsNullOrEmpty(m.RemoteModel)
+                            || IsCloudName(m.Name)
+                    ))
+                    .OrderBy(m => m.Name, StringComparer.OrdinalIgnoreCase),
+            ];
         }
         catch (Exception ex)
             when (ex
@@ -406,10 +408,8 @@ public sealed class RoutingModelGateway(
         {
             return anthropic.CompleteJsonAsync(request, cancellationToken);
         }
-        if (string.IsNullOrWhiteSpace(current.OllamaModel))
-        {
-            throw new ModelNotConfiguredException(LocalOnlyWithoutModel);
-        }
-        return ollama.CompleteJsonAsync(request, cancellationToken);
+        return string.IsNullOrWhiteSpace(current.OllamaModel)
+            ? throw new ModelNotConfiguredException(LocalOnlyWithoutModel)
+            : ollama.CompleteJsonAsync(request, cancellationToken);
     }
 }

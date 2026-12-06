@@ -72,10 +72,8 @@ public sealed class AccessGate(string key, TimeProvider clock)
         {
             options.UnixCreateMode = UnixFileMode.UserRead | UnixFileMode.UserWrite;
         }
-        using (var writer = new StreamWriter(file, Encoding.ASCII, options))
-        {
-            writer.Write(created);
-        }
+        using var writer = new StreamWriter(file, Encoding.ASCII, options);
+        writer.Write(created);
         return created;
     }
 

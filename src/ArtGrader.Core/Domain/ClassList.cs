@@ -12,8 +12,9 @@ public static partial class ClassList
     private const int MaxNameLength = 80;
 
     // Headings that class lists from school software or Excel often start with.
-    private static readonly HashSet<string> Headings = new(StringComparer.OrdinalIgnoreCase)
-    {
+    private static readonly HashSet<string> Headings =
+    [
+        with(StringComparer.OrdinalIgnoreCase),
         "Name",
         "Namen",
         "Vorname",
@@ -37,7 +38,7 @@ public static partial class ClassList
         "Nome Cognome",
         "Cognome Nome",
         "Num",
-    };
+    ];
 
     /// <summary>The names in a pasted or typed list, cleaned up: no numbering, headings or doubles.</summary>
     public static IReadOnlyList<string> Parse(string? text)
@@ -47,13 +48,14 @@ public static partial class ClassList
         foreach (var line in (text ?? "").Split('\n'))
         {
             var name = Clean(line);
-            if (name.Length > 0 && seen.Add(name))
+            if (name.Length == 0 || !seen.Add(name))
             {
-                names.Add(name);
-                if (names.Count == MaxNames)
-                {
-                    break;
-                }
+                continue;
+            }
+            names.Add(name);
+            if (names.Count == MaxNames)
+            {
+                break;
             }
         }
         return names;
@@ -75,14 +77,16 @@ public static partial class ClassList
         var search = typed?.Trim() ?? "";
         if (search.Length == 0)
         {
-            return open.ToList();
+            return [.. open];
         }
-        return open.Select((name, index) => (name, index, rank: Rank(name, search)))
-            .Where(m => m.rank >= 0)
-            .OrderBy(m => m.rank)
-            .ThenBy(m => m.index)
-            .Select(m => m.name)
-            .ToList();
+        return
+        [
+            .. open.Select((name, index) => (name, index, rank: Rank(name, search)))
+                .Where(m => m.rank >= 0)
+                .OrderBy(m => m.rank)
+                .ThenBy(m => m.index)
+                .Select(m => m.name),
+        ];
     }
 
     private static int Rank(string name, string search) =>

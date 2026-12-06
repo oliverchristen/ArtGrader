@@ -73,7 +73,7 @@ public sealed class IdleShutdown(
         while (await timer.WaitForNextTickAsync(stoppingToken))
         {
             if (
-                ShouldStop(
+                !ShouldStop(
                     tabs.Count,
                     queue.IsBusy || downloads.IsBusy || updater.IsBusy || phone.IsActive,
                     tabs.LastChange,
@@ -82,10 +82,11 @@ public sealed class IdleShutdown(
                 )
             )
             {
-                logger.ShuttingDownIdle(idle.TotalMinutes);
-                lifetime.StopApplication();
-                return;
+                continue;
             }
+            logger.ShuttingDownIdle(idle.TotalMinutes);
+            lifetime.StopApplication();
+            return;
         }
     }
 }

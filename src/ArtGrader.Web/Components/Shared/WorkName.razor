@@ -58,8 +58,11 @@
     private async Task OnTyped(string? typed)
     {
         text = typed;
-        typing?.Cancel();
-        typing?.Dispose();
+        if (typing is not null)
+        {
+            await typing.CancelAsync();
+            typing.Dispose();
+        }
         typing = new CancellationTokenSource();
         var token = typing.Token;
         try
@@ -80,7 +83,10 @@
 
     private async Task PickAsync(string? name)
     {
-        typing?.Cancel();
+        if (typing is not null)
+        {
+            await typing.CancelAsync();
+        }
         pending = false;
         text = name;
         if (!string.IsNullOrWhiteSpace(name) && name != Submission.StudentName)

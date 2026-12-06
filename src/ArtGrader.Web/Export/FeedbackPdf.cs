@@ -47,21 +47,18 @@ public static class FeedbackPdf
         PdfColors? colors = null
     )
     {
-        using var photos = new Photos(images);
-        return Generate(
-            submissions
-                .Select(submission =>
-                    ComposeSheet(
-                        exam,
-                        submission,
-                        includeJustifications,
-                        photos,
-                        includePoints,
-                        colors ?? PdfColors.Atelier,
-                        blank: false
-                    )
+        return Generate(images, photos =>
+            submissions.Select(submission =>
+                ComposeSheet(
+                    exam,
+                    submission,
+                    includeJustifications,
+                    photos,
+                    includePoints,
+                    colors ?? PdfColors.Atelier,
+                    blank: false
                 )
-                .ToList()
+            )
         );
     }
 
@@ -76,27 +73,30 @@ public static class FeedbackPdf
         PdfColors? colors = null
     )
     {
-        using var photos = new Photos(images);
         var works = submissions?.ToList() is { Count: > 0 } list ? list : [new Submission()];
-        return Generate(
-            works
-                .Select(submission =>
-                    ComposeSheet(
-                        exam,
-                        submission,
-                        false,
-                        photos,
-                        false,
-                        colors ?? PdfColors.Atelier,
-                        blank: true
-                    )
+        return Generate(images, photos =>
+            works.Select(submission =>
+                ComposeSheet(
+                    exam,
+                    submission,
+                    false,
+                    photos,
+                    false,
+                    colors ?? PdfColors.Atelier,
+                    blank: true
                 )
-                .ToList()
+            )
         );
     }
 
-    private static byte[] Generate(IEnumerable<Sheet> sheets) =>
-        PdfDocument.Generate(sheets, Margin, contentTop: 12, spacing: 12);
+    private static byte[] Generate(
+        IReadOnlyDictionary<Guid, byte[]>? images,
+        Func<Photos, IEnumerable<Sheet>> sheets
+    )
+    {
+        using var photos = new Photos(images);
+        return PdfDocument.Generate([.. sheets(photos)], Margin, contentTop: 12, spacing: 12);
+    }
 
     /// <summary>
     /// The photos of the works, decoded once for the whole document. A photo is made smaller to 288 dpi at the size it
@@ -112,14 +112,15 @@ public static class FeedbackPdf
 
         private SKImage? Original(Guid id)
         {
-            if (!decoded.TryGetValue(id, out var image))
+            if (decoded.TryGetValue(id, out var image))
             {
-                image =
-                    images is not null && images.TryGetValue(id, out var bytes)
-                        ? SKImage.FromEncodedData(bytes)
-                        : null;
-                decoded[id] = image;
+                return image;
             }
+            image =
+                images is not null && images.TryGetValue(id, out var bytes)
+                    ? SKImage.FromEncodedData(bytes)
+                    : null;
+            decoded[id] = image;
             return image;
         }
 
@@ -133,24 +134,25 @@ public static class FeedbackPdf
             {
                 return original;
             }
-            if (!scaled.TryGetValue((id, width, height), out var image))
+            if (scaled.TryGetValue((id, width, height), out var image))
             {
-                var info = new SKImageInfo(
-                    Math.Max(1, (int)Math.Round(original.Width * scale)),
-                    Math.Max(1, (int)Math.Round(original.Height * scale)),
-                    SKColorType.Rgba8888,
-                    SKAlphaType.Premul
-                );
-                using var bitmap = new SKBitmap(info);
-                using (var pixmap = bitmap.PeekPixels())
-                {
-                    original.ScalePixels(pixmap, new SKSamplingOptions(SKCubicResampler.Mitchell));
-                }
-                using var small = SKImage.FromBitmap(bitmap);
-                using var jpeg = small.Encode(SKEncodedImageFormat.Jpeg, 75);
-                image = SKImage.FromEncodedData(jpeg);
-                scaled[(id, width, height)] = image;
+                return image;
             }
+            var info = new SKImageInfo(
+                Math.Max(1, (int)Math.Round(original.Width * scale)),
+                Math.Max(1, (int)Math.Round(original.Height * scale)),
+                SKColorType.Rgba8888,
+                SKAlphaType.Premul
+            );
+            using var bitmap = new SKBitmap(info);
+            using (var pixmap = bitmap.PeekPixels())
+            {
+                original.ScalePixels(pixmap, new SKSamplingOptions(SKCubicResampler.Mitchell));
+            }
+            using var small = SKImage.FromBitmap(bitmap);
+            using var jpeg = small.Encode(SKEncodedImageFormat.Jpeg, 75);
+            image = SKImage.FromEncodedData(jpeg);
+            scaled[(id, width, height)] = image;
             return image;
         }
 
@@ -314,7 +316,7 @@ public static class FeedbackPdf
     private static void ComposePhotos(
         ColumnItems column,
         Photos images,
-        IReadOnlyList<Guid> photos,
+        List<Guid> photos,
         PdfColors c
     )
     {
@@ -327,31 +329,31 @@ public static class FeedbackPdf
             .Padding(padding)
             .MaxHeight(height)
             .Image(images.For(photos[0], PhotoColumnWidth - 2 * padding, height));
-        if (photos.Count > 1)
+        if (photos.Count <= 1)
         {
-            const float spacing = 4,
-                thumbnailPadding = 2,
-                thumbnailHeight = 48;
-            const float thumbnailWidth =
-                (PhotoColumnWidth - 2 * spacing) / 3 - 2 * thumbnailPadding;
-            column
-                .Item()
-                .Row(spacing, row =>
-                {
-                    foreach (var photo in photos.Skip(1).Take(3))
-                    {
-                        row.RelativeItem()
-                            .Border(0.5f, c.Line)
-                            .Padding(thumbnailPadding)
-                            .Height(thumbnailHeight)
-                            .Image(images.For(photo, thumbnailWidth, thumbnailHeight));
-                    }
-                    for (var i = photos.Count - 1; i < 3; i++)
-                    {
-                        row.RelativeItem();
-                    }
-                });
+            return;
         }
+        const float spacing = 4,
+            thumbnailPadding = 2,
+            thumbnailHeight = 48;
+        const float thumbnailWidth = (PhotoColumnWidth - 2 * spacing) / 3 - 2 * thumbnailPadding;
+        column
+            .Item()
+            .Row(spacing, row =>
+            {
+                foreach (var photo in photos.Skip(1).Take(3))
+                {
+                    row.RelativeItem()
+                        .Border(0.5f, c.Line)
+                        .Padding(thumbnailPadding)
+                        .Height(thumbnailHeight)
+                        .Image(images.For(photo, thumbnailWidth, thumbnailHeight));
+                }
+                for (var i = photos.Count - 1; i < 3; i++)
+                {
+                    row.RelativeItem();
+                }
+            });
     }
 
     private static void ComposeSummary(
@@ -726,7 +728,7 @@ public static class FeedbackPdf
 
     /// <summary>A thin vertical line between two level columns; none on the left of the first level.</summary>
     private static Slot LevelSeparator(Slot slot, Level level, PdfColors c) =>
-        level == LevelText.AllDescending.First() ? slot : slot.BorderLeft(0.5f, c.Line);
+        level == LevelText.AllDescending[0] ? slot : slot.BorderLeft(0.5f, c.Line);
 
     /// <summary>The small blue «KI» / «AI» tag that marks what the AI wrote or suggested.</summary>
     private static void AiBadge(Slot slot, PdfColors c) =>

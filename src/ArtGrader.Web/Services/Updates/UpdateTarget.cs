@@ -46,16 +46,12 @@ public sealed record UpdateTarget(Version Current, string? RuntimeId, string? In
         var app = new DirectoryInfo(Path.TrimEndingDirectorySeparator(baseDirectory));
         var bundle = app.Parent?.Parent?.Parent;
         return
-            app.Name == "app"
-            && app.Parent?.Name == "Resources"
-            && app.Parent.Parent?.Name == "Contents"
+            app is { Name: "app", Parent.Name: "Resources", Parent.Parent.Name: "Contents" }
             && bundle is not null
             && bundle.Name.EndsWith(".app", StringComparison.Ordinal)
-            ? (
-                bundle.LinkTarget is null
-                    ? bundle.FullName
-                    : bundle.ResolveLinkTarget(returnFinalTarget: true)?.FullName ?? bundle.FullName
-            )
+            ? bundle.LinkTarget is null
+                ? bundle.FullName
+                : bundle.ResolveLinkTarget(returnFinalTarget: true)?.FullName ?? bundle.FullName
             : null;
     }
 

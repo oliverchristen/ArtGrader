@@ -26,13 +26,15 @@ public sealed record GradingContext(
         new(
             exam.ExerciseText,
             exercisePages ?? [],
-            exam.Categories.OrderBy(c => c.Order)
-                .SelectMany(c =>
-                    c.Criteria.OrderBy(k => k.Order)
-                        .Where(k => k.AssessedBy == AssessedBy.Ai)
-                        .Select(k => new GradingCriterion(k.Id, c.Name, k.Text))
-                )
-                .ToList(),
+            [
+                .. exam
+                    .Categories.OrderBy(c => c.Order)
+                    .SelectMany(c =>
+                        c.Criteria.OrderBy(k => k.Order)
+                            .Where(k => k.AssessedBy == AssessedBy.Ai)
+                            .Select(k => new GradingCriterion(k.Id, c.Name, k.Text))
+                    ),
+            ],
             exam.LocalOnly,
             exam.LessonText,
             lessonPages
