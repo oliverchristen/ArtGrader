@@ -83,7 +83,7 @@ public sealed class PhoneUploadServer(
             }
             var opened = new PhoneSession(examId, clock.GetUtcNow()) { Target = target };
             Volatile.Write(ref session, opened);
-            logger.LogInformation("The phone upload is open on port {Port}.", Port);
+            logger.PhoneUploadOpen(Port);
             Changed?.Invoke();
             return opened;
         }

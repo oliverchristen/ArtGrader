@@ -226,8 +226,7 @@ public sealed class GradingQueue(
         submission.ErrorMessage = null;
         await db.SaveChangesAsync();
 
-        logger.LogInformation(
-            "Graded submission {SubmissionId} with {Model}: input {Input}, output {Output}, cache read {CacheRead}, cache write {CacheWrite}",
+        logger.Graded(
             submissionId,
             suggestion.Model,
             suggestion.Usage.InputTokens,

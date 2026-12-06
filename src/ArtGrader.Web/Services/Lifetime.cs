@@ -82,10 +82,7 @@ public sealed class IdleShutdown(
                 )
             )
             {
-                logger.LogInformation(
-                    "No ArtGrader window has been open for {Minutes} minutes. ArtGrader is shutting down.",
-                    idle.TotalMinutes
-                );
+                logger.ShuttingDownIdle(idle.TotalMinutes);
                 lifetime.StopApplication();
                 return;
             }

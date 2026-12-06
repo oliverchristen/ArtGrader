@@ -21,11 +21,7 @@ public sealed class MacSetUp(UpdateTarget target, AppPaths paths, ILogger<MacSet
                 var mac = MacIntegration.ForThisComputer();
                 var linked = mac.LinkIntoApplications(bundle, "/Applications");
                 var docked = mac.AddToDockOnce(bundle, paths.Root);
-                logger.LogInformation(
-                    "Mac set-up: link in /Applications {Linked}, Dock entry added {Docked}.",
-                    linked,
-                    docked
-                );
+                logger.MacSetUp(linked, docked);
             },
             stoppingToken
         );

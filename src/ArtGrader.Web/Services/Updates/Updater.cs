@@ -117,10 +117,7 @@ public sealed class Updater(
                 || (ex is OperationCanceledException && !cancellationToken.IsCancellationRequested)
             )
         {
-            logger.LogInformation(
-                "Could not check for a new ArtGrader version: {Reason}",
-                ex.Message
-            );
+            logger.UpdateCheckFailed(ex.Message);
             return UpdateCheckOutcome.Failed;
         }
 
@@ -139,10 +136,7 @@ public sealed class Updater(
             Failure = UpdateFailure.None;
             if (offer is not null)
             {
-                logger.LogInformation(
-                    "ArtGrader {Version} is available.",
-                    offer.Version.ToString(3)
-                );
+                logger.UpdateAvailable(offer.Version);
             }
         }
         Offer = offer;
@@ -193,10 +187,7 @@ public sealed class Updater(
             }
             var prepared = await PrepareAsync(release, cancellationToken);
             SetState(UpdateState.Installing, UpdateFailure.None);
-            logger.LogInformation(
-                "Installing ArtGrader {Version} and restarting.",
-                release.Version.ToString(3)
-            );
+            logger.Installing(release.Version);
             try
             {
                 launcher.Launch(prepared);
@@ -390,7 +381,7 @@ public sealed class Updater(
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            logger.LogDebug(ex, "Could not delete {Folder}.", folder);
+            logger.CouldNotDelete(ex, folder);
         }
     }
 }

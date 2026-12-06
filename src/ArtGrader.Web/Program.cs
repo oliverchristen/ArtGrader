@@ -156,10 +156,7 @@ try
     var removed = KeyLock.RemovePlaintextKeys(app.Services, paths.Keys, settings.ReprotectApiKey);
     if (removed > 0)
     {
-        app.Logger.LogInformation(
-            "Bound the keys to the user account and removed {Count} unprotected key file(s).",
-            removed
-        );
+        app.Logger.KeysBound(removed);
     }
 }
 catch (Exception ex)
@@ -350,7 +347,7 @@ app.MapGet(
 app.Lifetime.ApplicationStarted.Register(() =>
 {
     var logger = app.Services.GetRequiredService<ILogger<Program>>();
-    logger.LogInformation("ArtGrader is running on {Url}. Data: {Data}", url, paths.Root);
+    logger.Running(url, paths.Root);
     if (app.Environment.IsDevelopment())
     {
         // Only on the console, never in the log file: this link lets a browser in.
