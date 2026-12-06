@@ -372,8 +372,8 @@ dotnet run --project src/ArtGrader.Web            # http://localhost:5080
 - Release: a tag `v0.3` builds the packages and attaches them to the GitHub release `v0.3` (job `release` in
   `build.yml`). The tag must match `<Version>` in `ArtGrader.Web.csproj`, or the job stops. Update the version in
   `build/mac/Info.plist` by hand. Then update the winget manifests in `build/winget/manifest` and submit them to
-  microsoft/winget-pkgs (see `build/winget/README.md`). The Homebrew cask (`Casks/artgrader.rb`) always installs the
-  newest release and needs no change.
+  microsoft/winget-pkgs (see `build/winget/README.md`), and set the version and the SHA-256 of the two Mac files in
+  the Homebrew cask `Casks/artgrader.rb`.
 - Website: `site/build.py` builds it from `site/` (template, texts in `texts.json`, CSS), the screenshots and the
   overview for school management in `docs/`. The workflow `pages.yml` publishes it on GitHub Pages after each change
   on `main`. Local preview: `python site/build.py` and `python -m http.server -d _site`.

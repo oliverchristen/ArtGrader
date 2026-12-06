@@ -1,6 +1,6 @@
 name: homebrew
 
-# Installs ArtGrader with the Homebrew cask (Casks/artgrader.rb) from the newest release and checks that it starts.
+# Installs ArtGrader with the Homebrew cask (Casks/artgrader.rb) and checks that macOS can start it and that it answers.
 on:
   push:
     branches: [main]
@@ -32,6 +32,14 @@ jobs:
           mkdir -p "$tap/Casks"
           cp Casks/artgrader.rb "$tap/Casks/"
           brew install --cask local/artgrader/artgrader
+
+      - name: Check the quarantine and the signature
+        run: |
+          if xattr -r /Applications/ArtGrader.app | grep -q com.apple.quarantine; then
+            echo "The app is still in quarantine." >&2
+            exit 1
+          fi
+          codesign --verify --verbose /Applications/ArtGrader.app/Contents/Resources/app/ArtGrader
 
       - name: Start ArtGrader
         env:
