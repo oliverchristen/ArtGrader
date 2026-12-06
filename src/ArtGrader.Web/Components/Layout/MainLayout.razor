@@ -24,6 +24,31 @@
             </span>
         </a>
         <span class="topbar-spacer"></span>
+        @* Theme and language are personal preferences, so they stand together, apart from the status of the AI. *@
+        <span class="topbar-prefs">
+        <MudMenu ActivationEvent="MouseEvent.MouseOver" AnchorOrigin="Origin.BottomRight" TransformOrigin="Origin.TopRight" Dense="true" PopoverClass="language-menu theme-menu">
+            <ActivatorContent>
+                <MudIconButton Icon="@Icons.Material.Outlined.Palette" Class="topbar-icon" aria-label="@T("Theme: {0}", CurrentThemeName)" />
+            </ActivatorContent>
+            <ChildContent>
+                @foreach (var (theme, name, description, swatches) in Themes.All)
+                {
+                    var on = Settings.Theme == theme;
+                    <MudMenuItem OnClick="() => SetTheme(theme)" aria-checked="@(on ? "true" : "false")" role="menuitemradio" title="@description">
+                        <span class="theme-option">
+                            <span class="theme-swatches" aria-hidden="true">
+                                @foreach (var colour in swatches)
+                                {
+                                    <span style="@($"background:{colour}")"></span>
+                                }
+                            </span>
+                            <span class="@($"language-option {(on ? "chosen" : "")}")">@name</span>
+                        </span>
+                    </MudMenuItem>
+                }
+                <p class="language-note">@T("Changes how ArtGrader and the assessment sheets (PDF) look. The assessments and grades stay the same.")</p>
+            </ChildContent>
+        </MudMenu>
         <MudMenu ActivationEvent="MouseEvent.MouseOver" AnchorOrigin="Origin.BottomRight" TransformOrigin="Origin.TopRight" Dense="true" PopoverClass="language-menu">
             <ActivatorContent>
                 <MudIconButton Icon="@Icons.Material.Outlined.Translate" Class="topbar-icon" aria-label="@T("Language: {0}", CurrentLanguageName)" />
@@ -39,6 +64,7 @@
                 <p class="language-note">@T("Applies to ArtGrader, the assessment sheets and the texts the AI writes.")</p>
             </ChildContent>
         </MudMenu>
+        </span>
         <a href="/settings" class="@($"provider-pill {(Ready ? "" : "warn")} {(LocalOnly ? "local-only" : "")}")" title="@(LocalOnly ? T("Nothing from this assignment goes to the cloud") : T("Settings"))">
             <span class="dot"></span>
             <span class="label">@ProviderLabel()</span>
@@ -88,6 +114,19 @@
     }
 
     private static string CurrentLanguageName => Language.All.First(l => l.Language == Language.Current).Name;
+
+    private string CurrentThemeName => Themes.All.First(t => t.Theme == Settings.Theme).Name;
+
+    /// <summary>The page is loaded again, so that the page and the components pick up the new colours.</summary>
+    private void SetTheme(AppTheme theme)
+    {
+        if (theme == Settings.Theme)
+        {
+            return;
+        }
+        Settings.SaveTheme(theme);
+        Navigation.NavigateTo(Navigation.Uri, forceLoad: true);
+    }
 
     /// <summary>The page is loaded again, so that every part of it, the layout included, is drawn in the new language.</summary>
     private async Task SetLanguageAsync(AppLanguage language)

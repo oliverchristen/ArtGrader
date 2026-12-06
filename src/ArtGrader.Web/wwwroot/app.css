@@ -217,6 +217,13 @@ html {
     }
 }
 
+/* On a phone the logo alone stands for the name, so that all icons of the top bar fit. */
+@media (max-width: 480px) {
+    .brand-name {
+        display: none;
+    }
+}
+
 .page-head {
     margin-bottom: 28px;
 }
@@ -3171,6 +3178,30 @@ code {
 
 .language-menu .language-option.chosen::after {
     content: " ✓";
+}
+
+/* Theme and language stand closer to each other than to the status of the AI. */
+.topbar-prefs {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.theme-menu .theme-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.theme-menu .theme-swatches {
+    margin-bottom: 0;
+    gap: 2px;
+}
+
+.theme-menu .theme-swatches span {
+    width: 14px;
+    height: 14px;
+    border-width: 1.5px;
 }
 
 .language-menu .language-note {
