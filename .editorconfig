@@ -3,3 +3,9 @@ root = true
 [*.razor]
 # Rider checks link paths against the files in wwwroot and does not know the routes of the Blazor pages.
 resharper_html_path_error_highlighting = none
+
+[*.{cs,razor}]
+# System.Text.Json creates the private records that describe a JSON answer; Rider does not see that.
+resharper_class_never_instantiated_local_highlighting = none
+# Rider proposes a switch for if chains that test different conditions; the if chains read better.
+resharper_convert_if_statement_to_switch_statement_highlighting = none
