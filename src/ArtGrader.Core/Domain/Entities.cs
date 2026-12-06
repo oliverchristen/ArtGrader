@@ -28,7 +28,8 @@ public sealed class Exam
     public List<Submission> Submissions { get; set; } = [];
     public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.Now;
 
-    public IEnumerable<DocumentPage> PagesOf(DocumentKind kind) => Pages.Where(p => p.Kind == kind).OrderBy(p => p.Order);
+    public IEnumerable<DocumentPage> PagesOf(DocumentKind kind) =>
+        Pages.Where(p => p.Kind == kind).OrderBy(p => p.Order);
 
     public IEnumerable<RubricCriterion> OrderedCriteria() =>
         Categories.OrderBy(c => c.Order).SelectMany(c => c.Criteria.OrderBy(k => k.Order));
@@ -165,7 +166,8 @@ public sealed class CriterionAssessment
     public bool AiSuggestsBetween => AiLevel is not null && AiBetween && AiLevel != Level.Exceeded;
 
     /// <summary>The AI suggested exactly this level: the whole level, or the one between it and the next higher level.</summary>
-    public bool AiSuggests(Level level, bool between) => AiLevel == level && AiSuggestsBetween == between;
+    public bool AiSuggests(Level level, bool between) =>
+        AiLevel == level && AiSuggestsBetween == between;
 
     /// <summary>The teacher sets a level: a whole level, or one between it and the next higher level.</summary>
     public void SetTeacherLevel(Level? level, bool between = false)

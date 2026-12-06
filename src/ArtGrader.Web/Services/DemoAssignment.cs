@@ -14,7 +14,8 @@ public static class DemoAssignment
     public static Exam Load(AppLanguage language, DateOnly date)
     {
         using var stream = Resource($"demo.{language.ToString().ToLowerInvariant()}.json");
-        var exam = JsonSerializer.Deserialize<Exam>(stream) ?? throw new InvalidOperationException($"The demo assignment for {language} is empty.");
+        var exam = JsonSerializer.Deserialize<Exam>(stream)
+            ?? throw new InvalidOperationException($"The demo assignment for {language} is empty.");
         exam.Id = Guid.NewGuid();
         exam.Title += " (Demo)";
         exam.Date = date;
@@ -55,14 +56,24 @@ public static class DemoAssignment
         return exam;
     }
 
-    public static async Task<Guid> CreateAsync(AppLanguage language, ExamRepository repository, FileStore files, DateOnly date, CancellationToken cancellationToken)
+    public static async Task<Guid> CreateAsync(
+        AppLanguage language,
+        ExamRepository repository,
+        FileStore files,
+        DateOnly date,
+        CancellationToken cancellationToken
+    )
     {
         var exam = Load(language, date);
         foreach (var image in exam.Submissions.SelectMany(s => s.Images))
         {
             await using var photo = Resource(image.RelativePath);
             image.OriginalName = "";
-            image.RelativePath = await files.SaveSubmissionImageAsync(exam.Id, photo, cancellationToken);
+            image.RelativePath = await files.SaveSubmissionImageAsync(
+                exam.Id,
+                photo,
+                cancellationToken
+            );
         }
         await repository.AddExamAsync(exam);
         return exam.Id;

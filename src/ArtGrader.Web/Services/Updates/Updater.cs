@@ -52,7 +52,8 @@ public sealed class Updater(
     AppPaths paths,
     UpdateTarget target,
     ILogger<Updater> logger,
-    IUpdateLauncher? launcher = null)
+    IUpdateLauncher? launcher = null
+)
 {
     private static readonly TimeSpan CheckTimeout = TimeSpan.FromSeconds(20);
     private static readonly TimeSpan DownloadTimeout = TimeSpan.FromMinutes(30);
@@ -84,7 +85,10 @@ public sealed class Updater(
     }
 
     /// <summary>A manual check also offers a version that the user skipped before.</summary>
-    public async Task<UpdateCheckOutcome> CheckAsync(bool manual, CancellationToken cancellationToken)
+    public async Task<UpdateCheckOutcome> CheckAsync(
+        bool manual,
+        CancellationToken cancellationToken
+    )
     {
         if (target.RuntimeId is null || IsBusy)
         {
@@ -97,19 +101,36 @@ public sealed class Updater(
             timeout.CancelAfter(CheckTimeout);
             using var request = new HttpRequestMessage(HttpMethod.Get, ReleaseFeed.ReleasesUrl);
             request.Headers.UserAgent.Add(UserAgent());
-            request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/vnd.github+json"));
+            request.Headers.Accept.Add(
+                new MediaTypeWithQualityHeaderValue("application/vnd.github+json")
+            );
             using var response = await http.SendAsync(request, timeout.Token);
             response.EnsureSuccessStatusCode();
-            newest = ReleaseFeed.Newest(await response.Content.ReadAsStringAsync(timeout.Token), target.Current, target.RuntimeId);
+            newest = ReleaseFeed.Newest(
+                await response.Content.ReadAsStringAsync(timeout.Token),
+                target.Current,
+                target.RuntimeId
+            );
         }
-        catch (Exception ex) when (ex is HttpRequestException or JsonException
-            || (ex is OperationCanceledException && !cancellationToken.IsCancellationRequested))
+        catch (Exception ex)
+            when (ex is HttpRequestException or JsonException
+                || (ex is OperationCanceledException && !cancellationToken.IsCancellationRequested)
+            )
         {
-            logger.LogInformation("Could not check for a new ArtGrader version: {Reason}", ex.Message);
+            logger.LogInformation(
+                "Could not check for a new ArtGrader version: {Reason}",
+                ex.Message
+            );
             return UpdateCheckOutcome.Failed;
         }
 
-        var hidden = !manual && newest is not null && (IsAtMost(newest.Version, preferences.SkippedVersion) || IsAtMost(newest.Version, postponed));
+        var hidden =
+            !manual
+            && newest is not null
+            && (
+                IsAtMost(newest.Version, preferences.SkippedVersion)
+                || IsAtMost(newest.Version, postponed)
+            );
         var offer = hidden ? null : newest;
         if (offer?.Version != Offer?.Version || manual)
         {
@@ -118,7 +139,10 @@ public sealed class Updater(
             Failure = UpdateFailure.None;
             if (offer is not null)
             {
-                logger.LogInformation("ArtGrader {Version} is available.", offer.Version.ToString(3));
+                logger.LogInformation(
+                    "ArtGrader {Version} is available.",
+                    offer.Version.ToString(3)
+                );
             }
         }
         Offer = offer;
@@ -138,7 +162,8 @@ public sealed class Updater(
         Changed?.Invoke();
     }
 
-    private static bool IsAtMost(Version version, Version? limit) => limit is not null && version <= limit;
+    private static bool IsAtMost(Version version, Version? limit) =>
+        limit is not null && version <= limit;
 
     public void Skip()
     {
@@ -168,7 +193,10 @@ public sealed class Updater(
             }
             var prepared = await PrepareAsync(release, cancellationToken);
             SetState(UpdateState.Installing, UpdateFailure.None);
-            logger.LogInformation("Installing ArtGrader {Version} and restarting.", release.Version.ToString(3));
+            logger.LogInformation(
+                "Installing ArtGrader {Version} and restarting.",
+                release.Version.ToString(3)
+            );
             try
             {
                 launcher.Launch(prepared);
@@ -176,26 +204,48 @@ public sealed class Updater(
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
                 // The launcher has put the old files back, so this ArtGrader keeps running.
-                logger.LogWarning(ex, "Could not replace ArtGrader with version {Version}.", release.Version.ToString(3));
+                logger.LogWarning(
+                    ex,
+                    "Could not replace ArtGrader with version {Version}.",
+                    release.Version.ToString(3)
+                );
                 SetState(UpdateState.Failed, UpdateFailure.Replace);
             }
         }
         catch (InvalidDataException ex)
         {
-            logger.LogWarning(ex, "The downloaded ArtGrader {Version} is damaged.", release.Version.ToString(3));
+            logger.LogWarning(
+                ex,
+                "The downloaded ArtGrader {Version} is damaged.",
+                release.Version.ToString(3)
+            );
             SetState(UpdateState.Failed, UpdateFailure.Damaged);
         }
-        catch (Exception ex) when (ex is HttpRequestException or IOException or UnauthorizedAccessException
-            or System.ComponentModel.Win32Exception or OperationCanceledException)
+        catch (Exception ex)
+            when (ex
+                    is HttpRequestException
+                        or IOException
+                        or UnauthorizedAccessException
+                        or System.ComponentModel.Win32Exception
+                        or OperationCanceledException
+            )
         {
-            logger.LogWarning(ex, "Could not install ArtGrader {Version}.", release.Version.ToString(3));
+            logger.LogWarning(
+                ex,
+                "Could not install ArtGrader {Version}.",
+                release.Version.ToString(3)
+            );
             SetState(UpdateState.Failed, UpdateFailure.Download);
         }
     }
 
-    public async Task<PreparedUpdate> PrepareAsync(AppRelease release, CancellationToken cancellationToken)
+    public async Task<PreparedUpdate> PrepareAsync(
+        AppRelease release,
+        CancellationToken cancellationToken
+    )
     {
-        var installPath = target.InstallPath ?? throw new InvalidOperationException("This ArtGrader cannot replace itself.");
+        var installPath = target.InstallPath
+            ?? throw new InvalidOperationException("This ArtGrader cannot replace itself.");
         var work = Path.Combine(paths.Updates, release.Version.ToString(3));
         if (Directory.Exists(work))
         {
@@ -209,7 +259,8 @@ public sealed class Updater(
             var content = Path.Combine(work, "content");
             await ZipFile.ExtractToDirectoryAsync(package, content, cancellationToken);
             File.Delete(package);
-            var newContent = FindContent(content) ?? throw new InvalidDataException("The package does not contain ArtGrader.");
+            var newContent = FindContent(content)
+                ?? throw new InvalidDataException("The package does not contain ArtGrader.");
             return new PreparedUpdate(newContent, installPath);
         }
         catch
@@ -233,13 +284,21 @@ public sealed class Updater(
 
     private ProductInfoHeaderValue UserAgent() => new("ArtGrader", target.Current.ToString(3));
 
-    private async Task DownloadAsync(ReleaseAsset asset, string file, CancellationToken cancellationToken)
+    private async Task DownloadAsync(
+        ReleaseAsset asset,
+        string file,
+        CancellationToken cancellationToken
+    )
     {
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         timeout.CancelAfter(DownloadTimeout);
         using var request = new HttpRequestMessage(HttpMethod.Get, asset.DownloadUrl);
         request.Headers.UserAgent.Add(UserAgent());
-        using var response = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, timeout.Token);
+        using var response = await http.SendAsync(
+            request,
+            HttpCompletionOption.ResponseHeadersRead,
+            timeout.Token
+        );
         response.EnsureSuccessStatusCode();
 
         using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
@@ -275,9 +334,13 @@ public sealed class Updater(
     {
         if (IsMac)
         {
-            return Directory.EnumerateDirectories(folder, "ArtGrader.app", SearchOption.AllDirectories).FirstOrDefault();
+            return Directory
+                .EnumerateDirectories(folder, "ArtGrader.app", SearchOption.AllDirectories)
+                .FirstOrDefault();
         }
-        var exe = Directory.EnumerateFiles(folder, "ArtGrader.exe", SearchOption.AllDirectories).FirstOrDefault();
+        var exe = Directory
+            .EnumerateFiles(folder, "ArtGrader.exe", SearchOption.AllDirectories)
+            .FirstOrDefault();
         return exe is null ? null : Path.GetDirectoryName(exe);
     }
 

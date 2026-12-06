@@ -6,8 +6,8 @@ using ArtGrader.Core.Images;
 using ArtGrader.Web.Data;
 using ArtGrader.Web.Services;
 using Microsoft.AspNetCore.Hosting.Server;
-using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Hosting.Server.Features;
+using Microsoft.AspNetCore.Http.Features;
 using Microsoft.EntityFrameworkCore;
 using static ArtGrader.Core.Localization.Texts;
 
@@ -34,10 +34,12 @@ public sealed class PhoneUploadServer(
     TimeProvider clock,
     PhoneUploadOptions options,
     ILogger<PhoneUploadServer> logger,
-    SettingsStore? settings = null) : BackgroundService
+    SettingsStore? settings = null
+) : BackgroundService
 {
     // The phone makes photos smaller before it sends them; this leaves room for a full-size photo it cannot shrink.
-    private const long MaxEnvelopeBytes = 40 * 1024 * 1024 + PhoneUploadCrypto.NonceSize + PhoneUploadCrypto.TagSize;
+    private const long MaxEnvelopeBytes =
+        40 * 1024 * 1024 + PhoneUploadCrypto.NonceSize + PhoneUploadCrypto.TagSize;
 
     private readonly SemaphoreSlim switching = new(1, 1);
     private WebApplication? app;
@@ -46,7 +48,8 @@ public sealed class PhoneUploadServer(
     public event Action? Changed;
 
     /// <summary>The page on the phone has the colours of the theme chosen in the app.</summary>
-    private PageColors Colors => settings is null ? PageColors.Atelier : PageColors.For(settings.Theme);
+    private PageColors Colors =>
+        settings is null ? PageColors.Atelier : PageColors.For(settings.Theme);
 
     public PhoneSession? Current
     {
@@ -65,7 +68,11 @@ public sealed class PhoneUploadServer(
         OpenAsync(examId, PhoneTarget.Works, cancellationToken);
 
     /// <summary>Starts a new session for an assignment and a target. Another session ends.</summary>
-    public async Task<PhoneSession> OpenAsync(Guid examId, PhoneTarget target, CancellationToken cancellationToken)
+    public async Task<PhoneSession> OpenAsync(
+        Guid examId,
+        PhoneTarget target,
+        CancellationToken cancellationToken
+    )
     {
         await switching.WaitAsync(cancellationToken);
         try
@@ -123,9 +130,7 @@ public sealed class PhoneUploadServer(
                 }
             }
         }
-        catch (OperationCanceledException)
-        {
-        }
+        catch (OperationCanceledException) { }
         finally
         {
             await CloseAsync();
@@ -138,26 +143,41 @@ public sealed class PhoneUploadServer(
         {
             return await StartServerAsync(options.Port, cancellationToken);
         }
-        catch (IOException ex) when (options.Port != 0 && ex.InnerException is Microsoft.AspNetCore.Connections.AddressInUseException)
+        catch (IOException ex)
+            when (options.Port != 0
+                && ex.InnerException is Microsoft.AspNetCore.Connections.AddressInUseException
+            )
         {
             return await StartServerAsync(0, cancellationToken);
         }
     }
 
-    private async Task<WebApplication> StartServerAsync(int port, CancellationToken cancellationToken)
+    private async Task<WebApplication> StartServerAsync(
+        int port,
+        CancellationToken cancellationToken
+    )
     {
         // An empty builder: no configuration files, no host filtering and no other parts of the main app.
-        var builder = WebApplication.CreateEmptyBuilder(new WebApplicationOptions { ApplicationName = typeof(PhoneUploadServer).Assembly.GetName().Name });
-        builder.WebHost.UseKestrelCore().ConfigureKestrel(kestrel =>
-        {
-            kestrel.AddServerHeader = false;
-            kestrel.Limits.MaxRequestBodySize = MaxEnvelopeBytes;
-            kestrel.Listen(options.ListenAddress, port);
-        });
+        var builder = WebApplication.CreateEmptyBuilder(
+            new WebApplicationOptions
+            {
+                ApplicationName = typeof(PhoneUploadServer).Assembly.GetName().Name,
+            }
+        );
+        builder
+            .WebHost.UseKestrelCore()
+            .ConfigureKestrel(kestrel =>
+            {
+                kestrel.AddServerHeader = false;
+                kestrel.Limits.MaxRequestBodySize = MaxEnvelopeBytes;
+                kestrel.Listen(options.ListenAddress, port);
+            });
         builder.Services.AddRoutingCore();
         var server = builder.Build();
         server.MapGet("/m/{id}", (HttpContext context, string id) => PageAsync(context, id));
-        server.MapPost("/m/{id}/photo", (HttpContext context, string id) => ReceiveAsync(context, id));
+        server.MapPost("/m/{id}/photo", (HttpContext context, string id) =>
+            ReceiveAsync(context, id)
+        );
         try
         {
             await server.StartAsync(cancellationToken);
@@ -167,8 +187,15 @@ public sealed class PhoneUploadServer(
             await server.DisposeAsync();
             throw;
         }
-        var address = server.Services.GetRequiredService<IServer>().Features.Get<IServerAddressesFeature>()!.Addresses.First();
-        Port = new Uri(address.Replace("0.0.0.0", "127.0.0.1", StringComparison.Ordinal).Replace("[::]", "127.0.0.1", StringComparison.Ordinal)).Port;
+        var address = server
+            .Services.GetRequiredService<IServer>()
+            .Features.Get<IServerAddressesFeature>()!
+            .Addresses.First();
+        Port = new Uri(
+            address
+                .Replace("0.0.0.0", "127.0.0.1", StringComparison.Ordinal)
+                .Replace("[::]", "127.0.0.1", StringComparison.Ordinal)
+        ).Port;
         return server;
     }
 
@@ -200,12 +227,20 @@ public sealed class PhoneUploadServer(
         var current = Current;
         if (current is null || current.Id != id)
         {
-            await AnswerAsync(context, StatusCodes.Status404NotFound, T("The connection to ArtGrader has ended. Scan the QR code on the computer again."));
+            await AnswerAsync(
+                context,
+                StatusCodes.Status404NotFound,
+                T("The connection to ArtGrader has ended. Scan the QR code on the computer again.")
+            );
             return;
         }
         if (context.Request.ContentLength is > MaxEnvelopeBytes)
         {
-            await AnswerAsync(context, StatusCodes.Status413PayloadTooLarge, T("The photo is larger than 40 MB."));
+            await AnswerAsync(
+                context,
+                StatusCodes.Status413PayloadTooLarge,
+                T("The photo is larger than 40 MB.")
+            );
             return;
         }
 
@@ -218,7 +253,11 @@ public sealed class PhoneUploadServer(
         }
         catch (BadHttpRequestException)
         {
-            await AnswerAsync(context, StatusCodes.Status413PayloadTooLarge, T("The photo is larger than 40 MB."));
+            await AnswerAsync(
+                context,
+                StatusCodes.Status413PayloadTooLarge,
+                T("The photo is larger than 40 MB.")
+            );
             return;
         }
 
@@ -236,13 +275,30 @@ public sealed class PhoneUploadServer(
                     await AnswerAsync(context, StatusCodes.Status200OK, null, current.PhotoCount);
                     return;
                 case PhonePhotoStatus.Ended:
-                    await AnswerAsync(context, StatusCodes.Status404NotFound, T("The connection to ArtGrader has ended. Scan the QR code on the computer again."));
+                    await AnswerAsync(
+                        context,
+                        StatusCodes.Status404NotFound,
+                        T(
+                            "The connection to ArtGrader has ended. Scan the QR code on the computer again."
+                        )
+                    );
                     return;
                 case PhonePhotoStatus.Full:
-                    await AnswerAsync(context, StatusCodes.Status413PayloadTooLarge, T("You have sent {0} photos. Scan the QR code on the computer again for more.", PhoneSession.MaxPhotos));
+                    await AnswerAsync(
+                        context,
+                        StatusCodes.Status413PayloadTooLarge,
+                        T(
+                            "You have sent {0} photos. Scan the QR code on the computer again for more.",
+                            PhoneSession.MaxPhotos
+                        )
+                    );
                     return;
                 default:
-                    await AnswerAsync(context, StatusCodes.Status403Forbidden, T("The photo could not be checked. Scan the QR code on the computer again."));
+                    await AnswerAsync(
+                        context,
+                        StatusCodes.Status403Forbidden,
+                        T("The photo could not be checked. Scan the QR code on the computer again.")
+                    );
                     return;
             }
 
@@ -267,7 +323,11 @@ public sealed class PhoneUploadServer(
             try
             {
                 await using var jpeg = new MemoryStream(photo.Jpeg!);
-                path = await files.SaveSubmissionImageAsync(current.ExamId, jpeg, CancellationToken.None);
+                path = await files.SaveSubmissionImageAsync(
+                    current.ExamId,
+                    jpeg,
+                    CancellationToken.None
+                );
             }
             catch (UnsupportedImageException ex)
             {
@@ -279,14 +339,19 @@ public sealed class PhoneUploadServer(
             Guid submissionId;
             try
             {
-                if (current.SubmissionOf(work) is { } existing && await repository.SubmissionExistsAsync(current.ExamId, existing))
+                if (
+                    current.SubmissionOf(work) is { } existing
+                    && await repository.SubmissionExistsAsync(current.ExamId, existing)
+                )
                 {
                     await repository.AddImagesAsync(existing, [image]);
                     submissionId = existing;
                 }
                 else
                 {
-                    submissionId = (await repository.AddSubmissionAsync(current.ExamId, null, [image])).Id;
+                    submissionId = (
+                        await repository.AddSubmissionAsync(current.ExamId, null, [image])
+                    ).Id;
                 }
             }
             catch (DbUpdateException ex)
@@ -295,7 +360,13 @@ public sealed class PhoneUploadServer(
                 logger.LogWarning(ex, "A photo from the phone could not be saved.");
                 files.Delete(path);
                 current.End();
-                await AnswerAsync(context, StatusCodes.Status404NotFound, T("The connection to ArtGrader has ended. Scan the QR code on the computer again."));
+                await AnswerAsync(
+                    context,
+                    StatusCodes.Status404NotFound,
+                    T(
+                        "The connection to ArtGrader has ended. Scan the QR code on the computer again."
+                    )
+                );
                 return;
             }
 
@@ -312,12 +383,19 @@ public sealed class PhoneUploadServer(
 
     // A photo of a page of the task, the teaching material or the assessment sheet. The first photo of a session
     // replaces the document that was there; the teacher redacts the pages as with a PDF.
-    private async Task<(int Status, string Message)?> SaveDocumentPageAsync(PhoneSession current, DocumentKind kind, byte[] photo)
+    private async Task<(int Status, string Message)?> SaveDocumentPageAsync(
+        PhoneSession current,
+        DocumentKind kind,
+        byte[] photo
+    )
     {
         string path;
         try
         {
-            var jpeg = await ImagePreprocessor.ToJpegAsync(new MemoryStream(photo), ImagePreprocessor.StorageMaxSide);
+            var jpeg = await ImagePreprocessor.ToJpegAsync(
+                new MemoryStream(photo),
+                ImagePreprocessor.StorageMaxSide
+            );
             path = await files.SavePageAsync(current.ExamId, jpeg);
         }
         catch (UnsupportedImageException ex)
@@ -335,7 +413,15 @@ public sealed class PhoneUploadServer(
                     DocumentKind.Rubric => exam?.RubricFile,
                     _ => exam?.LessonFile,
                 };
-                foreach (var old in await repository.SetDocumentAsync(current.ExamId, kind, null, "", [path]))
+                foreach (
+                    var old in await repository.SetDocumentAsync(
+                        current.ExamId,
+                        kind,
+                        null,
+                        "",
+                        [path]
+                    )
+                )
                 {
                     files.Delete(old);
                 }
@@ -353,12 +439,18 @@ public sealed class PhoneUploadServer(
             logger.LogWarning(ex, "A page from the phone could not be saved.");
             files.Delete(path);
             current.End();
-            return (StatusCodes.Status404NotFound, T("The connection to ArtGrader has ended. Scan the QR code on the computer again."));
+            return (
+                StatusCodes.Status404NotFound,
+                T("The connection to ArtGrader has ended. Scan the QR code on the computer again.")
+            );
         }
     }
 
     // A photo of the class list: only the local model reads it, and the photo is not kept.
-    private async Task<(int Status, string Message)?> AddClassListNamesAsync(PhoneSession current, byte[] photo)
+    private async Task<(int Status, string Message)?> AddClassListNamesAsync(
+        PhoneSession current,
+        byte[] photo
+    )
     {
         IReadOnlyList<string> names;
         try
@@ -375,19 +467,30 @@ public sealed class PhoneUploadServer(
         }
         if (names.Count == 0)
         {
-            return (StatusCodes.Status422UnprocessableEntity, T("No names found on the photo. Type or paste them instead."));
+            return (
+                StatusCodes.Status422UnprocessableEntity,
+                T("No names found on the photo. Type or paste them instead.")
+            );
         }
         var exam = await repository.GetAsync(current.ExamId);
         if (exam is null)
         {
             current.End();
-            return (StatusCodes.Status404NotFound, T("The connection to ArtGrader has ended. Scan the QR code on the computer again."));
+            return (
+                StatusCodes.Status404NotFound,
+                T("The connection to ArtGrader has ended. Scan the QR code on the computer again.")
+            );
         }
         await repository.SetClassListAsync(current.ExamId, ClassList.Merge(exam.ClassList, names));
         return null;
     }
 
-    private static Task AnswerAsync(HttpContext context, int status, string? error, int? photos = null)
+    private static Task AnswerAsync(
+        HttpContext context,
+        int status,
+        string? error,
+        int? photos = null
+    )
     {
         context.Response.StatusCode = status;
         context.Response.ContentType = "application/json; charset=utf-8";

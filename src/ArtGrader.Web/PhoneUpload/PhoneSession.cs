@@ -29,13 +29,14 @@ public enum PhoneTarget
 public static class PhoneTargets
 {
     /// <summary>The document the photos become the pages of, or null for works and the class list.</summary>
-    public static DocumentKind? DocumentOf(PhoneTarget target) => target switch
-    {
-        PhoneTarget.Task => DocumentKind.Task,
-        PhoneTarget.Lesson => DocumentKind.Lesson,
-        PhoneTarget.Rubric => DocumentKind.Rubric,
-        _ => null,
-    };
+    public static DocumentKind? DocumentOf(PhoneTarget target) =>
+        target switch
+        {
+            PhoneTarget.Task => DocumentKind.Task,
+            PhoneTarget.Lesson => DocumentKind.Lesson,
+            PhoneTarget.Rubric => DocumentKind.Rubric,
+            _ => null,
+        };
 }
 
 /// <summary>
@@ -56,9 +57,12 @@ public sealed class PhoneSession
     private int photoCount;
 
     public PhoneSession(Guid examId, DateTimeOffset now)
-        : this(examId, Base64Url.EncodeToString(RandomNumberGenerator.GetBytes(16)), RandomNumberGenerator.GetBytes(PhoneUploadCrypto.KeySize), now)
-    {
-    }
+        : this(
+            examId,
+            Base64Url.EncodeToString(RandomNumberGenerator.GetBytes(16)),
+            RandomNumberGenerator.GetBytes(PhoneUploadCrypto.KeySize),
+            now
+        ) { }
 
     public PhoneSession(Guid examId, string id, byte[] key, DateTimeOffset now)
     {
@@ -96,7 +100,8 @@ public sealed class PhoneSession
     public SemaphoreSlim Uploads { get; } = new(1, 1);
 
     /// <summary>The address the QR code shows. The key follows the #, so the phone never sends it.</summary>
-    public string Link(string baseUrl) => $"{baseUrl.TrimEnd('/')}/m/{Id}#k={Base64Url.EncodeToString(key)}";
+    public string Link(string baseUrl) =>
+        $"{baseUrl.TrimEnd('/')}/m/{Id}#k={Base64Url.EncodeToString(key)}";
 
     public bool IsEnded(DateTimeOffset now)
     {
@@ -115,7 +120,8 @@ public sealed class PhoneSession
     }
 
     public static bool IsValidWork(string? work) =>
-        work is { Length: >= 8 and <= 32 } && work.All(c => c is (>= 'a' and <= 'z') or (>= '0' and <= '9'));
+        work is { Length: >= 8 and <= 32 }
+        && work.All(c => c is (>= 'a' and <= 'z') or (>= '0' and <= '9'));
 
     /// <summary>Decrypts one photo. Each envelope is accepted once only, so a recorded upload cannot be sent again.</summary>
     public PhonePhoto Open(string work, ReadOnlySpan<byte> envelope, DateTimeOffset now)
@@ -135,7 +141,11 @@ public sealed class PhoneSession
         byte[] jpeg;
         try
         {
-            jpeg = PhoneUploadCrypto.Open(key, envelope, PhoneUploadCrypto.AssociatedData(Id, work));
+            jpeg = PhoneUploadCrypto.Open(
+                key,
+                envelope,
+                PhoneUploadCrypto.AssociatedData(Id, work)
+            );
         }
         catch (CryptographicException)
         {

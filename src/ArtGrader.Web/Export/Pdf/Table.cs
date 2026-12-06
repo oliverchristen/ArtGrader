@@ -64,7 +64,10 @@ internal sealed class Table(params float[] weights)
             foreach (var (column, span, content) in Cells)
             {
                 var (_, width) = Place(column, span, available.Width);
-                height = Math.Max(height, content.Measure(new SKSize(width, float.PositiveInfinity)).Height);
+                height = Math.Max(
+                    height,
+                    content.Measure(new SKSize(width, float.PositiveInfinity)).Height
+                );
             }
             return new SKSize(available.Width, height);
         }
@@ -74,7 +77,10 @@ internal sealed class Table(params float[] weights)
             foreach (var (column, span, content) in Cells)
             {
                 var (x, width) = Place(column, span, area.Width);
-                content.Draw(canvas, new SKRect(area.Left + x, area.Top, area.Left + x + width, area.Bottom));
+                content.Draw(
+                    canvas,
+                    new SKRect(area.Left + x, area.Top, area.Left + x + width, area.Bottom)
+                );
             }
         }
     }

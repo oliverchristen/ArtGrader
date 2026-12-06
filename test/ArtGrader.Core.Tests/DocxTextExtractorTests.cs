@@ -4,7 +4,8 @@ namespace ArtGrader.Core.Tests;
 
 public class DocxTextExtractorTests
 {
-    private static string Fixture(string name) => Path.Combine(AppContext.BaseDirectory, "Fixtures", name);
+    private static string Fixture(string name) =>
+        Path.Combine(AppContext.BaseDirectory, "Fixtures", name);
 
     [Fact]
     public void Exercise_text_is_extracted_without_drawing_offsets()
@@ -38,7 +39,9 @@ public class DocxTextExtractorTests
     [Fact]
     public void Unsupported_format_is_rejected_with_a_german_message()
     {
-        var ex = Assert.Throws<UnsupportedDocumentException>(() => DocumentContent.Read("x.pages", []));
+        var ex = Assert.Throws<UnsupportedDocumentException>(() =>
+            DocumentContent.Read("x.pages", [])
+        );
         Assert.Contains(".pages", ex.Message);
     }
 }

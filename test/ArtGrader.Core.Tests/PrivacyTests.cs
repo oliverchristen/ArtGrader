@@ -15,7 +15,18 @@ public class ImageCoverTests
     {
         var photo = ImagePreprocessorTests.Image(400, 200, SKEncodedImageFormat.Jpeg);
 
-        var covered = ImageCover.Apply(photo, [new CoverArea { X = 0.75, Y = 0.5, Width = 0.25, Height = 0.5 }]);
+        var covered = ImageCover.Apply(
+            photo,
+            [
+                new CoverArea
+                {
+                    X = 0.75,
+                    Y = 0.5,
+                    Width = 0.25,
+                    Height = 0.5,
+                },
+            ]
+        );
 
         using var bitmap = SKBitmap.Decode(covered);
         Assert.True(bitmap.GetPixel(350, 150).Red < 20);
@@ -46,11 +57,28 @@ public class ImageCoverTests
     {
         var gateway = new RecordingGateway();
         var photo = ImagePreprocessorTests.Image(400, 200, SKEncodedImageFormat.Jpeg);
-        var covered = ImageCover.Apply(photo, [new CoverArea { X = 0, Y = 0, Width = 1, Height = 1 }]);
+        var covered = ImageCover.Apply(
+            photo,
+            [
+                new CoverArea
+                {
+                    X = 0,
+                    Y = 0,
+                    Width = 1,
+                    Height = 1,
+                },
+            ]
+        );
 
-        await new SubmissionGradingService(gateway).GradeAsync(GradingContext.From(OneCriterion(new Exam()), null), [covered], TestContext.Current.CancellationToken);
+        await new SubmissionGradingService(gateway).GradeAsync(
+            GradingContext.From(OneCriterion(new Exam()), null),
+            [covered],
+            TestContext.Current.CancellationToken
+        );
 
-        using var sent = SKBitmap.Decode(gateway.LastRequest!.Content.OfType<ImagePart>().Single().Jpeg);
+        using var sent = SKBitmap.Decode(
+            gateway.LastRequest!.Content.OfType<ImagePart>().Single().Jpeg
+        );
         Assert.True(sent.GetPixel(sent.Width / 2, sent.Height / 2).Red < 20);
     }
 
@@ -67,10 +95,14 @@ internal sealed class RecordingGateway : IModelGateway
 {
     public ModelJsonRequest? LastRequest { get; private set; }
 
-    public Task<ModelJsonResponse> CompleteJsonAsync(ModelJsonRequest request, CancellationToken cancellationToken)
+    public Task<ModelJsonResponse> CompleteJsonAsync(
+        ModelJsonRequest request,
+        CancellationToken cancellationToken
+    )
     {
         LastRequest = request;
-        const string json = """{"description":"x","criteria":[{"criterionId":"K1","level":"met","justification":"j","confidence":"high"}],"overallComment":"o","strengths":[],"nextSteps":[]}""";
+        const string json =
+            """{"description":"x","criteria":[{"criterionId":"K1","level":"met","justification":"j","confidence":"high"}],"overallComment":"o","strengths":[],"nextSteps":[]}""";
         return Task.FromResult(new ModelJsonResponse(json, "m", new ModelUsage(0, 0, 0, 0)));
     }
 }
@@ -81,28 +113,57 @@ public class LocalOnlyRoutingTests
     {
         public int Calls { get; private set; }
 
-        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        protected override Task<HttpResponseMessage> SendAsync(
+            HttpRequestMessage request,
+            CancellationToken cancellationToken
+        )
         {
             Calls++;
-            const string body = """{"model":"qwen3.8:27b","message":{"role":"assistant","content":"{}"},"done_reason":"stop"}""";
-            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(body, Encoding.UTF8, "application/json") });
+            const string body =
+                """{"model":"qwen3.8:27b","message":{"role":"assistant","content":"{}"},"done_reason":"stop"}""";
+            return Task.FromResult(
+                new HttpResponseMessage(HttpStatusCode.OK)
+                {
+                    Content = new StringContent(body, Encoding.UTF8, "application/json"),
+                }
+            );
         }
     }
 
     private sealed class Settings(string? ollamaModel) : IAiSettingsSource
     {
         public AiSettings Current() =>
-            new(AiProvider.Anthropic, "sk-test", AiSettings.DefaultModel, "medium", AiSettings.DefaultOllamaUrl, ollamaModel);
+            new(
+                AiProvider.Anthropic,
+                "sk-test",
+                AiSettings.DefaultModel,
+                "medium",
+                AiSettings.DefaultOllamaUrl,
+                ollamaModel
+            );
     }
 
     private static ModelJsonRequest Request(bool localOnly) =>
-        new("System", [new TextPart("Task")], [new TextPart("Image")], new JsonObject { ["type"] = "object" }, LocalOnly: localOnly);
+        new(
+            "System",
+            [new TextPart("Task")],
+            [new TextPart("Image")],
+            new JsonObject { ["type"] = "object" },
+            LocalOnly: localOnly
+        );
 
     private static (RoutingModelGateway Gateway, FakeOllama Ollama) Create(string? ollamaModel)
     {
         var settings = new Settings(ollamaModel);
         var ollama = new FakeOllama();
-        return (new RoutingModelGateway(settings, new AnthropicClaudeGateway(settings), new OllamaGateway(new HttpClient(ollama), settings)), ollama);
+        return (
+            new RoutingModelGateway(
+                settings,
+                new AnthropicClaudeGateway(settings),
+                new OllamaGateway(new HttpClient(ollama), settings)
+            ),
+            ollama
+        );
     }
 
     [Fact]
@@ -110,7 +171,10 @@ public class LocalOnlyRoutingTests
     {
         var (gateway, ollama) = Create("qwen3.8:27b");
 
-        var response = await gateway.CompleteJsonAsync(Request(localOnly: true), TestContext.Current.CancellationToken);
+        var response = await gateway.CompleteJsonAsync(
+            Request(localOnly: true),
+            TestContext.Current.CancellationToken
+        );
 
         Assert.Equal(1, ollama.Calls);
         Assert.Equal("qwen3.8:27b", response.Model);
@@ -121,7 +185,12 @@ public class LocalOnlyRoutingTests
     {
         var (gateway, ollama) = Create(null);
 
-        var ex = await Assert.ThrowsAsync<ModelNotConfiguredException>(() => gateway.CompleteJsonAsync(Request(localOnly: true), TestContext.Current.CancellationToken));
+        var ex = await Assert.ThrowsAsync<ModelNotConfiguredException>(() =>
+            gateway.CompleteJsonAsync(
+                Request(localOnly: true),
+                TestContext.Current.CancellationToken
+            )
+        );
 
         Assert.Equal(RoutingModelGateway.LocalOnlyWithoutModel, ex.Message);
         Assert.Equal(0, ollama.Calls);
@@ -133,7 +202,11 @@ public class LocalOnlyRoutingTests
         var gateway = new RecordingGateway();
         var exam = ImageCoverTests.OneCriterion(new Exam { LocalOnly = true });
 
-        await new SubmissionGradingService(gateway).GradeAsync(GradingContext.From(exam, null), [ImagePreprocessorTests.Image(20, 20)], TestContext.Current.CancellationToken);
+        await new SubmissionGradingService(gateway).GradeAsync(
+            GradingContext.From(exam, null),
+            [ImagePreprocessorTests.Image(20, 20)],
+            TestContext.Current.CancellationToken
+        );
 
         Assert.True(gateway.LastRequest!.LocalOnly);
     }
@@ -144,7 +217,14 @@ public class LocalOnlyRoutingTests
         var gateway = new RecordingGateway();
 
         await Assert.ThrowsAnyAsync<ModelException>(() =>
-            new RubricImportService(gateway).ImportAsync("Raster", [], null, localOnly: true, TestContext.Current.CancellationToken));
+            new RubricImportService(gateway).ImportAsync(
+                "Raster",
+                [],
+                null,
+                localOnly: true,
+                TestContext.Current.CancellationToken
+            )
+        );
 
         Assert.True(gateway.LastRequest!.LocalOnly);
     }

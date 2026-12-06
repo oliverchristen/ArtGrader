@@ -15,39 +15,45 @@ namespace ArtGrader.Web.Data.Migrations
                 name: "Crop",
                 table: "Images",
                 type: "TEXT",
-                nullable: true);
+                nullable: true
+            );
 
             migrationBuilder.AddColumn<string>(
                 name: "LessonFile_ContentType",
                 table: "Exams",
                 type: "TEXT",
-                nullable: true);
+                nullable: true
+            );
 
             migrationBuilder.AddColumn<string>(
                 name: "LessonFile_OriginalName",
                 table: "Exams",
                 type: "TEXT",
-                nullable: true);
+                nullable: true
+            );
 
             migrationBuilder.AddColumn<string>(
                 name: "LessonFile_RelativePath",
                 table: "Exams",
                 type: "TEXT",
-                nullable: true);
+                nullable: true
+            );
 
             migrationBuilder.AddColumn<string>(
                 name: "LessonText",
                 table: "Exams",
                 type: "TEXT",
                 nullable: false,
-                defaultValue: "");
+                defaultValue: ""
+            );
 
             migrationBuilder.AddColumn<string>(
                 name: "RubricText",
                 table: "Exams",
                 type: "TEXT",
                 nullable: false,
-                defaultValue: "");
+                defaultValue: ""
+            );
 
             migrationBuilder.CreateTable(
                 name: "Pages",
@@ -59,7 +65,7 @@ namespace ArtGrader.Web.Data.Migrations
                     Order = table.Column<int>(type: "INTEGER", nullable: false),
                     RelativePath = table.Column<string>(type: "TEXT", nullable: false),
                     Covers = table.Column<string>(type: "TEXT", nullable: true),
-                    Crop = table.Column<string>(type: "TEXT", nullable: true)
+                    Crop = table.Column<string>(type: "TEXT", nullable: true),
                 },
                 constraints: table =>
                 {
@@ -69,44 +75,30 @@ namespace ArtGrader.Web.Data.Migrations
                         column: x => x.ExamId,
                         principalTable: "Exams",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        onDelete: ReferentialAction.Cascade
+                    );
+                }
+            );
 
-            migrationBuilder.CreateIndex(
-                name: "IX_Pages_ExamId",
-                table: "Pages",
-                column: "ExamId");
+            migrationBuilder.CreateIndex(name: "IX_Pages_ExamId", table: "Pages", column: "ExamId");
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropTable(
-                name: "Pages");
+            migrationBuilder.DropTable(name: "Pages");
 
-            migrationBuilder.DropColumn(
-                name: "Crop",
-                table: "Images");
+            migrationBuilder.DropColumn(name: "Crop", table: "Images");
 
-            migrationBuilder.DropColumn(
-                name: "LessonFile_ContentType",
-                table: "Exams");
+            migrationBuilder.DropColumn(name: "LessonFile_ContentType", table: "Exams");
 
-            migrationBuilder.DropColumn(
-                name: "LessonFile_OriginalName",
-                table: "Exams");
+            migrationBuilder.DropColumn(name: "LessonFile_OriginalName", table: "Exams");
 
-            migrationBuilder.DropColumn(
-                name: "LessonFile_RelativePath",
-                table: "Exams");
+            migrationBuilder.DropColumn(name: "LessonFile_RelativePath", table: "Exams");
 
-            migrationBuilder.DropColumn(
-                name: "LessonText",
-                table: "Exams");
+            migrationBuilder.DropColumn(name: "LessonText", table: "Exams");
 
-            migrationBuilder.DropColumn(
-                name: "RubricText",
-                table: "Exams");
+            migrationBuilder.DropColumn(name: "RubricText", table: "Exams");
         }
     }
 }

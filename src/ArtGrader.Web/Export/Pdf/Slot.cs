@@ -26,18 +26,24 @@ internal readonly struct Slot(Action<Element> place)
 
     public Slot PaddingHorizontal(float value) => Wrap(new Padding(value, 0, value, 0));
 
-    public Slot Background(string color, float radius = 0) => Background(color, Corners.All(radius));
+    public Slot Background(string color, float radius = 0) =>
+        Background(color, Corners.All(radius));
 
-    public Slot Background(string color, Corners corners) => Wrap(new Background(SKColor.Parse(color), corners));
+    public Slot Background(string color, Corners corners) =>
+        Wrap(new Background(SKColor.Parse(color), corners));
 
     /// <summary>A line around the whole area; with a radius, a rounded frame or, at half the size, a circle.</summary>
-    public Slot Border(float width, string color, float radius = 0) => Wrap(new Border(width, width, width, width, SKColor.Parse(color), radius));
+    public Slot Border(float width, string color, float radius = 0) =>
+        Wrap(new Border(width, width, width, width, SKColor.Parse(color), radius));
 
-    public Slot BorderLeft(float width, string color) => Wrap(new Border(width, 0, 0, 0, SKColor.Parse(color), 0));
+    public Slot BorderLeft(float width, string color) =>
+        Wrap(new Border(width, 0, 0, 0, SKColor.Parse(color), 0));
 
-    public Slot BorderRight(float width, string color) => Wrap(new Border(0, 0, width, 0, SKColor.Parse(color), 0));
+    public Slot BorderRight(float width, string color) =>
+        Wrap(new Border(0, 0, width, 0, SKColor.Parse(color), 0));
 
-    public Slot BorderBottom(float width, string color) => Wrap(new Border(0, 0, 0, width, SKColor.Parse(color), 0));
+    public Slot BorderBottom(float width, string color) =>
+        Wrap(new Border(0, 0, 0, width, SKColor.Parse(color), 0));
 
     public Slot Width(float value) => Wrap(new Constraint(value, null, null));
 

@@ -9,11 +9,15 @@ namespace ArtGrader.Web.Tests;
 
 public sealed class DemoAssignmentTests : IAsyncLifetime
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), $"artgrader-demo-{Guid.NewGuid():N}");
+    private readonly string root = Path.Combine(
+        Path.GetTempPath(),
+        $"artgrader-demo-{Guid.NewGuid():N}"
+    );
     private ExamRepository repository = null!;
     private FileStore files = null!;
 
-    private sealed class Factory(DbContextOptions<AppDbContext> options) : IDbContextFactory<AppDbContext>
+    private sealed class Factory(DbContextOptions<AppDbContext> options)
+        : IDbContextFactory<AppDbContext>
     {
         public AppDbContext CreateDbContext() => new(options);
     }
@@ -21,7 +25,11 @@ public sealed class DemoAssignmentTests : IAsyncLifetime
     public async ValueTask InitializeAsync()
     {
         Directory.CreateDirectory(root);
-        var factory = new Factory(new DbContextOptionsBuilder<AppDbContext>().UseSqlite($"Data Source={Path.Combine(root, "test.db")};Pooling=False").Options);
+        var factory = new Factory(
+            new DbContextOptionsBuilder<AppDbContext>()
+                .UseSqlite($"Data Source={Path.Combine(root, "test.db")};Pooling=False")
+                .Options
+        );
         await using var db = factory.CreateDbContext();
         await db.Database.MigrateAsync();
         repository = new ExamRepository(factory);
@@ -61,20 +69,34 @@ public sealed class DemoAssignmentTests : IAsyncLifetime
         Assert.NotEqual(first.Id, second.Id);
         var criteria = first.OrderedCriteria().Select(c => c.Id).ToHashSet();
         Assert.DoesNotContain(second.OrderedCriteria(), c => criteria.Contains(c.Id));
-        Assert.All(first.Submissions.SelectMany(s => s.Assessments), a => Assert.Contains(a.CriterionId, criteria));
-        Assert.All(first.Submissions, s => Assert.All(s.Assessments, a => Assert.Equal(s.Id, a.SubmissionId)));
+        Assert.All(first.Submissions.SelectMany(s => s.Assessments), a =>
+            Assert.Contains(a.CriterionId, criteria)
+        );
+        Assert.All(first.Submissions, s =>
+            Assert.All(s.Assessments, a => Assert.Equal(s.Id, a.SubmissionId))
+        );
     }
 
     [Fact]
     public async Task An_opened_demo_assignment_is_stored_with_its_photos()
     {
-        var id = await DemoAssignment.CreateAsync(AppLanguage.De, repository, files, new DateOnly(2027, 3, 1), TestContext.Current.CancellationToken);
+        var id = await DemoAssignment.CreateAsync(
+            AppLanguage.De,
+            repository,
+            files,
+            new DateOnly(2027, 3, 1),
+            TestContext.Current.CancellationToken
+        );
 
         var exam = await repository.GetAsync(id);
         Assert.NotNull(exam);
         Assert.Equal("Stadt von oben (Demo)", exam.Title);
         Assert.Equal(5, exam.Submissions.Count);
-        Assert.All(exam.Submissions.SelectMany(s => s.Images), i => Assert.NotNull(files.TryResolveExisting(i.RelativePath)));
-        Assert.All(exam.Submissions.Where(s => s.Status == SubmissionStatus.Suggested), s => Assert.NotEmpty(s.Assessments));
+        Assert.All(exam.Submissions.SelectMany(s => s.Images), i =>
+            Assert.NotNull(files.TryResolveExisting(i.RelativePath))
+        );
+        Assert.All(exam.Submissions.Where(s => s.Status == SubmissionStatus.Suggested), s =>
+            Assert.NotEmpty(s.Assessments)
+        );
     }
 }

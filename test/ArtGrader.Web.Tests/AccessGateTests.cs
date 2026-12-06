@@ -15,14 +15,20 @@ public class AccessGateTests
         public override DateTimeOffset GetUtcNow() => Now;
     }
 
-    private static async Task<(HttpContext Context, bool Reached)> SendAsync(AccessGate gate, string method, string path, Action<HttpRequest>? setup = null)
+    private static async Task<(HttpContext Context, bool Reached)> SendAsync(
+        AccessGate gate,
+        string method,
+        string path,
+        Action<HttpRequest>? setup = null
+    )
     {
         var context = new DefaultHttpContext();
         context.Response.Body = new MemoryStream();
         context.Request.Method = method;
         var query = path.IndexOf('?');
         context.Request.Path = query < 0 ? path : path[..query];
-        context.Request.QueryString = query < 0 ? QueryString.Empty : new QueryString(path[query..]);
+        context.Request.QueryString =
+            query < 0 ? QueryString.Empty : new QueryString(path[query..]);
         setup?.Invoke(context.Request);
         var reached = false;
         await gate.InvokeAsync(context, _ =>
@@ -33,7 +39,8 @@ public class AccessGateTests
         return (context, reached);
     }
 
-    private static void WithCookie(HttpRequest request, string value) => request.Headers.Cookie = $"{AccessGate.CookieName}={value}";
+    private static void WithCookie(HttpRequest request, string value) =>
+        request.Headers.Cookie = $"{AccessGate.CookieName}={value}";
 
     [Theory]
     [InlineData("GET", "/")]
@@ -55,8 +62,12 @@ public class AccessGateTests
     {
         var gate = new AccessGate(Key, new Clock());
 
-        var (_, withCookie) = await SendAsync(gate, "GET", "/", r => WithCookie(r, Key[..^1] + "0"));
-        var (_, withHeader) = await SendAsync(gate, "POST", "/quit", r => r.Headers[AccessGate.HeaderName] = "nope");
+        var (_, withCookie) = await SendAsync(gate, "GET", "/", r =>
+            WithCookie(r, Key[..^1] + "0")
+        );
+        var (_, withHeader) = await SendAsync(gate, "POST", "/quit", r =>
+            r.Headers[AccessGate.HeaderName] = "nope"
+        );
 
         Assert.False(withCookie);
         Assert.False(withHeader);
@@ -65,7 +76,11 @@ public class AccessGateTests
     [Fact]
     public async Task The_ping_for_the_second_start_needs_no_key()
     {
-        var (_, reached) = await SendAsync(new AccessGate(Key, new Clock()), "GET", SingleInstance.PingPath);
+        var (_, reached) = await SendAsync(
+            new AccessGate(Key, new Clock()),
+            "GET",
+            SingleInstance.PingPath
+        );
 
         Assert.True(reached);
     }
@@ -75,8 +90,12 @@ public class AccessGateTests
     {
         var gate = new AccessGate(Key, new Clock());
 
-        var (_, withCookie) = await SendAsync(gate, "GET", "/files/abc/works/1.jpg", r => WithCookie(r, Key));
-        var (_, withHeader) = await SendAsync(gate, "POST", "/quit", r => r.Headers[AccessGate.HeaderName] = Key);
+        var (_, withCookie) = await SendAsync(gate, "GET", "/files/abc/works/1.jpg", r =>
+            WithCookie(r, Key)
+        );
+        var (_, withHeader) = await SendAsync(gate, "POST", "/quit", r =>
+            r.Headers[AccessGate.HeaderName] = Key
+        );
 
         Assert.True(withCookie);
         Assert.True(withHeader);
@@ -87,7 +106,11 @@ public class AccessGateTests
     {
         var gate = new AccessGate(Key, new Clock());
 
-        var (context, reached) = await SendAsync(gate, "GET", $"/?{AccessGate.TicketParameter}={gate.NewTicket()}");
+        var (context, reached) = await SendAsync(
+            gate,
+            "GET",
+            $"/?{AccessGate.TicketParameter}={gate.NewTicket()}"
+        );
 
         Assert.False(reached);
         Assert.Equal(StatusCodes.Status302Found, context.Response.StatusCode);
@@ -130,7 +153,11 @@ public class AccessGateTests
         var gate = new AccessGate(Key, new Clock());
 
         var (madeUp, _) = await SendAsync(gate, "GET", $"/?{AccessGate.TicketParameter}=ABCDEF");
-        var (posted, reached) = await SendAsync(gate, "POST", $"/quit?{AccessGate.TicketParameter}={gate.NewTicket()}");
+        var (posted, reached) = await SendAsync(
+            gate,
+            "POST",
+            $"/quit?{AccessGate.TicketParameter}={gate.NewTicket()}"
+        );
 
         Assert.Equal(StatusCodes.Status403Forbidden, madeUp.Response.StatusCode);
         Assert.Equal(StatusCodes.Status403Forbidden, posted.Response.StatusCode);
@@ -140,10 +167,14 @@ public class AccessGateTests
     [Fact]
     public async Task A_browser_without_the_key_is_told_to_open_the_app()
     {
-        var (context, _) = await SendAsync(new AccessGate(Key, new Clock()), "GET", "/", r => r.Headers.Accept = "text/html,application/xhtml+xml");
+        var (context, _) = await SendAsync(new AccessGate(Key, new Clock()), "GET", "/", r =>
+            r.Headers.Accept = "text/html,application/xhtml+xml"
+        );
 
         context.Response.Body.Position = 0;
-        var html = await new StreamReader(context.Response.Body).ReadToEndAsync(TestContext.Current.CancellationToken);
+        var html = await new StreamReader(context.Response.Body).ReadToEndAsync(
+            TestContext.Current.CancellationToken
+        );
         Assert.Contains("ArtGrader", html);
         Assert.StartsWith("text/html", context.Response.ContentType);
         Assert.Equal("no-store", context.Response.Headers.CacheControl.ToString());
@@ -152,7 +183,10 @@ public class AccessGateTests
     [Fact]
     public void The_key_is_created_once_and_then_read_again()
     {
-        var folder = Path.Combine(Path.GetTempPath(), "artgrader-test-" + Guid.NewGuid().ToString("N"));
+        var folder = Path.Combine(
+            Path.GetTempPath(),
+            "artgrader-test-" + Guid.NewGuid().ToString("N")
+        );
         try
         {
             var paths = new AppPaths(folder);

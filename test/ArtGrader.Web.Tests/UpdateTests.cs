@@ -13,10 +13,14 @@ namespace ArtGrader.Web.Tests;
 
 public sealed class UpdateTests : IDisposable
 {
-    private const string Download = "https://github.com/oliverchristen/ArtGrader/releases/download/";
+    private const string Download =
+        "https://github.com/oliverchristen/ArtGrader/releases/download/";
     private static readonly Version Current = new(0, 2, 0);
 
-    private readonly string folder = Path.Combine(Path.GetTempPath(), "artgrader-update-" + Guid.NewGuid().ToString("N"));
+    private readonly string folder = Path.Combine(
+        Path.GetTempPath(),
+        "artgrader-update-" + Guid.NewGuid().ToString("N")
+    );
     private readonly FakePreferences preferences = new();
 
     public void Dispose()
@@ -48,7 +52,8 @@ public sealed class UpdateTests : IDisposable
             Release("v0.3.1", prerelease: true),
             Release("v0.3"),
             Release("v0.2"),
-            Release("v0.1"));
+            Release("v0.1")
+        );
 
         var newest = ReleaseFeed.Newest(json, Current, "win-x64");
 
@@ -72,7 +77,9 @@ public sealed class UpdateTests : IDisposable
     [Fact]
     public void There_is_no_update_when_this_is_the_newest_version()
     {
-        Assert.Null(ReleaseFeed.Newest(Releases(Release("v0.2"), Release("v0.1")), Current, "win-x64"));
+        Assert.Null(
+            ReleaseFeed.Newest(Releases(Release("v0.2"), Release("v0.1")), Current, "win-x64")
+        );
     }
 
     [Fact]
@@ -80,7 +87,8 @@ public sealed class UpdateTests : IDisposable
     {
         var json = Releases(
             Release("v0.4", digest: false),
-            Release("v0.3", downloadBase: "https://example.com/"));
+            Release("v0.3", downloadBase: "https://example.com/")
+        );
 
         Assert.Null(ReleaseFeed.Newest(json, Current, "win-x64"));
     }
@@ -91,7 +99,12 @@ public sealed class UpdateTests : IDisposable
     [InlineData(false, true, Architecture.X64, "osx-x64")]
     [InlineData(true, false, Architecture.Arm64, null)]
     [InlineData(false, false, Architecture.X64, null)]
-    public void The_package_matches_the_operating_system_and_processor(bool windows, bool mac, Architecture architecture, string? expected)
+    public void The_package_matches_the_operating_system_and_processor(
+        bool windows,
+        bool mac,
+        Architecture architecture,
+        string? expected
+    )
     {
         Assert.Equal(expected, UpdateTarget.RuntimeIdFor(windows, mac, architecture));
     }
@@ -106,17 +119,25 @@ public sealed class UpdateTests : IDisposable
         bool expected
     )
     {
-        Assert.Equal(expected, new UpdateTarget(Current, runtimeId, installPath).IsDevelopmentBuild);
+        Assert.Equal(
+            expected,
+            new UpdateTarget(Current, runtimeId, installPath).IsDevelopmentBuild
+        );
     }
 
     [Fact]
     public void On_the_mac_the_whole_app_bundle_is_replaced()
     {
         var bundle = Path.Combine(folder, "Applications", "ArtGrader.app");
-        var app = Path.Combine(bundle, "Contents", "Resources", "app") + Path.DirectorySeparatorChar;
+        var app =
+            Path.Combine(bundle, "Contents", "Resources", "app") + Path.DirectorySeparatorChar;
 
         Assert.Equal(bundle, UpdateTarget.AppBundleOf(app));
-        Assert.Null(UpdateTarget.AppBundleOf(Path.Combine(folder, "bin", "Debug") + Path.DirectorySeparatorChar));
+        Assert.Null(
+            UpdateTarget.AppBundleOf(
+                Path.Combine(folder, "bin", "Debug") + Path.DirectorySeparatorChar
+            )
+        );
     }
 
     [Fact]
@@ -124,7 +145,10 @@ public sealed class UpdateTests : IDisposable
     {
         var updater = Updater(_ => Json(Releases(Release("v0.3"))));
 
-        var outcome = await updater.CheckAsync(manual: false, TestContext.Current.CancellationToken);
+        var outcome = await updater.CheckAsync(
+            manual: false,
+            TestContext.Current.CancellationToken
+        );
 
         Assert.Equal(UpdateCheckOutcome.Available, outcome);
         Assert.Equal(new Version(0, 3, 0), updater.Offer?.Version);
@@ -136,10 +160,16 @@ public sealed class UpdateTests : IDisposable
         preferences.SkippedVersion = new Version(0, 3, 0);
         var updater = Updater(_ => Json(Releases(Release("v0.3"))));
 
-        Assert.Equal(UpdateCheckOutcome.UpToDate, await updater.CheckAsync(manual: false, TestContext.Current.CancellationToken));
+        Assert.Equal(
+            UpdateCheckOutcome.UpToDate,
+            await updater.CheckAsync(manual: false, TestContext.Current.CancellationToken)
+        );
         Assert.Null(updater.Offer);
 
-        Assert.Equal(UpdateCheckOutcome.Available, await updater.CheckAsync(manual: true, TestContext.Current.CancellationToken));
+        Assert.Equal(
+            UpdateCheckOutcome.Available,
+            await updater.CheckAsync(manual: true, TestContext.Current.CancellationToken)
+        );
         Assert.NotNull(updater.Offer);
     }
 
@@ -149,7 +179,10 @@ public sealed class UpdateTests : IDisposable
         preferences.SkippedVersion = new Version(0, 3, 0);
         var updater = Updater(_ => Json(Releases(Release("v0.4"), Release("v0.3"))));
 
-        Assert.Equal(UpdateCheckOutcome.Available, await updater.CheckAsync(manual: false, TestContext.Current.CancellationToken));
+        Assert.Equal(
+            UpdateCheckOutcome.Available,
+            await updater.CheckAsync(manual: false, TestContext.Current.CancellationToken)
+        );
     }
 
     [Fact]
@@ -183,10 +216,16 @@ public sealed class UpdateTests : IDisposable
         await updater.CheckAsync(manual: false, TestContext.Current.CancellationToken);
         updater.Later();
 
-        Assert.Equal(UpdateCheckOutcome.UpToDate, await updater.CheckAsync(manual: false, TestContext.Current.CancellationToken));
+        Assert.Equal(
+            UpdateCheckOutcome.UpToDate,
+            await updater.CheckAsync(manual: false, TestContext.Current.CancellationToken)
+        );
         Assert.Null(updater.Offer);
 
-        Assert.Equal(UpdateCheckOutcome.Available, await updater.CheckAsync(manual: true, TestContext.Current.CancellationToken));
+        Assert.Equal(
+            UpdateCheckOutcome.Available,
+            await updater.CheckAsync(manual: true, TestContext.Current.CancellationToken)
+        );
     }
 
     [Fact]
@@ -199,7 +238,10 @@ public sealed class UpdateTests : IDisposable
 
         releases = Releases(Release("v0.4"), Release("v0.3"));
 
-        Assert.Equal(UpdateCheckOutcome.Available, await updater.CheckAsync(manual: false, TestContext.Current.CancellationToken));
+        Assert.Equal(
+            UpdateCheckOutcome.Available,
+            await updater.CheckAsync(manual: false, TestContext.Current.CancellationToken)
+        );
         Assert.Equal(new Version(0, 4, 0), updater.Offer?.Version);
     }
 
@@ -208,11 +250,14 @@ public sealed class UpdateTests : IDisposable
     {
         var requests = 0;
         var clock = new FakeTimeProvider();
-        using var check = new PeriodicUpdateCheck(Updater(_ =>
-        {
-            Interlocked.Increment(ref requests);
-            return Json(Releases(Release("v0.2")));
-        }), clock);
+        using var check = new PeriodicUpdateCheck(
+            Updater(_ =>
+            {
+                Interlocked.Increment(ref requests);
+                return Json(Releases(Release("v0.2")));
+            }),
+            clock
+        );
 
         await check.StartAsync(TestContext.Current.CancellationToken);
         await Eventually(() => Volatile.Read(ref requests) == 1);
@@ -235,11 +280,14 @@ public sealed class UpdateTests : IDisposable
         preferences.CheckAutomatically = false;
         var requests = 0;
         var clock = new FakeTimeProvider();
-        using var check = new PeriodicUpdateCheck(Updater(_ =>
-        {
-            Interlocked.Increment(ref requests);
-            return Json(Releases(Release("v0.2")));
-        }), clock);
+        using var check = new PeriodicUpdateCheck(
+            Updater(_ =>
+            {
+                Interlocked.Increment(ref requests);
+                return Json(Releases(Release("v0.2")));
+            }),
+            clock
+        );
         await check.StartAsync(TestContext.Current.CancellationToken);
 
         clock.Advance(TimeSpan.FromHours(1));
@@ -283,7 +331,10 @@ public sealed class UpdateTests : IDisposable
     {
         var updater = Updater(_ => throw new HttpRequestException("offline"));
 
-        Assert.Equal(UpdateCheckOutcome.Failed, await updater.CheckAsync(manual: true, TestContext.Current.CancellationToken));
+        Assert.Equal(
+            UpdateCheckOutcome.Failed,
+            await updater.CheckAsync(manual: true, TestContext.Current.CancellationToken)
+        );
         Assert.Null(updater.Offer);
     }
 
@@ -291,12 +342,17 @@ public sealed class UpdateTests : IDisposable
     public async Task The_checked_package_is_unpacked_for_installation()
     {
         var package = Package();
-        var updater = Updater(request => request.RequestUri!.AbsolutePath.EndsWith(".zip", StringComparison.Ordinal)
-            ? Bytes(package)
-            : Json(Releases(Release("v0.3", sha256: Sha256(package), size: package.Length))));
+        var updater = Updater(request =>
+            request.RequestUri!.AbsolutePath.EndsWith(".zip", StringComparison.Ordinal)
+                ? Bytes(package)
+                : Json(Releases(Release("v0.3", sha256: Sha256(package), size: package.Length)))
+        );
         await updater.CheckAsync(manual: false, TestContext.Current.CancellationToken);
 
-        var prepared = await updater.PrepareAsync(updater.Offer!, TestContext.Current.CancellationToken);
+        var prepared = await updater.PrepareAsync(
+            updater.Offer!,
+            TestContext.Current.CancellationToken
+        );
 
         Assert.True(File.Exists(Path.Combine(prepared.NewContent, "ArtGrader.exe")));
         Assert.Equal(Path.Combine(folder, "install"), prepared.InstallPath);
@@ -306,13 +362,23 @@ public sealed class UpdateTests : IDisposable
     public async Task A_package_with_a_wrong_checksum_is_not_installed()
     {
         var package = Package();
-        var updater = Updater(request => request.RequestUri!.AbsolutePath.EndsWith(".zip", StringComparison.Ordinal)
-            ? Bytes(package)
-            : Json(Releases(Release("v0.3", sha256: new string('0', 64), size: package.Length))));
+        var updater = Updater(request =>
+            request.RequestUri!.AbsolutePath.EndsWith(".zip", StringComparison.Ordinal)
+                ? Bytes(package)
+                : Json(Releases(Release("v0.3", sha256: new string('0', 64), size: package.Length)))
+        );
         await updater.CheckAsync(manual: false, TestContext.Current.CancellationToken);
 
-        await Assert.ThrowsAsync<InvalidDataException>(() => updater.PrepareAsync(updater.Offer!, TestContext.Current.CancellationToken));
-        Assert.Empty(Directory.EnumerateFiles(new AppPaths(Path.Combine(folder, "data")).Updates, "ArtGrader.exe", SearchOption.AllDirectories));
+        await Assert.ThrowsAsync<InvalidDataException>(() =>
+            updater.PrepareAsync(updater.Offer!, TestContext.Current.CancellationToken)
+        );
+        Assert.Empty(
+            Directory.EnumerateFiles(
+                new AppPaths(Path.Combine(folder, "data")).Updates,
+                "ArtGrader.exe",
+                SearchOption.AllDirectories
+            )
+        );
     }
 
     private Updater Updater(Func<HttpRequestMessage, HttpResponseMessage> respond) =>
@@ -321,7 +387,8 @@ public sealed class UpdateTests : IDisposable
             preferences,
             new AppPaths(Path.Combine(folder, "data")),
             new UpdateTarget(Current, "win-x64", Path.Combine(folder, "install")),
-            NullLogger<Updater>.Instance);
+            NullLogger<Updater>.Instance
+        );
 
     private static byte[] Package()
     {
@@ -350,14 +417,18 @@ public sealed class UpdateTests : IDisposable
         bool digest = true,
         string downloadBase = Download,
         string? sha256 = null,
-        long size = 1000) =>
+        long size = 1000
+    ) =>
         new
         {
             tag_name = tag,
             draft,
             prerelease,
             html_url = $"https://github.com/oliverchristen/ArtGrader/releases/tag/{tag}",
-            assets = (assets ?? ["ArtGrader-win-x64.zip", "ArtGrader-osx-arm64.zip", "ArtGrader-osx-x64.zip"]).Select(name => new
+            assets = (
+                assets
+                ?? ["ArtGrader-win-x64.zip", "ArtGrader-osx-arm64.zip", "ArtGrader-osx-x64.zip"]
+            ).Select(name => new
             {
                 name,
                 size,
@@ -367,14 +438,21 @@ public sealed class UpdateTests : IDisposable
         };
 
     private static HttpResponseMessage Json(string json) =>
-        new(HttpStatusCode.OK) { Content = new StringContent(json, Encoding.UTF8, "application/json") };
+        new(HttpStatusCode.OK)
+        {
+            Content = new StringContent(json, Encoding.UTF8, "application/json"),
+        };
 
-    private static HttpResponseMessage Bytes(byte[] bytes) => new(HttpStatusCode.OK) { Content = new ByteArrayContent(bytes) };
+    private static HttpResponseMessage Bytes(byte[] bytes) =>
+        new(HttpStatusCode.OK) { Content = new ByteArrayContent(bytes) };
 
-    private sealed class FakeHandler(Func<HttpRequestMessage, HttpResponseMessage> respond) : HttpMessageHandler
+    private sealed class FakeHandler(Func<HttpRequestMessage, HttpResponseMessage> respond)
+        : HttpMessageHandler
     {
-        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
-            Task.FromResult(respond(request));
+        protected override Task<HttpResponseMessage> SendAsync(
+            HttpRequestMessage request,
+            CancellationToken cancellationToken
+        ) => Task.FromResult(respond(request));
     }
 
     private sealed class FakePreferences : IUpdatePreferences

@@ -21,7 +21,10 @@ public sealed class LocalRedactionFinder(OllamaGateway ollama, IAiSettingsSource
         try
         {
             var installed = await ollama.ListModelsAsync(current.OllamaUrl, cancellationToken);
-            model = LocalModelCatalog.PickInstalled(installed.Where(m => !m.Cloud).Select(m => m.Name), current.OllamaModel);
+            model = LocalModelCatalog.PickInstalled(
+                installed.Where(m => !m.Cloud).Select(m => m.Name),
+                current.OllamaModel
+            );
         }
         catch (ModelException)
         {
@@ -32,7 +35,8 @@ public sealed class LocalRedactionFinder(OllamaGateway ollama, IAiSettingsSource
     }
 
     /// <summary>The instructions; the AI names its reasons in the app language, because the teacher reads them.</summary>
-    private static string System => SystemTemplate.Replace("{language}", Prompts.OutputLanguage, StringComparison.Ordinal);
+    private static string System =>
+        SystemTemplate.Replace("{language}", Prompts.OutputLanguage, StringComparison.Ordinal);
 
     private const string SystemTemplate = """
         You help a teacher to make a document for school anonymous before it goes to an AI.
@@ -49,14 +53,19 @@ public sealed class LocalRedactionFinder(OllamaGateway ollama, IAiSettingsSource
         If there are no such passages, return an empty list.
         """;
 
-    public async Task<IReadOnlyList<(string Text, string Reason)>> FindAsync(string text, CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<(string Text, string Reason)>> FindAsync(
+        string text,
+        CancellationToken cancellationToken
+    )
     {
         if (string.IsNullOrWhiteSpace(text))
         {
             return [];
         }
         var model = await AvailableModelAsync(cancellationToken)
-            ?? throw new ModelNotConfiguredException(T("No local model is installed, or Ollama is not running."));
+            ?? throw new ModelNotConfiguredException(
+                T("No local model is installed, or Ollama is not running.")
+            );
         var document = text.Length > MaxCharacters ? text[..MaxCharacters] : text;
         var response = await ollama.CompleteJsonAsync(
             new ModelJsonRequest(
@@ -67,46 +76,55 @@ public sealed class LocalRedactionFinder(OllamaGateway ollama, IAiSettingsSource
                 MaxTokens: 2000,
                 Quick: true,
                 LocalOnly: true,
-                Model: model),
-            cancellationToken);
+                Model: model
+            ),
+            cancellationToken
+        );
 
         try
         {
             var passages = JsonNode.Parse(response.Json)?["passages"]?.AsArray() ?? [];
             return passages
                 .Select(p => ((string?)p?["text"] ?? "", (string?)p?["reason"] ?? ""))
-                .Where(p => p.Item1.Trim().Length >= 2 && text.Contains(p.Item1.Trim(), StringComparison.OrdinalIgnoreCase))
+                .Where(p =>
+                    p.Item1.Trim().Length >= 2
+                    && text.Contains(p.Item1.Trim(), StringComparison.OrdinalIgnoreCase)
+                )
                 .Select(p => (p.Item1.Trim(), p.Item2.Trim()))
                 .ToList();
         }
         catch (Exception ex) when (ex is JsonException or InvalidOperationException)
         {
-            throw new ModelException(T("The local model did not return a readable answer. Please try again."), ex);
+            throw new ModelException(
+                T("The local model did not return a readable answer. Please try again."),
+                ex
+            );
         }
     }
 
-    private static JsonObject Schema() => new()
-    {
-        ["type"] = "object",
-        ["properties"] = new JsonObject
+    private static JsonObject Schema() =>
+        new()
         {
-            ["passages"] = new JsonObject
+            ["type"] = "object",
+            ["properties"] = new JsonObject
             {
-                ["type"] = "array",
-                ["items"] = new JsonObject
+                ["passages"] = new JsonObject
                 {
-                    ["type"] = "object",
-                    ["properties"] = new JsonObject
+                    ["type"] = "array",
+                    ["items"] = new JsonObject
                     {
-                        ["text"] = new JsonObject { ["type"] = "string" },
-                        ["reason"] = new JsonObject { ["type"] = "string" },
+                        ["type"] = "object",
+                        ["properties"] = new JsonObject
+                        {
+                            ["text"] = new JsonObject { ["type"] = "string" },
+                            ["reason"] = new JsonObject { ["type"] = "string" },
+                        },
+                        ["required"] = new JsonArray("text", "reason"),
+                        ["additionalProperties"] = false,
                     },
-                    ["required"] = new JsonArray("text", "reason"),
-                    ["additionalProperties"] = false,
                 },
             },
-        },
-        ["required"] = new JsonArray("passages"),
-        ["additionalProperties"] = false,
-    };
+            ["required"] = new JsonArray("passages"),
+            ["additionalProperties"] = false,
+        };
 }

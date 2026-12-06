@@ -25,7 +25,11 @@ public sealed record FirewallProfile(string Name, bool Enabled, bool AllowsInbou
 public sealed record FirewallRule(bool Enabled, bool Inbound, bool Allow, string Profiles);
 
 /// <summary>What the firewall knows: its profiles, the categories of the connected networks and the rules for ArtGrader.</summary>
-public sealed record FirewallSnapshot(IReadOnlyList<FirewallProfile> Profiles, IReadOnlyList<string> Networks, IReadOnlyList<FirewallRule> Rules);
+public sealed record FirewallSnapshot(
+    IReadOnlyList<FirewallProfile> Profiles,
+    IReadOnlyList<string> Networks,
+    IReadOnlyList<FirewallRule> Rules
+);
 
 public static class FirewallRules
 {
@@ -34,14 +38,21 @@ public static class FirewallRules
     {
         foreach (var profile in snapshot.Networks.Select(ProfileOf).Distinct())
         {
-            var setting = snapshot.Profiles.FirstOrDefault(p => p.Name.Equals(profile, StringComparison.OrdinalIgnoreCase));
+            var setting = snapshot.Profiles.FirstOrDefault(p =>
+                p.Name.Equals(profile, StringComparison.OrdinalIgnoreCase)
+            );
             if (setting is null || !setting.Enabled)
             {
                 continue;
             }
-            var rules = snapshot.Rules.Where(r => r.Enabled && r.Inbound && Covers(r, profile)).ToList();
+            var rules = snapshot
+                .Rules.Where(r => r.Enabled && r.Inbound && Covers(r, profile))
+                .ToList();
             // As in Windows, a block rule wins over an allow rule.
-            if (rules.Any(r => !r.Allow) || (!setting.AllowsInboundByDefault && !rules.Any(r => r.Allow)))
+            if (
+                rules.Any(r => !r.Allow)
+                || (!setting.AllowsInboundByDefault && !rules.Any(r => r.Allow))
+            )
             {
                 return FirewallState.Blocked;
             }
@@ -55,7 +66,8 @@ public static class FirewallRules
 
     private static bool Covers(FirewallRule rule, string profile) =>
         rule.Profiles.Equals("Any", StringComparison.OrdinalIgnoreCase)
-        || rule.Profiles.Split(',', StringSplitOptions.TrimEntries).Contains(profile, StringComparer.OrdinalIgnoreCase);
+        || rule.Profiles.Split(',', StringSplitOptions.TrimEntries)
+            .Contains(profile, StringComparer.OrdinalIgnoreCase);
 }
 
 /// <summary>
@@ -104,7 +116,8 @@ public sealed class WindowsFirewall(ILogger<WindowsFirewall> logger, TimeSpan? r
             .Select(p => new FirewallProfile(
                 Text(p, "Name"),
                 Text(p, "Enabled") == "True",
-                Text(p, "DefaultInboundAction") == "Allow"))
+                Text(p, "DefaultInboundAction") == "Allow"
+            ))
             .ToList();
         var networks = Items(root, "Networks").Select(n => n.GetString() ?? "").ToList();
         var rules = Items(root, "Rules")
@@ -112,13 +125,17 @@ public sealed class WindowsFirewall(ILogger<WindowsFirewall> logger, TimeSpan? r
                 Text(r, "Enabled") == "True",
                 Text(r, "Direction") == "Inbound",
                 Text(r, "Action") == "Allow",
-                Text(r, "Profile")))
+                Text(r, "Profile")
+            ))
             .ToList();
         return new FirewallSnapshot(profiles, networks, rules);
     }
 
     /// <summary>Null when the firewall cannot be read; then ArtGrader carries on as if it were open.</summary>
-    public async Task<FirewallState?> CheckAsync(string program, CancellationToken cancellationToken)
+    public async Task<FirewallState?> CheckAsync(
+        string program,
+        CancellationToken cancellationToken
+    )
     {
         if (!OperatingSystem.IsWindows())
         {
@@ -142,14 +159,23 @@ public sealed class WindowsFirewall(ILogger<WindowsFirewall> logger, TimeSpan? r
             }
             return FirewallRules.Evaluate(Parse(await output));
         }
-        catch (Exception ex) when (ex is Win32Exception or InvalidOperationException or JsonException or OperationCanceledException)
+        catch (Exception ex)
+            when (ex
+                    is Win32Exception
+                        or InvalidOperationException
+                        or JsonException
+                        or OperationCanceledException
+            )
         {
             logger.LogWarning(ex, "Reading the firewall failed.");
             return null;
         }
     }
 
-    public async Task<FirewallChange> AllowAsync(string program, CancellationToken cancellationToken)
+    public async Task<FirewallChange> AllowAsync(
+        string program,
+        CancellationToken cancellationToken
+    )
     {
         var start = PowerShell(AllowScript(program));
         start.UseShellExecute = true;
@@ -162,7 +188,10 @@ public sealed class WindowsFirewall(ILogger<WindowsFirewall> logger, TimeSpan? r
             await process.WaitForExitAsync(timeout.Token);
             if (process.ExitCode != 0)
             {
-                logger.LogWarning("Allowing ArtGrader in the firewall ended with exit code {Code}.", process.ExitCode);
+                logger.LogWarning(
+                    "Allowing ArtGrader in the firewall ended with exit code {Code}.",
+                    process.ExitCode
+                );
                 return FirewallChange.Failed;
             }
         }
@@ -170,25 +199,31 @@ public sealed class WindowsFirewall(ILogger<WindowsFirewall> logger, TimeSpan? r
         {
             return FirewallChange.Cancelled;
         }
-        catch (Exception ex) when (ex is Win32Exception or InvalidOperationException or OperationCanceledException)
+        catch (Exception ex)
+            when (ex is Win32Exception or InvalidOperationException or OperationCanceledException)
         {
             logger.LogWarning(ex, "Allowing ArtGrader in the firewall failed.");
             return FirewallChange.Failed;
         }
-        return await CheckAsync(program, cancellationToken) == FirewallState.Blocked ? FirewallChange.Failed : FirewallChange.Allowed;
+        return await CheckAsync(program, cancellationToken) == FirewallState.Blocked
+            ? FirewallChange.Failed
+            : FirewallChange.Allowed;
     }
 
-    private static ProcessStartInfo PowerShell(string script) => new()
-    {
-        FileName = "powershell.exe",
-        Arguments = "-NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden -EncodedCommand "
-            + Convert.ToBase64String(Encoding.Unicode.GetBytes(script)),
-        UseShellExecute = false,
-        CreateNoWindow = true,
-        WindowStyle = ProcessWindowStyle.Hidden,
-    };
+    private static ProcessStartInfo PowerShell(string script) =>
+        new()
+        {
+            FileName = "powershell.exe",
+            Arguments =
+                "-NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden -EncodedCommand "
+                + Convert.ToBase64String(Encoding.Unicode.GetBytes(script)),
+            UseShellExecute = false,
+            CreateNoWindow = true,
+            WindowStyle = ProcessWindowStyle.Hidden,
+        };
 
-    private static string Quote(string text) => "'" + text.Replace("'", "''", StringComparison.Ordinal) + "'";
+    private static string Quote(string text) =>
+        "'" + text.Replace("'", "''", StringComparison.Ordinal) + "'";
 
     // ConvertTo-Json writes a list with one entry as the entry itself.
     private static IEnumerable<JsonElement> Items(JsonElement root, string name) =>

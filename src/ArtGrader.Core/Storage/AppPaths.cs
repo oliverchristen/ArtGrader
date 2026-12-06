@@ -44,7 +44,11 @@ public sealed class AppPaths
     {
         if (OperatingSystem.IsMacOS())
         {
-            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Library", "Application Support");
+            return Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
+                "Library",
+                "Application Support"
+            );
         }
         return Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
     }

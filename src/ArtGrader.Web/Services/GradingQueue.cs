@@ -12,7 +12,8 @@ public sealed class GradingEvents
 {
     public event Action<Guid, Guid>? SubmissionChanged;
 
-    public void Raise(Guid examId, Guid submissionId) => SubmissionChanged?.Invoke(examId, submissionId);
+    public void Raise(Guid examId, Guid submissionId) =>
+        SubmissionChanged?.Invoke(examId, submissionId);
 }
 
 public sealed class GradingQueue(
@@ -22,10 +23,14 @@ public sealed class GradingQueue(
     SubmissionGradingService grading,
     GradingEvents events,
     IAiSettingsSource settings,
-    ILogger<GradingQueue> logger) : BackgroundService
+    ILogger<GradingQueue> logger
+) : BackgroundService
 {
     private const int Parallelism = 3;
-    private readonly Channel<(Guid ExamId, Guid SubmissionId)> channel = Channel.CreateUnbounded<(Guid, Guid)>();
+    private readonly Channel<(Guid ExamId, Guid SubmissionId)> channel = Channel.CreateUnbounded<(
+        Guid,
+        Guid
+    )>();
     private readonly SemaphoreSlim localModelGate = new(1, 1);
     private int active;
 
@@ -61,15 +66,24 @@ public sealed class GradingQueue(
             {
                 return;
             }
-            catch (Exception ex) when (ex is ModelException or UnsupportedImageException or IOException)
+            catch (Exception ex)
+                when (ex is ModelException or UnsupportedImageException or IOException)
             {
                 logger.LogWarning(ex, "Grading of submission {SubmissionId} failed", submissionId);
                 await repository.SetStatusAsync(submissionId, SubmissionStatus.Failed, ex.Message);
             }
             catch (Exception ex)
             {
-                logger.LogError(ex, "Unexpected error while grading submission {SubmissionId}", submissionId);
-                await repository.SetStatusAsync(submissionId, SubmissionStatus.Failed, T("Unexpected error: {0}", ex.Message));
+                logger.LogError(
+                    ex,
+                    "Unexpected error while grading submission {SubmissionId}",
+                    submissionId
+                );
+                await repository.SetStatusAsync(
+                    submissionId,
+                    SubmissionStatus.Failed,
+                    T("Unexpected error: {0}", ex.Message)
+                );
             }
             finally
             {
@@ -79,7 +93,11 @@ public sealed class GradingQueue(
         }
     }
 
-    private async Task GradeAsync(Guid examId, Guid submissionId, CancellationToken cancellationToken)
+    private async Task GradeAsync(
+        Guid examId,
+        Guid submissionId,
+        CancellationToken cancellationToken
+    )
     {
         var exam = await repository.GetAsync(examId);
         var submission = exam?.Submissions.FirstOrDefault(s => s.Id == submissionId);
@@ -112,7 +130,11 @@ public sealed class GradingQueue(
         }
     }
 
-    private async Task GradeLockedAsync(Exam exam, Submission submission, CancellationToken cancellationToken)
+    private async Task GradeLockedAsync(
+        Exam exam,
+        Submission submission,
+        CancellationToken cancellationToken
+    )
     {
         var examId = exam.Id;
         var submissionId = submission.Id;
@@ -122,29 +144,53 @@ public sealed class GradingQueue(
         var images = new List<byte[]>();
         foreach (var image in submission.Images)
         {
-            images.Add(ImageCover.Apply(await files.ReadAsync(image.RelativePath, cancellationToken), image.Covers, image.Crop));
+            images.Add(
+                ImageCover.Apply(
+                    await files.ReadAsync(image.RelativePath, cancellationToken),
+                    image.Covers,
+                    image.Crop
+                )
+            );
         }
 
         var exercisePages = new List<byte[]>();
         foreach (var page in exam.PagesOf(DocumentKind.Task))
         {
-            exercisePages.Add(ImageCover.Apply(await files.ReadAsync(page.RelativePath, cancellationToken), page.Covers, page.Crop));
+            exercisePages.Add(
+                ImageCover.Apply(
+                    await files.ReadAsync(page.RelativePath, cancellationToken),
+                    page.Covers,
+                    page.Crop
+                )
+            );
         }
 
         var lessonPages = new List<byte[]>();
         foreach (var page in exam.PagesOf(DocumentKind.Lesson))
         {
-            lessonPages.Add(ImageCover.Apply(await files.ReadAsync(page.RelativePath, cancellationToken), page.Covers, page.Crop));
+            lessonPages.Add(
+                ImageCover.Apply(
+                    await files.ReadAsync(page.RelativePath, cancellationToken),
+                    page.Covers,
+                    page.Crop
+                )
+            );
         }
 
-        var suggestion = await grading.GradeAsync(GradingContext.From(exam, exercisePages, lessonPages), images, cancellationToken);
+        var suggestion = await grading.GradeAsync(
+            GradingContext.From(exam, exercisePages, lessonPages),
+            images,
+            cancellationToken
+        );
         await StoreAsync(submissionId, suggestion);
     }
 
     private async Task StoreAsync(Guid submissionId, GradingSuggestion suggestion)
     {
         await using var db = await dbFactory.CreateDbContextAsync();
-        var submission = await db.Submissions.Include(s => s.Assessments).FirstOrDefaultAsync(s => s.Id == submissionId);
+        var submission = await db
+            .Submissions.Include(s => s.Assessments)
+            .FirstOrDefaultAsync(s => s.Id == submissionId);
         if (submission?.Status != SubmissionStatus.Grading)
         {
             // Deleted, or reset because the criteria were replaced while the AI was assessing: the result is for the old criteria.
@@ -152,10 +198,16 @@ public sealed class GradingQueue(
         }
         foreach (var item in suggestion.Criteria)
         {
-            var assessment = submission.Assessments.FirstOrDefault(a => a.CriterionId == item.CriterionId);
+            var assessment = submission.Assessments.FirstOrDefault(a =>
+                a.CriterionId == item.CriterionId
+            );
             if (assessment is null)
             {
-                assessment = new CriterionAssessment { SubmissionId = submissionId, CriterionId = item.CriterionId };
+                assessment = new CriterionAssessment
+                {
+                    SubmissionId = submissionId,
+                    CriterionId = item.CriterionId,
+                };
                 db.Assessments.Add(assessment);
             }
             assessment.AiLevel = item.Level;
@@ -181,6 +233,7 @@ public sealed class GradingQueue(
             suggestion.Usage.InputTokens,
             suggestion.Usage.OutputTokens,
             suggestion.Usage.CacheReadTokens,
-            suggestion.Usage.CacheWriteTokens);
+            suggestion.Usage.CacheWriteTokens
+        );
     }
 }

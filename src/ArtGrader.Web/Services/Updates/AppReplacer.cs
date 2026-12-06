@@ -13,14 +13,19 @@ public static class AppReplacer
 
     public static void ReplaceFolder(string newFolder, string installFolder)
     {
-        var relatives = Directory.EnumerateFiles(newFolder, "*", SearchOption.AllDirectories)
+        var relatives = Directory
+            .EnumerateFiles(newFolder, "*", SearchOption.AllDirectories)
             .Select(f => Path.GetRelativePath(newFolder, f))
             .ToList();
         var renamed = new List<string>();
         var copied = new List<string>();
         try
         {
-            foreach (var target in relatives.Select(r => Path.Combine(installFolder, r)).Where(File.Exists))
+            foreach (
+                var target in relatives
+                    .Select(r => Path.Combine(installFolder, r))
+                    .Where(File.Exists)
+            )
             {
                 var old = target + OldSuffix;
                 File.Delete(old);
@@ -69,10 +74,22 @@ public static class AppReplacer
         if (!OperatingSystem.IsWindows())
         {
             // The package may lose the execute rights on the way; without them macOS cannot start ArtGrader.
-            const UnixFileMode Executable = UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute
-                | UnixFileMode.GroupRead | UnixFileMode.GroupExecute | UnixFileMode.OtherRead | UnixFileMode.OtherExecute;
-            File.SetUnixFileMode(Path.Combine(bundle, "Contents", "MacOS", "ArtGrader"), Executable);
-            File.SetUnixFileMode(Path.Combine(bundle, "Contents", "Resources", "app", "ArtGrader"), Executable);
+            const UnixFileMode Executable =
+                UnixFileMode.UserRead
+                | UnixFileMode.UserWrite
+                | UnixFileMode.UserExecute
+                | UnixFileMode.GroupRead
+                | UnixFileMode.GroupExecute
+                | UnixFileMode.OtherRead
+                | UnixFileMode.OtherExecute;
+            File.SetUnixFileMode(
+                Path.Combine(bundle, "Contents", "MacOS", "ArtGrader"),
+                Executable
+            );
+            File.SetUnixFileMode(
+                Path.Combine(bundle, "Contents", "Resources", "app", "ArtGrader"),
+                Executable
+            );
         }
     }
 
@@ -92,7 +109,8 @@ public static class AppReplacer
                 Directory.Move(old, bundle);
                 return;
             }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException && attempt < Attempts)
+            catch (Exception ex)
+                when (ex is IOException or UnauthorizedAccessException && attempt < Attempts)
             {
                 Thread.Sleep(TimeSpan.FromMilliseconds(100 * attempt));
             }
@@ -111,7 +129,13 @@ public static class AppReplacer
         {
             return;
         }
-        foreach (var file in Directory.EnumerateFiles(installPath, "*" + OldSuffix, SearchOption.AllDirectories))
+        foreach (
+            var file in Directory.EnumerateFiles(
+                installPath,
+                "*" + OldSuffix,
+                SearchOption.AllDirectories
+            )
+        )
         {
             try
             {

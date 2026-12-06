@@ -16,15 +16,29 @@ public sealed record ModelJsonRequest(
     int MaxTokens = 16000,
     bool Quick = false,
     bool LocalOnly = false,
-    string? Model = null);
+    string? Model = null
+);
 
-public sealed record ModelJsonResponse(string Json, string Model, ModelUsage Usage, AiProvider Provider = AiProvider.Anthropic);
+public sealed record ModelJsonResponse(
+    string Json,
+    string Model,
+    ModelUsage Usage,
+    AiProvider Provider = AiProvider.Anthropic
+);
 
-public sealed record ModelUsage(long InputTokens, long OutputTokens, long CacheReadTokens, long CacheWriteTokens);
+public sealed record ModelUsage(
+    long InputTokens,
+    long OutputTokens,
+    long CacheReadTokens,
+    long CacheWriteTokens
+);
 
 public interface IModelGateway
 {
-    Task<ModelJsonResponse> CompleteJsonAsync(ModelJsonRequest request, CancellationToken cancellationToken);
+    Task<ModelJsonResponse> CompleteJsonAsync(
+        ModelJsonRequest request,
+        CancellationToken cancellationToken
+    );
 }
 
 public enum AiProvider
@@ -39,7 +53,8 @@ public sealed record AiSettings(
     string Model,
     string Effort,
     string OllamaUrl,
-    string? OllamaModel)
+    string? OllamaModel
+)
 {
     public const string DefaultModel = "claude-opus-5-5";
     public const string DefaultEffort = "high";

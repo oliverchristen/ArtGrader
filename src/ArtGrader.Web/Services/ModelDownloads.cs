@@ -3,7 +3,11 @@ using ArtGrader.Core.Ai;
 
 namespace ArtGrader.Web.Services;
 
-public sealed class ModelDownloads(OllamaGateway ollama, SettingsStore settings, ILogger<ModelDownloads> logger)
+public sealed class ModelDownloads(
+    OllamaGateway ollama,
+    SettingsStore settings,
+    ILogger<ModelDownloads> logger
+)
 {
     private readonly ConcurrentDictionary<string, DownloadState> running = new();
 
@@ -11,7 +15,8 @@ public sealed class ModelDownloads(OllamaGateway ollama, SettingsStore settings,
 
     public bool IsBusy => running.Values.Any(s => !s.Done && s.Error is null);
 
-    public DownloadState? Get(string model) => running.TryGetValue(model, out var state) ? state : null;
+    public DownloadState? Get(string model) =>
+        running.TryGetValue(model, out var state) ? state : null;
 
     public void Start(string model)
     {

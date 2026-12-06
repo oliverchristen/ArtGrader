@@ -13,9 +13,17 @@ public class LifetimeTests
     [InlineData(0, false, 29, false)]
     [InlineData(1, false, 120, false)]
     [InlineData(0, true, 120, false)]
-    public void ArtGrader_stops_only_when_no_tab_is_open_and_nothing_runs(int tabs, bool busy, int minutes, bool expected)
+    public void ArtGrader_stops_only_when_no_tab_is_open_and_nothing_runs(
+        int tabs,
+        bool busy,
+        int minutes,
+        bool expected
+    )
     {
-        Assert.Equal(expected, IdleShutdown.ShouldStop(tabs, busy, Start, Start.AddMinutes(minutes), Idle));
+        Assert.Equal(
+            expected,
+            IdleShutdown.ShouldStop(tabs, busy, Start, Start.AddMinutes(minutes), Idle)
+        );
     }
 
     [Fact]
@@ -44,10 +52,16 @@ public class LifetimeTests
             using (var provider = new FileLoggerProvider(folder))
             {
                 var logger = provider.CreateLogger("ArtGrader.Test");
-                logger.LogWarning(new InvalidOperationException("broken"), "Grading of {Id} failed", 7);
+                logger.LogWarning(
+                    new InvalidOperationException("broken"),
+                    "Grading of {Id} failed",
+                    7
+                );
             }
 
-            var text = File.ReadAllText(Assert.Single(Directory.GetFiles(folder, "artgrader-*.log")));
+            var text = File.ReadAllText(
+                Assert.Single(Directory.GetFiles(folder, "artgrader-*.log"))
+            );
             Assert.Contains("[Warning] ArtGrader.Test: Grading of 7 failed", text);
             Assert.Contains("InvalidOperationException: broken", text);
         }

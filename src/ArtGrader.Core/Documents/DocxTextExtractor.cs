@@ -38,7 +38,12 @@ public static class DocxTextExtractor
         foreach (var row in table.Elements<TableRow>())
         {
             var cells = row.Elements<TableCell>()
-                .Select(cell => string.Join(" ", cell.Elements<Paragraph>().Select(ParagraphText).Where(t => t.Length > 0)))
+                .Select(cell =>
+                    string.Join(
+                        " ",
+                        cell.Elements<Paragraph>().Select(ParagraphText).Where(t => t.Length > 0)
+                    )
+                )
                 .ToList();
             if (cells.All(string.IsNullOrWhiteSpace))
             {

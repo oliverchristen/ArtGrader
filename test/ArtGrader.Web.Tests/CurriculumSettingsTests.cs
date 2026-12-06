@@ -7,7 +7,10 @@ namespace ArtGrader.Web.Tests;
 
 public sealed class CurriculumSettingsTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), $"artgrader-curriculum-{Guid.NewGuid():N}");
+    private readonly string root = Path.Combine(
+        Path.GetTempPath(),
+        $"artgrader-curriculum-{Guid.NewGuid():N}"
+    );
 
     public void Dispose() => Directory.Delete(root, recursive: true);
 
@@ -15,7 +18,9 @@ public sealed class CurriculumSettingsTests : IDisposable
     public void The_chosen_curriculum_is_kept_after_a_restart()
     {
         var paths = new AppPaths(root);
-        new SettingsStore(paths, new EphemeralDataProtectionProvider()).SaveCurriculum(CurriculumKind.Per);
+        new SettingsStore(paths, new EphemeralDataProtectionProvider()).SaveCurriculum(
+            CurriculumKind.Per
+        );
 
         var settings = new SettingsStore(paths, new EphemeralDataProtectionProvider());
 

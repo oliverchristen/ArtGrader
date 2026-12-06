@@ -8,7 +8,8 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
     public async Task<List<ExamSummary>> ListAsync()
     {
         await using var db = await factory.CreateDbContextAsync();
-        var exams = await db.Exams.AsNoTracking()
+        var exams = await db
+            .Exams.AsNoTracking()
             .Select(e => new ExamSummary(
                 e.Id,
                 e.Title,
@@ -17,17 +18,37 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
                 e.Submissions.Count,
                 e.Submissions.Count(s => s.Status == SubmissionStatus.Completed),
                 e.Submissions.SelectMany(s => s.Images).Count(),
-                new List<string>()))
+                new List<string>()
+            ))
             .ToListAsync();
 
         var examIds = exams.Select(e => e.Id).ToList();
-        var covers = await db.Images.AsNoTracking()
-            .Join(db.Submissions, i => i.SubmissionId, s => s.Id, (i, s) => new { s.ExamId, s.CreatedAt, i.Order, i.RelativePath })
+        var covers = await db
+            .Images.AsNoTracking()
+            .Join(
+                db.Submissions,
+                i => i.SubmissionId,
+                s => s.Id,
+                (i, s) =>
+                    new
+                    {
+                        s.ExamId,
+                        s.CreatedAt,
+                        i.Order,
+                        i.RelativePath,
+                    }
+            )
             .Where(x => examIds.Contains(x.ExamId) && x.Order == 0)
             .ToListAsync();
         foreach (var exam in exams)
         {
-            exam.Covers.AddRange(covers.Where(c => c.ExamId == exam.Id).OrderBy(c => c.CreatedAt).Take(3).Select(c => c.RelativePath));
+            exam.Covers.AddRange(
+                covers
+                    .Where(c => c.ExamId == exam.Id)
+                    .OrderBy(c => c.CreatedAt)
+                    .Take(3)
+                    .Select(c => c.RelativePath)
+            );
         }
         return exams.OrderByDescending(e => e.Date).ThenBy(e => e.Title).ToList();
     }
@@ -35,10 +56,14 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
     public async Task<Exam?> GetAsync(Guid id)
     {
         await using var db = await factory.CreateDbContextAsync();
-        var exam = await db.Exams.AsNoTracking()
-            .Include(e => e.Categories).ThenInclude(c => c.Criteria)
-            .Include(e => e.Submissions).ThenInclude(s => s.Images)
-            .Include(e => e.Submissions).ThenInclude(s => s.Assessments)
+        var exam = await db
+            .Exams.AsNoTracking()
+            .Include(e => e.Categories)
+                .ThenInclude(c => c.Criteria)
+            .Include(e => e.Submissions)
+                .ThenInclude(s => s.Images)
+            .Include(e => e.Submissions)
+                .ThenInclude(s => s.Assessments)
             .Include(e => e.Pages)
             .AsSplitQuery()
             .FirstOrDefaultAsync(e => e.Id == id);
@@ -50,7 +75,9 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
                 category.Criteria = category.Criteria.OrderBy(k => k.Order).ToList();
             }
             exam.Pages = exam.Pages.OrderBy(p => p.Kind).ThenBy(p => p.Order).ToList();
-            exam.Submissions = exam.Submissions.OrderBy(s => s.StudentName, StringComparer.CurrentCultureIgnoreCase).ToList();
+            exam.Submissions = exam
+                .Submissions.OrderBy(s => s.StudentName, StringComparer.CurrentCultureIgnoreCase)
+                .ToList();
             foreach (var submission in exam.Submissions)
             {
                 submission.Images = submission.Images.OrderBy(i => i.Order).ToList();
@@ -59,10 +86,21 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
         return exam;
     }
 
-    public async Task<Exam> CreateAsync(string title, string schoolClass, DateOnly date, bool withoutAi = false)
+    public async Task<Exam> CreateAsync(
+        string title,
+        string schoolClass,
+        DateOnly date,
+        bool withoutAi = false
+    )
     {
         await using var db = await factory.CreateDbContextAsync();
-        var exam = new Exam { Title = title.Trim(), SchoolClass = schoolClass.Trim(), Date = date, WithoutAi = withoutAi };
+        var exam = new Exam
+        {
+            Title = title.Trim(),
+            SchoolClass = schoolClass.Trim(),
+            Date = date,
+            WithoutAi = withoutAi,
+        };
         db.Exams.Add(exam);
         await db.SaveChangesAsync();
         return exam;
@@ -77,7 +115,12 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
     }
 
     /// <summary>Saves title, class and date from the page header. An empty title keeps the current one.</summary>
-    public async Task<string> SaveExamHeaderAsync(Guid examId, string title, string schoolClass, DateOnly date)
+    public async Task<string> SaveExamHeaderAsync(
+        Guid examId,
+        string title,
+        string schoolClass,
+        DateOnly date
+    )
     {
         await using var db = await factory.CreateDbContextAsync();
         var exam = await db.Exams.FirstAsync(e => e.Id == examId);
@@ -109,7 +152,9 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
         exam.WithoutAi = withoutAi;
         if (withoutAi)
         {
-            foreach (var submission in exam.Submissions.Where(s => s.Status == SubmissionStatus.Queued))
+            foreach (
+                var submission in exam.Submissions.Where(s => s.Status == SubmissionStatus.Queued)
+            )
             {
                 submission.Status = SubmissionStatus.New;
             }
@@ -152,11 +197,16 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
     public async Task SaveRubricAsync(Guid examId, IReadOnlyList<RubricCategory> categories)
     {
         await using var db = await factory.CreateDbContextAsync();
-        var existing = await db.Categories.Include(c => c.Criteria).Where(c => c.ExamId == examId).ToListAsync();
+        var existing = await db
+            .Categories.Include(c => c.Criteria)
+            .Where(c => c.ExamId == examId)
+            .ToListAsync();
 
         var keepCategoryIds = categories.Select(c => c.Id).ToHashSet();
         var keepCriterionIds = categories.SelectMany(c => c.Criteria).Select(k => k.Id).ToHashSet();
-        db.Criteria.RemoveRange(existing.SelectMany(c => c.Criteria).Where(k => !keepCriterionIds.Contains(k.Id)));
+        db.Criteria.RemoveRange(
+            existing.SelectMany(c => c.Criteria).Where(k => !keepCriterionIds.Contains(k.Id))
+        );
         db.Categories.RemoveRange(existing.Where(c => !keepCategoryIds.Contains(c.Id)));
 
         var existingCategories = existing.ToDictionary(c => c.Id);
@@ -201,26 +251,31 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
         await SaveRubricAsync(examId, categories);
         await using var db = await factory.CreateDbContextAsync();
         var submissions = db.Submissions.Where(s => s.ExamId == examId);
-        await db.Assessments.Where(a => submissions.Any(s => s.Id == a.SubmissionId)).ExecuteDeleteAsync();
-        await submissions.ExecuteUpdateAsync(x => x
-            .SetProperty(s => s.Status, SubmissionStatus.New)
-            .SetProperty(s => s.ErrorMessage, (string?)null)
-            .SetProperty(s => s.AiDescription, "")
-            .SetProperty(s => s.AiOverallComment, "")
-            .SetProperty(s => s.AiStrengths, "")
-            .SetProperty(s => s.AiNextSteps, "")
-            .SetProperty(s => s.TeacherComment, "")
-            .SetProperty(s => s.FinalGradeOverride, (decimal?)null)
-            .SetProperty(s => s.ModelId, (string?)null)
-            .SetProperty(s => s.ModelProvider, (ArtGrader.Core.Ai.AiProvider?)null)
-            .SetProperty(s => s.GradedAt, (DateTimeOffset?)null));
+        await db
+            .Assessments.Where(a => submissions.Any(s => s.Id == a.SubmissionId))
+            .ExecuteDeleteAsync();
+        await submissions.ExecuteUpdateAsync(x =>
+            x.SetProperty(s => s.Status, SubmissionStatus.New)
+                .SetProperty(s => s.ErrorMessage, (string?)null)
+                .SetProperty(s => s.AiDescription, "")
+                .SetProperty(s => s.AiOverallComment, "")
+                .SetProperty(s => s.AiStrengths, "")
+                .SetProperty(s => s.AiNextSteps, "")
+                .SetProperty(s => s.TeacherComment, "")
+                .SetProperty(s => s.FinalGradeOverride, (decimal?)null)
+                .SetProperty(s => s.ModelId, (string?)null)
+                .SetProperty(s => s.ModelProvider, (ArtGrader.Core.Ai.AiProvider?)null)
+                .SetProperty(s => s.GradedAt, (DateTimeOffset?)null)
+        );
     }
 
     public async Task<List<string>> DeletePhotosAsync(IReadOnlyCollection<Guid> examIds)
     {
         await using var db = await factory.CreateDbContextAsync();
-        var images = await db.Images
-            .Where(i => db.Submissions.Any(s => s.Id == i.SubmissionId && examIds.Contains(s.ExamId)))
+        var images = await db
+            .Images.Where(i =>
+                db.Submissions.Any(s => s.Id == i.SubmissionId && examIds.Contains(s.ExamId))
+            )
             .ToListAsync();
         db.Images.RemoveRange(images);
         await db.SaveChangesAsync();
@@ -233,7 +288,11 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
         await db.Exams.Where(e => e.Id == id).ExecuteDeleteAsync();
     }
 
-    public async Task<Submission> AddSubmissionAsync(Guid examId, string? studentName, IReadOnlyList<SubmissionImage> images)
+    public async Task<Submission> AddSubmissionAsync(
+        Guid examId,
+        string? studentName,
+        IReadOnlyList<SubmissionImage> images
+    )
     {
         await using var db = await factory.CreateDbContextAsync();
         var submission = new Submission { ExamId = examId };
@@ -252,7 +311,11 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
     public async Task AddImagesAsync(Guid submissionId, IReadOnlyList<SubmissionImage> images)
     {
         await using var db = await factory.CreateDbContextAsync();
-        var next = await db.Images.Where(i => i.SubmissionId == submissionId).Select(i => (int?)i.Order).MaxAsync() ?? -1;
+        var next = await db
+            .Images.Where(i => i.SubmissionId == submissionId)
+            .Select(i => (int?)i.Order)
+            .MaxAsync()
+            ?? -1;
         foreach (var image in images)
         {
             image.SubmissionId = submissionId;
@@ -265,15 +328,29 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
     public async Task SetClassListAsync(Guid examId, string classList)
     {
         await using var db = await factory.CreateDbContextAsync();
-        await db.Exams.Where(e => e.Id == examId).ExecuteUpdateAsync(s => s.SetProperty(e => e.ClassList, classList));
+        await db
+            .Exams.Where(e => e.Id == examId)
+            .ExecuteUpdateAsync(s => s.SetProperty(e => e.ClassList, classList));
     }
 
     /// <summary>Adds a page at the end of a document, for example a photo of the next page of the task sheet.</summary>
     public async Task AddDocumentPageAsync(Guid examId, DocumentKind kind, string relativePath)
     {
         await using var db = await factory.CreateDbContextAsync();
-        var next = await db.Pages.Where(p => p.ExamId == examId && p.Kind == kind).Select(p => (int?)p.Order).MaxAsync() ?? -1;
-        db.Pages.Add(new DocumentPage { ExamId = examId, Kind = kind, Order = next + 1, RelativePath = relativePath });
+        var next = await db
+            .Pages.Where(p => p.ExamId == examId && p.Kind == kind)
+            .Select(p => (int?)p.Order)
+            .MaxAsync()
+            ?? -1;
+        db.Pages.Add(
+            new DocumentPage
+            {
+                ExamId = examId,
+                Kind = kind,
+                Order = next + 1,
+                RelativePath = relativePath,
+            }
+        );
         await db.SaveChangesAsync();
     }
 
@@ -289,7 +366,11 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
         return await db.Images.AsNoTracking().FirstOrDefaultAsync(i => i.Id == imageId);
     }
 
-    public async Task SetImageEditsAsync(Guid imageId, IReadOnlyList<CoverArea> covers, CoverArea? crop)
+    public async Task SetImageEditsAsync(
+        Guid imageId,
+        IReadOnlyList<CoverArea> covers,
+        CoverArea? crop
+    )
     {
         await using var db = await factory.CreateDbContextAsync();
         var image = await db.Images.FirstAsync(i => i.Id == imageId);
@@ -299,7 +380,12 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
     }
 
     /// <summary>After a turn: the new file and the bars and crop at their turned places.</summary>
-    public async Task SetImageFileAsync(Guid imageId, string relativePath, IReadOnlyList<CoverArea> covers, CoverArea? crop)
+    public async Task SetImageFileAsync(
+        Guid imageId,
+        string relativePath,
+        IReadOnlyList<CoverArea> covers,
+        CoverArea? crop
+    )
     {
         await using var db = await factory.CreateDbContextAsync();
         var image = await db.Images.FirstAsync(i => i.Id == imageId);
@@ -310,7 +396,12 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
     }
 
     /// <summary>After a turn: the new file and the bars and crop at their turned places.</summary>
-    public async Task SetPageFileAsync(Guid pageId, string relativePath, IReadOnlyList<CoverArea> covers, CoverArea? crop)
+    public async Task SetPageFileAsync(
+        Guid pageId,
+        string relativePath,
+        IReadOnlyList<CoverArea> covers,
+        CoverArea? crop
+    )
     {
         await using var db = await factory.CreateDbContextAsync();
         var page = await db.Pages.FirstAsync(p => p.Id == pageId);
@@ -320,7 +411,11 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
         await db.SaveChangesAsync();
     }
 
-    public async Task SetPageEditsAsync(Guid pageId, IReadOnlyList<CoverArea> covers, CoverArea? crop)
+    public async Task SetPageEditsAsync(
+        Guid pageId,
+        IReadOnlyList<CoverArea> covers,
+        CoverArea? crop
+    )
     {
         await using var db = await factory.CreateDbContextAsync();
         var page = await db.Pages.FirstAsync(p => p.Id == pageId);
@@ -335,7 +430,13 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
         return await db.Pages.AsNoTracking().FirstOrDefaultAsync(p => p.Id == pageId);
     }
 
-    public async Task<List<string>> SetDocumentAsync(Guid examId, DocumentKind kind, StoredFile? file, string text, IReadOnlyList<string> pagePaths)
+    public async Task<List<string>> SetDocumentAsync(
+        Guid examId,
+        DocumentKind kind,
+        StoredFile? file,
+        string text,
+        IReadOnlyList<string> pagePaths
+    )
     {
         await using var db = await factory.CreateDbContextAsync();
         var exam = await db.Exams.FirstAsync(e => e.Id == examId);
@@ -356,7 +457,18 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
         }
         var old = await db.Pages.Where(p => p.ExamId == examId && p.Kind == kind).ToListAsync();
         db.Pages.RemoveRange(old);
-        db.Pages.AddRange(pagePaths.Select((path, index) => new DocumentPage { ExamId = examId, Kind = kind, Order = index, RelativePath = path }));
+        db.Pages.AddRange(
+            pagePaths.Select(
+                (path, index) =>
+                    new DocumentPage
+                    {
+                        ExamId = examId,
+                        Kind = kind,
+                        Order = index,
+                        RelativePath = path,
+                    }
+            )
+        );
         await db.SaveChangesAsync();
         return old.Select(p => p.RelativePath).ToList();
     }
@@ -380,7 +492,14 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
         await db.SaveChangesAsync();
     }
 
-    private static CoverArea Copy(CoverArea area) => new() { X = area.X, Y = area.Y, Width = area.Width, Height = area.Height };
+    private static CoverArea Copy(CoverArea area) =>
+        new()
+        {
+            X = area.X,
+            Y = area.Y,
+            Width = area.Width,
+            Height = area.Height,
+        };
 
     public async Task<List<SubmissionImage>> RemoveImageAsync(Guid imageId)
     {
@@ -407,7 +526,9 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
         {
             return null;
         }
-        var source = await db.Submissions.Include(s => s.Images).FirstAsync(s => s.Id == image.SubmissionId);
+        var source = await db
+            .Submissions.Include(s => s.Images)
+            .FirstAsync(s => s.Id == image.SubmissionId);
         if (source.Images.Count < 2)
         {
             return null;
@@ -418,7 +539,12 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
         db.Submissions.Add(split);
         image.SubmissionId = split.Id;
         image.Order = 0;
-        foreach (var (rest, index) in source.Images.Where(i => i.Id != imageId).OrderBy(i => i.Order).Select((img, i) => (img, i)))
+        foreach (
+            var (rest, index) in source
+                .Images.Where(i => i.Id != imageId)
+                .OrderBy(i => i.Order)
+                .Select((img, i) => (img, i))
+        )
         {
             rest.Order = index;
         }
@@ -430,7 +556,8 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
     {
         await using var db = await factory.CreateDbContextAsync();
         var target = await db.Submissions.Include(s => s.Images).FirstAsync(s => s.Id == targetId);
-        var sources = await db.Submissions.Include(s => s.Images)
+        var sources = await db
+            .Submissions.Include(s => s.Images)
             .Where(s => sourceIds.Contains(s.Id) && s.Id != targetId)
             .ToListAsync();
         var next = target.Images.Count == 0 ? -1 : target.Images.Max(i => i.Order);
@@ -447,7 +574,10 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
         await db.SaveChangesAsync();
     }
 
-    public async Task<(string Name, bool Placeholder)> RenameSubmissionAsync(Guid submissionId, string? name)
+    public async Task<(string Name, bool Placeholder)> RenameSubmissionAsync(
+        Guid submissionId,
+        string? name
+    )
     {
         await using var db = await factory.CreateDbContextAsync();
         var submission = await db.Submissions.FirstAsync(s => s.Id == submissionId);
@@ -459,9 +589,16 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
     public async Task<int> ReplaceGeneratedNamesAsync()
     {
         await using var db = await factory.CreateDbContextAsync();
-        var candidates = await db.Submissions.Include(s => s.Images).Where(s => !s.HasPlaceholderName).ToListAsync();
+        var candidates = await db
+            .Submissions.Include(s => s.Images)
+            .Where(s => !s.HasPlaceholderName)
+            .ToListAsync();
         var replaced = 0;
-        foreach (var submission in candidates.Where(s => Pseudonyms.LooksGenerated(s.StudentName, s.Images.Select(i => i.OriginalName))))
+        foreach (
+            var submission in candidates.Where(s =>
+                Pseudonyms.LooksGenerated(s.StudentName, s.Images.Select(i => i.OriginalName))
+            )
+        )
         {
             await ApplyNameAsync(db, submission, null);
             replaced++;
@@ -480,11 +617,21 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
         var submissions = await db.Submissions.ToListAsync();
         foreach (var exam in submissions.GroupBy(s => s.ExamId))
         {
-            var taken = exam.Where(s => !s.HasPlaceholderName).Select(s => s.StudentName).ToHashSet(StringComparer.OrdinalIgnoreCase);
-            foreach (var submission in exam.Where(s => s.HasPlaceholderName).OrderBy(s => s.CreatedAt))
+            var taken = exam.Where(s => !s.HasPlaceholderName)
+                .Select(s => s.StudentName)
+                .ToHashSet(StringComparer.OrdinalIgnoreCase);
+            foreach (
+                var submission in exam.Where(s => s.HasPlaceholderName).OrderBy(s => s.CreatedAt)
+            )
             {
-                var translated = Pseudonyms.Translate(submission.StudentName, ArtGrader.Core.Localization.Language.Current);
-                submission.StudentName = translated is not null && !taken.Contains(translated) ? translated : Pseudonyms.Next(taken);
+                var translated = Pseudonyms.Translate(
+                    submission.StudentName,
+                    ArtGrader.Core.Localization.Language.Current
+                );
+                submission.StudentName =
+                    translated is not null && !taken.Contains(translated)
+                        ? translated
+                        : Pseudonyms.Next(taken);
                 taken.Add(submission.StudentName);
             }
         }
@@ -499,8 +646,14 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
             submission.HasPlaceholderName = false;
             return;
         }
-        var taken = await db.Submissions.Where(s => s.ExamId == submission.ExamId && s.Id != submission.Id).Select(s => s.StudentName).ToListAsync();
-        taken.AddRange(db.Submissions.Local.Where(s => s.ExamId == submission.ExamId && s.Id != submission.Id).Select(s => s.StudentName));
+        var taken = await db
+            .Submissions.Where(s => s.ExamId == submission.ExamId && s.Id != submission.Id)
+            .Select(s => s.StudentName)
+            .ToListAsync();
+        taken.AddRange(
+            db.Submissions.Local.Where(s => s.ExamId == submission.ExamId && s.Id != submission.Id)
+                .Select(s => s.StudentName)
+        );
         submission.StudentName = Pseudonyms.Next(taken);
         submission.HasPlaceholderName = true;
     }
@@ -508,7 +661,9 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
     public async Task<List<SubmissionImage>> DeleteSubmissionAsync(Guid submissionId)
     {
         await using var db = await factory.CreateDbContextAsync();
-        var submission = await db.Submissions.Include(s => s.Images).FirstOrDefaultAsync(s => s.Id == submissionId);
+        var submission = await db
+            .Submissions.Include(s => s.Images)
+            .FirstOrDefaultAsync(s => s.Id == submissionId);
         if (submission is null)
         {
             return [];
@@ -521,11 +676,16 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
     public async Task SaveReviewAsync(Submission source, bool complete)
     {
         await using var db = await factory.CreateDbContextAsync();
-        var submission = await db.Submissions.Include(s => s.Assessments).FirstAsync(s => s.Id == source.Id);
+        var submission = await db
+            .Submissions.Include(s => s.Assessments)
+            .FirstAsync(s => s.Id == source.Id);
         submission.TeacherComment = source.TeacherComment;
         submission.FinalGradeOverride = source.FinalGradeOverride;
         submission.SelfAssessment = source.SelfAssessment;
-        if (source.StudentName.Trim() != submission.StudentName || string.IsNullOrWhiteSpace(source.StudentName))
+        if (
+            source.StudentName.Trim() != submission.StudentName
+            || string.IsNullOrWhiteSpace(source.StudentName)
+        )
         {
             await ApplyNameAsync(db, submission, source.StudentName);
             source.StudentName = submission.StudentName;
@@ -533,10 +693,16 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
         }
         foreach (var sourceAssessment in source.Assessments)
         {
-            var assessment = submission.Assessments.FirstOrDefault(a => a.CriterionId == sourceAssessment.CriterionId);
+            var assessment = submission.Assessments.FirstOrDefault(a =>
+                a.CriterionId == sourceAssessment.CriterionId
+            );
             if (assessment is null)
             {
-                assessment = new CriterionAssessment { SubmissionId = submission.Id, CriterionId = sourceAssessment.CriterionId };
+                assessment = new CriterionAssessment
+                {
+                    SubmissionId = submission.Id,
+                    CriterionId = sourceAssessment.CriterionId,
+                };
                 db.Assessments.Add(assessment);
             }
             assessment.TeacherLevel = sourceAssessment.TeacherLevel;
@@ -553,21 +719,33 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
         await db.SaveChangesAsync();
     }
 
-    public async Task SetStatusAsync(Guid submissionId, SubmissionStatus status, string? error = null)
+    public async Task SetStatusAsync(
+        Guid submissionId,
+        SubmissionStatus status,
+        string? error = null
+    )
     {
         await using var db = await factory.CreateDbContextAsync();
-        await db.Submissions.Where(s => s.Id == submissionId)
-            .ExecuteUpdateAsync(s => s.SetProperty(x => x.Status, status).SetProperty(x => x.ErrorMessage, error));
+        await db
+            .Submissions.Where(s => s.Id == submissionId)
+            .ExecuteUpdateAsync(s =>
+                s.SetProperty(x => x.Status, status).SetProperty(x => x.ErrorMessage, error)
+            );
     }
 
     public async Task ResetInterruptedAsync()
     {
         await using var db = await factory.CreateDbContextAsync();
-        await db.Submissions
-            .Where(s => s.Status == SubmissionStatus.Queued || s.Status == SubmissionStatus.Grading)
-            .ExecuteUpdateAsync(s => s.SetProperty(
-                x => x.Status,
-                x => x.GradedAt == null ? SubmissionStatus.New : SubmissionStatus.Suggested));
+        await db
+            .Submissions.Where(s =>
+                s.Status == SubmissionStatus.Queued || s.Status == SubmissionStatus.Grading
+            )
+            .ExecuteUpdateAsync(s =>
+                s.SetProperty(
+                    x => x.Status,
+                    x => x.GradedAt == null ? SubmissionStatus.New : SubmissionStatus.Suggested
+                )
+            );
     }
 }
 
@@ -579,4 +757,5 @@ public sealed record ExamSummary(
     int SubmissionCount,
     int CompletedCount,
     int PhotoCount,
-    List<string> Covers);
+    List<string> Covers
+);

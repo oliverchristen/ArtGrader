@@ -10,25 +10,32 @@ namespace ArtGrader.Core.Localization;
 /// </summary>
 public static class Texts
 {
-    private static readonly FrozenDictionary<AppLanguage, Lazy<FrozenDictionary<string, string>>> Tables =
-        Enum.GetValues<AppLanguage>()
-            .Where(l => l != AppLanguage.En)
-            .ToFrozenDictionary(l => l, l => new Lazy<FrozenDictionary<string, string>>(() => Load(l)));
+    private static readonly FrozenDictionary<
+        AppLanguage,
+        Lazy<FrozenDictionary<string, string>>
+    > Tables = Enum.GetValues<AppLanguage>()
+        .Where(l => l != AppLanguage.En)
+        .ToFrozenDictionary(l => l, l => new Lazy<FrozenDictionary<string, string>>(() => Load(l)));
 
     private static readonly Dictionary<AppLanguage, IReadOnlyList<string>> conflicts = [];
 
     /// <summary>The text in the current language.</summary>
     public static string T(string english) =>
-        Tables.TryGetValue(Language.Current, out var table) && table.Value.TryGetValue(english, out var translated) ? translated : english;
+        Tables.TryGetValue(Language.Current, out var table)
+        && table.Value.TryGetValue(english, out var translated)
+            ? translated
+            : english;
 
     /// <summary>The text in the current language with {0}, {1} … filled in, formatted for the current language.</summary>
-    public static string T(string english, params object?[] args) => string.Format(Language.Culture, T(english), args);
+    public static string T(string english, params object?[] args) =>
+        string.Format(Language.Culture, T(english), args);
 
     /// <summary>The languages that have translation files: all but English.</summary>
     public static IEnumerable<AppLanguage> TranslatedLanguages => Tables.Keys.Order();
 
     /// <summary>All translations of one language, keyed by the English text. For tests.</summary>
-    public static IReadOnlyDictionary<string, string> TranslationsOf(AppLanguage language) => Tables[language].Value;
+    public static IReadOnlyDictionary<string, string> TranslationsOf(AppLanguage language) =>
+        Tables[language].Value;
 
     /// <summary>All German translations, keyed by the English text. For tests.</summary>
     public static IReadOnlyDictionary<string, string> GermanTexts => TranslationsOf(AppLanguage.De);
@@ -49,7 +56,15 @@ public static class Texts
         var folder = $".Localization.{Language.Code(language)}.";
         var merged = new Dictionary<string, string>(StringComparer.Ordinal);
         var found = new List<string>();
-        foreach (var name in assembly.GetManifestResourceNames().Where(n => n.Contains(folder, StringComparison.Ordinal) && n.EndsWith(".json", StringComparison.Ordinal)).Order())
+        foreach (
+            var name in assembly
+                .GetManifestResourceNames()
+                .Where(n =>
+                    n.Contains(folder, StringComparison.Ordinal)
+                    && n.EndsWith(".json", StringComparison.Ordinal)
+                )
+                .Order()
+        )
         {
             using var stream = assembly.GetManifestResourceStream(name)!;
             var entries = JsonSerializer.Deserialize<Dictionary<string, string>>(stream) ?? [];

@@ -34,14 +34,17 @@ public sealed class SettingsStore : IAiSettingsSource, IUpdatePreferences
 
     public event Action? Changed;
 
-    public bool KeyFromEnvironment => !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable(EnvironmentKey));
+    public bool KeyFromEnvironment =>
+        !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable(EnvironmentKey));
 
     public bool HasStoredKey => !string.IsNullOrEmpty(stored.ProtectedApiKey);
 
     public AiProvider Provider => stored.Provider;
 
     public bool IsConfigured =>
-        stored.Provider == AiProvider.Ollama ? !string.IsNullOrWhiteSpace(stored.OllamaModel) : KeyFromEnvironment || HasStoredKey;
+        stored.Provider == AiProvider.Ollama
+            ? !string.IsNullOrWhiteSpace(stored.OllamaModel)
+            : KeyFromEnvironment || HasStoredKey;
 
     public bool CanGrade(Exam exam) =>
         exam.LocalOnly ? !string.IsNullOrWhiteSpace(stored.OllamaModel) : IsConfigured;
@@ -118,13 +121,22 @@ public sealed class SettingsStore : IAiSettingsSource, IUpdatePreferences
     private static void ApplyLanguage(AppLanguage language)
     {
         ArtGrader.Core.Localization.Language.Current = language;
-        System.Globalization.CultureInfo.DefaultThreadCurrentCulture = ArtGrader.Core.Localization.Language.Culture;
-        System.Globalization.CultureInfo.DefaultThreadCurrentUICulture = ArtGrader.Core.Localization.Language.Culture;
+        System.Globalization.CultureInfo.DefaultThreadCurrentCulture = ArtGrader
+            .Core
+            .Localization
+            .Language
+            .Culture;
+        System.Globalization.CultureInfo.DefaultThreadCurrentUICulture = ArtGrader
+            .Core
+            .Localization
+            .Language
+            .Culture;
     }
 
     public bool CheckAutomatically => stored.CheckForUpdates;
 
-    public Version? SkippedVersion => Version.TryParse(stored.SkippedVersion, out var version) ? version : null;
+    public Version? SkippedVersion =>
+        Version.TryParse(stored.SkippedVersion, out var version) ? version : null;
 
     public void SaveCheckAutomatically(bool check)
     {
@@ -152,7 +164,11 @@ public sealed class SettingsStore : IAiSettingsSource, IUpdatePreferences
         {
             stored = stored with
             {
-                RedactTerms = terms.Select(t => t.Trim()).Where(t => t.Length >= 2).Distinct(StringComparer.OrdinalIgnoreCase).ToList(),
+                RedactTerms = terms
+                    .Select(t => t.Trim())
+                    .Where(t => t.Length >= 2)
+                    .Distinct(StringComparer.OrdinalIgnoreCase)
+                    .ToList(),
             };
             Persist();
         }
@@ -176,7 +192,14 @@ public sealed class SettingsStore : IAiSettingsSource, IUpdatePreferences
             {
                 key = StoredApiKey();
             }
-            return new AiSettings(stored.Provider, key, stored.Model, stored.Effort, stored.OllamaUrl, stored.OllamaModel);
+            return new AiSettings(
+                stored.Provider,
+                key,
+                stored.Model,
+                stored.Effort,
+                stored.OllamaUrl,
+                stored.OllamaModel
+            );
         }
     }
 
@@ -187,12 +210,20 @@ public sealed class SettingsStore : IAiSettingsSource, IUpdatePreferences
             stored = stored with
             {
                 Provider = update.Provider,
-                Model = string.IsNullOrWhiteSpace(update.Model) ? AiSettings.DefaultModel : update.Model.Trim(),
-                Effort = string.IsNullOrWhiteSpace(update.Effort) ? AiSettings.DefaultEffort : update.Effort.Trim(),
-                OllamaUrl = string.IsNullOrWhiteSpace(update.OllamaUrl)
-                    ? AiSettings.DefaultOllamaUrl
-                    : OllamaGateway.IsThisComputer(update.OllamaUrl) ? update.OllamaUrl.Trim().TrimEnd('/') : stored.OllamaUrl,
-                OllamaModel = string.IsNullOrWhiteSpace(update.OllamaModel) ? null : update.OllamaModel.Trim(),
+                Model = string.IsNullOrWhiteSpace(update.Model)
+                    ? AiSettings.DefaultModel
+                    : update.Model.Trim(),
+                Effort = string.IsNullOrWhiteSpace(update.Effort)
+                    ? AiSettings.DefaultEffort
+                    : update.Effort.Trim(),
+                OllamaUrl =
+                    string.IsNullOrWhiteSpace(update.OllamaUrl) ? AiSettings.DefaultOllamaUrl
+                    : OllamaGateway.IsThisComputer(update.OllamaUrl)
+                        ? update.OllamaUrl.Trim().TrimEnd('/')
+                    : stored.OllamaUrl,
+                OllamaModel = string.IsNullOrWhiteSpace(update.OllamaModel)
+                    ? null
+                    : update.OllamaModel.Trim(),
                 ProtectedApiKey = string.IsNullOrWhiteSpace(update.NewApiKey)
                     ? stored.ProtectedApiKey
                     : protector.Protect(update.NewApiKey.Trim()),
@@ -229,7 +260,10 @@ public sealed class SettingsStore : IAiSettingsSource, IUpdatePreferences
             {
                 return;
             }
-            stored = stored with { ProtectedApiKey = protector.Protect(protector.Unprotect(stored.ProtectedApiKey!)) };
+            stored = stored with
+            {
+                ProtectedApiKey = protector.Protect(protector.Unprotect(stored.ProtectedApiKey!)),
+            };
             Persist();
         }
     }
@@ -252,7 +286,10 @@ public sealed class SettingsStore : IAiSettingsSource, IUpdatePreferences
         }
         try
         {
-            return JsonSerializer.Deserialize<StoredSettings>(File.ReadAllText(paths.SettingsFile), JsonOptions) ?? new StoredSettings();
+            return JsonSerializer.Deserialize<StoredSettings>(
+                File.ReadAllText(paths.SettingsFile),
+                JsonOptions
+            ) ?? new StoredSettings();
         }
         catch (JsonException)
         {
@@ -278,6 +315,7 @@ public sealed class SettingsStore : IAiSettingsSource, IUpdatePreferences
         public List<string> RedactTerms { get; init; } = [];
         public AppLanguage Language { get; init; } = AppLanguage.De;
         public CurriculumKind? Curriculum { get; init; }
+
         [JsonConverter(typeof(ThemeConverter))]
         public AppTheme Theme { get; init; } = AppTheme.Atelier;
         public bool ExportPoints { get; init; } = true;
@@ -293,16 +331,25 @@ public sealed class SettingsStore : IAiSettingsSource, IUpdatePreferences
     /// </summary>
     private sealed class ThemeConverter : JsonConverter<AppTheme>
     {
-        public override AppTheme Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
+        public override AppTheme Read(
+            ref Utf8JsonReader reader,
+            Type typeToConvert,
+            JsonSerializerOptions options
+        ) =>
             reader.GetString() switch
             {
                 "Naegeli" => AppTheme.Spray,
-                var name when Enum.TryParse<AppTheme>(name, out var theme) && Enum.IsDefined(theme) => theme,
+                var name
+                    when Enum.TryParse<AppTheme>(name, out var theme) && Enum.IsDefined(theme) =>
+                    theme,
                 _ => AppTheme.Atelier,
             };
 
-        public override void Write(Utf8JsonWriter writer, AppTheme value, JsonSerializerOptions options) =>
-            writer.WriteStringValue(value.ToString());
+        public override void Write(
+            Utf8JsonWriter writer,
+            AppTheme value,
+            JsonSerializerOptions options
+        ) => writer.WriteStringValue(value.ToString());
     }
 }
 
@@ -312,4 +359,5 @@ public sealed record SettingsUpdate(
     string Model,
     string Effort,
     string OllamaUrl,
-    string? OllamaModel);
+    string? OllamaModel
+);

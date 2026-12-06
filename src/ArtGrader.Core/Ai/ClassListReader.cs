@@ -24,8 +24,14 @@ public sealed class ClassListReader(OllamaGateway ollama, IAiSettingsSource sett
     {
         try
         {
-            var installed = await ollama.ListModelsAsync(settings.Current().OllamaUrl, cancellationToken);
-            return LocalModelCatalog.PickInstalled(installed.Where(m => !m.Cloud).Select(m => m.Name), settings.Current().OllamaModel);
+            var installed = await ollama.ListModelsAsync(
+                settings.Current().OllamaUrl,
+                cancellationToken
+            );
+            return LocalModelCatalog.PickInstalled(
+                installed.Where(m => !m.Cloud).Select(m => m.Name),
+                settings.Current().OllamaModel
+            );
         }
         catch (ModelException)
         {
@@ -33,11 +39,20 @@ public sealed class ClassListReader(OllamaGateway ollama, IAiSettingsSource sett
         }
     }
 
-    public async Task<IReadOnlyList<string>> ReadAsync(Stream photo, CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<string>> ReadAsync(
+        Stream photo,
+        CancellationToken cancellationToken
+    )
     {
         var model = await AvailableModelAsync(cancellationToken)
-            ?? throw new ModelNotConfiguredException(T("No local model is installed, or Ollama is not running."));
-        var jpeg = await ImagePreprocessor.ToJpegAsync(photo, ImagePreprocessor.StorageMaxSide, cancellationToken);
+            ?? throw new ModelNotConfiguredException(
+                T("No local model is installed, or Ollama is not running.")
+            );
+        var jpeg = await ImagePreprocessor.ToJpegAsync(
+            photo,
+            ImagePreprocessor.StorageMaxSide,
+            cancellationToken
+        );
         var response = await ollama.CompleteJsonAsync(
             new ModelJsonRequest(
                 System,
@@ -47,8 +62,10 @@ public sealed class ClassListReader(OllamaGateway ollama, IAiSettingsSource sett
                 MaxTokens: 2000,
                 Quick: true,
                 LocalOnly: true,
-                Model: model),
-            cancellationToken);
+                Model: model
+            ),
+            cancellationToken
+        );
         try
         {
             var names = JsonNode.Parse(response.Json)?["names"]?.AsArray() ?? [];
@@ -56,18 +73,26 @@ public sealed class ClassListReader(OllamaGateway ollama, IAiSettingsSource sett
         }
         catch (Exception ex) when (ex is JsonException or InvalidOperationException)
         {
-            throw new ModelException(T("The local model did not return a readable answer. Please try again."), ex);
+            throw new ModelException(
+                T("The local model did not return a readable answer. Please try again."),
+                ex
+            );
         }
     }
 
-    private static JsonObject Schema() => new()
-    {
-        ["type"] = "object",
-        ["properties"] = new JsonObject
+    private static JsonObject Schema() =>
+        new()
         {
-            ["names"] = new JsonObject { ["type"] = "array", ["items"] = new JsonObject { ["type"] = "string" } },
-        },
-        ["required"] = new JsonArray("names"),
-        ["additionalProperties"] = false,
-    };
+            ["type"] = "object",
+            ["properties"] = new JsonObject
+            {
+                ["names"] = new JsonObject
+                {
+                    ["type"] = "array",
+                    ["items"] = new JsonObject { ["type"] = "string" },
+                },
+            },
+            ["required"] = new JsonArray("names"),
+            ["additionalProperties"] = false,
+        };
 }

@@ -6,6 +6,10 @@ namespace ArtGrader.Web.Services;
 public static class SchoolOverview
 {
     public static Stream Open(AppLanguage language) =>
-        typeof(SchoolOverview).Assembly.GetManifestResourceStream($"school-management.{language.ToString().ToLowerInvariant()}.html")
-        ?? throw new InvalidOperationException($"The overview for school management is missing for {language}.");
+        typeof(SchoolOverview).Assembly.GetManifestResourceStream(
+            $"school-management.{language.ToString().ToLowerInvariant()}.html"
+        )
+        ?? throw new InvalidOperationException(
+            $"The overview for school management is missing for {language}."
+        );
 }

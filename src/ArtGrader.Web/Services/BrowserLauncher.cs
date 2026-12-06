@@ -21,7 +21,8 @@ public static class BrowserLauncher
                 Process.Start("xdg-open", url);
             }
         }
-        catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException)
+        catch (Exception ex)
+            when (ex is System.ComponentModel.Win32Exception or InvalidOperationException)
         {
             logger?.LogWarning(ex, "Could not open the browser. Open {Url} manually.", url);
         }

@@ -13,7 +13,12 @@ public class PhoneSessionTests
     private static PhoneSession Session() => new(Guid.NewGuid(), "session1", Key, Start);
 
     private static byte[] Envelope(string work, byte[]? key = null, string session = "session1") =>
-        PhoneUploadCrypto.Seal(key ?? Key, RandomNumberGenerator.GetBytes(12), "jpeg bytes"u8, PhoneUploadCrypto.AssociatedData(session, work));
+        PhoneUploadCrypto.Seal(
+            key ?? Key,
+            RandomNumberGenerator.GetBytes(12),
+            "jpeg bytes"u8,
+            PhoneUploadCrypto.AssociatedData(session, work)
+        );
 
     [Fact]
     public void A_photo_with_the_key_of_the_qr_code_is_accepted()
@@ -29,9 +34,20 @@ public class PhoneSessionTests
     {
         var session = Session();
 
-        Assert.Equal(PhonePhotoStatus.Rejected, session.Open("work0001", Envelope("work0001", RandomNumberGenerator.GetBytes(32)), Start).Status);
-        Assert.Equal(PhonePhotoStatus.Rejected, session.Open("work0001", Envelope("work0001", session: "other"), Start).Status);
-        Assert.Equal(PhonePhotoStatus.Rejected, session.Open("work0002", Envelope("work0001"), Start).Status);
+        Assert.Equal(
+            PhonePhotoStatus.Rejected,
+            session
+                .Open("work0001", Envelope("work0001", RandomNumberGenerator.GetBytes(32)), Start)
+                .Status
+        );
+        Assert.Equal(
+            PhonePhotoStatus.Rejected,
+            session.Open("work0001", Envelope("work0001", session: "other"), Start).Status
+        );
+        Assert.Equal(
+            PhonePhotoStatus.Rejected,
+            session.Open("work0002", Envelope("work0001"), Start).Status
+        );
         Assert.Equal(PhonePhotoStatus.Rejected, session.Open("work0001", [1, 2, 3], Start).Status);
     }
 
@@ -58,7 +74,10 @@ public class PhoneSessionTests
         Assert.Equal(valid, PhoneSession.IsValidWork(work));
         if (!valid)
         {
-            Assert.Equal(PhonePhotoStatus.InvalidWork, Session().Open(work ?? "", Envelope(work ?? ""), Start).Status);
+            Assert.Equal(
+                PhonePhotoStatus.InvalidWork,
+                Session().Open(work ?? "", Envelope(work ?? ""), Start).Status
+            );
         }
     }
 
@@ -84,7 +103,10 @@ public class PhoneSessionTests
 
         Assert.False(session.IsEnded(Start.AddMinutes(49)));
         Assert.True(session.IsEnded(Start.AddMinutes(50)));
-        Assert.Equal(PhonePhotoStatus.Ended, session.Open("work0001", Envelope("work0001"), Start.AddMinutes(50)).Status);
+        Assert.Equal(
+            PhonePhotoStatus.Ended,
+            session.Open("work0001", Envelope("work0001"), Start.AddMinutes(50)).Status
+        );
 
         var ended = Session();
         ended.End();
@@ -100,7 +122,10 @@ public class PhoneSessionTests
             session.Added("work0001", Guid.NewGuid(), Start);
         }
 
-        Assert.Equal(PhonePhotoStatus.Full, session.Open("work0001", Envelope("work0001"), Start).Status);
+        Assert.Equal(
+            PhonePhotoStatus.Full,
+            session.Open("work0001", Envelope("work0001"), Start).Status
+        );
     }
 
     [Fact]
@@ -143,13 +168,22 @@ public class LanAddressesTests
     [Fact]
     public void The_wlan_with_a_router_comes_first_and_virtual_networks_are_left_out()
     {
-        var chosen = LanAddresses.Choose(
-        [
-            new(IPAddress.Parse("172.20.0.1"), "vEthernet (WSL)", NetworkInterfaceType.Ethernet, false),
+        var chosen = LanAddresses.Choose([
+            new(
+                IPAddress.Parse("172.20.0.1"),
+                "vEthernet (WSL)",
+                NetworkInterfaceType.Ethernet,
+                false
+            ),
             new(IPAddress.Parse("10.8.0.2"), "Ethernet 3", NetworkInterfaceType.Ethernet, false),
             new(IPAddress.Parse("192.168.1.23"), "WLAN", NetworkInterfaceType.Wireless80211, true),
             new(IPAddress.Parse("8.8.8.8"), "Public", NetworkInterfaceType.Ethernet, true),
-            new(IPAddress.Parse("192.168.56.1"), "VirtualBox Host-Only Network", NetworkInterfaceType.Ethernet, false),
+            new(
+                IPAddress.Parse("192.168.56.1"),
+                "VirtualBox Host-Only Network",
+                NetworkInterfaceType.Ethernet,
+                false
+            ),
         ]);
 
         Assert.Equal(["192.168.1.23", "10.8.0.2"], chosen.Select(a => a.ToString()));

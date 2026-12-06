@@ -11,7 +11,9 @@ public class RotationTests
     [InlineData(false)]
     public void A_turned_photo_swaps_width_and_height(bool clockwise)
     {
-        using var turned = SKBitmap.Decode(ImageCover.Rotate(ImagePreprocessorTests.Image(300, 200), clockwise));
+        using var turned = SKBitmap.Decode(
+            ImageCover.Rotate(ImagePreprocessorTests.Image(300, 200), clockwise)
+        );
 
         Assert.Equal((200, 300), (turned.Width, turned.Height));
     }
@@ -30,14 +32,26 @@ public class RotationTests
         using var right = SKBitmap.Decode(ImageCover.Rotate(png.ToArray(), clockwise: true));
         using var left = SKBitmap.Decode(ImageCover.Rotate(png.ToArray(), clockwise: false));
 
-        Assert.True(right.GetPixel(right.Width - 3, 2).Red < 80, "turned right: the top left corner goes to the top right");
-        Assert.True(left.GetPixel(2, left.Height - 3).Red < 80, "turned left: the top left corner goes to the bottom left");
+        Assert.True(
+            right.GetPixel(right.Width - 3, 2).Red < 80,
+            "turned right: the top left corner goes to the top right"
+        );
+        Assert.True(
+            left.GetPixel(2, left.Height - 3).Red < 80,
+            "turned left: the top left corner goes to the bottom left"
+        );
     }
 
     [Fact]
     public void A_bar_turns_with_the_photo()
     {
-        var bar = new CoverArea { X = 0.1, Y = 0.2, Width = 0.3, Height = 0.4 };
+        var bar = new CoverArea
+        {
+            X = 0.1,
+            Y = 0.2,
+            Width = 0.3,
+            Height = 0.4,
+        };
 
         var right = ImageCover.Rotate(bar, clockwise: true);
         var left = ImageCover.Rotate(bar, clockwise: false);

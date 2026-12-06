@@ -6,7 +6,11 @@ namespace ArtGrader.Core.Images;
 
 public static class ImageCover
 {
-    public static byte[] Apply(byte[] image, IReadOnlyCollection<CoverArea> areas, CoverArea? crop = null)
+    public static byte[] Apply(
+        byte[] image,
+        IReadOnlyCollection<CoverArea> areas,
+        CoverArea? crop = null
+    )
     {
         if (areas.Count == 0 && crop is null)
         {
@@ -23,7 +27,9 @@ public static class ImageCover
             }
         }
         using var snapshot = SKImage.FromBitmap(bitmap);
-        var bounds = crop is null ? SKRectI.Create(bitmap.Width, bitmap.Height) : SKRectI.Round(ToPixels(crop, bitmap.Width, bitmap.Height));
+        var bounds = crop is null
+            ? SKRectI.Create(bitmap.Width, bitmap.Height)
+            : SKRectI.Round(ToPixels(crop, bitmap.Width, bitmap.Height));
         bounds.Intersect(SKRectI.Create(bitmap.Width, bitmap.Height));
         if (bounds.Width < 1 || bounds.Height < 1)
         {
@@ -55,8 +61,20 @@ public static class ImageCover
     /// <summary>A bar or crop, in parts of the width and height, at its place on the turned photo.</summary>
     public static CoverArea Rotate(CoverArea area, bool clockwise) =>
         clockwise
-            ? new CoverArea { X = 1 - (area.Y + area.Height), Y = area.X, Width = area.Height, Height = area.Width }
-            : new CoverArea { X = area.Y, Y = 1 - (area.X + area.Width), Width = area.Height, Height = area.Width };
+            ? new CoverArea
+            {
+                X = 1 - (area.Y + area.Height),
+                Y = area.X,
+                Width = area.Height,
+                Height = area.Width,
+            }
+            : new CoverArea
+            {
+                X = area.Y,
+                Y = 1 - (area.X + area.Width),
+                Width = area.Height,
+                Height = area.Width,
+            };
 
     public static CoverArea Normalize(double x1, double y1, double x2, double y2)
     {

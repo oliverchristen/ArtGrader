@@ -17,7 +17,6 @@ public sealed class PeriodicUpdateCheck(Updater updater, TimeProvider clock) : B
         do
         {
             await updater.CheckAutomaticallyAsync(stoppingToken);
-        }
-        while (await timer.WaitForNextTickAsync(stoppingToken));
+        } while (await timer.WaitForNextTickAsync(stoppingToken));
     }
 }

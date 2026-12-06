@@ -14,14 +14,13 @@ public partial class _20261129112119_CriterionCompetence : Migration
             name: "Competence",
             table: "Criteria",
             type: "TEXT",
-            nullable: true);
+            nullable: true
+        );
     }
 
     /// <inheritdoc />
     protected override void Down(MigrationBuilder migrationBuilder)
     {
-        migrationBuilder.DropColumn(
-            name: "Competence",
-            table: "Criteria");
+        migrationBuilder.DropColumn(name: "Competence", table: "Criteria");
     }
 }

@@ -10,7 +10,10 @@ public class RubricGenerationTests
     {
         public ModelJsonRequest? LastRequest { get; private set; }
 
-        public Task<ModelJsonResponse> CompleteJsonAsync(ModelJsonRequest request, CancellationToken cancellationToken)
+        public Task<ModelJsonResponse> CompleteJsonAsync(
+            ModelJsonRequest request,
+            CancellationToken cancellationToken
+        )
         {
             LastRequest = request;
             const string Json = """
@@ -34,7 +37,8 @@ public class RubricGenerationTests
             [page],
             "Folie 3: Fluchtpunkt und Horizont",
             localOnly: true,
-            TestContext.Current.CancellationToken);
+            TestContext.Current.CancellationToken
+        );
 
         Assert.Equal(["Zentralperspektive", "Arbeitsprozess"], categories.Select(c => c.Name));
         Assert.Equal(AssessedBy.Teacher, categories[1].Criteria.Single().AssessedBy);
@@ -42,8 +46,14 @@ public class RubricGenerationTests
         Assert.Equal(Prompts.RubricGenerateSystem, request.SystemPrompt);
         Assert.True(request.LocalOnly);
         var texts = request.SharedContext.OfType<TextPart>().Select(t => t.Text).ToList();
-        Assert.Contains(texts, t => t.Contains("<task>", StringComparison.Ordinal) && t.Contains("Stadt von oben", StringComparison.Ordinal));
-        Assert.Contains(texts, t => t.Contains("<teaching_material>", StringComparison.Ordinal) && t.Contains("Fluchtpunkt", StringComparison.Ordinal));
+        Assert.Contains(texts, t =>
+            t.Contains("<task>", StringComparison.Ordinal)
+            && t.Contains("Stadt von oben", StringComparison.Ordinal)
+        );
+        Assert.Contains(texts, t =>
+            t.Contains("<teaching_material>", StringComparison.Ordinal)
+            && t.Contains("Fluchtpunkt", StringComparison.Ordinal)
+        );
         Assert.Same(page, request.SharedContext.OfType<ImagePart>().Single().Jpeg);
     }
 
@@ -53,7 +63,14 @@ public class RubricGenerationTests
         var gateway = new ProposingGateway();
 
         await Assert.ThrowsAsync<ModelException>(() =>
-            new RubricImportService(gateway).GenerateAsync(" ", [], "Folien", localOnly: false, TestContext.Current.CancellationToken));
+            new RubricImportService(gateway).GenerateAsync(
+                " ",
+                [],
+                "Folien",
+                localOnly: false,
+                TestContext.Current.CancellationToken
+            )
+        );
 
         Assert.Null(gateway.LastRequest);
     }

@@ -36,7 +36,12 @@ internal static class PdfDocument
     private const float PageWidth = 595.4f;
     private const float PageHeight = 842f;
 
-    public static byte[] Generate(IEnumerable<Sheet> sheets, float margin, float contentTop, float spacing)
+    public static byte[] Generate(
+        IEnumerable<Sheet> sheets,
+        float margin,
+        float contentTop,
+        float spacing
+    )
     {
         var list = sheets.ToList();
         using var fonts = FontUse.Begin();
@@ -48,7 +53,12 @@ internal static class PdfDocument
         fonts.MakeSubsets();
 
         using var output = new MemoryStream();
-        using (var document = SKDocument.CreatePdf(output, new SKDocumentPdfMetadata { Creator = "ArtGrader", Producer = "ArtGrader" }))
+        using (
+            var document = SKDocument.CreatePdf(
+                output,
+                new SKDocumentPdfMetadata { Creator = "ArtGrader", Producer = "ArtGrader" }
+            )
+        )
         {
             var pages = new PdfPages(document);
             foreach (var sheet in list)
@@ -79,12 +89,19 @@ internal static class PdfDocument
     {
         private readonly SKPictureRecorder recorder = new();
 
-        public SKCanvas BeginPage() => recorder.BeginRecording(new SKRect(0, 0, PageWidth, PageHeight));
+        public SKCanvas BeginPage() =>
+            recorder.BeginRecording(new SKRect(0, 0, PageWidth, PageHeight));
 
         public void EndPage() => recorder.EndRecording().Dispose();
     }
 
-    private sealed class SheetWriter(IPages document, Sheet sheet, float margin, float contentTop, float spacing)
+    private sealed class SheetWriter(
+        IPages document,
+        Sheet sheet,
+        float margin,
+        float contentTop,
+        float spacing
+    )
     {
         private readonly float width = PageWidth - 2 * margin;
         private SKCanvas? canvas;
@@ -154,16 +171,23 @@ internal static class PdfDocument
             pageEmpty = false;
         }
 
-        private float Height(Element element) => element.Measure(new SKSize(width, float.PositiveInfinity)).Height;
+        private float Height(Element element) =>
+            element.Measure(new SKSize(width, float.PositiveInfinity)).Height;
 
         private void NewPage()
         {
             canvas = document.BeginPage();
             var headerHeight = Height(sheet.Header);
             var footerHeight = Height(sheet.Footer);
-            sheet.Header.Draw(canvas, new SKRect(margin, margin, margin + width, margin + headerHeight));
+            sheet.Header.Draw(
+                canvas,
+                new SKRect(margin, margin, margin + width, margin + headerHeight)
+            );
             bottom = PageHeight - margin - footerHeight;
-            sheet.Footer.Draw(canvas, new SKRect(margin, bottom, margin + width, bottom + footerHeight));
+            sheet.Footer.Draw(
+                canvas,
+                new SKRect(margin, bottom, margin + width, bottom + footerHeight)
+            );
             y = margin + headerHeight + contentTop;
             pageEmpty = true;
         }

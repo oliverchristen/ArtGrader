@@ -6,11 +6,15 @@ namespace ArtGrader.Web.Tests;
 
 public sealed class ExportPreferencesTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), $"artgrader-export-{Guid.NewGuid():N}");
+    private readonly string root = Path.Combine(
+        Path.GetTempPath(),
+        $"artgrader-export-{Guid.NewGuid():N}"
+    );
 
     public void Dispose() => Directory.Delete(root, recursive: true);
 
-    private SettingsStore Settings() => new(new AppPaths(root), new EphemeralDataProtectionProvider());
+    private SettingsStore Settings() =>
+        new(new AppPaths(root), new EphemeralDataProtectionProvider());
 
     [Fact]
     public void Without_a_choice_the_sheets_show_the_points_but_not_the_justifications()

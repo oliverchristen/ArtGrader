@@ -42,7 +42,11 @@ public class DebouncerTests
     {
         var saved = 0;
         var debouncer = new Debouncer(TimeSpan.FromMinutes(1));
-        debouncer.Schedule(() => { saved++; return Task.CompletedTask; });
+        debouncer.Schedule(() =>
+        {
+            saved++;
+            return Task.CompletedTask;
+        });
 
         await debouncer.DisposeAsync();
         await debouncer.FlushAsync();

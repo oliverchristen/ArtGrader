@@ -9,7 +9,10 @@ namespace ArtGrader.Web.Tests;
 
 public sealed class KeyLockTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), $"artgrader-keys-{Guid.NewGuid():N}");
+    private readonly string root = Path.Combine(
+        Path.GetTempPath(),
+        $"artgrader-keys-{Guid.NewGuid():N}"
+    );
     private readonly AppPaths paths;
 
     public KeyLockTests() => paths = new AppPaths(root);
@@ -21,24 +24,41 @@ public sealed class KeyLockTests : IDisposable
         public byte[] GetOrCreate() => secret;
     }
 
-    private ServiceProvider Services(Action<IDataProtectionBuilder>? lockKeys = null, IUserSecretStore? store = null)
+    private ServiceProvider Services(
+        Action<IDataProtectionBuilder>? lockKeys = null,
+        IUserSecretStore? store = null
+    )
     {
         var services = new ServiceCollection();
         if (store is not null)
         {
             services.AddSingleton(store);
         }
-        var builder = services.AddDataProtection().SetApplicationName("ArtGrader").PersistKeysToFileSystem(new DirectoryInfo(paths.Keys));
+        var builder = services
+            .AddDataProtection()
+            .SetApplicationName("ArtGrader")
+            .PersistKeysToFileSystem(new DirectoryInfo(paths.Keys));
         lockKeys?.Invoke(builder);
         return services.BuildServiceProvider();
     }
 
-    private SettingsStore Settings(IServiceProvider services) => new(paths, services.GetRequiredService<IDataProtectionProvider>());
+    private SettingsStore Settings(IServiceProvider services) =>
+        new(paths, services.GetRequiredService<IDataProtectionProvider>());
 
     private void StoreApiKeyWithPlaintextKey()
     {
         using var before = Services();
-        Settings(before).Save(new SettingsUpdate(AiProvider.Anthropic, "sk-ant-geheim", AiSettings.DefaultModel, "high", AiSettings.DefaultOllamaUrl, null));
+        Settings(before)
+            .Save(
+                new SettingsUpdate(
+                    AiProvider.Anthropic,
+                    "sk-ant-geheim",
+                    AiSettings.DefaultModel,
+                    "high",
+                    AiSettings.DefaultOllamaUrl,
+                    null
+                )
+            );
         Assert.Contains(Directory.GetFiles(paths.Keys), KeyLock.IsPlaintext);
     }
 
@@ -51,7 +71,10 @@ public sealed class KeyLockTests : IDisposable
         using (var locked = Services(b => b.LockKeysWith(), secret))
         {
             var settings = Settings(locked);
-            Assert.Equal(1, KeyLock.RemovePlaintextKeys(locked, paths.Keys, settings.ReprotectApiKey));
+            Assert.Equal(
+                1,
+                KeyLock.RemovePlaintextKeys(locked, paths.Keys, settings.ReprotectApiKey)
+            );
             Assert.Equal("sk-ant-geheim", settings.StoredApiKey());
         }
 
@@ -65,12 +88,20 @@ public sealed class KeyLockTests : IDisposable
     public void A_copied_data_folder_cannot_reveal_the_api_key_without_the_users_secret()
     {
         StoreApiKeyWithPlaintextKey();
-        using (var locked = Services(b => b.LockKeysWith(), new FixedSecret(RandomNumberGenerator.GetBytes(32))))
+        using (
+            var locked = Services(
+                b => b.LockKeysWith(),
+                new FixedSecret(RandomNumberGenerator.GetBytes(32))
+            )
+        )
         {
             KeyLock.RemovePlaintextKeys(locked, paths.Keys, Settings(locked).ReprotectApiKey);
         }
 
-        using var otherUser = Services(b => b.LockKeysWith(), new FixedSecret(RandomNumberGenerator.GetBytes(32)));
+        using var otherUser = Services(
+            b => b.LockKeysWith(),
+            new FixedSecret(RandomNumberGenerator.GetBytes(32))
+        );
 
         Assert.Null(Settings(otherUser).StoredApiKey());
     }

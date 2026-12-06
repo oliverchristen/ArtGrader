@@ -15,15 +15,14 @@ namespace ArtGrader.Web.Data.Migrations
                 table: "Submissions",
                 type: "INTEGER",
                 nullable: false,
-                defaultValue: false);
+                defaultValue: false
+            );
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropColumn(
-                name: "HasPlaceholderName",
-                table: "Submissions");
+            migrationBuilder.DropColumn(name: "HasPlaceholderName", table: "Submissions");
         }
     }
 }

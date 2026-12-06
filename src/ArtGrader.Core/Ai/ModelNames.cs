@@ -8,8 +8,14 @@ public static class ModelNames
 {
     /// <summary>The provider stored with the work; works assessed before it was stored are told apart by the model id.</summary>
     public static AiProvider? ProviderOf(Submission submission) =>
-        string.IsNullOrEmpty(submission.ModelId) ? null
-        : submission.ModelProvider ?? (submission.ModelId.StartsWith("claude", StringComparison.OrdinalIgnoreCase) ? AiProvider.Anthropic : AiProvider.Ollama);
+        string.IsNullOrEmpty(submission.ModelId)
+            ? null
+            : submission.ModelProvider
+                ?? (
+                    submission.ModelId.StartsWith("claude", StringComparison.OrdinalIgnoreCase)
+                        ? AiProvider.Anthropic
+                        : AiProvider.Ollama
+                );
 
     /// <summary>«Claude, model claude-opus-5-5» or «local model qwen3.8:27b»; null if no AI assessed the work.</summary>
     public static string? Describe(Submission submission) =>
@@ -30,7 +36,9 @@ public static class ModelNames
         };
 
     /// <summary>The models that assessed the works, with how many works each, most used first.</summary>
-    public static IReadOnlyList<(string Model, int Works)> Used(IEnumerable<Submission> submissions) =>
+    public static IReadOnlyList<(string Model, int Works)> Used(
+        IEnumerable<Submission> submissions
+    ) =>
         submissions
             .Select(Describe)
             .OfType<string>()

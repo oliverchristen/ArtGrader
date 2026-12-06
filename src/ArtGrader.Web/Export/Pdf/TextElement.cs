@@ -13,7 +13,8 @@ internal readonly record struct TextStyle(
     bool Bold = false,
     bool Italic = false,
     float LetterSpacing = 0,
-    float? LineHeight = null);
+    float? LineHeight = null
+);
 
 /// <summary>
 /// The sheet is set in Lato (SIL Open Font License, Export/Fonts), built into the app so that the PDF looks the same on
@@ -26,7 +27,10 @@ internal static class Fonts
     private static readonly SKTypeface Bold = Load("Lato-Bold.ttf");
     private static readonly SKTypeface Italic = Load("Lato-Italic.ttf");
     private static readonly SKTypeface BoldItalic = Load("Lato-BoldItalic.ttf");
-    private static readonly ConcurrentDictionary<(int Codepoint, bool Bold, bool Italic), SKTypeface> Fallbacks = new();
+    private static readonly ConcurrentDictionary<
+        (int Codepoint, bool Bold, bool Italic),
+        SKTypeface
+    > Fallbacks = new();
 
     private static SKTypeface Load(string name)
     {
@@ -36,7 +40,8 @@ internal static class Fonts
         stream.CopyTo(bytes);
         var file = bytes.ToArray();
         using var data = SKData.CreateCopy(file);
-        var typeface = SKTypeface.FromData(data) ?? throw new InvalidOperationException($"The font {name} cannot be read.");
+        var typeface = SKTypeface.FromData(data)
+            ?? throw new InvalidOperationException($"The font {name} cannot be read.");
         Files[typeface] = file;
         return typeface;
     }
@@ -58,16 +63,23 @@ internal static class Fonts
         return bytes;
     }
 
-    private static SKTypeface Lato(TextStyle style) => (style.Bold, style.Italic) switch
-    {
-        (true, true) => BoldItalic,
-        (true, false) => Bold,
-        (false, true) => Italic,
-        _ => Regular,
-    };
+    private static SKTypeface Lato(TextStyle style) =>
+        (style.Bold, style.Italic) switch
+        {
+            (true, true) => BoldItalic,
+            (true, false) => Bold,
+            (false, true) => Italic,
+            _ => Regular,
+        };
 
     public static SKFont Font(SKTypeface typeface, float size) =>
-        new(typeface, size) { Subpixel = true, LinearMetrics = true, Hinting = SKFontHinting.None, Edging = SKFontEdging.Antialias };
+        new(typeface, size)
+        {
+            Subpixel = true,
+            LinearMetrics = true,
+            Hinting = SKFontHinting.None,
+            Edging = SKFontEdging.Antialias,
+        };
 
     /// <summary>The text cut into pieces that each come from one typeface.</summary>
     public static List<(string Text, SKTypeface Typeface)> Runs(string text, TextStyle style)
@@ -79,7 +91,10 @@ internal static class Fonts
         SKTypeface? typeface = null;
         foreach (var rune in text.EnumerateRunes())
         {
-            var face = rune.Value < 0x20 || probe.ContainsGlyph(rune.Value) ? lato : Fallback(rune.Value, style) ?? lato;
+            var face =
+                rune.Value < 0x20 || probe.ContainsGlyph(rune.Value)
+                    ? lato
+                    : Fallback(rune.Value, style) ?? lato;
             if (typeface is not null && face != typeface)
             {
                 runs.Add((current.ToString(), typeface));
@@ -96,19 +111,26 @@ internal static class Fonts
     }
 
     private static SKTypeface? Fallback(int codepoint, TextStyle style) =>
-        Fallbacks.GetOrAdd((codepoint, style.Bold, style.Italic), key => SKFontManager.Default.MatchCharacter(
-            null,
-            key.Bold ? SKFontStyleWeight.Bold : SKFontStyleWeight.Normal,
-            SKFontStyleWidth.Normal,
-            key.Italic ? SKFontStyleSlant.Italic : SKFontStyleSlant.Upright,
-            null,
-            codepoint) ?? Lato(style));
+        Fallbacks.GetOrAdd((codepoint, style.Bold, style.Italic), key =>
+            SKFontManager.Default.MatchCharacter(
+                null,
+                key.Bold ? SKFontStyleWeight.Bold : SKFontStyleWeight.Normal,
+                SKFontStyleWidth.Normal,
+                key.Italic ? SKFontStyleSlant.Italic : SKFontStyleSlant.Upright,
+                null,
+                codepoint
+            ) ?? Lato(style)
+        );
 
     /// <summary>
     /// The glyphs of a run and where each one starts, shaped by HarfBuzz with the kerning of the font, and the width
     /// of the run.
     /// </summary>
-    private static (ushort[] Glyphs, SKPoint[] Positions, float Width) Shape(string run, SKTypeface typeface, TextStyle style)
+    private static (ushort[] Glyphs, SKPoint[] Positions, float Width) Shape(
+        string run,
+        SKTypeface typeface,
+        TextStyle style
+    )
     {
         using var font = Font(typeface, style.Size);
         var result = Shaper(typeface).Shape(run, font);
@@ -206,8 +228,11 @@ internal sealed class FontUse : IDisposable
     {
         foreach (var (typeface, used) in glyphs)
         {
-            if (Fonts.File(typeface) is { } file && FontSubset.Create(file, used) is { } subset
-                && SKTypeface.FromData(SKData.CreateCopy(subset)) is { } small)
+            if (
+                Fonts.File(typeface) is { } file
+                && FontSubset.Create(file, used) is { } subset
+                && SKTypeface.FromData(SKData.CreateCopy(subset)) is { } small
+            )
             {
                 subsets[typeface] = small;
             }
@@ -266,7 +291,9 @@ internal sealed class TextElement(string text, TextStyle style) : Element
             while (Fonts.Width(line, style) > maxWidth + 0.01f && line.Length > 1)
             {
                 var fits = 1;
-                while (fits < line.Length && Fonts.Width(line[..(fits + 1)], style) <= maxWidth + 0.01f)
+                while (
+                    fits < line.Length && Fonts.Width(line[..(fits + 1)], style) <= maxWidth + 0.01f
+                )
                 {
                     fits++;
                 }

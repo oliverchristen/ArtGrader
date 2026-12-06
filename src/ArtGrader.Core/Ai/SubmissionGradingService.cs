@@ -13,11 +13,16 @@ public sealed record GradingContext(
     IReadOnlyList<GradingCriterion> Criteria,
     bool LocalOnly = false,
     string LessonText = "",
-    IReadOnlyList<byte[]>? LessonPages = null)
+    IReadOnlyList<byte[]>? LessonPages = null
+)
 {
     public const int MaxLessonCharacters = 20000;
 
-    public static GradingContext From(Exam exam, IReadOnlyList<byte[]>? exercisePages, IReadOnlyList<byte[]>? lessonPages = null) =>
+    public static GradingContext From(
+        Exam exam,
+        IReadOnlyList<byte[]>? exercisePages,
+        IReadOnlyList<byte[]>? lessonPages = null
+    ) =>
         new(
             exam.ExerciseText,
             exercisePages ?? [],
@@ -25,14 +30,22 @@ public sealed record GradingContext(
                 .SelectMany(c =>
                     c.Criteria.OrderBy(k => k.Order)
                         .Where(k => k.AssessedBy == AssessedBy.Ai)
-                        .Select(k => new GradingCriterion(k.Id, c.Name, k.Text)))
+                        .Select(k => new GradingCriterion(k.Id, c.Name, k.Text))
+                )
                 .ToList(),
             exam.LocalOnly,
             exam.LessonText,
-            lessonPages);
+            lessonPages
+        );
 }
 
-public sealed record CriterionSuggestion(Guid CriterionId, Level Level, string Justification, Confidence Confidence, bool Between = false);
+public sealed record CriterionSuggestion(
+    Guid CriterionId,
+    Level Level,
+    string Justification,
+    Confidence Confidence,
+    bool Between = false
+);
 
 public sealed record GradingSuggestion(
     string Description,
@@ -42,14 +55,16 @@ public sealed record GradingSuggestion(
     IReadOnlyList<string> NextSteps,
     string Model,
     ModelUsage Usage,
-    AiProvider Provider = AiProvider.Anthropic);
+    AiProvider Provider = AiProvider.Anthropic
+);
 
 public sealed class SubmissionGradingService(IModelGateway claude)
 {
     public async Task<GradingSuggestion> GradeAsync(
         GradingContext context,
         IReadOnlyList<byte[]> images,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken
+    )
     {
         if (context.Criteria.Count == 0)
         {
@@ -67,28 +82,45 @@ public sealed class SubmissionGradingService(IModelGateway claude)
             var jpeg = await ImagePreprocessor.ToJpegAsync(
                 new MemoryStream(images[i]),
                 ImagePreprocessor.ModelMaxSide,
-                cancellationToken);
+                cancellationToken
+            );
             content.Add(new TextPart($"Image {i + 1} of {images.Count}:"));
             content.Add(new ImagePart(jpeg));
         }
         content.Add(new TextPart(Prompts.GradingInstruction(images.Count)));
 
         var response = await claude.CompleteJsonAsync(
-            new ModelJsonRequest(Prompts.GradingSystem, SharedContext(context, keys), content, Schemas.Grading(), LocalOnly: context.LocalOnly),
-            cancellationToken);
+            new ModelJsonRequest(
+                Prompts.GradingSystem,
+                SharedContext(context, keys),
+                content,
+                Schemas.Grading(),
+                LocalOnly: context.LocalOnly
+            ),
+            cancellationToken
+        );
 
         var parsed = GradingResponseValidator.Parse(response.Json, keys);
-        return parsed with { Model = response.Model, Usage = response.Usage, Provider = response.Provider };
+        return parsed with
+        {
+            Model = response.Model,
+            Usage = response.Usage,
+            Provider = response.Provider,
+        };
     }
 
     private const string LessonNote =
         "The teaching material shows what the lessons covered. Use it only as background, "
-            + "to understand the criteria correctly. Assess only against the criteria.";
+        + "to understand the criteria correctly. Assess only against the criteria.";
 
-    public static IReadOnlyDictionary<string, Guid> CriterionKeys(IReadOnlyList<GradingCriterion> criteria) =>
-        criteria.Select((c, i) => (Key: $"K{i + 1}", c.Id)).ToDictionary(x => x.Key, x => x.Id);
+    public static IReadOnlyDictionary<string, Guid> CriterionKeys(
+        IReadOnlyList<GradingCriterion> criteria
+    ) => criteria.Select((c, i) => (Key: $"K{i + 1}", c.Id)).ToDictionary(x => x.Key, x => x.Id);
 
-    public static IReadOnlyList<ContentPart> SharedContext(GradingContext context, IReadOnlyDictionary<string, Guid> keys)
+    public static IReadOnlyList<ContentPart> SharedContext(
+        GradingContext context,
+        IReadOnlyDictionary<string, Guid> keys
+    )
     {
         var parts = new List<ContentPart>();
         for (var i = 0; i < context.ExercisePages.Count; i++)
@@ -117,12 +149,19 @@ public sealed class SubmissionGradingService(IModelGateway claude)
             {
                 lesson = lesson[..GradingContext.MaxLessonCharacters];
             }
-            parts.Add(new TextPart("<teaching_material>\n" + lesson + "\n</teaching_material>\n" + LessonNote));
+            parts.Add(
+                new TextPart(
+                    "<teaching_material>\n" + lesson + "\n</teaching_material>\n" + LessonNote
+                )
+            );
         }
 
         var byId = context.Criteria.ToDictionary(c => c.Id);
         var rubric = new StringBuilder("<criteria>\n");
-        foreach (var group in keys.Select(k => (k.Key, Criterion: byId[k.Value])).GroupBy(x => x.Criterion.Category))
+        foreach (
+            var group in keys.Select(k => (k.Key, Criterion: byId[k.Value]))
+                .GroupBy(x => x.Criterion.Category)
+        )
         {
             rubric.Append("Category: ").Append(group.Key).Append('\n');
             foreach (var (key, criterion) in group)
@@ -131,7 +170,10 @@ public sealed class SubmissionGradingService(IModelGateway claude)
             }
         }
         rubric.Append("</criteria>\n");
-        rubric.Append("Return exactly one entry for each criterion (").Append(string.Join(", ", keys.Keys)).Append("). ");
+        rubric
+            .Append("Return exactly one entry for each criterion (")
+            .Append(string.Join(", ", keys.Keys))
+            .Append("). ");
         rubric.Append("Use the key (for example K1) as criterionId.");
         parts.Add(new TextPart(rubric.ToString()));
         return parts;

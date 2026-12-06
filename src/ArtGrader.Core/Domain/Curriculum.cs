@@ -17,7 +17,13 @@ public enum CurriculumKind
 /// <summary>
 /// A competence of a curriculum, with a summary and a description in our own words and a link to the official text.
 /// </summary>
-public sealed record Competence(string Code, string Area, string Summary, string Description, Uri Url)
+public sealed record Competence(
+    string Code,
+    string Area,
+    string Summary,
+    string Description,
+    Uri Url
+)
 {
     public string Label => $"{Code} {Area}: {Summary}";
 }
@@ -33,12 +39,15 @@ public sealed record Curriculum(
     string Name,
     string Subject,
     string TextLanguage,
-    IReadOnlyList<Competence> Competences)
+    IReadOnlyList<Competence> Competences
+)
 {
     public Competence? Find(string? code) =>
         string.IsNullOrWhiteSpace(code)
             ? null
-            : Competences.FirstOrDefault(c => c.Code.Equals(code.Trim(), StringComparison.OrdinalIgnoreCase));
+            : Competences.FirstOrDefault(c =>
+                c.Code.Equals(code.Trim(), StringComparison.OrdinalIgnoreCase)
+            );
 
     /// <summary>The list for the AI, one competence per line.</summary>
     public string ForPrompt => string.Join("\n", Competences.Select(c => $"  {c.Label}"));
@@ -51,7 +60,7 @@ public sealed record Curriculum(
 public static class Curricula
 {
     public static IReadOnlyList<Curriculum> All { get; } =
-        [Lehrplan21.Curriculum, PlanEtudesRomand.Curriculum, PianoDiStudio.Curriculum];
+    [Lehrplan21.Curriculum, PlanEtudesRomand.Curriculum, PianoDiStudio.Curriculum];
 
     /// <summary>The curriculum the teacher chose; null follows the app language.</summary>
     public static CurriculumKind? Chosen { get; set; }

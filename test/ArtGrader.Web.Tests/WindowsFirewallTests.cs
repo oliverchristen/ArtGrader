@@ -12,7 +12,8 @@ public class WindowsFirewallTests
         new("Public", true, false),
     ];
 
-    private static FirewallSnapshot Snapshot(string network, params FirewallRule[] rules) => new(Blocking, [network], rules);
+    private static FirewallSnapshot Snapshot(string network, params FirewallRule[] rules) =>
+        new(Blocking, [network], rules);
 
     [Fact]
     public void Without_a_rule_the_firewall_blocks_the_phone()
@@ -23,23 +24,48 @@ public class WindowsFirewallTests
     [Fact]
     public void An_allow_rule_for_the_network_type_opens_it()
     {
-        Assert.Equal(FirewallState.Open, FirewallRules.Evaluate(Snapshot("Public", new FirewallRule(true, true, true, "Private, Public"))));
-        Assert.Equal(FirewallState.Open, FirewallRules.Evaluate(Snapshot("Private", new FirewallRule(true, true, true, "Any"))));
+        Assert.Equal(
+            FirewallState.Open,
+            FirewallRules.Evaluate(
+                Snapshot("Public", new FirewallRule(true, true, true, "Private, Public"))
+            )
+        );
+        Assert.Equal(
+            FirewallState.Open,
+            FirewallRules.Evaluate(Snapshot("Private", new FirewallRule(true, true, true, "Any")))
+        );
     }
 
     [Fact]
     public void A_rule_for_another_network_type_a_disabled_or_an_outgoing_rule_does_not_help()
     {
-        Assert.Equal(FirewallState.Blocked, FirewallRules.Evaluate(Snapshot("Public", new FirewallRule(true, true, true, "Private"))));
-        Assert.Equal(FirewallState.Blocked, FirewallRules.Evaluate(Snapshot("Public", new FirewallRule(false, true, true, "Any"))));
-        Assert.Equal(FirewallState.Blocked, FirewallRules.Evaluate(Snapshot("Public", new FirewallRule(true, false, true, "Any"))));
+        Assert.Equal(
+            FirewallState.Blocked,
+            FirewallRules.Evaluate(
+                Snapshot("Public", new FirewallRule(true, true, true, "Private"))
+            )
+        );
+        Assert.Equal(
+            FirewallState.Blocked,
+            FirewallRules.Evaluate(Snapshot("Public", new FirewallRule(false, true, true, "Any")))
+        );
+        Assert.Equal(
+            FirewallState.Blocked,
+            FirewallRules.Evaluate(Snapshot("Public", new FirewallRule(true, false, true, "Any")))
+        );
     }
 
     [Fact]
     public void A_block_rule_wins_over_an_allow_rule()
     {
         // Windows adds a block rule when someone clicked «Cancel» in its prompt.
-        var state = FirewallRules.Evaluate(Snapshot("Private", new FirewallRule(true, true, true, "Any"), new FirewallRule(true, true, false, "Private")));
+        var state = FirewallRules.Evaluate(
+            Snapshot(
+                "Private",
+                new FirewallRule(true, true, true, "Any"),
+                new FirewallRule(true, true, false, "Private")
+            )
+        );
 
         Assert.Equal(FirewallState.Blocked, state);
     }
@@ -47,17 +73,27 @@ public class WindowsFirewallTests
     [Fact]
     public void A_firewall_that_is_off_or_lets_everything_in_needs_no_rule()
     {
-        FirewallProfile[] profiles = [new("Domain", true, false), new("Private", false, false), new("Public", true, true)];
+        FirewallProfile[] profiles =
+        [
+            new("Domain", true, false),
+            new("Private", false, false),
+            new("Public", true, true),
+        ];
 
         Assert.Equal(FirewallState.Open, FirewallRules.Evaluate(new(profiles, ["Private"], [])));
         Assert.Equal(FirewallState.Open, FirewallRules.Evaluate(new(profiles, ["Public"], [])));
-        Assert.Equal(FirewallState.Blocked, FirewallRules.Evaluate(new(profiles, ["DomainAuthenticated"], [])));
+        Assert.Equal(
+            FirewallState.Blocked,
+            FirewallRules.Evaluate(new(profiles, ["DomainAuthenticated"], []))
+        );
     }
 
     [Fact]
     public void Every_connected_network_must_be_open()
     {
-        var state = FirewallRules.Evaluate(new(Blocking, ["Private", "Public"], [new(true, true, true, "Private")]));
+        var state = FirewallRules.Evaluate(
+            new(Blocking, ["Private", "Public"], [new(true, true, true, "Private")])
+        );
 
         Assert.Equal(FirewallState.Blocked, state);
     }
@@ -74,8 +110,13 @@ public class WindowsFirewallTests
         var snapshot = WindowsFirewall.Parse(Json);
 
         Assert.Equal(
-            [new FirewallProfile("Domain", true, false), new("Private", true, false), new("Public", false, true)],
-            snapshot.Profiles);
+            [
+                new FirewallProfile("Domain", true, false),
+                new("Private", true, false),
+                new("Public", false, true),
+            ],
+            snapshot.Profiles
+        );
         Assert.Equal(["Public"], snapshot.Networks);
         Assert.Equal([new FirewallRule(true, true, false, "Private, Public")], snapshot.Rules);
     }
@@ -85,9 +126,15 @@ public class WindowsFirewallTests
     {
         const string Program = @"C:\Users\O'Brien\Downloads\ArtGrader-win-x64\ArtGrader.exe";
 
-        Assert.Contains("'C:\\Users\\O''Brien\\Downloads\\ArtGrader-win-x64\\ArtGrader.exe'", WindowsFirewall.ReadScript(Program));
+        Assert.Contains(
+            "'C:\\Users\\O''Brien\\Downloads\\ArtGrader-win-x64\\ArtGrader.exe'",
+            WindowsFirewall.ReadScript(Program)
+        );
         var allow = WindowsFirewall.AllowScript(Program);
-        Assert.Contains("'C:\\Users\\O''Brien\\Downloads\\ArtGrader-win-x64\\ArtGrader.exe'", allow);
+        Assert.Contains(
+            "'C:\\Users\\O''Brien\\Downloads\\ArtGrader-win-x64\\ArtGrader.exe'",
+            allow
+        );
         Assert.Contains("-Profile Private,Public", allow);
         Assert.Contains("-Direction Inbound", allow);
     }
@@ -101,8 +148,10 @@ public class WindowsFirewallTests
         }
 
         // A fresh CI runner loads the firewall module slowly; this test checks that the read works, not how fast it is.
-        var state = await new WindowsFirewall(NullLogger<WindowsFirewall>.Instance, readTimeout: TimeSpan.FromMinutes(3))
-            .CheckAsync(Environment.ProcessPath!, TestContext.Current.CancellationToken);
+        var state = await new WindowsFirewall(
+            NullLogger<WindowsFirewall>.Instance,
+            readTimeout: TimeSpan.FromMinutes(3)
+        ).CheckAsync(Environment.ProcessPath!, TestContext.Current.CancellationToken);
 
         Assert.NotNull(state);
     }

@@ -6,7 +6,10 @@ namespace ArtGrader.Web.Tests;
 
 public sealed class ThemeSettingsTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), $"artgrader-theme-{Guid.NewGuid():N}");
+    private readonly string root = Path.Combine(
+        Path.GetTempPath(),
+        $"artgrader-theme-{Guid.NewGuid():N}"
+    );
 
     public void Dispose() => Directory.Delete(root, recursive: true);
 

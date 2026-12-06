@@ -17,9 +17,7 @@ internal sealed class Empty : Element
 {
     public override SKSize Measure(SKSize available) => SKSize.Empty;
 
-    public override void Draw(SKCanvas canvas, SKRect area)
-    {
-    }
+    public override void Draw(SKCanvas canvas, SKRect area) { }
 }
 
 internal abstract class Wrapper : Element
@@ -31,16 +29,34 @@ internal sealed class Padding(float left, float top, float right, float bottom) 
 {
     public override SKSize Measure(SKSize available)
     {
-        var size = Child.Measure(new SKSize(Math.Max(0, available.Width - left - right), Math.Max(0, available.Height - top - bottom)));
+        var size = Child.Measure(
+            new SKSize(
+                Math.Max(0, available.Width - left - right),
+                Math.Max(0, available.Height - top - bottom)
+            )
+        );
         return new SKSize(size.Width + left + right, size.Height + top + bottom);
     }
 
     public override void Draw(SKCanvas canvas, SKRect area) =>
-        Child.Draw(canvas, new SKRect(area.Left + left, area.Top + top, Math.Max(area.Left + left, area.Right - right), Math.Max(area.Top + top, area.Bottom - bottom)));
+        Child.Draw(
+            canvas,
+            new SKRect(
+                area.Left + left,
+                area.Top + top,
+                Math.Max(area.Left + left, area.Right - right),
+                Math.Max(area.Top + top, area.Bottom - bottom)
+            )
+        );
 }
 
 /// <summary>The radii of the four corners, clockwise from the top left.</summary>
-internal readonly record struct Corners(float TopLeft, float TopRight, float BottomRight, float BottomLeft)
+internal readonly record struct Corners(
+    float TopLeft,
+    float TopRight,
+    float BottomRight,
+    float BottomLeft
+)
 {
     public static Corners All(float radius) => new(radius, radius, radius, radius);
 
@@ -49,13 +65,15 @@ internal readonly record struct Corners(float TopLeft, float TopRight, float Bot
     public SKRoundRect Shape(SKRect rect)
     {
         var shape = new SKRoundRect();
-        shape.SetRectRadii(rect,
-        [
-            new SKPoint(TopLeft, TopLeft),
-            new SKPoint(TopRight, TopRight),
-            new SKPoint(BottomRight, BottomRight),
-            new SKPoint(BottomLeft, BottomLeft),
-        ]);
+        shape.SetRectRadii(
+            rect,
+            [
+                new SKPoint(TopLeft, TopLeft),
+                new SKPoint(TopRight, TopRight),
+                new SKPoint(BottomRight, BottomRight),
+                new SKPoint(BottomLeft, BottomLeft),
+            ]
+        );
         return shape;
     }
 }
@@ -67,7 +85,12 @@ internal sealed class Background(SKColor color, Corners corners) : Wrapper
 
     public override void Draw(SKCanvas canvas, SKRect area)
     {
-        using var paint = new SKPaint { Color = color, IsAntialias = true, Style = SKPaintStyle.Fill };
+        using var paint = new SKPaint
+        {
+            Color = color,
+            IsAntialias = true,
+            Style = SKPaintStyle.Fill,
+        };
         if (corners.IsZero)
         {
             canvas.DrawRect(area, paint);
@@ -86,7 +109,14 @@ internal sealed class Background(SKColor color, Corners corners) : Wrapper
 /// of the area; a rounded frame lies inside it, so that a circle keeps its size. With a radius, all four sides have
 /// the same width.
 /// </summary>
-internal sealed class Border(float left, float top, float right, float bottom, SKColor color, float radius) : Wrapper
+internal sealed class Border(
+    float left,
+    float top,
+    float right,
+    float bottom,
+    SKColor color,
+    float radius
+) : Wrapper
 {
     public override SKSize Measure(SKSize available) => Child.Measure(available);
 
@@ -95,27 +125,70 @@ internal sealed class Border(float left, float top, float right, float bottom, S
         Child.Draw(canvas, area);
         if (radius > 0)
         {
-            using var stroke = new SKPaint { Color = color, IsAntialias = true, Style = SKPaintStyle.Stroke, StrokeWidth = top };
+            using var stroke = new SKPaint
+            {
+                Color = color,
+                IsAntialias = true,
+                Style = SKPaintStyle.Stroke,
+                StrokeWidth = top,
+            };
             var inner = radius - top / 2;
             canvas.DrawRoundRect(SKRect.Inflate(area, -top / 2, -top / 2), inner, inner, stroke);
             return;
         }
-        using var paint = new SKPaint { Color = color, IsAntialias = true, Style = SKPaintStyle.Fill };
+        using var paint = new SKPaint
+        {
+            Color = color,
+            IsAntialias = true,
+            Style = SKPaintStyle.Fill,
+        };
         if (left > 0)
         {
-            canvas.DrawRect(new SKRect(area.Left - left / 2, area.Top - top / 2, area.Left + left / 2, area.Bottom + bottom / 2), paint);
+            canvas.DrawRect(
+                new SKRect(
+                    area.Left - left / 2,
+                    area.Top - top / 2,
+                    area.Left + left / 2,
+                    area.Bottom + bottom / 2
+                ),
+                paint
+            );
         }
         if (right > 0)
         {
-            canvas.DrawRect(new SKRect(area.Right - right / 2, area.Top - top / 2, area.Right + right / 2, area.Bottom + bottom / 2), paint);
+            canvas.DrawRect(
+                new SKRect(
+                    area.Right - right / 2,
+                    area.Top - top / 2,
+                    area.Right + right / 2,
+                    area.Bottom + bottom / 2
+                ),
+                paint
+            );
         }
         if (top > 0)
         {
-            canvas.DrawRect(new SKRect(area.Left - left / 2, area.Top - top / 2, area.Right + right / 2, area.Top + top / 2), paint);
+            canvas.DrawRect(
+                new SKRect(
+                    area.Left - left / 2,
+                    area.Top - top / 2,
+                    area.Right + right / 2,
+                    area.Top + top / 2
+                ),
+                paint
+            );
         }
         if (bottom > 0)
         {
-            canvas.DrawRect(new SKRect(area.Left - left / 2, area.Bottom - bottom / 2, area.Right + right / 2, area.Bottom + bottom / 2), paint);
+            canvas.DrawRect(
+                new SKRect(
+                    area.Left - left / 2,
+                    area.Bottom - bottom / 2,
+                    area.Right + right / 2,
+                    area.Bottom + bottom / 2
+                ),
+                paint
+            );
         }
     }
 }
@@ -127,16 +200,28 @@ internal sealed class Constraint(float? width, float? height, float? maxHeight) 
 
     public override SKSize Measure(SKSize available)
     {
-        var size = Child.Measure(new SKSize(width ?? available.Width, MaxHeight is { } max ? Math.Min(max, available.Height) : available.Height));
-        return new SKSize(width ?? size.Width, height ?? (maxHeight is { } m ? Math.Min(m, size.Height) : size.Height));
+        var size = Child.Measure(
+            new SKSize(
+                width ?? available.Width,
+                MaxHeight is { } max ? Math.Min(max, available.Height) : available.Height
+            )
+        );
+        return new SKSize(
+            width ?? size.Width,
+            height ?? (maxHeight is { } m ? Math.Min(m, size.Height) : size.Height)
+        );
     }
 
     public override void Draw(SKCanvas canvas, SKRect area) =>
-        Child.Draw(canvas, new SKRect(
-            area.Left,
-            area.Top,
-            width is { } w ? area.Left + Math.Min(w, area.Width) : area.Right,
-            MaxHeight is { } h ? area.Top + Math.Min(h, area.Height) : area.Bottom));
+        Child.Draw(
+            canvas,
+            new SKRect(
+                area.Left,
+                area.Top,
+                width is { } w ? area.Left + Math.Min(w, area.Width) : area.Right,
+                MaxHeight is { } h ? area.Top + Math.Min(h, area.Height) : area.Bottom
+            )
+        );
 }
 
 internal enum Horizontal
@@ -190,7 +275,8 @@ internal sealed class Column(float spacing) : Element
 
     public override SKSize Measure(SKSize available)
     {
-        float width = 0, height = 0;
+        float width = 0,
+            height = 0;
         foreach (var item in Items)
         {
             var size = item.Measure(new SKSize(available.Width, float.PositiveInfinity));
@@ -236,7 +322,9 @@ internal sealed class Row(float spacing) : Element
             widths[i] = Items[i].Kind switch
             {
                 RowItemKind.Constant => Items[i].Value,
-                RowItemKind.Auto => Items[i].Content.Measure(new SKSize(float.PositiveInfinity, float.PositiveInfinity)).Width,
+                RowItemKind.Auto => Items[i]
+                    .Content.Measure(new SKSize(float.PositiveInfinity, float.PositiveInfinity))
+                    .Width,
                 _ => 0,
             };
             used += widths[i];
@@ -259,10 +347,17 @@ internal sealed class Row(float spacing) : Element
         float height = 0;
         for (var i = 0; i < Items.Count; i++)
         {
-            height = Math.Max(height, Items[i].Content.Measure(new SKSize(widths[i], available.Height)).Height);
+            height = Math.Max(
+                height,
+                Items[i].Content.Measure(new SKSize(widths[i], available.Height)).Height
+            );
         }
-        var relative = Items.Any(i => i.Kind == RowItemKind.Relative) && !float.IsInfinity(available.Width);
-        return new SKSize(relative ? available.Width : widths.Sum() + spacing * Math.Max(0, Items.Count - 1), height);
+        var relative =
+            Items.Any(i => i.Kind == RowItemKind.Relative) && !float.IsInfinity(available.Width);
+        return new SKSize(
+            relative ? available.Width : widths.Sum() + spacing * Math.Max(0, Items.Count - 1),
+            height
+        );
     }
 
     public override void Draw(SKCanvas canvas, SKRect area)
@@ -284,7 +379,8 @@ internal sealed class Layers : Element
 
     public int Primary { get; set; } = -1;
 
-    public override SKSize Measure(SKSize available) => Primary < 0 ? SKSize.Empty : Items[Primary].Measure(available);
+    public override SKSize Measure(SKSize available) =>
+        Primary < 0 ? SKSize.Empty : Items[Primary].Measure(available);
 
     public override void Draw(SKCanvas canvas, SKRect area)
     {
@@ -311,6 +407,10 @@ internal sealed class ImageElement(SKImage image) : Element
     public override void Draw(SKCanvas canvas, SKRect area)
     {
         var size = Measure(area.Size);
-        canvas.DrawImage(image, new SKRect(area.Left, area.Top, area.Left + size.Width, area.Top + size.Height), new SKSamplingOptions(SKCubicResampler.Mitchell));
+        canvas.DrawImage(
+            image,
+            new SKRect(area.Left, area.Top, area.Left + size.Width, area.Top + size.Height),
+            new SKSamplingOptions(SKCubicResampler.Mitchell)
+        );
     }
 }

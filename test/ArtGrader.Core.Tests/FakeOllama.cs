@@ -14,7 +14,10 @@ internal sealed class FakeOllama(string content) : HttpMessageHandler
 
     public bool Reachable { get; init; } = true;
 
-    protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+    protected override async Task<HttpResponseMessage> SendAsync(
+        HttpRequestMessage request,
+        CancellationToken cancellationToken
+    )
     {
         if (!Reachable)
         {
@@ -22,16 +25,25 @@ internal sealed class FakeOllama(string content) : HttpMessageHandler
         }
         if (request.RequestUri!.AbsolutePath == "/api/tags")
         {
-            const string tags = $$"""{"models":[{"name":"gemma4:31b-cloud","size":0},{"name":"llama3:8b","size":4000000000},{"name":"{{InstalledModel}}","size":18700000000}]}""";
-            return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(tags, Encoding.UTF8, "application/json") };
+            const string tags =
+                $$"""{"models":[{"name":"gemma4:31b-cloud","size":0},{"name":"llama3:8b","size":4000000000},{"name":"{{InstalledModel}}","size":18700000000}]}""";
+            return new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent(tags, Encoding.UTF8, "application/json"),
+            };
         }
-        Request = JsonNode.Parse(await request.Content!.ReadAsStringAsync(cancellationToken))!.AsObject();
+        Request = JsonNode
+            .Parse(await request.Content!.ReadAsStringAsync(cancellationToken))!
+            .AsObject();
         var body = new JsonObject
         {
             ["model"] = InstalledModel,
             ["message"] = new JsonObject { ["role"] = "assistant", ["content"] = content },
             ["done_reason"] = "stop",
         };
-        return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(body.ToJsonString(), Encoding.UTF8, "application/json") };
+        return new HttpResponseMessage(HttpStatusCode.OK)
+        {
+            Content = new StringContent(body.ToJsonString(), Encoding.UTF8, "application/json"),
+        };
     }
 }

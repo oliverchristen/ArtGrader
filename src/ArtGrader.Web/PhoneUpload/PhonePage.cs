@@ -1,6 +1,6 @@
 ﻿using System.Text.Json;
-using ArtGrader.Core.Localization;
 using ArtGrader.Core.Images;
+using ArtGrader.Core.Localization;
 using ArtGrader.Web.Services;
 using static ArtGrader.Core.Localization.Texts;
 
@@ -11,9 +11,13 @@ public static class PhonePage
 {
     private static readonly Lazy<string> Crypto = new(() => Resource("phone-crypto.js"));
 
-    private static readonly Lazy<string> Icon = new(() => "data:image/svg+xml;base64," + Convert.ToBase64String(ResourceBytes("phone-icon.svg")));
+    private static readonly Lazy<string> Icon = new(() =>
+        "data:image/svg+xml;base64," + Convert.ToBase64String(ResourceBytes("phone-icon.svg"))
+    );
 
-    private static readonly Lazy<string> Font = new(() => Convert.ToBase64String(ResourceBytes("phone-font.woff2")));
+    private static readonly Lazy<string> Font = new(() =>
+        Convert.ToBase64String(ResourceBytes("phone-font.woff2"))
+    );
 
     private static byte[] ResourceBytes(string name)
     {
@@ -23,15 +27,20 @@ public static class PhonePage
         return bytes.ToArray();
     }
 
-    private static string Resource(string name) => new StreamReader(new MemoryStream(ResourceBytes(name))).ReadToEnd();
+    private static string Resource(string name) =>
+        new StreamReader(new MemoryStream(ResourceBytes(name))).ReadToEnd();
 
-    private const string CameraIcon = """<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM9 2 7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>""";
+    private const string CameraIcon =
+        """<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM9 2 7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>""";
 
-    private const string ImageIcon = """<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>""";
+    private const string ImageIcon =
+        """<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>""";
 
-    private const string NextIcon = """<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>""";
+    private const string NextIcon =
+        """<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>""";
 
-    private const string CheckIcon = """<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>""";
+    private const string CheckIcon =
+        """<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>""";
 
     private const string Style = """
         :root { color-scheme: light; }
@@ -97,33 +106,78 @@ public static class PhonePage
         .photo.failed .mark { background: var(--error); }
         """;
 
-    public static string Html(string sessionId, PhoneTarget target = PhoneTarget.Works, PageColors? colors = null)
+    public static string Html(
+        string sessionId,
+        PhoneTarget target = PhoneTarget.Works,
+        PageColors? colors = null
+    )
     {
         var works = target == PhoneTarget.Works;
         var (heading, intro) = target switch
         {
-            PhoneTarget.Task => (T("Photos of the task"), T("Photograph each page of the task sheet. The pages appear on the computer, where you can black out the school's name.")),
-            PhoneTarget.Lesson => (T("Photos of the teaching material"), T("Photograph each page. The pages appear on the computer, where you can black out the school's name.")),
-            PhoneTarget.Rubric => (T("Photos of the assessment sheet"), T("Photograph each page of the assessment sheet. The pages appear on the computer, where you can black out the school's name.")),
-            PhoneTarget.ClassList => (T("Photo of the class list"), T("Photograph the class list. The local model on the computer reads the names; the photo is not kept.")),
-            _ => (T("Photograph the works"), T("Photograph each work. When a work is complete, tap «Next work». The photos appear on the computer.")),
+            PhoneTarget.Task => (
+                T("Photos of the task"),
+                T(
+                    "Photograph each page of the task sheet. The pages appear on the computer, where you can black out the school's name."
+                )
+            ),
+            PhoneTarget.Lesson => (
+                T("Photos of the teaching material"),
+                T(
+                    "Photograph each page. The pages appear on the computer, where you can black out the school's name."
+                )
+            ),
+            PhoneTarget.Rubric => (
+                T("Photos of the assessment sheet"),
+                T(
+                    "Photograph each page of the assessment sheet. The pages appear on the computer, where you can black out the school's name."
+                )
+            ),
+            PhoneTarget.ClassList => (
+                T("Photo of the class list"),
+                T(
+                    "Photograph the class list. The local model on the computer reads the names; the photo is not kept."
+                )
+            ),
+            _ => (
+                T("Photograph the works"),
+                T(
+                    "Photograph each work. When a work is complete, tap «Next work». The photos appear on the computer."
+                )
+            ),
         };
-        var texts = JsonSerializer.Serialize(new Dictionary<string, string>
-        {
-            ["work"] = T("Work {0}"),
-            ["photo"] = T("1 photo"),
-            ["photos"] = T("{0} photos"),
-            ["sent"] = T("{0} photos sent"),
-            ["sending"] = T("Sending …"),
-            ["badLink"] = T("The link is not complete. Scan the QR code on the computer again."),
-            ["unreachable"] = T("ArtGrader cannot be reached. Is the phone in the same WLAN as the computer?"),
-            ["failed"] = T("Not sent"),
-        });
-        var config = JsonSerializer.Serialize(new { session = sessionId, maxSide = ImagePreprocessor.StorageMaxSide, works, check = CheckIcon });
+        var texts = JsonSerializer.Serialize(
+            new Dictionary<string, string>
+            {
+                ["work"] = T("Work {0}"),
+                ["photo"] = T("1 photo"),
+                ["photos"] = T("{0} photos"),
+                ["sent"] = T("{0} photos sent"),
+                ["sending"] = T("Sending …"),
+                ["badLink"] = T(
+                    "The link is not complete. Scan the QR code on the computer again."
+                ),
+                ["unreachable"] = T(
+                    "ArtGrader cannot be reached. Is the phone in the same WLAN as the computer?"
+                ),
+                ["failed"] = T("Not sent"),
+            }
+        );
+        var config = JsonSerializer.Serialize(
+            new
+            {
+                session = sessionId,
+                maxSide = ImagePreprocessor.StorageMaxSide,
+                works,
+                check = CheckIcon,
+            }
+        );
         var workLine = works
             ? """<div class="work"><span class="step"><span class="number" id="number"></span><span id="work"></span></span><span class="count" id="count"></span></div>"""
             : "";
-        var nextButton = works ? $"""<button class="button" id="next" type="button" disabled>{Encode(T("Next work"))}{NextIcon}</button>""" : "";
+        var nextButton = works
+            ? $"""<button class="button" id="next" type="button" disabled>{Encode(T("Next work"))}{NextIcon}</button>"""
+            : "";
         return $$"""
             <!doctype html>
             <html lang="{{Language.HtmlLang}}">
@@ -144,8 +198,12 @@ public static class PhonePage
                   <p class="lede">{{Encode(intro)}}</p>
                   {{workLine}}
                   <div class="actions">
-                    <label class="button primary">{{CameraIcon}}{{Encode(T("Take photo"))}}<input id="camera" type="file" accept="image/jpeg" capture="environment" /></label>
-                    <label class="button">{{ImageIcon}}{{Encode(T("Choose from photos"))}}<input id="library" type="file" accept="image/jpeg" multiple /></label>
+                    <label class="button primary">{{CameraIcon}}{{Encode(
+                T("Take photo")
+            )}}<input id="camera" type="file" accept="image/jpeg" capture="environment" /></label>
+                    <label class="button">{{ImageIcon}}{{Encode(
+                T("Choose from photos")
+            )}}<input id="library" type="file" accept="image/jpeg" multiple /></label>
                     {{nextButton}}
                   </div>
                   <div class="status" id="status" role="status" aria-live="polite"><span class="dot">{{CheckIcon}}</span><span id="status-text"></span></div>
@@ -159,7 +217,8 @@ public static class PhonePage
             """;
     }
 
-    public static string Ended(PageColors? colors = null) => $$"""
+    public static string Ended(PageColors? colors = null) =>
+        $$"""
         <!doctype html>
         <html lang="{{Language.HtmlLang}}">
         <head>
@@ -175,7 +234,9 @@ public static class PhonePage
             <section class="sheet">
               <div class="eyebrow">{{Encode(T("Photos from the phone"))}}</div>
               <h1>{{Encode(T("This connection has ended"))}}</h1>
-              <p class="lede">{{Encode(T("The connection to ArtGrader has ended. Scan the QR code on the computer again."))}}</p>
+              <p class="lede">{{Encode(
+            T("The connection to ArtGrader has ended. Scan the QR code on the computer again.")
+        )}}</p>
             </section>
           </main>
         </body>
@@ -186,11 +247,16 @@ public static class PhonePage
     {
         var theme = colors ?? PageColors.Atelier;
         return $$"""@font-face { font-family: "DM Sans"; src: url(data:font/woff2;base64,{{Font.Value}}) format("woff2"); font-weight: 100 1000; }"""
-            + theme.CssVariables() + Style + theme.Extra;
+            + theme.CssVariables()
+            + Style
+            + theme.Extra;
     }
 
-    private static string TopBar() => $"""
-        <header class="topbar"><img src="{Icon.Value}" alt="" /><span><span class="brand-name">Art<em>Grader</em></span><span class="brand-sub">{Encode(T("Visual Arts"))}</span></span></header>
+    private static string TopBar() =>
+        $"""
+        <header class="topbar"><img src="{Icon.Value}" alt="" /><span><span class="brand-name">Art<em>Grader</em></span><span class="brand-sub">{Encode(
+            T("Visual Arts")
+        )}</span></span></header>
         """;
 
     private static string Encode(string text) => System.Net.WebUtility.HtmlEncode(text);

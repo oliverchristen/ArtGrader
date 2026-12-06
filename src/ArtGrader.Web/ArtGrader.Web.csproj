@@ -1,5 +1,4 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
-
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
@@ -51,28 +50,48 @@
        serves it as /school-management.html (see Services/SchoolOverview.cs). A linked wwwroot file came out empty
        when running from the IDE. -->
   <ItemGroup>
-    <EmbeddedResource Include="..\..\docs\school-management.*.html" LogicalName="%(Filename)%(Extension)" WithCulture="false" />
+    <EmbeddedResource
+      Include="..\..\docs\school-management.*.html"
+      LogicalName="%(Filename)%(Extension)"
+      WithCulture="false"
+    />
   </ItemGroup>
 
   <!-- The demo assignment (see Services/DemoAssignment.cs): generated drawings and the AI texts per language. -->
   <ItemGroup>
     <Content Remove="Demo\**" />
     <None Remove="Demo\**" />
-    <EmbeddedResource Include="Demo\*.json;Demo\*.jpg" LogicalName="%(Filename)%(Extension)" WithCulture="false" />
+    <EmbeddedResource
+      Include="Demo\*.json;Demo\*.jpg"
+      LogicalName="%(Filename)%(Extension)"
+      WithCulture="false"
+    />
   </ItemGroup>
 
   <!-- The font of the PDF sheets (see Export/Pdf/TextElement.cs), with its licence next to the app. -->
   <ItemGroup>
     <None Remove="Export\Fonts\**" />
-    <EmbeddedResource Include="Export\Fonts\*.ttf" LogicalName="%(Filename)%(Extension)" WithCulture="false" />
-    <Content Include="Export\Fonts\OFL.txt" Link="Licenses\Lato-OFL.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <EmbeddedResource
+      Include="Export\Fonts\*.ttf"
+      LogicalName="%(Filename)%(Extension)"
+      WithCulture="false"
+    />
+    <Content
+      Include="Export\Fonts\OFL.txt"
+      Link="Licenses\Lato-OFL.txt"
+      CopyToOutputDirectory="PreserveNewest"
+      CopyToPublishDirectory="PreserveNewest"
+      ExcludeFromSingleFile="true"
+    />
   </ItemGroup>
 
   <!-- The encryption of the phone page (see PhoneUpload/PhonePage.cs), inlined into the page. -->
   <ItemGroup>
     <EmbeddedResource Include="PhoneUpload\phone-crypto.js" LogicalName="phone-crypto.js" />
     <EmbeddedResource Include="wwwroot\favicon.svg" LogicalName="phone-icon.svg" />
-    <EmbeddedResource Include="wwwroot\fonts\dm-sans-latin-wght-normal.woff2" LogicalName="phone-font.woff2" />
+    <EmbeddedResource
+      Include="wwwroot\fonts\dm-sans-latin-wght-normal.woff2"
+      LogicalName="phone-font.woff2"
+    />
   </ItemGroup>
-
 </Project>

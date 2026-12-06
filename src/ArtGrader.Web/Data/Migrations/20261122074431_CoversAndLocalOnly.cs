@@ -15,26 +15,24 @@ namespace ArtGrader.Web.Data.Migrations
                 table: "Images",
                 type: "TEXT",
                 nullable: true,
-                defaultValue: "[]");
+                defaultValue: "[]"
+            );
 
             migrationBuilder.AddColumn<bool>(
                 name: "LocalOnly",
                 table: "Exams",
                 type: "INTEGER",
                 nullable: false,
-                defaultValue: false);
+                defaultValue: false
+            );
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropColumn(
-                name: "Covers",
-                table: "Images");
+            migrationBuilder.DropColumn(name: "Covers", table: "Images");
 
-            migrationBuilder.DropColumn(
-                name: "LocalOnly",
-                table: "Exams");
+            migrationBuilder.DropColumn(name: "LocalOnly", table: "Exams");
         }
     }
 }

@@ -21,14 +21,20 @@ public sealed class GradingSettings
 
     /// <summary>The points of a level, or between it and the next higher level: the middle of both.</summary>
     public decimal PointsFor(Level level, bool between) =>
-        between && level != Level.Exceeded ? (PointsFor(level) + PointsFor(level + 1)) / 2m : PointsFor(level);
+        between && level != Level.Exceeded
+            ? (PointsFor(level) + PointsFor(level + 1)) / 2m
+            : PointsFor(level);
 
     /// <summary>
     /// Each level is worth more than the next lower one and no level is negative. Otherwise «erfüllt» could be worth as
     /// much as «übertroffen», and a better level could lead to a worse grade.
     /// </summary>
     public bool HasDescendingPoints =>
-        PointsExceeded > PointsMet && PointsMet > PointsPartlyMet && PointsPartlyMet > PointsNotMet && PointsNotMet >= 0;
+        PointsExceeded > PointsMet
+        && PointsMet > PointsPartlyMet
+        && PointsPartlyMet > PointsNotMet
+        && PointsNotMet >= 0;
 
-    public int MaxLevelPoints => new[] { PointsExceeded, PointsMet, PointsPartlyMet, PointsNotMet }.Max();
+    public int MaxLevelPoints =>
+        new[] { PointsExceeded, PointsMet, PointsPartlyMet, PointsNotMet }.Max();
 }

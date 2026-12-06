@@ -17,8 +17,14 @@ public sealed record UpdateTarget(Version Current, string? RuntimeId, string? In
 
     public static UpdateTarget ThisApp()
     {
-        var version = ReleaseFeed.Normalize(typeof(UpdateTarget).Assembly.GetName().Version ?? new Version(0, 0, 0));
-        var runtimeId = RuntimeIdFor(OperatingSystem.IsWindows(), OperatingSystem.IsMacOS(), RuntimeInformation.OSArchitecture);
+        var version = ReleaseFeed.Normalize(
+            typeof(UpdateTarget).Assembly.GetName().Version ?? new Version(0, 0, 0)
+        );
+        var runtimeId = RuntimeIdFor(
+            OperatingSystem.IsWindows(),
+            OperatingSystem.IsMacOS(),
+            RuntimeInformation.OSArchitecture
+        );
         return new UpdateTarget(version, runtimeId, runtimeId is null ? null : InstalledAt());
     }
 
@@ -39,9 +45,17 @@ public sealed record UpdateTarget(Version Current, string? RuntimeId, string? In
     {
         var app = new DirectoryInfo(Path.TrimEndingDirectorySeparator(baseDirectory));
         var bundle = app.Parent?.Parent?.Parent;
-        return app.Name == "app" && app.Parent?.Name == "Resources" && app.Parent.Parent?.Name == "Contents"
-            && bundle is not null && bundle.Name.EndsWith(".app", StringComparison.Ordinal)
-            ? (bundle.LinkTarget is null ? bundle.FullName : bundle.ResolveLinkTarget(returnFinalTarget: true)?.FullName ?? bundle.FullName)
+        return
+            app.Name == "app"
+            && app.Parent?.Name == "Resources"
+            && app.Parent.Parent?.Name == "Contents"
+            && bundle is not null
+            && bundle.Name.EndsWith(".app", StringComparison.Ordinal)
+            ? (
+                bundle.LinkTarget is null
+                    ? bundle.FullName
+                    : bundle.ResolveLinkTarget(returnFinalTarget: true)?.FullName ?? bundle.FullName
+            )
             : null;
     }
 
@@ -55,6 +69,8 @@ public sealed record UpdateTarget(Version Current, string? RuntimeId, string? In
         {
             return null;
         }
-        return OperatingSystem.IsMacOS() ? AppBundleOf(AppContext.BaseDirectory) : Path.GetDirectoryName(Environment.ProcessPath);
+        return OperatingSystem.IsMacOS()
+            ? AppBundleOf(AppContext.BaseDirectory)
+            : Path.GetDirectoryName(Environment.ProcessPath);
     }
 }

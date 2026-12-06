@@ -21,15 +21,23 @@ public static class PdfPages
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            throw new UnsupportedDocumentException(T("The PDF could not be read. Is it password-protected or damaged?"));
+            throw new UnsupportedDocumentException(
+                T("The PDF could not be read. Is it password-protected or damaged?")
+            );
         }
         if (count > MaxPages)
         {
-            throw new UnsupportedDocumentException(T("The PDF has {0} pages. Please upload no more than {1} pages.", count, MaxPages));
+            throw new UnsupportedDocumentException(
+                T("The PDF has {0} pages. Please upload no more than {1} pages.", count, MaxPages)
+            );
         }
 
         var pages = new List<byte[]>();
-        var options = new RenderOptions(Dpi: 130, BackgroundColor: SKColors.White, WithAnnotations: true);
+        var options = new RenderOptions(
+            Dpi: 130,
+            BackgroundColor: SKColors.White,
+            WithAnnotations: true
+        );
         foreach (var bitmap in Conversion.ToImages(pdf, password: null, options))
         {
             using (bitmap)

@@ -20,15 +20,25 @@ public class GradingResponseValidatorTests
                 overallComment = "Gut gemacht.",
                 strengths = new[] { "Tiefe", " " },
                 nextSteps = new[] { "Sorgfalt" },
-            });
+            }
+        );
 
     private static object C(string id, string level = "met", string confidence = "high") =>
-        new { criterionId = id, level, justification = " Begründung ", confidence };
+        new
+        {
+            criterionId = id,
+            level,
+            justification = " Begründung ",
+            confidence,
+        };
 
     [Fact]
     public void Valid_response_is_mapped_to_criterion_ids()
     {
-        var result = GradingResponseValidator.Parse(Json(C("K1", "exceeded"), C("k2", "not", "low")), Keys);
+        var result = GradingResponseValidator.Parse(
+            Json(C("K1", "exceeded"), C("k2", "not", "low")),
+            Keys
+        );
 
         Assert.Collection(
             result.Criteria,
@@ -43,7 +53,8 @@ public class GradingResponseValidatorTests
                 Assert.Equal(B, b.CriterionId);
                 Assert.Equal(Level.NotMet, b.Level);
                 Assert.Equal(Confidence.Low, b.Confidence);
-            });
+            }
+        );
         Assert.Equal(["Tiefe"], result.Strengths);
     }
 
@@ -51,39 +62,64 @@ public class GradingResponseValidatorTests
     public void Level_between_two_levels_is_read_and_never_above_exceeded()
     {
         var json = Json(
-            new { criterionId = "K1", level = "partly", between = true, justification = "", confidence = "medium" },
-            new { criterionId = "K2", level = "exceeded", between = true, justification = "", confidence = "medium" });
+            new
+            {
+                criterionId = "K1",
+                level = "partly",
+                between = true,
+                justification = "",
+                confidence = "medium",
+            },
+            new
+            {
+                criterionId = "K2",
+                level = "exceeded",
+                between = true,
+                justification = "",
+                confidence = "medium",
+            }
+        );
 
         var result = GradingResponseValidator.Parse(json, Keys);
 
         Assert.True(result.Criteria[0].Between);
         Assert.False(result.Criteria[1].Between);
-        Assert.False(GradingResponseValidator.Parse(Json(C("K1"), C("K2")), Keys).Criteria[0].Between);
+        Assert.False(
+            GradingResponseValidator.Parse(Json(C("K1"), C("K2")), Keys).Criteria[0].Between
+        );
     }
 
     [Fact]
     public void Missing_criterion_is_rejected()
     {
-        var ex = Assert.Throws<ModelException>(() => GradingResponseValidator.Parse(Json(C("K1")), Keys));
+        var ex = Assert.Throws<ModelException>(() =>
+            GradingResponseValidator.Parse(Json(C("K1")), Keys)
+        );
         Assert.Contains("K2", ex.Message);
     }
 
     [Fact]
     public void Duplicate_criterion_is_rejected()
     {
-        Assert.Throws<ModelException>(() => GradingResponseValidator.Parse(Json(C("K1"), C("K1"), C("K2")), Keys));
+        Assert.Throws<ModelException>(() =>
+            GradingResponseValidator.Parse(Json(C("K1"), C("K1"), C("K2")), Keys)
+        );
     }
 
     [Fact]
     public void Unknown_criterion_is_rejected()
     {
-        Assert.Throws<ModelException>(() => GradingResponseValidator.Parse(Json(C("K1"), C("K2"), C("K9")), Keys));
+        Assert.Throws<ModelException>(() =>
+            GradingResponseValidator.Parse(Json(C("K1"), C("K2"), C("K9")), Keys)
+        );
     }
 
     [Fact]
     public void Invalid_level_is_rejected()
     {
-        Assert.Throws<ModelException>(() => GradingResponseValidator.Parse(Json(C("K1", "super"), C("K2")), Keys));
+        Assert.Throws<ModelException>(() =>
+            GradingResponseValidator.Parse(Json(C("K1", "super"), C("K2")), Keys)
+        );
     }
 
     [Fact]
@@ -99,37 +135,69 @@ public class SubmissionGradingServiceTests
     {
         public List<ModelJsonRequest> Requests { get; } = [];
 
-        public Task<ModelJsonResponse> CompleteJsonAsync(ModelJsonRequest request, CancellationToken cancellationToken)
+        public Task<ModelJsonResponse> CompleteJsonAsync(
+            ModelJsonRequest request,
+            CancellationToken cancellationToken
+        )
         {
             Requests.Add(request);
-            var text = string.Join("\n", request.SharedContext.OfType<TextPart>().Select(p => p.Text));
-            var keys = Enumerable.Range(1, 20).Select(i => $"K{i}").Where(k => text.Contains($"- {k}:")).ToList();
+            var text = string.Join(
+                "\n",
+                request.SharedContext.OfType<TextPart>().Select(p => p.Text)
+            );
+            var keys = Enumerable
+                .Range(1, 20)
+                .Select(i => $"K{i}")
+                .Where(k => text.Contains($"- {k}:"))
+                .ToList();
             var json = JsonSerializer.Serialize(
                 new
                 {
                     description = "x",
-                    criteria = keys.Select(k => new { criterionId = k, level = "met", justification = "j", confidence = "medium" }),
+                    criteria = keys.Select(k => new
+                    {
+                        criterionId = k,
+                        level = "met",
+                        justification = "j",
+                        confidence = "medium",
+                    }),
                     overallComment = "o",
                     strengths = Array.Empty<string>(),
                     nextSteps = Array.Empty<string>(),
-                });
-            return Task.FromResult(new ModelJsonResponse(json, "claude-opus-5-5", new ModelUsage(1, 2, 3, 4)));
+                }
+            );
+            return Task.FromResult(
+                new ModelJsonResponse(json, "claude-opus-5-5", new ModelUsage(1, 2, 3, 4))
+            );
         }
     }
 
     private static Exam ExampleExam()
     {
-        var exam = new Exam { Title = "Stadt von oben", ExerciseText = "Zeichne eine Stadt von oben." };
+        var exam = new Exam
+        {
+            Title = "Stadt von oben",
+            ExerciseText = "Zeichne eine Stadt von oben.",
+        };
         var perspective = new RubricCategory { Name = "Perspektivisches Zeichnen", Order = 0 };
-        perspective.Criteria.Add(new RubricCriterion { Text = "Perspektivisch korrekt.", Order = 0 });
+        perspective.Criteria.Add(
+            new RubricCriterion { Text = "Perspektivisch korrekt.", Order = 0 }
+        );
         perspective.Criteria.Add(new RubricCriterion { Text = "Realistisch.", Order = 1 });
         var process = new RubricCategory { Name = "Prozess und Engagement", Order = 1 };
-        process.Criteria.Add(new RubricCriterion { Text = "Mit Ausdauer gearbeitet.", AssessedBy = AssessedBy.Teacher });
+        process.Criteria.Add(
+            new RubricCriterion
+            {
+                Text = "Mit Ausdauer gearbeitet.",
+                AssessedBy = AssessedBy.Teacher,
+            }
+        );
         exam.Categories.AddRange([perspective, process]);
         return exam;
     }
 
-    private static byte[] Photo() => ImagePreprocessorTests.Image(3000, 4000, SKEncodedImageFormat.Jpeg);
+    private static byte[] Photo() =>
+        ImagePreprocessorTests.Image(3000, 4000, SKEncodedImageFormat.Jpeg);
 
     [Fact]
     public async Task Teacher_only_criteria_are_not_sent_and_result_maps_back()
@@ -137,12 +205,22 @@ public class SubmissionGradingServiceTests
         var claude = new FakeClaude();
         var exam = ExampleExam();
 
-        var result = await new SubmissionGradingService(claude).GradeAsync(GradingContext.From(exam, null), [Photo()], TestContext.Current.CancellationToken);
+        var result = await new SubmissionGradingService(claude).GradeAsync(
+            GradingContext.From(exam, null),
+            [Photo()],
+            TestContext.Current.CancellationToken
+        );
 
-        var rubric = string.Join("\n", claude.Requests[0].SharedContext.OfType<TextPart>().Select(p => p.Text));
+        var rubric = string.Join(
+            "\n",
+            claude.Requests[0].SharedContext.OfType<TextPart>().Select(p => p.Text)
+        );
         Assert.DoesNotContain("Ausdauer", rubric);
         Assert.Equal(2, result.Criteria.Count);
-        Assert.Equal(exam.OrderedCriteria().Take(2).Select(c => c.Id), result.Criteria.Select(c => c.CriterionId));
+        Assert.Equal(
+            exam.OrderedCriteria().Take(2).Select(c => c.Id),
+            result.Criteria.Select(c => c.CriterionId)
+        );
         Assert.Equal("claude-opus-5-5", result.Model);
     }
 
@@ -157,10 +235,18 @@ public class SubmissionGradingServiceTests
 
         foreach (var _ in exam.Submissions)
         {
-            await service.GradeAsync(GradingContext.From(exam, null), [Photo(), Photo()], TestContext.Current.CancellationToken);
+            await service.GradeAsync(
+                GradingContext.From(exam, null),
+                [Photo(), Photo()],
+                TestContext.Current.CancellationToken
+            );
         }
 
-        var all = claude.Requests.SelectMany(r => r.SharedContext.Concat(r.Content)).OfType<TextPart>().Select(p => p.Text).ToList();
+        var all = claude
+            .Requests.SelectMany(r => r.SharedContext.Concat(r.Content))
+            .OfType<TextPart>()
+            .Select(p => p.Text)
+            .ToList();
         all.AddRange(claude.Requests.Select(r => r.SystemPrompt));
         Assert.DoesNotContain(all, t => t.Contains("Lena") || t.Contains("Noah"));
 
@@ -176,7 +262,11 @@ public class SubmissionGradingServiceTests
         var photo = WithMetadata(Photo(), "Lena Muster");
         Assert.True(Contains(photo, "Lena Muster"));
 
-        await new SubmissionGradingService(claude).GradeAsync(GradingContext.From(ExampleExam(), null), [photo], TestContext.Current.CancellationToken);
+        await new SubmissionGradingService(claude).GradeAsync(
+            GradingContext.From(ExampleExam(), null),
+            [photo],
+            TestContext.Current.CancellationToken
+        );
 
         var sent = claude.Requests[0].Content.OfType<ImagePart>().Single().Jpeg;
         Assert.False(Contains(sent, "Lena Muster"));
@@ -187,7 +277,13 @@ public class SubmissionGradingServiceTests
         var payload = System.Text.Encoding.ASCII.GetBytes(text);
         var exif = System.Text.Encoding.ASCII.GetBytes("Exif\0\0").Concat(payload).ToArray();
         static byte[] Segment(byte marker, byte[] data) =>
-            [0xFF, marker, (byte)((data.Length + 2) >> 8), (byte)((data.Length + 2) & 0xFF), .. data];
+            [
+                0xFF,
+                marker,
+                (byte)((data.Length + 2) >> 8),
+                (byte)((data.Length + 2) & 0xFF),
+                .. data,
+            ];
         return [.. jpeg[..2], .. Segment(0xE1, exif), .. Segment(0xFE, payload), .. jpeg[2..]];
     }
 
@@ -199,7 +295,11 @@ public class SubmissionGradingServiceTests
     {
         var claude = new FakeClaude();
 
-        await new SubmissionGradingService(claude).GradeAsync(GradingContext.From(ExampleExam(), null), [Photo(), Photo()], TestContext.Current.CancellationToken);
+        await new SubmissionGradingService(claude).GradeAsync(
+            GradingContext.From(ExampleExam(), null),
+            [Photo(), Photo()],
+            TestContext.Current.CancellationToken
+        );
 
         var content = claude.Requests[0].Content;
         Assert.Equal("Image 1 of 2:", ((TextPart)content[0]).Text);
@@ -232,7 +332,10 @@ public class RubricImportParseTests
 
         var categories = RubricImportService.Parse(json);
 
-        Assert.Equal(["Perspektivisches Zeichnen", "Prozess und Engagement"], categories.Select(c => c.Name));
+        Assert.Equal(
+            ["Perspektivisches Zeichnen", "Prozess und Engagement"],
+            categories.Select(c => c.Name)
+        );
         Assert.Equal([0, 1], categories.Select(c => c.Order));
         Assert.Equal(AssessedBy.Teacher, categories[1].Criteria[0].AssessedBy);
         Assert.Equal(["A", "B"], categories[0].Criteria.Select(c => c.Text));

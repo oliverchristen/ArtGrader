@@ -6,18 +6,26 @@ namespace ArtGrader.Web.Tests;
 
 public sealed class ClassListStorageTests : IAsyncLifetime
 {
-    private readonly string databasePath = Path.Combine(Path.GetTempPath(), $"artgrader-test-{Guid.NewGuid():N}.db");
+    private readonly string databasePath = Path.Combine(
+        Path.GetTempPath(),
+        $"artgrader-test-{Guid.NewGuid():N}.db"
+    );
     private ExamRepository repository = null!;
     private Exam exam = null!;
 
-    private sealed class Factory(DbContextOptions<AppDbContext> options) : IDbContextFactory<AppDbContext>
+    private sealed class Factory(DbContextOptions<AppDbContext> options)
+        : IDbContextFactory<AppDbContext>
     {
         public AppDbContext CreateDbContext() => new(options);
     }
 
     public async ValueTask InitializeAsync()
     {
-        var factory = new Factory(new DbContextOptionsBuilder<AppDbContext>().UseSqlite($"Data Source={databasePath};Pooling=False").Options);
+        var factory = new Factory(
+            new DbContextOptionsBuilder<AppDbContext>()
+                .UseSqlite($"Data Source={databasePath};Pooling=False")
+                .Options
+        );
         await using var db = factory.CreateDbContext();
         await db.Database.MigrateAsync();
         exam = new Exam { Title = "Stadt von oben", SchoolClass = "2b" };

@@ -17,13 +17,20 @@ public static class AfterUpdate
 
     public static readonly TimeSpan TabWait = TimeSpan.FromSeconds(15);
 
-    public static async Task<bool> WaitForTabAsync(Func<bool> tabOpen, TimeProvider clock, CancellationToken cancellationToken)
+    public static async Task<bool> WaitForTabAsync(
+        Func<bool> tabOpen,
+        TimeProvider clock,
+        CancellationToken cancellationToken
+    )
     {
         var deadline = clock.GetUtcNow() + TabWait;
         using var timer = new PeriodicTimer(TimeSpan.FromMilliseconds(500), clock);
         while (!tabOpen())
         {
-            if (clock.GetUtcNow() >= deadline || !await timer.WaitForNextTickAsync(cancellationToken))
+            if (
+                clock.GetUtcNow() >= deadline
+                || !await timer.WaitForNextTickAsync(cancellationToken)
+            )
             {
                 return false;
             }
@@ -35,7 +42,15 @@ public static class AfterUpdate
     {
         for (var i = 0; i < args.Count - 1; i++)
         {
-            if (args[i] == Argument && int.TryParse(args[i + 1], NumberStyles.None, CultureInfo.InvariantCulture, out var id))
+            if (
+                args[i] == Argument
+                && int.TryParse(
+                    args[i + 1],
+                    NumberStyles.None,
+                    CultureInfo.InvariantCulture,
+                    out var id
+                )
+            )
             {
                 return id;
             }
@@ -55,8 +70,13 @@ public static class AfterUpdate
             using var timeout = new CancellationTokenSource(MaximumWait);
             await previous.WaitForExitAsync(timeout.Token);
         }
-        catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or OperationCanceledException
-            or System.ComponentModel.Win32Exception)
+        catch (Exception ex)
+            when (ex
+                    is ArgumentException
+                        or InvalidOperationException
+                        or OperationCanceledException
+                        or System.ComponentModel.Win32Exception
+            )
         {
             // Already ended, it takes too long, or the id now belongs to a process of another user that this one may not
             // watch: start anyway. Old files that are still in use stay until the next start.

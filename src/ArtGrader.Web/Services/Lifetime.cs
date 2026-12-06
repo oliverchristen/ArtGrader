@@ -51,10 +51,16 @@ public sealed class IdleShutdown(
     IHostApplicationLifetime lifetime,
     IConfiguration configuration,
     TimeProvider clock,
-    ILogger<IdleShutdown> logger) : BackgroundService
+    ILogger<IdleShutdown> logger
+) : BackgroundService
 {
-    public static bool ShouldStop(int openTabs, bool busy, DateTimeOffset lastChange, DateTimeOffset now, TimeSpan idle) =>
-        idle > TimeSpan.Zero && openTabs == 0 && !busy && now - lastChange >= idle;
+    public static bool ShouldStop(
+        int openTabs,
+        bool busy,
+        DateTimeOffset lastChange,
+        DateTimeOffset now,
+        TimeSpan idle
+    ) => idle > TimeSpan.Zero && openTabs == 0 && !busy && now - lastChange >= idle;
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
@@ -66,9 +72,20 @@ public sealed class IdleShutdown(
         using var timer = new PeriodicTimer(TimeSpan.FromSeconds(30), clock);
         while (await timer.WaitForNextTickAsync(stoppingToken))
         {
-            if (ShouldStop(tabs.Count, queue.IsBusy || downloads.IsBusy || updater.IsBusy || phone.IsActive, tabs.LastChange, clock.GetUtcNow(), idle))
+            if (
+                ShouldStop(
+                    tabs.Count,
+                    queue.IsBusy || downloads.IsBusy || updater.IsBusy || phone.IsActive,
+                    tabs.LastChange,
+                    clock.GetUtcNow(),
+                    idle
+                )
+            )
             {
-                logger.LogInformation("No ArtGrader window has been open for {Minutes} minutes. ArtGrader is shutting down.", idle.TotalMinutes);
+                logger.LogInformation(
+                    "No ArtGrader window has been open for {Minutes} minutes. ArtGrader is shutting down.",
+                    idle.TotalMinutes
+                );
                 lifetime.StopApplication();
                 return;
             }
@@ -81,7 +98,6 @@ public sealed record Handover(bool Genuine, string? Ticket);
 
 public static class SingleInstance
 {
-
     public const string PingPath = "/api/ping";
     public const string PingAnswer = "ArtGrader";
 
@@ -103,28 +119,54 @@ public static class SingleInstance
     /// ticket to open the browser with. The key itself never leaves this process: another program that holds the port
     /// learns nothing and gets no request for a ticket.
     /// </summary>
-    public static async Task<Handover> HandOverAsync(string url, string key, HttpClient? http = null)
+    public static async Task<Handover> HandOverAsync(
+        string url,
+        string key,
+        HttpClient? http = null
+    )
     {
         var client = http ?? new HttpClient { Timeout = TimeSpan.FromSeconds(2) };
         try
         {
             var clientNonce = Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
-            using var hello = new HttpRequestMessage(HttpMethod.Post, url.TrimEnd('/') + AccessGate.HelloPath);
+            using var hello = new HttpRequestMessage(
+                HttpMethod.Post,
+                url.TrimEnd('/') + AccessGate.HelloPath
+            );
             hello.Headers.Add(AccessGate.NonceHeader, clientNonce);
             using var answer = await client.SendAsync(hello);
-            var parts = answer.IsSuccessStatusCode ? (await answer.Content.ReadAsStringAsync()).Trim().Split(' ') : [];
-            if (parts.Length != 2 || !AccessGate.IsNonce(parts[0])
-                || !AccessGate.SameProof(parts[1], AccessGate.Proof(key, AccessGate.ServerSide, clientNonce)))
+            var parts = answer.IsSuccessStatusCode
+                ? (await answer.Content.ReadAsStringAsync()).Trim().Split(' ')
+                : [];
+            if (
+                parts.Length != 2
+                || !AccessGate.IsNonce(parts[0])
+                || !AccessGate.SameProof(
+                    parts[1],
+                    AccessGate.Proof(key, AccessGate.ServerSide, clientNonce)
+                )
+            )
             {
                 return new Handover(Genuine: false, Ticket: null);
             }
 
-            using var request = new HttpRequestMessage(HttpMethod.Post, url.TrimEnd('/') + AccessGate.TicketPath);
+            using var request = new HttpRequestMessage(
+                HttpMethod.Post,
+                url.TrimEnd('/') + AccessGate.TicketPath
+            );
             request.Headers.Add(AccessGate.NonceHeader, parts[0]);
-            request.Headers.Add(AccessGate.ProofHeader, AccessGate.Proof(key, AccessGate.ClientSide, parts[0]));
+            request.Headers.Add(
+                AccessGate.ProofHeader,
+                AccessGate.Proof(key, AccessGate.ClientSide, parts[0])
+            );
             using var response = await client.SendAsync(request);
-            var ticket = response.IsSuccessStatusCode ? (await response.Content.ReadAsStringAsync()).Trim() : null;
-            return new Handover(Genuine: true, Ticket: string.IsNullOrEmpty(ticket) ? null : ticket);
+            var ticket = response.IsSuccessStatusCode
+                ? (await response.Content.ReadAsStringAsync()).Trim()
+                : null;
+            return new Handover(
+                Genuine: true,
+                Ticket: string.IsNullOrEmpty(ticket) ? null : ticket
+            );
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
         {

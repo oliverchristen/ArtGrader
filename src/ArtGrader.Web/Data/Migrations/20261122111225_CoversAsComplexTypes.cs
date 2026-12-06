@@ -21,7 +21,8 @@ public partial class _20261122111225_CoversAsComplexTypes : Migration
             defaultValue: "[]",
             oldClrType: typeof(string),
             oldType: "TEXT",
-            oldNullable: true);
+            oldNullable: true
+        );
 
         migrationBuilder.AlterColumn<string>(
             name: "Covers",
@@ -31,7 +32,8 @@ public partial class _20261122111225_CoversAsComplexTypes : Migration
             defaultValue: "[]",
             oldClrType: typeof(string),
             oldType: "TEXT",
-            oldNullable: true);
+            oldNullable: true
+        );
     }
 
     /// <inheritdoc />
@@ -43,7 +45,8 @@ public partial class _20261122111225_CoversAsComplexTypes : Migration
             type: "TEXT",
             nullable: true,
             oldClrType: typeof(string),
-            oldType: "TEXT");
+            oldType: "TEXT"
+        );
 
         migrationBuilder.AlterColumn<string>(
             name: "Covers",
@@ -51,6 +54,7 @@ public partial class _20261122111225_CoversAsComplexTypes : Migration
             type: "TEXT",
             nullable: true,
             oldClrType: typeof(string),
-            oldType: "TEXT");
+            oldType: "TEXT"
+        );
     }
 }

@@ -13,10 +13,30 @@ public class ModelNamesTests
         Language.Current = AppLanguage.En;
         try
         {
-            Assert.Equal("Claude, model claude-opus-5-5", ModelNames.Describe(new Submission { ModelId = "claude-opus-5-5", ModelProvider = AiProvider.Anthropic }));
-            Assert.Equal("local model qwen3.8:27b", ModelNames.Describe(new Submission { ModelId = "qwen3.8:27b", ModelProvider = AiProvider.Ollama }));
-            Assert.Equal(AiProvider.Anthropic, ModelNames.ProviderOf(new Submission { ModelId = "claude-sonnet-5-5" }));
-            Assert.Equal(AiProvider.Ollama, ModelNames.ProviderOf(new Submission { ModelId = "gemma3:27b" }));
+            Assert.Equal(
+                "Claude, model claude-opus-5-5",
+                ModelNames.Describe(
+                    new Submission
+                    {
+                        ModelId = "claude-opus-5-5",
+                        ModelProvider = AiProvider.Anthropic,
+                    }
+                )
+            );
+            Assert.Equal(
+                "local model qwen3.8:27b",
+                ModelNames.Describe(
+                    new Submission { ModelId = "qwen3.8:27b", ModelProvider = AiProvider.Ollama }
+                )
+            );
+            Assert.Equal(
+                AiProvider.Anthropic,
+                ModelNames.ProviderOf(new Submission { ModelId = "claude-sonnet-5-5" })
+            );
+            Assert.Equal(
+                AiProvider.Ollama,
+                ModelNames.ProviderOf(new Submission { ModelId = "gemma3:27b" })
+            );
             Assert.Null(ModelNames.Describe(new Submission()));
         }
         finally
@@ -31,10 +51,20 @@ public class ModelNamesTests
         Language.Current = AppLanguage.En;
         try
         {
-            Submission Claude() => new() { ModelId = "claude-opus-5-5", ModelProvider = AiProvider.Anthropic };
-            var works = new[] { new Submission { ModelId = "qwen3.8:27b", ModelProvider = AiProvider.Ollama }, Claude(), Claude(), new Submission() };
+            Submission Claude() =>
+                new() { ModelId = "claude-opus-5-5", ModelProvider = AiProvider.Anthropic };
+            var works = new[]
+            {
+                new Submission { ModelId = "qwen3.8:27b", ModelProvider = AiProvider.Ollama },
+                Claude(),
+                Claude(),
+                new Submission(),
+            };
 
-            Assert.Equal([("Claude, model claude-opus-5-5", 2), ("local model qwen3.8:27b", 1)], ModelNames.Used(works));
+            Assert.Equal(
+                [("Claude, model claude-opus-5-5", 2), ("local model qwen3.8:27b", 1)],
+                ModelNames.Used(works)
+            );
             Assert.Single(ModelNames.Used([Claude(), Claude()]));
         }
         finally

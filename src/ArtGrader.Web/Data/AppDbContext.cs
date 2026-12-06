@@ -21,13 +21,27 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             exam.OwnsOne(e => e.ExerciseFile);
             exam.OwnsOne(e => e.RubricFile);
             exam.OwnsOne(e => e.LessonFile);
-            exam.HasMany(e => e.Pages).WithOne().HasForeignKey(p => p.ExamId).OnDelete(DeleteBehavior.Cascade);
-            exam.Property(e => e.CreatedAt).HasConversion(v => v.ToUnixTimeMilliseconds(), v => DateTimeOffset.FromUnixTimeMilliseconds(v));
-            exam.HasMany(e => e.Categories).WithOne().HasForeignKey(c => c.ExamId).OnDelete(DeleteBehavior.Cascade);
-            exam.HasMany(e => e.Submissions).WithOne().HasForeignKey(s => s.ExamId).OnDelete(DeleteBehavior.Cascade);
+            exam.HasMany(e => e.Pages)
+                .WithOne()
+                .HasForeignKey(p => p.ExamId)
+                .OnDelete(DeleteBehavior.Cascade);
+            exam.Property(e => e.CreatedAt)
+                .HasConversion(
+                    v => v.ToUnixTimeMilliseconds(),
+                    v => DateTimeOffset.FromUnixTimeMilliseconds(v)
+                );
+            exam.HasMany(e => e.Categories)
+                .WithOne()
+                .HasForeignKey(c => c.ExamId)
+                .OnDelete(DeleteBehavior.Cascade);
+            exam.HasMany(e => e.Submissions)
+                .WithOne()
+                .HasForeignKey(s => s.ExamId)
+                .OnDelete(DeleteBehavior.Cascade);
         });
 
-        modelBuilder.Entity<RubricCategory>()
+        modelBuilder
+            .Entity<RubricCategory>()
             .HasMany(c => c.Criteria)
             .WithOne()
             .HasForeignKey(k => k.CategoryId)
@@ -35,12 +49,28 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
 
         modelBuilder.Entity<Submission>(submission =>
         {
-            submission.HasMany(s => s.Images).WithOne().HasForeignKey(i => i.SubmissionId).OnDelete(DeleteBehavior.Cascade);
-            submission.HasMany(s => s.Assessments).WithOne().HasForeignKey(a => a.SubmissionId).OnDelete(DeleteBehavior.Cascade);
-            submission.Property(s => s.CreatedAt).HasConversion(v => v.ToUnixTimeMilliseconds(), v => DateTimeOffset.FromUnixTimeMilliseconds(v));
-            submission.Property(s => s.GradedAt).HasConversion(
-                v => v.HasValue ? v.Value.ToUnixTimeMilliseconds() : (long?)null,
-                v => v.HasValue ? DateTimeOffset.FromUnixTimeMilliseconds(v.Value) : null);
+            submission
+                .HasMany(s => s.Images)
+                .WithOne()
+                .HasForeignKey(i => i.SubmissionId)
+                .OnDelete(DeleteBehavior.Cascade);
+            submission
+                .HasMany(s => s.Assessments)
+                .WithOne()
+                .HasForeignKey(a => a.SubmissionId)
+                .OnDelete(DeleteBehavior.Cascade);
+            submission
+                .Property(s => s.CreatedAt)
+                .HasConversion(
+                    v => v.ToUnixTimeMilliseconds(),
+                    v => DateTimeOffset.FromUnixTimeMilliseconds(v)
+                );
+            submission
+                .Property(s => s.GradedAt)
+                .HasConversion(
+                    v => v.HasValue ? v.Value.ToUnixTimeMilliseconds() : (long?)null,
+                    v => v.HasValue ? DateTimeOffset.FromUnixTimeMilliseconds(v.Value) : null
+                );
         });
 
         modelBuilder.Entity<SubmissionImage>(image =>
@@ -57,7 +87,11 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
 
         modelBuilder.Entity<CriterionAssessment>(assessment =>
         {
-            assessment.HasOne<RubricCriterion>().WithMany().HasForeignKey(a => a.CriterionId).OnDelete(DeleteBehavior.Cascade);
+            assessment
+                .HasOne<RubricCriterion>()
+                .WithMany()
+                .HasForeignKey(a => a.CriterionId)
+                .OnDelete(DeleteBehavior.Cascade);
             assessment.Ignore(a => a.EffectiveLevel);
             assessment.Ignore(a => a.EffectiveBetween);
         });

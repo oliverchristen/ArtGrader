@@ -26,19 +26,23 @@ namespace ArtGrader.Web.Data.Migrations
                     RubricFile_OriginalName = table.Column<string>(type: "TEXT", nullable: true),
                     RubricFile_RelativePath = table.Column<string>(type: "TEXT", nullable: true),
                     RubricFile_ContentType = table.Column<string>(type: "TEXT", nullable: true),
-                    Settings_PointsUebertroffen = table.Column<int>(type: "INTEGER", nullable: false),
+                    Settings_PointsUebertroffen = table.Column<int>(
+                        type: "INTEGER",
+                        nullable: false
+                    ),
                     Settings_PointsErfuellt = table.Column<int>(type: "INTEGER", nullable: false),
                     Settings_PointsTeilweise = table.Column<int>(type: "INTEGER", nullable: false),
                     Settings_PointsNicht = table.Column<int>(type: "INTEGER", nullable: false),
                     Settings_RoundingStep = table.Column<decimal>(type: "TEXT", nullable: false),
                     Settings_MinGrade = table.Column<decimal>(type: "TEXT", nullable: false),
                     Settings_MaxGrade = table.Column<decimal>(type: "TEXT", nullable: false),
-                    CreatedAt = table.Column<long>(type: "INTEGER", nullable: false)
+                    CreatedAt = table.Column<long>(type: "INTEGER", nullable: false),
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Exams", x => x.Id);
-                });
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "Categories",
@@ -47,7 +51,7 @@ namespace ArtGrader.Web.Data.Migrations
                     Id = table.Column<Guid>(type: "TEXT", nullable: false),
                     ExamId = table.Column<Guid>(type: "TEXT", nullable: false),
                     Name = table.Column<string>(type: "TEXT", nullable: false),
-                    Order = table.Column<int>(type: "INTEGER", nullable: false)
+                    Order = table.Column<int>(type: "INTEGER", nullable: false),
                 },
                 constraints: table =>
                 {
@@ -57,8 +61,10 @@ namespace ArtGrader.Web.Data.Migrations
                         column: x => x.ExamId,
                         principalTable: "Exams",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        onDelete: ReferentialAction.Cascade
+                    );
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "Submissions",
@@ -77,7 +83,7 @@ namespace ArtGrader.Web.Data.Migrations
                     FinalGradeOverride = table.Column<decimal>(type: "TEXT", nullable: true),
                     ModelId = table.Column<string>(type: "TEXT", nullable: true),
                     GradedAt = table.Column<long>(type: "INTEGER", nullable: true),
-                    CreatedAt = table.Column<long>(type: "INTEGER", nullable: false)
+                    CreatedAt = table.Column<long>(type: "INTEGER", nullable: false),
                 },
                 constraints: table =>
                 {
@@ -87,8 +93,10 @@ namespace ArtGrader.Web.Data.Migrations
                         column: x => x.ExamId,
                         principalTable: "Exams",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        onDelete: ReferentialAction.Cascade
+                    );
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "Criteria",
@@ -99,7 +107,7 @@ namespace ArtGrader.Web.Data.Migrations
                     Text = table.Column<string>(type: "TEXT", nullable: false),
                     Weight = table.Column<decimal>(type: "TEXT", nullable: false),
                     AssessedBy = table.Column<int>(type: "INTEGER", nullable: false),
-                    Order = table.Column<int>(type: "INTEGER", nullable: false)
+                    Order = table.Column<int>(type: "INTEGER", nullable: false),
                 },
                 constraints: table =>
                 {
@@ -109,8 +117,10 @@ namespace ArtGrader.Web.Data.Migrations
                         column: x => x.CategoryId,
                         principalTable: "Categories",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        onDelete: ReferentialAction.Cascade
+                    );
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "Images",
@@ -120,7 +130,7 @@ namespace ArtGrader.Web.Data.Migrations
                     SubmissionId = table.Column<Guid>(type: "TEXT", nullable: false),
                     OriginalName = table.Column<string>(type: "TEXT", nullable: false),
                     RelativePath = table.Column<string>(type: "TEXT", nullable: false),
-                    Order = table.Column<int>(type: "INTEGER", nullable: false)
+                    Order = table.Column<int>(type: "INTEGER", nullable: false),
                 },
                 constraints: table =>
                 {
@@ -130,8 +140,10 @@ namespace ArtGrader.Web.Data.Migrations
                         column: x => x.SubmissionId,
                         principalTable: "Submissions",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        onDelete: ReferentialAction.Cascade
+                    );
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "Assessments",
@@ -143,7 +155,7 @@ namespace ArtGrader.Web.Data.Migrations
                     AiLevel = table.Column<int>(type: "INTEGER", nullable: true),
                     AiJustification = table.Column<string>(type: "TEXT", nullable: false),
                     AiConfidence = table.Column<int>(type: "INTEGER", nullable: true),
-                    TeacherLevel = table.Column<int>(type: "INTEGER", nullable: true)
+                    TeacherLevel = table.Column<int>(type: "INTEGER", nullable: true),
                 },
                 constraints: table =>
                 {
@@ -153,66 +165,69 @@ namespace ArtGrader.Web.Data.Migrations
                         column: x => x.CriterionId,
                         principalTable: "Criteria",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Cascade
+                    );
                     table.ForeignKey(
                         name: "FK_Assessments_Submissions_SubmissionId",
                         column: x => x.SubmissionId,
                         principalTable: "Submissions",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        onDelete: ReferentialAction.Cascade
+                    );
+                }
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Assessments_CriterionId",
                 table: "Assessments",
-                column: "CriterionId");
+                column: "CriterionId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Assessments_SubmissionId",
                 table: "Assessments",
-                column: "SubmissionId");
+                column: "SubmissionId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Categories_ExamId",
                 table: "Categories",
-                column: "ExamId");
+                column: "ExamId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Criteria_CategoryId",
                 table: "Criteria",
-                column: "CategoryId");
+                column: "CategoryId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Images_SubmissionId",
                 table: "Images",
-                column: "SubmissionId");
+                column: "SubmissionId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Submissions_ExamId",
                 table: "Submissions",
-                column: "ExamId");
+                column: "ExamId"
+            );
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropTable(
-                name: "Assessments");
+            migrationBuilder.DropTable(name: "Assessments");
 
-            migrationBuilder.DropTable(
-                name: "Images");
+            migrationBuilder.DropTable(name: "Images");
 
-            migrationBuilder.DropTable(
-                name: "Criteria");
+            migrationBuilder.DropTable(name: "Criteria");
 
-            migrationBuilder.DropTable(
-                name: "Submissions");
+            migrationBuilder.DropTable(name: "Submissions");
 
-            migrationBuilder.DropTable(
-                name: "Categories");
+            migrationBuilder.DropTable(name: "Categories");
 
-            migrationBuilder.DropTable(
-                name: "Exams");
+            migrationBuilder.DropTable(name: "Exams");
         }
     }
 }

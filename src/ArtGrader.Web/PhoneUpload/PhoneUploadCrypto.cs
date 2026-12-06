@@ -16,7 +16,11 @@ public static class PhoneUploadCrypto
     public const int NonceSize = 12;
     public const int TagSize = 16;
 
-    public static byte[] Open(ReadOnlySpan<byte> key, ReadOnlySpan<byte> envelope, ReadOnlySpan<byte> associatedData)
+    public static byte[] Open(
+        ReadOnlySpan<byte> key,
+        ReadOnlySpan<byte> envelope,
+        ReadOnlySpan<byte> associatedData
+    )
     {
         if (envelope.Length < NonceSize + TagSize)
         {
@@ -31,15 +35,27 @@ public static class PhoneUploadCrypto
         return plaintext;
     }
 
-    public static byte[] Seal(ReadOnlySpan<byte> key, ReadOnlySpan<byte> nonce, ReadOnlySpan<byte> plaintext, ReadOnlySpan<byte> associatedData)
+    public static byte[] Seal(
+        ReadOnlySpan<byte> key,
+        ReadOnlySpan<byte> nonce,
+        ReadOnlySpan<byte> plaintext,
+        ReadOnlySpan<byte> associatedData
+    )
     {
         var envelope = new byte[NonceSize + plaintext.Length + TagSize];
         nonce.CopyTo(envelope);
         using var cipher = new ChaCha20Poly1305(key);
-        cipher.Encrypt(nonce, plaintext, envelope.AsSpan(NonceSize, plaintext.Length), envelope.AsSpan(^TagSize), associatedData);
+        cipher.Encrypt(
+            nonce,
+            plaintext,
+            envelope.AsSpan(NonceSize, plaintext.Length),
+            envelope.AsSpan(^TagSize),
+            associatedData
+        );
         return envelope;
     }
 
     /// <summary>Binds a photo to its session and its work, so that it cannot be moved to another one.</summary>
-    public static byte[] AssociatedData(string sessionId, string work) => Encoding.UTF8.GetBytes($"artgrader-phone-v1|{sessionId}|{work}");
+    public static byte[] AssociatedData(string sessionId, string work) =>
+        Encoding.UTF8.GetBytes($"artgrader-phone-v1|{sessionId}|{work}");
 }

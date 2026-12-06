@@ -10,18 +10,20 @@ namespace ArtGrader.Core.Ai;
 public static class Prompts
 {
     /// <summary>The language the AI writes in: the app language, as it is written in Switzerland.</summary>
-    public static string OutputLanguage => Language.Current switch
-    {
-        AppLanguage.En => "British English",
-        AppLanguage.Fr => "French, as it is written in French-speaking Switzerland",
-        AppLanguage.It => "Italian, as it is written in Ticino",
-        AppLanguage.Rm => "Romansh, in the standard language Rumantsch Grischun",
-        _ => "German, with Swiss spelling (always «ss», never «ß»)",
-    };
+    public static string OutputLanguage =>
+        Language.Current switch
+        {
+            AppLanguage.En => "British English",
+            AppLanguage.Fr => "French, as it is written in French-speaking Switzerland",
+            AppLanguage.It => "Italian, as it is written in Ticino",
+            AppLanguage.Rm => "Romansh, in the standard language Rumantsch Grischun",
+            _ => "German, with Swiss spelling (always «ss», never «ß»)",
+        };
 
     /// <summary>The grading instructions; the AI writes its justifications and feedback in the app language.</summary>
     public static string GradingSystem =>
-        WithCurriculum(GradingSystemTemplate).Replace("{language}", OutputLanguage, StringComparison.Ordinal);
+        WithCurriculum(GradingSystemTemplate)
+            .Replace("{language}", OutputLanguage, StringComparison.Ordinal);
 
     /// <summary>Fills in the art subject and the curriculum the teacher works with.</summary>
     private static string WithCurriculum(string template) =>
@@ -68,14 +70,19 @@ public static class Prompts
 
     /// <summary>The rubric import instructions; only the name of a default category depends on the app language.</summary>
     public static string RubricImportSystem =>
-        WithCurriculum(RubricImportSystemTemplate).Replace("{0}", Texts.T("Criteria"), StringComparison.Ordinal) + "\n" + CompetenceRule;
+        WithCurriculum(RubricImportSystemTemplate)
+            .Replace("{0}", Texts.T("Criteria"), StringComparison.Ordinal)
+        + "\n"
+        + CompetenceRule;
 
     // The AI names the competence of each criterion in the current curriculum; the schema allows only these codes.
     private static string CompetenceRule =>
         WithCurriculum(
             "- In the field \"competence\", give each criterion the competence of {curriculum} that fits it best.\n"
-            + "  Choose exactly one code from this list ({subject}; the titles are in " + Curricula.Current.TextLanguage + "):\n")
-        + Curricula.Current.ForPrompt;
+                + "  Choose exactly one code from this list ({subject}; the titles are in "
+                + Curricula.Current.TextLanguage
+                + "):\n"
+        ) + Curricula.Current.ForPrompt;
 
     private const string RubricImportSystemTemplate = """
         You help a teacher of {subject} (visual arts, Sekundarstufe I, Switzerland) to copy their
@@ -96,7 +103,12 @@ public static class Prompts
 
     /// <summary>The instructions for proposing criteria from the task; the criteria are in the app language.</summary>
     public static string RubricGenerateSystem =>
-        WithCurriculum(RubricGenerateSystemText) + "\n" + CompetenceRule + "\n- Write the categories and the criteria in " + OutputLanguage + ".";
+        WithCurriculum(RubricGenerateSystemText)
+        + "\n"
+        + CompetenceRule
+        + "\n- Write the categories and the criteria in "
+        + OutputLanguage
+        + ".";
 
     private const string RubricGenerateSystemText = """
         You are an experienced teacher of {subject} (visual arts) at Sekundarstufe I (lower secondary
@@ -117,10 +129,11 @@ public static class Prompts
         """;
 
     public static string RubricImportInstruction(string? exerciseText) =>
-        (string.IsNullOrWhiteSpace(exerciseText)
-            ? ""
-            : "The task, for context:\n<task>\n" + exerciseText.Trim() + "\n</task>\n\n")
-        + "Copy the assessment sheet above into the requested JSON structure.";
+        (
+            string.IsNullOrWhiteSpace(exerciseText)
+                ? ""
+                : "The task, for context:\n<task>\n" + exerciseText.Trim() + "\n</task>\n\n"
+        ) + "Copy the assessment sheet above into the requested JSON structure.";
 
     public static string GradingInstruction(int imageCount) =>
         imageCount == 1

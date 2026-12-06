@@ -9,13 +9,19 @@ namespace ArtGrader.Core.Ai;
 
 public sealed class AnthropicClaudeGateway(IAiSettingsSource settingsSource) : IModelGateway
 {
-    public async Task<ModelJsonResponse> CompleteJsonAsync(ModelJsonRequest request, CancellationToken cancellationToken)
+    public async Task<ModelJsonResponse> CompleteJsonAsync(
+        ModelJsonRequest request,
+        CancellationToken cancellationToken
+    )
     {
         var settings = settingsSource.Current();
         if (string.IsNullOrWhiteSpace(settings.ApiKey))
         {
             throw new ModelNotConfiguredException(
-                T("No Anthropic API key has been saved. Please enter one in ‘Settings’ or choose the local model."));
+                T(
+                    "No Anthropic API key has been saved. Please enter one in ‘Settings’ or choose the local model."
+                )
+            );
         }
 
         var client = new AnthropicClient { ApiKey = settings.ApiKey, MaxRetries = 3 };
@@ -40,12 +46,18 @@ public sealed class AnthropicClaudeGateway(IAiSettingsSource settingsSource) : I
                 Effort = ParseEffort(settings.Effort),
                 Format = new BetaJsonOutputFormat
                 {
-                    Schema = JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(request.Schema.ToJsonString())!,
+                    Schema = JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(
+                        request.Schema.ToJsonString()
+                    )!,
                 },
             },
             System = new List<BetaTextBlockParam>
             {
-                new() { Text = request.SystemPrompt, CacheControl = new BetaCacheControlEphemeral() },
+                new()
+                {
+                    Text = request.SystemPrompt,
+                    CacheControl = new BetaCacheControlEphemeral(),
+                },
             },
             Messages = [new BetaUserMessageParam { Content = content }],
         };
@@ -57,7 +69,10 @@ public sealed class AnthropicClaudeGateway(IAiSettingsSource settingsSource) : I
         }
         catch (AnthropicRateLimitException ex)
         {
-            throw new ModelException(T("Too many requests to Claude (rate limit). Please try again later."), ex);
+            throw new ModelException(
+                T("Too many requests to Claude (rate limit). Please try again later."),
+                ex
+            );
         }
         catch (AnthropicBadRequestException ex)
         {
@@ -65,7 +80,10 @@ public sealed class AnthropicClaudeGateway(IAiSettingsSource settingsSource) : I
         }
         catch (Anthropic5xxException ex)
         {
-            throw new ModelException(T("Claude cannot be reached right now (server error). Please try again later."), ex);
+            throw new ModelException(
+                T("Claude cannot be reached right now (server error). Please try again later."),
+                ex
+            );
         }
         catch (AnthropicApiException ex)
         {
@@ -73,13 +91,18 @@ public sealed class AnthropicClaudeGateway(IAiSettingsSource settingsSource) : I
         }
         catch (HttpRequestException ex)
         {
-            throw new ModelException(T("No connection to Claude. Please check the internet connection."), ex);
+            throw new ModelException(
+                T("No connection to Claude. Please check the internet connection."),
+                ex
+            );
         }
 
         var stopReason = response.StopReason?.ToString();
         if (stopReason is "refusal")
         {
-            throw new ModelException(T("Claude declined to assess this. Please assess the work yourself."));
+            throw new ModelException(
+                T("Claude declined to assess this. Please assess the work yourself.")
+            );
         }
         if (stopReason is "max_tokens")
         {
@@ -104,7 +127,9 @@ public sealed class AnthropicClaudeGateway(IAiSettingsSource settingsSource) : I
                 usage.InputTokens,
                 usage.OutputTokens,
                 usage.CacheReadInputTokens ?? 0,
-                usage.CacheCreationInputTokens ?? 0));
+                usage.CacheCreationInputTokens ?? 0
+            )
+        );
     }
 
     private static BetaContentBlockParam ToBlock(ContentPart part) =>
@@ -113,7 +138,11 @@ public sealed class AnthropicClaudeGateway(IAiSettingsSource settingsSource) : I
             TextPart text => new BetaTextBlockParam { Text = text.Text },
             ImagePart image => new BetaImageBlockParam
             {
-                Source = new BetaBase64ImageSource { Data = Convert.ToBase64String(image.Jpeg), MediaType = MediaType.ImageJpeg },
+                Source = new BetaBase64ImageSource
+                {
+                    Data = Convert.ToBase64String(image.Jpeg),
+                    MediaType = MediaType.ImageJpeg,
+                },
             },
             _ => throw new ArgumentOutOfRangeException(nameof(part)),
         };

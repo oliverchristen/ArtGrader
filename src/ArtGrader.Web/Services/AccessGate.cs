@@ -31,12 +31,22 @@ public sealed class AccessGate(string key, TimeProvider clock)
 
     /// <summary>HMAC of the nonce with the access key. The side keeps a proof of one side from being used for the other.</summary>
     public static string Proof(string key, string side, string nonce) =>
-        Convert.ToHexString(HMACSHA256.HashData(Encoding.UTF8.GetBytes(key), Encoding.UTF8.GetBytes($"{side}|{nonce}")));
+        Convert.ToHexString(
+            HMACSHA256.HashData(
+                Encoding.UTF8.GetBytes(key),
+                Encoding.UTF8.GetBytes($"{side}|{nonce}")
+            )
+        );
 
-    public static bool IsNonce(string? nonce) => nonce is { Length: >= 32 and <= 128 } && nonce.All(Uri.IsHexDigit);
+    public static bool IsNonce(string? nonce) =>
+        nonce is { Length: >= 32 and <= 128 } && nonce.All(Uri.IsHexDigit);
 
     public static bool SameProof(string? candidate, string expected) =>
-        candidate is not null && CryptographicOperations.FixedTimeEquals(Encoding.ASCII.GetBytes(candidate), Encoding.ASCII.GetBytes(expected));
+        candidate is not null
+        && CryptographicOperations.FixedTimeEquals(
+            Encoding.ASCII.GetBytes(candidate),
+            Encoding.ASCII.GetBytes(expected)
+        );
 
     private static readonly TimeSpan TicketLifetime = TimeSpan.FromMinutes(1);
     private static readonly TimeSpan CookieLifetime = TimeSpan.FromDays(180);
@@ -69,10 +79,12 @@ public sealed class AccessGate(string key, TimeProvider clock)
         return created;
     }
 
-    public static string Link(string url, string ticket) => $"{url.TrimEnd('/')}/?{TicketParameter}={ticket}";
+    public static string Link(string url, string ticket) =>
+        $"{url.TrimEnd('/')}/?{TicketParameter}={ticket}";
 
     public bool HasKey(string? candidate) =>
-        !string.IsNullOrEmpty(candidate) && CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(candidate), key);
+        !string.IsNullOrEmpty(candidate)
+        && CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(candidate), key);
 
     public string NewTicket(TimeSpan? lifetime = null)
     {
@@ -87,7 +99,9 @@ public sealed class AccessGate(string key, TimeProvider clock)
     }
 
     public bool Redeem(string? ticket) =>
-        !string.IsNullOrEmpty(ticket) && tickets.TryRemove(ticket, out var expires) && expires > clock.GetUtcNow();
+        !string.IsNullOrEmpty(ticket)
+        && tickets.TryRemove(ticket, out var expires)
+        && expires > clock.GetUtcNow();
 
     public async Task InvokeAsync(HttpContext context, RequestDelegate next)
     {
@@ -98,30 +112,44 @@ public sealed class AccessGate(string key, TimeProvider clock)
             return;
         }
 
-        if (HttpMethods.IsPost(request.Method) && request.Path.Equals(HelloPath, StringComparison.OrdinalIgnoreCase))
+        if (
+            HttpMethods.IsPost(request.Method)
+            && request.Path.Equals(HelloPath, StringComparison.OrdinalIgnoreCase)
+        )
         {
             await AnswerHelloAsync(context);
             return;
         }
-        if (HttpMethods.IsPost(request.Method) && request.Path.Equals(TicketPath, StringComparison.OrdinalIgnoreCase))
+        if (
+            HttpMethods.IsPost(request.Method)
+            && request.Path.Equals(TicketPath, StringComparison.OrdinalIgnoreCase)
+        )
         {
             await HandOutTicketAsync(context);
             return;
         }
 
         var allowed = HasKey(request.Cookies[CookieName]) || HasKey(request.Headers[HeaderName]);
-        if (HttpMethods.IsGet(request.Method) && request.Query.TryGetValue(TicketParameter, out var ticket) && (allowed || Redeem(ticket)))
+        if (
+            HttpMethods.IsGet(request.Method)
+            && request.Query.TryGetValue(TicketParameter, out var ticket)
+            && (allowed || Redeem(ticket))
+        )
         {
             if (!allowed)
             {
-                context.Response.Cookies.Append(CookieName, Encoding.UTF8.GetString(key), new CookieOptions
-                {
-                    HttpOnly = true,
-                    SameSite = SameSiteMode.Lax,
-                    Path = "/",
-                    MaxAge = CookieLifetime,
-                    IsEssential = true,
-                });
+                context.Response.Cookies.Append(
+                    CookieName,
+                    Encoding.UTF8.GetString(key),
+                    new CookieOptions
+                    {
+                        HttpOnly = true,
+                        SameSite = SameSiteMode.Lax,
+                        Path = "/",
+                        MaxAge = CookieLifetime,
+                        IsEssential = true,
+                    }
+                );
             }
             // Leave the ticket out of the address bar and the history.
             context.Response.Headers.CacheControl = "no-store";
@@ -136,7 +164,14 @@ public sealed class AccessGate(string key, TimeProvider clock)
 
         context.Response.StatusCode = StatusCodes.Status403Forbidden;
         context.Response.Headers.CacheControl = "no-store";
-        if (HttpMethods.IsGet(request.Method) && request.GetTypedHeaders().Accept.Any(a => a.MediaType.Equals("text/html", StringComparison.OrdinalIgnoreCase)))
+        if (
+            HttpMethods.IsGet(request.Method)
+            && request
+                .GetTypedHeaders()
+                .Accept.Any(a =>
+                    a.MediaType.Equals("text/html", StringComparison.OrdinalIgnoreCase)
+                )
+        )
         {
             context.Response.ContentType = "text/html; charset=utf-8";
             await context.Response.WriteAsync(LockedPage());
@@ -160,15 +195,26 @@ public sealed class AccessGate(string key, TimeProvider clock)
         var serverNonce = Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
         challenges[serverNonce] = now + ChallengeLifetime;
         context.Response.Headers.CacheControl = "no-store";
-        await context.Response.WriteAsync($"{serverNonce} {Proof(Encoding.UTF8.GetString(key), ServerSide, clientNonce!)}");
+        await context.Response.WriteAsync(
+            $"{serverNonce} {Proof(Encoding.UTF8.GetString(key), ServerSide, clientNonce!)}"
+        );
     }
 
     /// <summary>A ticket for a second start that proved the key. Each nonce counts once, a wrong proof spends it too.</summary>
     private async Task HandOutTicketAsync(HttpContext context)
     {
         string? serverNonce = context.Request.Headers[NonceHeader];
-        var known = serverNonce is not null && challenges.TryRemove(serverNonce, out var expires) && expires > clock.GetUtcNow();
-        if (!known || !SameProof(context.Request.Headers[ProofHeader], Proof(Encoding.UTF8.GetString(key), ClientSide, serverNonce!)))
+        var known =
+            serverNonce is not null
+            && challenges.TryRemove(serverNonce, out var expires)
+            && expires > clock.GetUtcNow();
+        if (
+            !known
+            || !SameProof(
+                context.Request.Headers[ProofHeader],
+                Proof(Encoding.UTF8.GetString(key), ClientSide, serverNonce!)
+            )
+        )
         {
             Refuse(context);
             return;
@@ -184,7 +230,8 @@ public sealed class AccessGate(string key, TimeProvider clock)
     }
 
     /// <summary>The page a browser sees that ArtGrader did not open itself. It loads nothing from the app.</summary>
-    public static string LockedPage() => $$"""
+    public static string LockedPage() =>
+        $$"""
         <!doctype html>
         <html lang="{{Language.HtmlLang}}">
         <head>
@@ -202,7 +249,9 @@ public sealed class AccessGate(string key, TimeProvider clock)
         <body>
           <main>
             <h1>{{T("Please open ArtGrader again")}}</h1>
-            <p>{{T("So that nobody else can get to your exams, ArtGrader only opens through the app itself.")}}</p>
+            <p>{{T(
+            "So that nobody else can get to your exams, ArtGrader only opens through the app itself."
+        )}}</p>
             <p>{{T("Double-click the ArtGrader icon. The browser then opens by itself.")}}</p>
           </main>
         </body>

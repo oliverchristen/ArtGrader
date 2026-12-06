@@ -15,7 +15,10 @@ public class AppPathsTests
         }
         else if (OperatingSystem.IsWindows())
         {
-            Assert.Equal(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), folder);
+            Assert.Equal(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                folder
+            );
         }
     }
 

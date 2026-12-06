@@ -10,7 +10,8 @@ public sealed record LocalModel(
     int MinMemoryGb,
     string MinutesWithThinking,
     string MinutesFast,
-    string? FastVariant = null);
+    string? FastVariant = null
+);
 
 public static class LocalModelCatalog
 {
@@ -18,24 +19,30 @@ public static class LocalModelCatalog
     // The order is the order of preference. Comparison of December 2026 with 14 works against Claude Opus; times
     // without thinking measured, with thinking estimated from the ratio of qwen3.8 (about 2.8 times longer).
     public static IReadOnlyList<LocalModel> Recommended =>
-    [
-        new(
-            "gemma4:31b",
-            T("Recommended"),
-            T("Closest to Claude in our comparison: places the works most similarly. The slower of the two."),
-            20.4,
-            32,
-            "7–8",
-            "3"),
-        new(
-            "gemma4:26b",
-            T("Quick"),
-            T("About four times faster than the recommended model, and places the works less similarly to Claude."),
-            18.7,
-            32,
-            "1–2",
-            T("under 1")),
-    ];
+        [
+            new(
+                "gemma4:31b",
+                T("Recommended"),
+                T(
+                    "Closest to Claude in our comparison: places the works most similarly. The slower of the two."
+                ),
+                20.4,
+                32,
+                "7–8",
+                "3"
+            ),
+            new(
+                "gemma4:26b",
+                T("Quick"),
+                T(
+                    "About four times faster than the recommended model, and places the works less similarly to Claude."
+                ),
+                18.7,
+                32,
+                "1–2",
+                T("under 1")
+            ),
+        ];
 
     public static LocalModel? Find(string? name) => Recommended.FirstOrDefault(m => m.Name == name);
 
@@ -51,7 +58,8 @@ public static class LocalModelCatalog
 
     /// <summary>A model of the catalog or a fast variant; the settings list the other installed models apart.</summary>
     public static bool IsKnown(string name) =>
-        Recommended.Any(m => m.Name == name || m.FastVariant == name) || FormerFastVariants.ContainsValue(name);
+        Recommended.Any(m => m.Name == name || m.FastVariant == name)
+        || FormerFastVariants.ContainsValue(name);
 
     /// <summary>The model for local-only tasks: the chosen one if installed, else a recommended one, else any.</summary>
     public static string? PickInstalled(IEnumerable<string> installed, string? chosen)

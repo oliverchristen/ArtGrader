@@ -7,7 +7,8 @@ namespace ArtGrader.Core.Tests;
 
 public class OllamaGatewayTests
 {
-    private sealed class FakeOllama(params (HttpStatusCode Status, string Body)[] responses) : HttpMessageHandler
+    private sealed class FakeOllama(params (HttpStatusCode Status, string Body)[] responses)
+        : HttpMessageHandler
     {
         private int next;
 
@@ -15,24 +16,44 @@ public class OllamaGatewayTests
 
         public List<JsonObject> Requests { get; } = [];
 
-        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        protected override async Task<HttpResponseMessage> SendAsync(
+            HttpRequestMessage request,
+            CancellationToken cancellationToken
+        )
         {
             Calls++;
             if (request.Content is not null)
             {
-                Requests.Add(JsonNode.Parse(await request.Content.ReadAsStringAsync(cancellationToken))!.AsObject());
+                Requests.Add(
+                    JsonNode
+                        .Parse(await request.Content.ReadAsStringAsync(cancellationToken))!
+                        .AsObject()
+                );
             }
             var (status, body) = responses[Math.Min(next++, responses.Length - 1)];
-            return new HttpResponseMessage(status) { Content = new StringContent(body, Encoding.UTF8, "application/json") };
+            return new HttpResponseMessage(status)
+            {
+                Content = new StringContent(body, Encoding.UTF8, "application/json"),
+            };
         }
     }
 
-    private sealed class Settings(string effort = "high", string? model = "qwen3-vl:32b") : IAiSettingsSource
+    private sealed class Settings(string effort = "high", string? model = "qwen3-vl:32b")
+        : IAiSettingsSource
     {
-        public AiSettings Current() => new(AiProvider.Ollama, null, AiSettings.DefaultModel, effort, "http://localhost:11434", model);
+        public AiSettings Current() =>
+            new(
+                AiProvider.Ollama,
+                null,
+                AiSettings.DefaultModel,
+                effort,
+                "http://localhost:11434",
+                model
+            );
     }
 
-    private const string Ok = """{"message":{"role":"assistant","content":"{\"ok\":true}"},"done_reason":"stop","prompt_eval_count":1200,"eval_count":300}""";
+    private const string Ok =
+        """{"message":{"role":"assistant","content":"{\"ok\":true}"},"done_reason":"stop","prompt_eval_count":1200,"eval_count":300}""";
 
     private static ModelJsonRequest Request(params ContentPart[] content) =>
         new("System", [new TextPart("Task")], content, new JsonObject { ["type"] = "object" });
@@ -57,7 +78,15 @@ public class OllamaGatewayTests
 
     private sealed class RemoteSettings : IAiSettingsSource
     {
-        public AiSettings Current() => new(AiProvider.Ollama, null, AiSettings.DefaultModel, "high", "http://192.168.1.20:11434", "qwen3-vl:32b");
+        public AiSettings Current() =>
+            new(
+                AiProvider.Ollama,
+                null,
+                AiSettings.DefaultModel,
+                "high",
+                "http://192.168.1.20:11434",
+                "qwen3-vl:32b"
+            );
     }
 
     [Fact]
@@ -66,10 +95,26 @@ public class OllamaGatewayTests
         var fake = new FakeOllama((HttpStatusCode.OK, Ok));
         var gateway = new OllamaGateway(new HttpClient(fake), new RemoteSettings());
 
-        await Assert.ThrowsAsync<ModelNotConfiguredException>(() => gateway.CompleteJsonAsync(Request(new ImagePart([1, 2, 3])), TestContext.Current.CancellationToken));
-        await Assert.ThrowsAsync<ModelNotConfiguredException>(() => gateway.ListModelsAsync("http://192.168.1.20:11434", TestContext.Current.CancellationToken));
         await Assert.ThrowsAsync<ModelNotConfiguredException>(() =>
-            gateway.PullAsync("http://192.168.1.20:11434", "qwen3-vl:32b", new Progress<PullProgress>(), TestContext.Current.CancellationToken));
+            gateway.CompleteJsonAsync(
+                Request(new ImagePart([1, 2, 3])),
+                TestContext.Current.CancellationToken
+            )
+        );
+        await Assert.ThrowsAsync<ModelNotConfiguredException>(() =>
+            gateway.ListModelsAsync(
+                "http://192.168.1.20:11434",
+                TestContext.Current.CancellationToken
+            )
+        );
+        await Assert.ThrowsAsync<ModelNotConfiguredException>(() =>
+            gateway.PullAsync(
+                "http://192.168.1.20:11434",
+                "qwen3-vl:32b",
+                new Progress<PullProgress>(),
+                TestContext.Current.CancellationToken
+            )
+        );
 
         Assert.Equal(0, fake.Calls);
     }
@@ -80,7 +125,10 @@ public class OllamaGatewayTests
         var fake = new FakeOllama((HttpStatusCode.OK, Ok));
         var gateway = new OllamaGateway(new HttpClient(fake), new Settings());
 
-        var response = await gateway.CompleteJsonAsync(Request(new TextPart("Image 1 of 1:"), new ImagePart([1, 2, 3])), TestContext.Current.CancellationToken);
+        var response = await gateway.CompleteJsonAsync(
+            Request(new TextPart("Image 1 of 1:"), new ImagePart([1, 2, 3])),
+            TestContext.Current.CancellationToken
+        );
 
         var body = fake.Requests.Single();
         Assert.Equal("qwen3-vl:32b", body["model"]!.GetValue<string>());
@@ -99,7 +147,10 @@ public class OllamaGatewayTests
     {
         var fake = new FakeOllama((HttpStatusCode.OK, Ok));
 
-        await new OllamaGateway(new HttpClient(fake), new Settings("medium")).CompleteJsonAsync(Request(), TestContext.Current.CancellationToken);
+        await new OllamaGateway(new HttpClient(fake), new Settings("medium")).CompleteJsonAsync(
+            Request(),
+            TestContext.Current.CancellationToken
+        );
 
         Assert.False(fake.Requests.Single()["think"]!.GetValue<bool>());
     }
@@ -109,7 +160,13 @@ public class OllamaGatewayTests
     {
         var fake = new FakeOllama((HttpStatusCode.OK, Ok));
 
-        await new OllamaGateway(new HttpClient(fake), new Settings("high")).CompleteJsonAsync(Request() with { Quick = true }, TestContext.Current.CancellationToken);
+        await new OllamaGateway(new HttpClient(fake), new Settings("high")).CompleteJsonAsync(
+            Request() with
+            {
+                Quick = true,
+            },
+            TestContext.Current.CancellationToken
+        );
 
         Assert.False(fake.Requests.Single()["think"]!.GetValue<bool>());
     }
@@ -119,7 +176,10 @@ public class OllamaGatewayTests
     {
         var fake = new FakeOllama((HttpStatusCode.OK, Ok));
 
-        var response = await new OllamaGateway(new HttpClient(fake), new Settings("medium")).CompleteJsonAsync(Request(), TestContext.Current.CancellationToken);
+        var response = await new OllamaGateway(
+            new HttpClient(fake),
+            new Settings("medium")
+        ).CompleteJsonAsync(Request(), TestContext.Current.CancellationToken);
 
         Assert.Equal("qwen3-vl:32b-instruct", fake.Requests.Single()["model"]!.GetValue<string>());
         Assert.Equal("qwen3-vl:32b-instruct", response.Model);
@@ -130,7 +190,10 @@ public class OllamaGatewayTests
     {
         var fake = new FakeOllama((HttpStatusCode.OK, Ok));
 
-        await new OllamaGateway(new HttpClient(fake), new Settings("high")).CompleteJsonAsync(Request(), TestContext.Current.CancellationToken);
+        await new OllamaGateway(new HttpClient(fake), new Settings("high")).CompleteJsonAsync(
+            Request(),
+            TestContext.Current.CancellationToken
+        );
 
         Assert.Equal("qwen3-vl:32b", fake.Requests.Single()["model"]!.GetValue<string>());
     }
@@ -140,9 +203,13 @@ public class OllamaGatewayTests
     {
         var fake = new FakeOllama(
             (HttpStatusCode.NotFound, """{"error":"model 'qwen3-vl:32b-instruct' not found"}"""),
-            (HttpStatusCode.OK, Ok));
+            (HttpStatusCode.OK, Ok)
+        );
 
-        var response = await new OllamaGateway(new HttpClient(fake), new Settings("medium")).CompleteJsonAsync(Request(), TestContext.Current.CancellationToken);
+        var response = await new OllamaGateway(
+            new HttpClient(fake),
+            new Settings("medium")
+        ).CompleteJsonAsync(Request(), TestContext.Current.CancellationToken);
 
         Assert.Equal("qwen3-vl:32b", fake.Requests[1]["model"]!.GetValue<string>());
         Assert.Equal("""{"ok":true}""", response.Json);
@@ -153,7 +220,10 @@ public class OllamaGatewayTests
     {
         var fake = new FakeOllama((HttpStatusCode.OK, Ok));
 
-        await new OllamaGateway(new HttpClient(fake), new Settings("medium", "qwen3.8:27b")).CompleteJsonAsync(Request(), TestContext.Current.CancellationToken);
+        await new OllamaGateway(
+            new HttpClient(fake),
+            new Settings("medium", "qwen3.8:27b")
+        ).CompleteJsonAsync(Request(), TestContext.Current.CancellationToken);
 
         Assert.Equal("qwen3.8:27b", fake.Requests.Single()["model"]!.GetValue<string>());
     }
@@ -163,9 +233,13 @@ public class OllamaGatewayTests
     {
         var fake = new FakeOllama(
             (HttpStatusCode.BadRequest, """{"error":"\"gemma3:27b\" does not support thinking"}"""),
-            (HttpStatusCode.OK, Ok));
+            (HttpStatusCode.OK, Ok)
+        );
 
-        var response = await new OllamaGateway(new HttpClient(fake), new Settings()).CompleteJsonAsync(Request(), TestContext.Current.CancellationToken);
+        var response = await new OllamaGateway(
+            new HttpClient(fake),
+            new Settings()
+        ).CompleteJsonAsync(Request(), TestContext.Current.CancellationToken);
 
         Assert.Equal(2, fake.Requests.Count);
         Assert.Null(fake.Requests[1]["think"]);
@@ -175,10 +249,16 @@ public class OllamaGatewayTests
     [Fact]
     public async Task Missing_model_gives_a_pull_hint()
     {
-        var fake = new FakeOllama((HttpStatusCode.NotFound, """{"error":"model 'qwen3-vl:32b' not found"}"""));
+        var fake = new FakeOllama(
+            (HttpStatusCode.NotFound, """{"error":"model 'qwen3-vl:32b' not found"}""")
+        );
 
         var ex = await Assert.ThrowsAsync<ModelException>(() =>
-            new OllamaGateway(new HttpClient(fake), new Settings()).CompleteJsonAsync(Request(), TestContext.Current.CancellationToken));
+            new OllamaGateway(new HttpClient(fake), new Settings()).CompleteJsonAsync(
+                Request(),
+                TestContext.Current.CancellationToken
+            )
+        );
 
         Assert.Contains("ollama pull", ex.Message);
     }
@@ -187,16 +267,26 @@ public class OllamaGatewayTests
     public async Task No_model_selected_is_a_configuration_error()
     {
         await Assert.ThrowsAsync<ModelNotConfiguredException>(() =>
-            new OllamaGateway(new HttpClient(new FakeOllama()), new Settings(model: null)).CompleteJsonAsync(Request(), TestContext.Current.CancellationToken));
+            new OllamaGateway(
+                new HttpClient(new FakeOllama()),
+                new Settings(model: null)
+            ).CompleteJsonAsync(Request(), TestContext.Current.CancellationToken)
+        );
     }
 
     [Fact]
     public async Task Truncated_answer_is_reported()
     {
-        var fake = new FakeOllama((HttpStatusCode.OK, """{"message":{"content":"{\"a\":"},"done_reason":"length"}"""));
+        var fake = new FakeOllama(
+            (HttpStatusCode.OK, """{"message":{"content":"{\"a\":"},"done_reason":"length"}""")
+        );
 
         await Assert.ThrowsAsync<ModelException>(() =>
-            new OllamaGateway(new HttpClient(fake), new Settings()).CompleteJsonAsync(Request(), TestContext.Current.CancellationToken));
+            new OllamaGateway(new HttpClient(fake), new Settings()).CompleteJsonAsync(
+                Request(),
+                TestContext.Current.CancellationToken
+            )
+        );
     }
 
     [Fact]
@@ -209,11 +299,20 @@ public class OllamaGatewayTests
               {"name":"kimi-k3.1-pro:latest","size":384,"remote_host":"https://ollama.com:443","remote_model":"kimi-k3.1-pro"}
             ]}
             """;
-        var gateway = new OllamaGateway(new HttpClient(new FakeOllama((HttpStatusCode.OK, tags))), new Settings());
+        var gateway = new OllamaGateway(
+            new HttpClient(new FakeOllama((HttpStatusCode.OK, tags))),
+            new Settings()
+        );
 
-        var models = await gateway.ListModelsAsync("http://localhost:11434", TestContext.Current.CancellationToken);
+        var models = await gateway.ListModelsAsync(
+            "http://localhost:11434",
+            TestContext.Current.CancellationToken
+        );
 
-        Assert.Equal(["gemma4:31b-cloud", "kimi-k3.1-pro:latest"], models.Where(m => m.Cloud).Select(m => m.Name));
+        Assert.Equal(
+            ["gemma4:31b-cloud", "kimi-k3.1-pro:latest"],
+            models.Where(m => m.Cloud).Select(m => m.Name)
+        );
         Assert.False(models.Single(m => m.Name == "qwen3.8:27b").Cloud);
     }
 
@@ -225,7 +324,11 @@ public class OllamaGatewayTests
         var fake = new FakeOllama((HttpStatusCode.OK, Ok));
 
         var ex = await Assert.ThrowsAsync<ModelNotConfiguredException>(() =>
-            new OllamaGateway(new HttpClient(fake), new Settings(model: model)).CompleteJsonAsync(Request(), TestContext.Current.CancellationToken));
+            new OllamaGateway(new HttpClient(fake), new Settings(model: model)).CompleteJsonAsync(
+                Request(),
+                TestContext.Current.CancellationToken
+            )
+        );
 
         Assert.Contains("Cloud-Modell", ex.Message);
         Assert.Empty(fake.Requests);

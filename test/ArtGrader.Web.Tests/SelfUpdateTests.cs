@@ -6,7 +6,10 @@ namespace ArtGrader.Web.Tests;
 /// <summary>ArtGrader replaces its own files, without a script. See AppReplacer and MacIntegration.</summary>
 public sealed class SelfUpdateTests : IDisposable
 {
-    private readonly string folder = Path.Combine(Path.GetTempPath(), "artgrader-selfupdate-" + Guid.NewGuid().ToString("N"));
+    private readonly string folder = Path.Combine(
+        Path.GetTempPath(),
+        "artgrader-selfupdate-" + Guid.NewGuid().ToString("N")
+    );
 
     public void Dispose()
     {
@@ -74,7 +77,14 @@ public sealed class SelfUpdateTests : IDisposable
         Write(New, "ArtGrader.exe", "new exe");
         Write(New, "appsettings.json", "new settings");
 
-        using (File.Open(Path.Combine(Install, "appsettings.json"), FileMode.Open, FileAccess.Read, FileShare.Read))
+        using (
+            File.Open(
+                Path.Combine(Install, "appsettings.json"),
+                FileMode.Open,
+                FileAccess.Read,
+                FileShare.Read
+            )
+        )
         {
             Assert.ThrowsAny<IOException>(() => AppReplacer.ReplaceFolder(New, Install));
         }
@@ -96,8 +106,16 @@ public sealed class SelfUpdateTests : IDisposable
         Assert.Equal("1", Read(bundle + ".old", "Contents/version.txt"));
         if (!OperatingSystem.IsWindows())
         {
-            Assert.True(File.GetUnixFileMode(Path.Combine(bundle, "Contents", "Resources", "app", "ArtGrader")).HasFlag(UnixFileMode.UserExecute));
-            Assert.True(File.GetUnixFileMode(Path.Combine(bundle, "Contents", "MacOS", "ArtGrader")).HasFlag(UnixFileMode.UserExecute));
+            Assert.True(
+                File.GetUnixFileMode(
+                        Path.Combine(bundle, "Contents", "Resources", "app", "ArtGrader")
+                    )
+                    .HasFlag(UnixFileMode.UserExecute)
+            );
+            Assert.True(
+                File.GetUnixFileMode(Path.Combine(bundle, "Contents", "MacOS", "ArtGrader"))
+                    .HasFlag(UnixFileMode.UserExecute)
+            );
         }
 
         AppReplacer.RemoveLeftovers(bundle, bundle: true);
@@ -110,7 +128,9 @@ public sealed class SelfUpdateTests : IDisposable
     {
         var bundle = Bundle(Path.Combine(Install, "ArtGrader.app"), "1");
 
-        Assert.ThrowsAny<IOException>(() => AppReplacer.ReplaceBundle(Path.Combine(New, "missing.app"), bundle));
+        Assert.ThrowsAny<IOException>(() =>
+            AppReplacer.ReplaceBundle(Path.Combine(New, "missing.app"), bundle)
+        );
 
         Assert.Equal("1", Read(bundle, "Contents/version.txt"));
         Assert.False(Directory.Exists(bundle + ".old"));
@@ -135,16 +155,31 @@ public sealed class SelfUpdateTests : IDisposable
 
         var wait = AfterUpdate.WaitForPreviousAsync(["--after-update", "4"]);
 
-        Assert.Same(wait, await Task.WhenAny(wait, Task.Delay(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken)));
+        Assert.Same(
+            wait,
+            await Task.WhenAny(
+                wait,
+                Task.Delay(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken)
+            )
+        );
         await wait;
     }
 
     [Fact]
     public async Task A_previous_process_that_has_ended_does_not_delay_the_start()
     {
-        var wait = AfterUpdate.WaitForPreviousAsync(["--after-update", int.MaxValue.ToString(System.Globalization.CultureInfo.InvariantCulture)]);
+        var wait = AfterUpdate.WaitForPreviousAsync([
+            "--after-update",
+            int.MaxValue.ToString(System.Globalization.CultureInfo.InvariantCulture),
+        ]);
 
-        Assert.Same(wait, await Task.WhenAny(wait, Task.Delay(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken)));
+        Assert.Same(
+            wait,
+            await Task.WhenAny(
+                wait,
+                Task.Delay(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken)
+            )
+        );
         await wait;
     }
 
@@ -154,7 +189,11 @@ public sealed class SelfUpdateTests : IDisposable
         var clock = new FakeTimeProvider();
         var tabs = 0;
 
-        var wait = AfterUpdate.WaitForTabAsync(() => tabs > 0, clock, TestContext.Current.CancellationToken);
+        var wait = AfterUpdate.WaitForTabAsync(
+            () => tabs > 0,
+            clock,
+            TestContext.Current.CancellationToken
+        );
         clock.Advance(TimeSpan.FromSeconds(3));
         tabs = 1;
         clock.Advance(TimeSpan.FromSeconds(1));
@@ -167,7 +206,11 @@ public sealed class SelfUpdateTests : IDisposable
     {
         var clock = new FakeTimeProvider();
 
-        var wait = AfterUpdate.WaitForTabAsync(() => false, clock, TestContext.Current.CancellationToken);
+        var wait = AfterUpdate.WaitForTabAsync(
+            () => false,
+            clock,
+            TestContext.Current.CancellationToken
+        );
         clock.Advance(AfterUpdate.TabWait);
 
         Assert.False(await wait);
@@ -206,12 +249,14 @@ public sealed class SelfUpdateTests : IDisposable
     public void The_marker_of_version_0_4_0_and_before_does_not_stop_the_dock_entry()
     {
         var dock = new List<string>();
-        var mac = new MacIntegration(command => (command[0], command[1]) switch
-        {
-            ("defaults", "read") => string.Join("\n", dock),
-            ("defaults", "write") => Add(dock, command[^1]),
-            _ => "",
-        });
+        var mac = new MacIntegration(command =>
+            (command[0], command[1]) switch
+            {
+                ("defaults", "read") => string.Join("\n", dock),
+                ("defaults", "write") => Add(dock, command[^1]),
+                _ => "",
+            }
+        );
         var data = Path.Combine(folder, "data");
         Write(data, "dock-entry", "");
 
@@ -231,19 +276,27 @@ public sealed class SelfUpdateTests : IDisposable
         Directory.CreateDirectory(Path.GetDirectoryName(link)!);
         Directory.CreateSymbolicLink(link, bundle);
 
-        Assert.Equal(bundle, UpdateTarget.AppBundleOf(Path.Combine(link, "Contents", "Resources", "app") + "/"));
+        Assert.Equal(
+            bundle,
+            UpdateTarget.AppBundleOf(Path.Combine(link, "Contents", "Resources", "app") + "/")
+        );
     }
 
     [Fact]
     public void An_entry_that_is_already_in_the_dock_is_not_added_twice()
     {
         var writes = 0;
-        var mac = new MacIntegration(command => (command[0], command[1]) switch
-        {
-            ("defaults", "read") => "\"_CFURLString\" = \"file:///Users/x/Applications/ArtGrader.app/\";",
-            ("defaults", "write") => (++writes).ToString(System.Globalization.CultureInfo.InvariantCulture),
-            _ => "",
-        });
+        var mac = new MacIntegration(command =>
+            (command[0], command[1]) switch
+            {
+                ("defaults", "read") =>
+                    "\"_CFURLString\" = \"file:///Users/x/Applications/ArtGrader.app/\";",
+                ("defaults", "write") => (++writes).ToString(
+                    System.Globalization.CultureInfo.InvariantCulture
+                ),
+                _ => "",
+            }
+        );
         var data = Path.Combine(folder, "data");
         Directory.CreateDirectory(data);
 
@@ -276,7 +329,10 @@ public sealed class SelfUpdateTests : IDisposable
         var mac = new MacIntegration(_ => "");
 
         Assert.True(mac.LinkIntoApplications(bundle, applications));
-        Assert.Equal("1", Read(Path.Combine(applications, "ArtGrader.app"), "Contents/version.txt"));
+        Assert.Equal(
+            "1",
+            Read(Path.Combine(applications, "ArtGrader.app"), "Contents/version.txt")
+        );
         Assert.True(mac.LinkIntoApplications(bundle, applications));
     }
 
@@ -316,5 +372,6 @@ public sealed class SelfUpdateTests : IDisposable
         File.WriteAllText(file, text);
     }
 
-    private static string Read(string root, string relative) => File.ReadAllText(Path.Combine(root, relative));
+    private static string Read(string root, string relative) =>
+        File.ReadAllText(Path.Combine(root, relative));
 }

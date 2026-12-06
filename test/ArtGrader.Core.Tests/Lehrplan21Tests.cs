@@ -16,7 +16,9 @@ public partial class Lehrplan21Tests
         Assert.Equal(codes.Count, codes.Distinct().Count());
         Assert.All(codes, code => Assert.Matches(Code(), code));
         Assert.Contains("BG.2.B.1", codes);
-        Assert.All(Lehrplan21.Competences, c => Assert.False(string.IsNullOrWhiteSpace(c.Area + c.Summary)));
+        Assert.All(Lehrplan21.Competences, c =>
+            Assert.False(string.IsNullOrWhiteSpace(c.Area + c.Summary))
+        );
     }
 
     [Theory]
@@ -31,9 +33,14 @@ public partial class Lehrplan21Tests
     [Fact]
     public void The_ai_must_choose_a_competence_of_the_catalog_for_each_criterion()
     {
-        var criterion = Schemas.Rubric()["properties"]!["categories"]!["items"]!["properties"]!["criteria"]!["items"]!;
+        var criterion = Schemas.Rubric()["properties"]!["categories"]!["items"]!["properties"]![
+            "criteria"
+        ]!["items"]!;
 
-        var allowed = criterion["properties"]!["competence"]!["enum"]!.AsArray().Select(v => (string)v!).ToList();
+        var allowed = criterion["properties"]!["competence"]!["enum"]!
+            .AsArray()
+            .Select(v => (string)v!)
+            .ToList();
 
         Assert.Equal(Lehrplan21.Competences.Select(c => c.Code), allowed);
         Assert.Contains("competence", criterion["required"]!.AsArray().Select(v => (string)v!));
@@ -72,7 +79,10 @@ public partial class Lehrplan21Tests
     {
         var url = Lehrplan21.Find(code)!.Url;
 
-        Assert.Equal("https://v-fe.lehrplan.ch/index.php?code=" + page, Uri.UnescapeDataString(url.AbsoluteUri));
+        Assert.Equal(
+            "https://v-fe.lehrplan.ch/index.php?code=" + page,
+            Uri.UnescapeDataString(url.AbsoluteUri)
+        );
     }
 
     [Fact]
@@ -83,7 +93,11 @@ public partial class Lehrplan21Tests
             Assert.InRange(c.Description.Length, 120, 500);
             Assert.EndsWith(".", c.Description, StringComparison.Ordinal);
             // Own words, not the official wording, which starts every competence with this phrase.
-            Assert.DoesNotContain("Die Schülerinnen und Schüler können", c.Description, StringComparison.Ordinal);
+            Assert.DoesNotContain(
+                "Die Schülerinnen und Schüler können",
+                c.Description,
+                StringComparison.Ordinal
+            );
         });
     }
 

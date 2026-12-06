@@ -20,7 +20,11 @@ public class SemesterTests
     [InlineData("2026-11-09", "2026-11-22", false)]
     [InlineData("2026-11-09", "2027-01-31", false)]
     [InlineData("2026-11-09", "2027-02-01", true)]
-    public void An_exam_is_due_once_a_new_semester_has_started(string exam, string today, bool expected)
+    public void An_exam_is_due_once_a_new_semester_has_started(
+        string exam,
+        string today,
+        bool expected
+    )
     {
         Assert.Equal(expected, Semester.HasEnded(DateOnly.Parse(exam), DateOnly.Parse(today)));
     }

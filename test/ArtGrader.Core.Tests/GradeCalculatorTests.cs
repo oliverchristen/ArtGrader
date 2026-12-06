@@ -8,14 +8,15 @@ public class GradeCalculatorTests
     // The formula tests use the classic 3/2/1/0 points with halves, independent of the app defaults.
     private static readonly GradingSettings Defaults = ZeroToThree(0.5m);
 
-    private static GradingSettings ZeroToThree(decimal roundingStep) => new()
-    {
-        PointsExceeded = 3,
-        PointsMet = 2,
-        PointsPartlyMet = 1,
-        PointsNotMet = 0,
-        RoundingStep = roundingStep,
-    };
+    private static GradingSettings ZeroToThree(decimal roundingStep) =>
+        new()
+        {
+            PointsExceeded = 3,
+            PointsMet = 2,
+            PointsPartlyMet = 1,
+            PointsNotMet = 0,
+            RoundingStep = roundingStep,
+        };
 
     private static GradeInput[] Levels(params Level?[] levels) =>
         levels.Select(l => new GradeInput(Guid.NewGuid(), 1m, l)).ToArray();
@@ -23,7 +24,10 @@ public class GradeCalculatorTests
     [Fact]
     public void All_criteria_exceeded_gives_six()
     {
-        var result = GradeCalculator.Calculate(Levels(Level.Exceeded, Level.Exceeded, Level.Exceeded), Defaults);
+        var result = GradeCalculator.Calculate(
+            Levels(Level.Exceeded, Level.Exceeded, Level.Exceeded),
+            Defaults
+        );
         Assert.Equal(6m, result.Grade);
     }
 
@@ -31,11 +35,27 @@ public class GradeCalculatorTests
     public void New_exams_use_six_to_three_points_and_quarter_grades()
     {
         var defaults = new GradingSettings();
-        Assert.Equal((6, 5, 4, 3), (defaults.PointsExceeded, defaults.PointsMet, defaults.PointsPartlyMet, defaults.PointsNotMet));
+        Assert.Equal(
+            (6, 5, 4, 3),
+            (
+                defaults.PointsExceeded,
+                defaults.PointsMet,
+                defaults.PointsPartlyMet,
+                defaults.PointsNotMet
+            )
+        );
         Assert.Equal(0.25m, defaults.RoundingStep);
 
-        Assert.Equal(3.5m, GradeCalculator.Calculate(Levels(Level.NotMet, Level.NotMet), defaults).Grade);
-        Assert.Equal(4.75m, GradeCalculator.Calculate(Levels(Level.Met, Level.PartlyMet, Level.Met, Level.PartlyMet), defaults).Grade);
+        Assert.Equal(
+            3.5m,
+            GradeCalculator.Calculate(Levels(Level.NotMet, Level.NotMet), defaults).Grade
+        );
+        Assert.Equal(
+            4.75m,
+            GradeCalculator
+                .Calculate(Levels(Level.Met, Level.PartlyMet, Level.Met, Level.PartlyMet), defaults)
+                .Grade
+        );
     }
 
     [Theory]
@@ -45,9 +65,21 @@ public class GradeCalculatorTests
     [InlineData(6, 5, 5, 3, false)]
     [InlineData(6, 5, 4, 4, false)]
     [InlineData(3, 2, 1, -1, false)]
-    public void Points_must_decrease_from_exceeded_to_not_met(int exceeded, int met, int partly, int notMet, bool valid)
+    public void Points_must_decrease_from_exceeded_to_not_met(
+        int exceeded,
+        int met,
+        int partly,
+        int notMet,
+        bool valid
+    )
     {
-        var settings = new GradingSettings { PointsExceeded = exceeded, PointsMet = met, PointsPartlyMet = partly, PointsNotMet = notMet };
+        var settings = new GradingSettings
+        {
+            PointsExceeded = exceeded,
+            PointsMet = met,
+            PointsPartlyMet = partly,
+            PointsNotMet = notMet,
+        };
         Assert.Equal(valid, settings.HasDescendingPoints);
     }
 
@@ -61,7 +93,10 @@ public class GradeCalculatorTests
     [Fact]
     public void Twenty_two_of_thirty_points_gives_four_and_a_half()
     {
-        var levels = Enumerable.Repeat<Level?>(Level.Met, 8).Concat([Level.Exceeded, Level.Exceeded]).ToArray();
+        var levels = Enumerable
+            .Repeat<Level?>(Level.Met, 8)
+            .Concat([Level.Exceeded, Level.Exceeded])
+            .ToArray();
         var result = GradeCalculator.Calculate(Levels(levels), Defaults);
 
         Assert.Equal(22m, result.Points);
@@ -98,9 +133,17 @@ public class GradeCalculatorTests
     [InlineData("0.1", "4.3")]
     public void Rounding_step_is_applied(string step, string expectedGrade)
     {
-        var settings = ZeroToThree(decimal.Parse(step, System.Globalization.CultureInfo.InvariantCulture));
-        var expected = decimal.Parse(expectedGrade, System.Globalization.CultureInfo.InvariantCulture);
-        var result = GradeCalculator.Calculate(Levels(Level.Met, Level.Met, Level.Met, Level.Met, Level.Met, Level.Met), settings);
+        var settings = ZeroToThree(
+            decimal.Parse(step, System.Globalization.CultureInfo.InvariantCulture)
+        );
+        var expected = decimal.Parse(
+            expectedGrade,
+            System.Globalization.CultureInfo.InvariantCulture
+        );
+        var result = GradeCalculator.Calculate(
+            Levels(Level.Met, Level.Met, Level.Met, Level.Met, Level.Met, Level.Met),
+            settings
+        );
         Assert.Equal(12m, result.Points);
         Assert.Equal(expected, result.Grade);
     }
@@ -155,7 +198,10 @@ public class GradeCalculatorTests
         Assert.Equal(6m, settings.PointsFor(Level.Exceeded, between: true));
 
         // 3/2/1/0 points: between «met» and «exceeded» is 2.5 of 3 points, so 1 + 2.5 / 3 * 5 = 5.17 → 5.
-        var result = GradeCalculator.Calculate([new GradeInput(Guid.NewGuid(), 1m, Level.Met, Between: true)], Defaults);
+        var result = GradeCalculator.Calculate(
+            [new GradeInput(Guid.NewGuid(), 1m, Level.Met, Between: true)],
+            Defaults
+        );
         Assert.Equal(2.5m, result.Points);
         Assert.Equal(5m, result.Grade);
     }

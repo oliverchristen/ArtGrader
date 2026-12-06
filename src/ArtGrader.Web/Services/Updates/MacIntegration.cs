@@ -21,8 +21,14 @@ public sealed class MacIntegration(Func<IReadOnlyList<string>, string?> run)
     /// <summary>True when the link is in place. A real ArtGrader.app in the folder stays untouched.</summary>
     public bool LinkIntoApplications(string bundle, string applications)
     {
-        if (!Directory.Exists(applications)
-            || Path.GetFullPath(bundle).StartsWith(Path.GetFullPath(applications) + Path.DirectorySeparatorChar, StringComparison.Ordinal))
+        if (
+            !Directory.Exists(applications)
+            || Path.GetFullPath(bundle)
+                .StartsWith(
+                    Path.GetFullPath(applications) + Path.DirectorySeparatorChar,
+                    StringComparison.Ordinal
+                )
+        )
         {
             return false;
         }
@@ -65,10 +71,14 @@ public sealed class MacIntegration(Func<IReadOnlyList<string>, string?> run)
             return false;
         }
         var url = new Uri(Path.TrimEndingDirectorySeparator(bundle) + "/").AbsoluteUri;
-        var tile = "<dict><key>tile-data</key><dict><key>file-data</key><dict><key>_CFURLString</key><string>"
+        var tile =
+            "<dict><key>tile-data</key><dict><key>file-data</key><dict><key>_CFURLString</key><string>"
             + System.Security.SecurityElement.Escape(url)
             + "</string><key>_CFURLStringType</key><integer>15</integer></dict></dict></dict>";
-        if (run(["defaults", "write", "com.apple.dock", "persistent-apps", "-array-add", tile]) is null)
+        if (
+            run(["defaults", "write", "com.apple.dock", "persistent-apps", "-array-add", tile])
+            is null
+        )
         {
             return false;
         }
@@ -79,7 +89,12 @@ public sealed class MacIntegration(Func<IReadOnlyList<string>, string?> run)
 
     private static string? RunTool(IReadOnlyList<string> command)
     {
-        var start = new ProcessStartInfo("/usr/bin/" + command[0]) { UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true };
+        var start = new ProcessStartInfo("/usr/bin/" + command[0])
+        {
+            UseShellExecute = false,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+        };
         foreach (var argument in command.Skip(1))
         {
             start.ArgumentList.Add(argument);

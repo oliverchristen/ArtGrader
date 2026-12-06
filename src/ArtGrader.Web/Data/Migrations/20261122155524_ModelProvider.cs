@@ -14,18 +14,18 @@ public partial class ModelProvider : Migration
             name: "ModelProvider",
             table: "Submissions",
             type: "INTEGER",
-            nullable: true);
+            nullable: true
+        );
 
         // Works assessed before: Claude model ids start with "claude"; everything else ran in Ollama on this computer.
         migrationBuilder.Sql(
-            "UPDATE Submissions SET ModelProvider = CASE WHEN ModelId LIKE 'claude%' THEN 0 ELSE 1 END WHERE ModelId IS NOT NULL AND ModelId <> ''");
+            "UPDATE Submissions SET ModelProvider = CASE WHEN ModelId LIKE 'claude%' THEN 0 ELSE 1 END WHERE ModelId IS NOT NULL AND ModelId <> ''"
+        );
     }
 
     /// <inheritdoc />
     protected override void Down(MigrationBuilder migrationBuilder)
     {
-        migrationBuilder.DropColumn(
-            name: "ModelProvider",
-            table: "Submissions");
+        migrationBuilder.DropColumn(name: "ModelProvider", table: "Submissions");
     }
 }

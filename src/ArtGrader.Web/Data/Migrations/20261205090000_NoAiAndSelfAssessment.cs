@@ -15,24 +15,22 @@ public partial class _20261205090000_NoAiAndSelfAssessment : Migration
             table: "Exams",
             type: "INTEGER",
             nullable: false,
-            defaultValue: false);
+            defaultValue: false
+        );
 
         migrationBuilder.AddColumn<decimal>(
             name: "SelfAssessment",
             table: "Submissions",
             type: "TEXT",
-            nullable: true);
+            nullable: true
+        );
     }
 
     /// <inheritdoc />
     protected override void Down(MigrationBuilder migrationBuilder)
     {
-        migrationBuilder.DropColumn(
-            name: "WithoutAi",
-            table: "Exams");
+        migrationBuilder.DropColumn(name: "WithoutAi", table: "Exams");
 
-        migrationBuilder.DropColumn(
-            name: "SelfAssessment",
-            table: "Submissions");
+        migrationBuilder.DropColumn(name: "SelfAssessment", table: "Submissions");
     }
 }

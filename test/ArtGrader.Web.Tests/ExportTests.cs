@@ -13,20 +13,43 @@ public class ExportTests
         {
             Title = "Stadt von oben",
             SchoolClass = "2b",
-            Settings = new GradingSettings { PointsExceeded = 3, PointsMet = 2, PointsPartlyMet = 1, PointsNotMet = 0, RoundingStep = 0.5m },
+            Settings = new GradingSettings
+            {
+                PointsExceeded = 3,
+                PointsMet = 2,
+                PointsPartlyMet = 1,
+                PointsNotMet = 0,
+                RoundingStep = 0.5m,
+            },
         };
         var perspective = new RubricCategory { Name = "Perspektivisches Zeichnen", Order = 0 };
-        perspective.Criteria.Add(new RubricCriterion { Text = "Die Zeichnung ist perspektivisch korrekt.", Order = 0 });
-        perspective.Criteria.Add(new RubricCriterion { Text = "Die Standflächen der Häuser sind sinnvoll.", Order = 1 });
+        perspective.Criteria.Add(
+            new RubricCriterion { Text = "Die Zeichnung ist perspektivisch korrekt.", Order = 0 }
+        );
+        perspective.Criteria.Add(
+            new RubricCriterion { Text = "Die Standflächen der Häuser sind sinnvoll.", Order = 1 }
+        );
         var process = new RubricCategory { Name = "Prozess und Engagement", Order = 1 };
-        process.Criteria.Add(new RubricCriterion { Text = "Mit Ausdauer gearbeitet.", AssessedBy = AssessedBy.Teacher });
+        process.Criteria.Add(
+            new RubricCriterion
+            {
+                Text = "Mit Ausdauer gearbeitet.",
+                AssessedBy = AssessedBy.Teacher,
+            }
+        );
         exam.Categories.AddRange([perspective, process]);
 
-        var complete = new Submission { StudentName = "Zoë Müller", TeacherComment = "Sehr «räumlich» – toll gemacht! Nächstes Mal: Dächer “detailreicher”, z. B. Pools…" };
+        var complete = new Submission
+        {
+            StudentName = "Zoë Müller",
+            TeacherComment =
+                "Sehr «räumlich» – toll gemacht! Nächstes Mal: Dächer “detailreicher”, z. B. Pools…",
+        };
         var criteria = exam.OrderedCriteria().ToList();
         var first = complete.AssessmentFor(criteria[0].Id);
         first.AiLevel = Level.Met;
-        first.AiJustification = "Die Fluchtlinien laufen sauber zum Fluchtpunkt; nur unten rechts weichen sie ab.";
+        first.AiJustification =
+            "Die Fluchtlinien laufen sauber zum Fluchtpunkt; nur unten rechts weichen sie ab.";
         complete.AssessmentFor(criteria[1].Id).AiLevel = Level.Exceeded;
         complete.AssessmentFor(criteria[2].Id).TeacherLevel = Level.Met;
 
@@ -39,7 +62,11 @@ public class ExportTests
     [Fact]
     public void Pdf_renders_german_typography_with_the_bundled_font()
     {
-        var pdf = FeedbackPdf.Create(ExampleExam(), ExampleExam().Submissions, includeJustifications: true);
+        var pdf = FeedbackPdf.Create(
+            ExampleExam(),
+            ExampleExam().Submissions,
+            includeJustifications: true
+        );
 
         Assert.True(pdf.Length > 1000);
         Assert.Equal("%PDF", System.Text.Encoding.ASCII.GetString(pdf, 0, 4));
@@ -48,16 +75,30 @@ public class ExportTests
     [Fact]
     public void Pdf_states_that_ai_helped_which_model_it_was_and_whether_the_teacher_has_completed_it()
     {
-        var done = new Submission { ModelId = "claude-opus-5-5", ModelProvider = AiProvider.Anthropic, Status = SubmissionStatus.Completed };
-        var draft = new Submission { ModelId = "qwen3.8:27b", ModelProvider = AiProvider.Ollama, Status = SubmissionStatus.Suggested };
+        var done = new Submission
+        {
+            ModelId = "claude-opus-5-5",
+            ModelProvider = AiProvider.Anthropic,
+            Status = SubmissionStatus.Completed,
+        };
+        var draft = new Submission
+        {
+            ModelId = "qwen3.8:27b",
+            ModelProvider = AiProvider.Ollama,
+            Status = SubmissionStatus.Suggested,
+        };
 
         Assert.Equal(
             "Die Einschätzung wurde mit Unterstützung einer KI vorbereitet (Claude, Modell claude-opus-5-5). Die Lehrperson hat jedes Kriterium geprüft und die Note festgelegt.",
-            FeedbackPdf.AiNoticeFor(done));
+            FeedbackPdf.AiNoticeFor(done)
+        );
         Assert.Equal(
             "Entwurf: Die Einschätzung wurde mit Unterstützung einer KI vorbereitet (lokales Modell qwen3.8:27b). Die Lehrperson hat sie noch nicht abgeschlossen.",
-            FeedbackPdf.AiNoticeFor(draft));
-        Assert.Null(FeedbackPdf.AiNoticeFor(new Submission { Status = SubmissionStatus.Completed }));
+            FeedbackPdf.AiNoticeFor(draft)
+        );
+        Assert.Null(
+            FeedbackPdf.AiNoticeFor(new Submission { Status = SubmissionStatus.Completed })
+        );
     }
 
     [Fact]
@@ -88,7 +129,12 @@ public class ExportTests
         Assert.Equal("#1f4fe0", atelier.Ai);
         Assert.Equal("#6b3fa0", marker.Ai);
         Assert.Equal("#f2a487", marker.Level1);
-        var pdf = FeedbackPdf.Create(ExampleExam(), ExampleExam().Submissions, includeJustifications: true, colors: marker);
+        var pdf = FeedbackPdf.Create(
+            ExampleExam(),
+            ExampleExam().Submissions,
+            includeJustifications: true,
+            colors: marker
+        );
         Assert.Equal("%PDF", System.Text.Encoding.ASCII.GetString(pdf, 0, 4));
     }
 
@@ -100,7 +146,9 @@ public class ExportTests
 
         Assert.Equal("#0078bf", pdf.Ai);
         Assert.Equal("#ff48b0", page.First);
-        Assert.Contains(ArtGrader.Web.Services.Themes.All, t => t.Theme == ArtGrader.Web.Services.AppTheme.Riso);
+        Assert.Contains(ArtGrader.Web.Services.Themes.All, t =>
+            t.Theme == ArtGrader.Web.Services.AppTheme.Riso
+        );
     }
 
     [Fact]
@@ -113,7 +161,9 @@ public class ExportTests
 
         Assert.Equal("Name", sheet.Cell(4, 1).GetString());
         Assert.Equal("K3", sheet.Cell(4, 4).GetString());
-        var rows = Enumerable.Range(5, 2).ToDictionary(r => sheet.Cell(r, 1).GetString(), r => sheet.Row(r));
+        var rows = Enumerable
+            .Range(5, 2)
+            .ToDictionary(r => sheet.Cell(r, 1).GetString(), r => sheet.Row(r));
         Assert.Equal(5.0, rows["Zoë Müller"].Cell(6).GetDouble());
         Assert.True(rows["Noah"].Cell(6).IsEmpty());
         Assert.Equal(3, workbook.Worksheet("Kriterien").RowsUsed().Count() - 1);
@@ -124,7 +174,8 @@ public class ExportTests
     {
         var exam = ExampleExam();
         var noah = exam.Submissions[1];
-        noah.AssessmentFor(exam.OrderedCriteria().First().Id).SetTeacherLevel(Level.Met, between: true);
+        noah.AssessmentFor(exam.OrderedCriteria().First().Id)
+            .SetTeacherLevel(Level.Met, between: true);
         noah.SelfAssessment = 4.5m;
 
         using var workbook = new XLWorkbook(new MemoryStream(ExcelExporter.Create(exam)));
@@ -145,7 +196,8 @@ public class ExportTests
     {
         var exam = ExampleExam();
         var zoe = exam.Submissions[0];
-        zoe.AssessmentFor(exam.OrderedCriteria().First().Id).SetTeacherLevel(Level.PartlyMet, between: true);
+        zoe.AssessmentFor(exam.OrderedCriteria().First().Id)
+            .SetTeacherLevel(Level.PartlyMet, between: true);
         zoe.SelfAssessment = 5m;
         var noah = exam.Submissions[1].AssessmentFor(exam.OrderedCriteria().First().Id);
         noah.AiBetween = true;
@@ -187,7 +239,14 @@ public class ExportTests
         var longList = new RubricCategory { Name = "Lange Liste", Order = 2 };
         for (var i = 0; i < 40; i++)
         {
-            longList.Criteria.Add(new RubricCriterion { Text = $"Kriterium {i} mit einem Text, der eine ganze Zeile füllt und darum umbricht.", Order = i });
+            longList.Criteria.Add(
+                new RubricCriterion
+                {
+                    Text =
+                        $"Kriterium {i} mit einem Text, der eine ganze Zeile füllt und darum umbricht.",
+                    Order = i,
+                }
+            );
         }
         exam.Categories.Add(longList);
 
@@ -197,5 +256,10 @@ public class ExportTests
     }
 
     private static int PageCount(byte[] pdf) =>
-        System.Text.RegularExpressions.Regex.Matches(System.Text.Encoding.Latin1.GetString(pdf), @"/Type\s*/Page[^s]").Count;
+        System
+            .Text.RegularExpressions.Regex.Matches(
+                System.Text.Encoding.Latin1.GetString(pdf),
+                @"/Type\s*/Page[^s]"
+            )
+            .Count;
 }

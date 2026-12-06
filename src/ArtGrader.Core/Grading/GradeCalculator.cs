@@ -2,9 +2,19 @@ using ArtGrader.Core.Domain;
 
 namespace ArtGrader.Core.Grading;
 
-public sealed record GradeInput(Guid CriterionId, decimal Weight, Level? Level, bool Between = false);
+public sealed record GradeInput(
+    Guid CriterionId,
+    decimal Weight,
+    Level? Level,
+    bool Between = false
+);
 
-public sealed record GradeResult(decimal Points, decimal MaxPoints, decimal? Grade, int MissingCount)
+public sealed record GradeResult(
+    decimal Points,
+    decimal MaxPoints,
+    decimal? Grade,
+    int MissingCount
+)
 {
     public bool IsComplete => MissingCount == 0;
 
@@ -17,13 +27,16 @@ public static class GradeCalculator
     {
         var list = inputs.Where(i => i.Weight > 0).ToList();
         var maxPoints = list.Sum(i => i.Weight * settings.MaxLevelPoints);
-        var points = list.Where(i => i.Level is not null).Sum(i => i.Weight * settings.PointsFor(i.Level!.Value, i.Between));
+        var points = list.Where(i => i.Level is not null)
+            .Sum(i => i.Weight * settings.PointsFor(i.Level!.Value, i.Between));
         var missing = list.Count(i => i.Level is null);
 
         if (maxPoints <= 0 || missing > 0)
         {
-            var assessedMax = list.Where(i => i.Level is not null).Sum(i => i.Weight * settings.MaxLevelPoints);
-            var provisional = assessedMax > 0 ? ToGrade(points, assessedMax, settings) : (decimal?)null;
+            var assessedMax = list.Where(i => i.Level is not null)
+                .Sum(i => i.Weight * settings.MaxLevelPoints);
+            var provisional =
+                assessedMax > 0 ? ToGrade(points, assessedMax, settings) : (decimal?)null;
             return new GradeResult(points, maxPoints, null, missing) { Provisional = provisional };
         }
 
@@ -40,10 +53,18 @@ public static class GradeCalculator
             exam.OrderedCriteria()
                 .Select(c =>
                 {
-                    var assessment = submission.Assessments.FirstOrDefault(a => a.CriterionId == c.Id);
-                    return new GradeInput(c.Id, c.Weight, assessment?.EffectiveLevel, assessment?.EffectiveBetween ?? false);
+                    var assessment = submission.Assessments.FirstOrDefault(a =>
+                        a.CriterionId == c.Id
+                    );
+                    return new GradeInput(
+                        c.Id,
+                        c.Weight,
+                        assessment?.EffectiveLevel,
+                        assessment?.EffectiveBetween ?? false
+                    );
                 }),
-            exam.Settings);
+            exam.Settings
+        );
 
     public static decimal ToGrade(decimal points, decimal maxPoints, GradingSettings settings)
     {

@@ -10,21 +10,27 @@ public static class PptxTextExtractor
     {
         using var document = PresentationDocument.Open(pptx, false);
         var presentation = document.PresentationPart;
-        var slideIds = presentation?.Presentation?.SlideIdList?.ChildElements
-            .OfType<DocumentFormat.OpenXml.Presentation.SlideId>()
-            .ToList() ?? [];
+        var slideIds = presentation
+            ?.Presentation?.SlideIdList?.ChildElements.OfType<DocumentFormat.OpenXml.Presentation.SlideId>()
+            .ToList()
+            ?? [];
 
         var builder = new StringBuilder();
         var number = 0;
         foreach (var slideId in slideIds)
         {
-            if (slideId.RelationshipId?.Value is not { } relationship || presentation!.GetPartById(relationship) is not SlidePart slide)
+            if (
+                slideId.RelationshipId?.Value is not { } relationship
+                || presentation!.GetPartById(relationship) is not SlidePart slide
+            )
             {
                 continue;
             }
             number++;
             var text = Paragraphs(slide.Slide);
-            var notes = slide.NotesSlidePart?.NotesSlide is { } notesSlide ? Paragraphs(notesSlide) : "";
+            var notes = slide.NotesSlidePart?.NotesSlide is { } notesSlide
+                ? Paragraphs(notesSlide)
+                : "";
             if (text.Length == 0 && notes.Length == 0)
             {
                 continue;

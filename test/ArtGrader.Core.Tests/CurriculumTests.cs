@@ -19,7 +19,10 @@ public sealed class CurriculumTests : IDisposable
     [InlineData(AppLanguage.En, CurriculumKind.Lehrplan21)]
     [InlineData(AppLanguage.Fr, CurriculumKind.Per)]
     [InlineData(AppLanguage.It, CurriculumKind.PianoDiStudio)]
-    public void Without_a_choice_the_curriculum_follows_the_language(AppLanguage language, CurriculumKind expected)
+    public void Without_a_choice_the_curriculum_follows_the_language(
+        AppLanguage language,
+        CurriculumKind expected
+    )
     {
         Language.Current = language;
 
@@ -38,7 +41,10 @@ public sealed class CurriculumTests : IDisposable
     [Fact]
     public void Each_curriculum_has_competences_with_codes_unique_over_all_curricula()
     {
-        var codes = Curricula.All.SelectMany(c => c.Competences).Select(c => c.Code.ToUpperInvariant()).ToList();
+        var codes = Curricula
+            .All.SelectMany(c => c.Competences)
+            .Select(c => c.Code.ToUpperInvariant())
+            .ToList();
 
         Assert.All(Curricula.All, c => Assert.NotEmpty(c.Competences));
         Assert.Equal(codes.Count, codes.Distinct().Count());
@@ -73,9 +79,13 @@ public sealed class CurriculumTests : IDisposable
     {
         Curricula.Chosen = kind;
         var curriculum = Curricula.Of(kind);
-        var criterion = Schemas.Rubric()["properties"]!["categories"]!["items"]!["properties"]!["criteria"]!["items"]!;
+        var criterion = Schemas.Rubric()["properties"]!["categories"]!["items"]!["properties"]![
+            "criteria"
+        ]!["items"]!;
 
-        var allowed = criterion["properties"]!["competence"]!["enum"]!.AsArray().Select(v => (string)v!);
+        var allowed = criterion["properties"]!["competence"]!["enum"]!
+            .AsArray()
+            .Select(v => (string)v!);
 
         Assert.Equal(curriculum.Competences.Select(c => c.Code), allowed);
         Assert.All(curriculum.Competences, c =>
@@ -84,7 +94,11 @@ public sealed class CurriculumTests : IDisposable
             Assert.Contains(c.Code, Prompts.RubricGenerateSystem, StringComparison.Ordinal);
         });
         Assert.Contains(curriculum.Name, Prompts.RubricGenerateSystem, StringComparison.Ordinal);
-        Assert.DoesNotContain("Lehrplan 21", Prompts.RubricGenerateSystem, StringComparison.Ordinal);
+        Assert.DoesNotContain(
+            "Lehrplan 21",
+            Prompts.RubricGenerateSystem,
+            StringComparison.Ordinal
+        );
     }
 
     [Fact]

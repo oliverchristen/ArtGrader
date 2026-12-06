@@ -16,14 +16,16 @@ public class PhoneUploadCryptoTests
         var nonce = Hex("070000004041424344454647");
         var aad = Hex("50515253c0c1c2c3c4c5c6c7");
         var ciphertext = Hex(
-            "d31a8d34648e60db7b86afbc53ef7ec2a4aded51296e08fea9e2b5a736ee62d63dbea45e8ca9671282fafb69da92728b1a71de0a9e060b2905d6a5b67ecd3b3692ddbd7f2d778b8c9803aee328091b58fab324e4fad675945585808b4831d7bc3ff4def08e4b7a9de576d26586cec64b6116");
+            "d31a8d34648e60db7b86afbc53ef7ec2a4aded51296e08fea9e2b5a736ee62d63dbea45e8ca9671282fafb69da92728b1a71de0a9e060b2905d6a5b67ecd3b3692ddbd7f2d778b8c9803aee328091b58fab324e4fad675945585808b4831d7bc3ff4def08e4b7a9de576d26586cec64b6116"
+        );
         var tag = Hex("1ae10b594f09e26a7e902ecbd0600691");
 
         var plaintext = PhoneUploadCrypto.Open(key, [.. nonce, .. ciphertext, .. tag], aad);
 
         Assert.Equal(
             "Ladies and Gentlemen of the class of '99: If I could offer you only one tip for the future, sunscreen would be it.",
-            Encoding.ASCII.GetString(plaintext));
+            Encoding.ASCII.GetString(plaintext)
+        );
     }
 
     [Fact]
@@ -35,7 +37,11 @@ public class PhoneUploadCryptoTests
         var key = Enumerable.Range(0, 32).Select(i => (byte)i).ToArray();
         var nonce = Enumerable.Range(0xa0, 12).Select(i => (byte)i).ToArray();
 
-        var plaintext = PhoneUploadCrypto.Open(key, [.. nonce, .. Convert.FromBase64String(FromThePhone)], PhoneUploadCrypto.AssociatedData("S", "G"));
+        var plaintext = PhoneUploadCrypto.Open(
+            key,
+            [.. nonce, .. Convert.FromBase64String(FromThePhone)],
+            PhoneUploadCrypto.AssociatedData("S", "G")
+        );
 
         Assert.Equal(Enumerable.Range(0, 1000).Select(i => (byte)((i * 7) & 255)), plaintext);
     }
@@ -45,13 +51,28 @@ public class PhoneUploadCryptoTests
     {
         var key = RandomNumberGenerator.GetBytes(PhoneUploadCrypto.KeySize);
         var aad = PhoneUploadCrypto.AssociatedData("session", "work1");
-        var envelope = PhoneUploadCrypto.Seal(key, RandomNumberGenerator.GetBytes(PhoneUploadCrypto.NonceSize), "photo"u8, aad);
+        var envelope = PhoneUploadCrypto.Seal(
+            key,
+            RandomNumberGenerator.GetBytes(PhoneUploadCrypto.NonceSize),
+            "photo"u8,
+            aad
+        );
         var changed = envelope.ToArray();
         changed[^1] ^= 1;
 
-        Assert.ThrowsAny<CryptographicException>(() => PhoneUploadCrypto.Open(RandomNumberGenerator.GetBytes(32), envelope, aad));
+        Assert.ThrowsAny<CryptographicException>(() =>
+            PhoneUploadCrypto.Open(RandomNumberGenerator.GetBytes(32), envelope, aad)
+        );
         Assert.ThrowsAny<CryptographicException>(() => PhoneUploadCrypto.Open(key, changed, aad));
-        Assert.ThrowsAny<CryptographicException>(() => PhoneUploadCrypto.Open(key, envelope, PhoneUploadCrypto.AssociatedData("session", "work2")));
-        Assert.ThrowsAny<CryptographicException>(() => PhoneUploadCrypto.Open(key, envelope[..20], aad));
+        Assert.ThrowsAny<CryptographicException>(() =>
+            PhoneUploadCrypto.Open(
+                key,
+                envelope,
+                PhoneUploadCrypto.AssociatedData("session", "work2")
+            )
+        );
+        Assert.ThrowsAny<CryptographicException>(() =>
+            PhoneUploadCrypto.Open(key, envelope[..20], aad)
+        );
     }
 }

@@ -42,7 +42,11 @@ public class PseudonymsTests
     [InlineData("Martre Pourpre", AppLanguage.De, "Marder Purpur")]
     [InlineData("Fuchs Indigo 2", AppLanguage.It, "Volpe Indaco 2")]
     [InlineData("Renard Indigo", AppLanguage.Fr, "Renard Indigo")]
-    public void A_random_name_is_translated_into_the_app_language(string name, AppLanguage to, string expected)
+    public void A_random_name_is_translated_into_the_app_language(
+        string name,
+        AppLanguage to,
+        string expected
+    )
     {
         Assert.Equal(expected, Pseudonyms.Translate(name, to));
     }
@@ -62,7 +66,11 @@ public class PseudonymsTests
     [InlineData("Arbeit 7", "foto.jpg", true)]
     [InlineData("Lena Muster", "IMG_6291.jpeg", false)]
     [InlineData("Arbeit", "foto.jpg", false)]
-    public void Generated_names_from_earlier_versions_are_recognised(string name, string originalFile, bool expected)
+    public void Generated_names_from_earlier_versions_are_recognised(
+        string name,
+        string originalFile,
+        bool expected
+    )
     {
         Assert.Equal(expected, Pseudonyms.LooksGenerated(name, [originalFile]));
     }

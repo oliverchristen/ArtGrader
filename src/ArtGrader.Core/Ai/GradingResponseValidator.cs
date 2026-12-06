@@ -15,11 +15,16 @@ public static class GradingResponseValidator
         }
         catch (JsonException ex)
         {
-            throw new ModelException(T("The AI's answer could not be read. Please assess again."), ex);
+            throw new ModelException(
+                T("The AI's answer could not be read. Please assess again."),
+                ex
+            );
         }
         if (dto?.Criteria is null)
         {
-            throw new ModelException(T("The AI's answer contains no criteria. Please assess again."));
+            throw new ModelException(
+                T("The AI's answer contains no criteria. Please assess again.")
+            );
         }
 
         var suggestions = new List<CriterionSuggestion>();
@@ -30,11 +35,17 @@ public static class GradingResponseValidator
             if (!keys.TryGetValue(key, out var criterionId))
             {
                 throw new ModelException(
-                    T("The AI assessed an unknown criterion ‘{0}’. Please assess again.", item.CriterionId));
+                    T(
+                        "The AI assessed an unknown criterion ‘{0}’. Please assess again.",
+                        item.CriterionId
+                    )
+                );
             }
             if (!seen.Add(key))
             {
-                throw new ModelException(T("The AI assessed criterion {0} twice. Please assess again.", key));
+                throw new ModelException(
+                    T("The AI assessed criterion {0} twice. Please assess again.", key)
+                );
             }
             suggestions.Add(
                 new CriterionSuggestion(
@@ -42,14 +53,20 @@ public static class GradingResponseValidator
                     ParseLevel(item.Level),
                     (item.Justification ?? "").Trim(),
                     ParseConfidence(item.Confidence),
-                    item.Between == true && ParseLevel(item.Level) != Level.Exceeded));
+                    item.Between == true && ParseLevel(item.Level) != Level.Exceeded
+                )
+            );
         }
 
         var missing = keys.Keys.Where(k => !seen.Contains(k)).ToList();
         if (missing.Count > 0)
         {
             throw new ModelException(
-                T("The AI did not assess all criteria (missing: {0}). Please assess again.", string.Join(", ", missing)));
+                T(
+                    "The AI did not assess all criteria (missing: {0}). Please assess again.",
+                    string.Join(", ", missing)
+                )
+            );
         }
 
         return new GradingSuggestion(
@@ -59,7 +76,8 @@ public static class GradingResponseValidator
             Clean(dto.Strengths),
             Clean(dto.NextSteps),
             "",
-            new ModelUsage(0, 0, 0, 0));
+            new ModelUsage(0, 0, 0, 0)
+        );
     }
 
     private static Level ParseLevel(string? level) =>
@@ -69,7 +87,9 @@ public static class GradingResponseValidator
             "met" => Level.Met,
             "partly" => Level.PartlyMet,
             "not" => Level.NotMet,
-            _ => throw new ModelException(T("The AI returned an invalid level ‘{0}’. Please assess again.", level)),
+            _ => throw new ModelException(
+                T("The AI returned an invalid level ‘{0}’. Please assess again.", level)
+            ),
         };
 
     private static Confidence ParseConfidence(string? confidence) =>
@@ -88,7 +108,14 @@ public static class GradingResponseValidator
         List<CriterionDto>? Criteria,
         string? OverallComment,
         List<string>? Strengths,
-        List<string>? NextSteps);
+        List<string>? NextSteps
+    );
 
-    private sealed record CriterionDto(string? CriterionId, string? Level, string? Justification, string? Confidence, bool? Between);
+    private sealed record CriterionDto(
+        string? CriterionId,
+        string? Level,
+        string? Justification,
+        string? Confidence,
+        bool? Between
+    );
 }

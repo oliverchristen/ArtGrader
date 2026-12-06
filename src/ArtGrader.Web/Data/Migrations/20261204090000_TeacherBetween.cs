@@ -15,14 +15,13 @@ public partial class _20261204090000_TeacherBetween : Migration
             table: "Assessments",
             type: "INTEGER",
             nullable: false,
-            defaultValue: false);
+            defaultValue: false
+        );
     }
 
     /// <inheritdoc />
     protected override void Down(MigrationBuilder migrationBuilder)
     {
-        migrationBuilder.DropColumn(
-            name: "TeacherBetween",
-            table: "Assessments");
+        migrationBuilder.DropColumn(name: "TeacherBetween", table: "Assessments");
     }
 }

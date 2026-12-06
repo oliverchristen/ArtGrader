@@ -16,20 +16,52 @@ public static partial class RedactionSuggestions
     /// </summary>
     public static bool IsMarker(string text) => MarkerPattern().IsMatch(text);
 
-    public static IReadOnlyList<RedactionHit> Find(string text, IEnumerable<string> terms, IEnumerable<(string Text, string Reason)>? modelPassages = null)
+    public static IReadOnlyList<RedactionHit> Find(
+        string text,
+        IEnumerable<string> terms,
+        IEnumerable<(string Text, string Reason)>? modelPassages = null
+    )
     {
         var hits = new List<RedactionHit>();
-        foreach (var term in terms.Select(t => t.Trim()).Where(t => t.Length >= 2).Distinct(StringComparer.OrdinalIgnoreCase))
+        foreach (
+            var term in terms
+                .Select(t => t.Trim())
+                .Where(t => t.Length >= 2)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+        )
         {
             hits.AddRange(Occurrences(text, term, T("Your list")));
         }
         foreach (var (passage, reason) in modelPassages ?? [])
         {
-            hits.AddRange(Occurrences(text, passage.Trim(), string.IsNullOrWhiteSpace(reason) ? T("local model") : reason));
+            hits.AddRange(
+                Occurrences(
+                    text,
+                    passage.Trim(),
+                    string.IsNullOrWhiteSpace(reason) ? T("local model") : reason
+                )
+            );
         }
-        hits.AddRange(Email().Matches(text).Select(m => new RedactionHit(m.Index, m.Length, m.Value, T("Email"))));
-        hits.AddRange(Phone().Matches(text).Select(m => new RedactionHit(m.Index, m.Length, m.Value.Trim(), T("Phone"))));
-        hits.AddRange(Web().Matches(text).Select(m => new RedactionHit(m.Index, m.Length, m.Value.TrimEnd('.', ',', ')'), T("Web address"))));
+        hits.AddRange(
+            Email()
+                .Matches(text)
+                .Select(m => new RedactionHit(m.Index, m.Length, m.Value, T("Email")))
+        );
+        hits.AddRange(
+            Phone()
+                .Matches(text)
+                .Select(m => new RedactionHit(m.Index, m.Length, m.Value.Trim(), T("Phone")))
+        );
+        hits.AddRange(
+            Web()
+                .Matches(text)
+                .Select(m => new RedactionHit(
+                    m.Index,
+                    m.Length,
+                    m.Value.TrimEnd('.', ',', ')'),
+                    T("Web address")
+                ))
+        );
         return Merge(hits);
     }
 
@@ -37,11 +69,20 @@ public static partial class RedactionSuggestions
     /// The passages from the local model among the redacted hits that are not on the list yet. The teacher redacted
     /// them, so they are personal data that the list should find the next time without the model.
     /// </summary>
-    public static IReadOnlyList<string> NewTerms(IEnumerable<RedactionHit> redacted, IEnumerable<string> terms, IEnumerable<(string Text, string Reason)> modelPassages) =>
-        modelPassages.Select(p => p.Text.Trim())
+    public static IReadOnlyList<string> NewTerms(
+        IEnumerable<RedactionHit> redacted,
+        IEnumerable<string> terms,
+        IEnumerable<(string Text, string Reason)> modelPassages
+    ) =>
+        modelPassages
+            .Select(p => p.Text.Trim())
             .Where(p => p.Length >= 2 && !IsMarker(p))
-            .Where(p => redacted.Any(h => string.Equals(h.Text, p, StringComparison.OrdinalIgnoreCase)))
-            .Where(p => !terms.Any(t => string.Equals(t.Trim(), p, StringComparison.OrdinalIgnoreCase)))
+            .Where(p =>
+                redacted.Any(h => string.Equals(h.Text, p, StringComparison.OrdinalIgnoreCase))
+            )
+            .Where(p =>
+                !terms.Any(t => string.Equals(t.Trim(), p, StringComparison.OrdinalIgnoreCase))
+            )
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .ToList();
 
@@ -60,7 +101,10 @@ public static partial class RedactionSuggestions
         {
             yield break;
         }
-        var pattern = new Regex(@"(?<![\p{L}\p{N}])" + Regex.Escape(term) + @"(?![\p{L}\p{N}])", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        var pattern = new Regex(
+            @"(?<![\p{L}\p{N}])" + Regex.Escape(term) + @"(?![\p{L}\p{N}])",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant
+        );
         foreach (Match match in pattern.Matches(text))
         {
             yield return new RedactionHit(match.Index, match.Length, match.Value, reason);

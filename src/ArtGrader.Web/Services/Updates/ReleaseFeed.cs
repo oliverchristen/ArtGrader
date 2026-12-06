@@ -12,7 +12,8 @@ public sealed record AppRelease(Version Version, string Tag, string PageUrl, Rel
 public static partial class ReleaseFeed
 {
     public const string Repository = "oliverchristen/ArtGrader";
-    public const string ReleasesUrl = $"https://api.github.com/repos/{Repository}/releases?per_page=30";
+    public const string ReleasesUrl =
+        $"https://api.github.com/repos/{Repository}/releases?per_page=30";
     private const string DownloadPrefix = $"https://github.com/{Repository}/releases/download/";
 
     public static string AssetName(string runtimeId) => $"ArtGrader-{runtimeId}.zip";
@@ -25,7 +26,13 @@ public static partial class ReleaseFeed
         {
             return null;
         }
-        var parts = match.Groups[1].Value.Split('.').Select(int.Parse).Concat([0, 0]).Take(3).ToArray();
+        var parts = match
+            .Groups[1]
+            .Value.Split('.')
+            .Select(int.Parse)
+            .Concat([0, 0])
+            .Take(3)
+            .ToArray();
         return new Version(parts[0], parts[1], parts[2]);
     }
 
@@ -58,8 +65,12 @@ public static partial class ReleaseFeed
         {
             return null;
         }
-        if (!asset.DownloadUrl.StartsWith(DownloadPrefix + release.TagName + "/", StringComparison.Ordinal)
-            || !Uri.TryCreate(asset.DownloadUrl, UriKind.Absolute, out var url))
+        if (
+            !asset.DownloadUrl.StartsWith(
+                DownloadPrefix + release.TagName + "/",
+                StringComparison.Ordinal
+            ) || !Uri.TryCreate(asset.DownloadUrl, UriKind.Absolute, out var url)
+        )
         {
             return null;
         }
@@ -72,7 +83,8 @@ public static partial class ReleaseFeed
             version,
             release.TagName!,
             release.HtmlUrl ?? $"https://github.com/{Repository}/releases",
-            new ReleaseAsset(assetName, url, asset.Size, digest.Groups[1].Value.ToLowerInvariant()));
+            new ReleaseAsset(assetName, url, asset.Size, digest.Groups[1].Value.ToLowerInvariant())
+        );
     }
 
     [GeneratedRegex(@"^v?(\d+(?:\.\d+){0,2})$")]
@@ -85,11 +97,13 @@ public static partial class ReleaseFeed
         [property: JsonPropertyName("tag_name")] string? TagName,
         [property: JsonPropertyName("draft")] bool Draft,
         [property: JsonPropertyName("html_url")] string? HtmlUrl,
-        [property: JsonPropertyName("assets")] List<GitHubAsset>? Assets);
+        [property: JsonPropertyName("assets")] List<GitHubAsset>? Assets
+    );
 
     private sealed record GitHubAsset(
         [property: JsonPropertyName("name")] string? Name,
         [property: JsonPropertyName("size")] long Size,
         [property: JsonPropertyName("digest")] string? Digest,
-        [property: JsonPropertyName("browser_download_url")] string? DownloadUrl);
+        [property: JsonPropertyName("browser_download_url")] string? DownloadUrl
+    );
 }

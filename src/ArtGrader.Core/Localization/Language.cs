@@ -41,12 +41,14 @@ public static class Language
     public static string Code(AppLanguage language) => language.ToString().ToLowerInvariant();
 
     public static CultureInfo CultureOf(AppLanguage language) =>
-        CultureInfo.GetCultureInfo(language switch
-        {
-            AppLanguage.En => "en-GB",
-            AppLanguage.Fr => "fr-CH",
-            AppLanguage.It => "it-CH",
-            AppLanguage.Rm => "rm-CH",
-            _ => "de-CH",
-        });
+        CultureInfo.GetCultureInfo(
+            language switch
+            {
+                AppLanguage.En => "en-GB",
+                AppLanguage.Fr => "fr-CH",
+                AppLanguage.It => "it-CH",
+                AppLanguage.Rm => "rm-CH",
+                _ => "de-CH",
+            }
+        );
 }

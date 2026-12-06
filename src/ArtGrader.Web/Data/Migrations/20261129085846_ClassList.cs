@@ -15,14 +15,13 @@ public partial class _20261129085846_ClassList : Migration
             table: "Exams",
             type: "TEXT",
             nullable: false,
-            defaultValue: "");
+            defaultValue: ""
+        );
     }
 
     /// <inheritdoc />
     protected override void Down(MigrationBuilder migrationBuilder)
     {
-        migrationBuilder.DropColumn(
-            name: "ClassList",
-            table: "Exams");
+        migrationBuilder.DropColumn(name: "ClassList", table: "Exams");
     }
 }

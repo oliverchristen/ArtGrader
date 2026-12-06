@@ -12,7 +12,8 @@ public sealed class RubricImportService(IModelGateway claude)
         IReadOnlyList<byte[]> rubricPages,
         string? exerciseText,
         bool localOnly,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken
+    )
     {
         if (string.IsNullOrWhiteSpace(rubricText) && rubricPages.Count == 0)
         {
@@ -26,7 +27,9 @@ public sealed class RubricImportService(IModelGateway claude)
         }
         if (!string.IsNullOrWhiteSpace(rubricText))
         {
-            shared.Add(new TextPart("<assessment_sheet>\n" + rubricText.Trim() + "\n</assessment_sheet>"));
+            shared.Add(
+                new TextPart("<assessment_sheet>\n" + rubricText.Trim() + "\n</assessment_sheet>")
+            );
         }
 
         var response = await claude.CompleteJsonAsync(
@@ -36,8 +39,10 @@ public sealed class RubricImportService(IModelGateway claude)
                 [new TextPart(Prompts.RubricImportInstruction(exerciseText))],
                 Schemas.Rubric(),
                 Quick: true,
-                LocalOnly: localOnly),
-            cancellationToken);
+                LocalOnly: localOnly
+            ),
+            cancellationToken
+        );
 
         return Parse(response.Json);
     }
@@ -50,7 +55,8 @@ public sealed class RubricImportService(IModelGateway claude)
         IReadOnlyList<byte[]> exercisePages,
         string? lessonText,
         bool localOnly,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken
+    )
     {
         if (string.IsNullOrWhiteSpace(exerciseText) && exercisePages.Count == 0)
         {
@@ -69,19 +75,33 @@ public sealed class RubricImportService(IModelGateway claude)
         if (!string.IsNullOrWhiteSpace(lessonText))
         {
             var lesson = lessonText.Trim();
-            shared.Add(new TextPart("<teaching_material>\n"
-                + (lesson.Length > GradingContext.MaxLessonCharacters ? lesson[..GradingContext.MaxLessonCharacters] : lesson)
-                + "\n</teaching_material>"));
+            shared.Add(
+                new TextPart(
+                    "<teaching_material>\n"
+                        + (
+                            lesson.Length > GradingContext.MaxLessonCharacters
+                                ? lesson[..GradingContext.MaxLessonCharacters]
+                                : lesson
+                        )
+                        + "\n</teaching_material>"
+                )
+            );
         }
 
         var response = await claude.CompleteJsonAsync(
             new ModelJsonRequest(
                 Prompts.RubricGenerateSystem,
                 shared,
-                [new TextPart("Propose assessment criteria for this task, in the requested JSON structure.")],
+                [
+                    new TextPart(
+                        "Propose assessment criteria for this task, in the requested JSON structure."
+                    ),
+                ],
                 Schemas.Rubric(),
-                LocalOnly: localOnly),
-            cancellationToken);
+                LocalOnly: localOnly
+            ),
+            cancellationToken
+        );
 
         return Parse(response.Json);
     }
@@ -102,7 +122,11 @@ public sealed class RubricImportService(IModelGateway claude)
         var categoryIndex = 0;
         foreach (var category in dto?.Categories ?? [])
         {
-            var entity = new RubricCategory { Name = (category.Name ?? "").Trim(), Order = categoryIndex };
+            var entity = new RubricCategory
+            {
+                Name = (category.Name ?? "").Trim(),
+                Order = categoryIndex,
+            };
             var criterionIndex = 0;
             foreach (var criterion in category.Criteria ?? [])
             {
@@ -116,9 +140,11 @@ public sealed class RubricImportService(IModelGateway claude)
                         CategoryId = entity.Id,
                         Text = criterion.Text.Trim(),
                         Order = criterionIndex++,
-                        AssessedBy = criterion.AssessedBy == "teacher" ? AssessedBy.Teacher : AssessedBy.Ai,
+                        AssessedBy =
+                            criterion.AssessedBy == "teacher" ? AssessedBy.Teacher : AssessedBy.Ai,
                         Competence = Curricula.Current.Find(criterion.Competence)?.Code,
-                    });
+                    }
+                );
             }
             if (entity.Criteria.Count > 0)
             {

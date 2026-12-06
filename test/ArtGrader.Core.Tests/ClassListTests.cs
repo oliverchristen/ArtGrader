@@ -21,7 +21,10 @@ public class ClassListTests
             • Jonas Graf
             """;
 
-        Assert.Equal(["Lea Brunner", "Noah Keller", "Mia Huber", "Elin Frei", "Jonas Graf"], ClassList.Parse(pasted));
+        Assert.Equal(
+            ["Lea Brunner", "Noah Keller", "Mia Huber", "Elin Frei", "Jonas Graf"],
+            ClassList.Parse(pasted)
+        );
     }
 
     [Fact]
@@ -29,7 +32,12 @@ public class ClassListTests
     {
         Assert.Empty(ClassList.Parse(null));
         Assert.Empty(ClassList.Parse("  \n \n"));
-        var many = string.Join("\n", Enumerable.Range(1, 200).Select(i => $"Kind Nummer{(char)('a' + i % 26)}{(char)('a' + i / 26)}"));
+        var many = string.Join(
+            "\n",
+            Enumerable
+                .Range(1, 200)
+                .Select(i => $"Kind Nummer{(char)('a' + i % 26)}{(char)('a' + i / 26)}")
+        );
         Assert.Equal(ClassList.MaxNames, ClassList.Parse(many).Count);
     }
 
@@ -47,7 +55,10 @@ public class ClassListTests
     {
         string[] names = ["Lea Brunner", "Noah Keller", "Mia Huber", "Leandro Meier"];
 
-        Assert.Equal(["Lea Brunner", "Mia Huber", "Leandro Meier"], ClassList.Suggestions(names, ["noah keller", "Fuchs Indigo"], null));
+        Assert.Equal(
+            ["Lea Brunner", "Mia Huber", "Leandro Meier"],
+            ClassList.Suggestions(names, ["noah keller", "Fuchs Indigo"], null)
+        );
         Assert.Equal(["Leandro Meier"], ClassList.Suggestions(names, [], "lean"));
         Assert.Equal(["Lea Brunner"], ClassList.Suggestions(names, [], "unn"));
         Assert.Equal(["Lea Brunner", "Leandro Meier"], ClassList.Suggestions(names, [], "Le"));
@@ -58,17 +69,32 @@ public class ClassListTests
     private sealed class ClaudeSelected : IAiSettingsSource
     {
         public AiSettings Current() =>
-            new(AiProvider.Anthropic, "sk-test", AiSettings.DefaultModel, "high", AiSettings.DefaultOllamaUrl, null);
+            new(
+                AiProvider.Anthropic,
+                "sk-test",
+                AiSettings.DefaultModel,
+                "high",
+                AiSettings.DefaultOllamaUrl,
+                null
+            );
     }
 
     [Fact]
     public async Task A_photo_of_the_class_list_is_read_by_the_local_model_even_when_claude_is_chosen()
     {
-        var fake = new FakeOllama("""{"names":["1. Lea Brunner","Noah Keller","Klasse 2b","Noah Keller"]}""");
+        var fake = new FakeOllama(
+            """{"names":["1. Lea Brunner","Noah Keller","Klasse 2b","Noah Keller"]}"""
+        );
         var settings = new ClaudeSelected();
-        var reader = new ClassListReader(new OllamaGateway(new HttpClient(fake), settings), settings);
+        var reader = new ClassListReader(
+            new OllamaGateway(new HttpClient(fake), settings),
+            settings
+        );
 
-        var names = await reader.ReadAsync(new MemoryStream(ImagePreprocessorTests.Image(600, 800)), TestContext.Current.CancellationToken);
+        var names = await reader.ReadAsync(
+            new MemoryStream(ImagePreprocessorTests.Image(600, 800)),
+            TestContext.Current.CancellationToken
+        );
 
         Assert.Equal(["Lea Brunner", "Noah Keller"], names);
         Assert.Equal(FakeOllama.InstalledModel, (string)fake.Request!["model"]!);
@@ -79,10 +105,17 @@ public class ClassListTests
     public async Task Without_a_local_model_the_photo_cannot_be_read()
     {
         var settings = new ClaudeSelected();
-        var reader = new ClassListReader(new OllamaGateway(new HttpClient(new FakeOllama("{}") { Reachable = false }), settings), settings);
+        var reader = new ClassListReader(
+            new OllamaGateway(new HttpClient(new FakeOllama("{}") { Reachable = false }), settings),
+            settings
+        );
 
         Assert.Null(await reader.AvailableModelAsync(TestContext.Current.CancellationToken));
-        await Assert.ThrowsAsync<ModelNotConfiguredException>(
-            () => reader.ReadAsync(new MemoryStream(ImagePreprocessorTests.Image(60, 80)), TestContext.Current.CancellationToken));
+        await Assert.ThrowsAsync<ModelNotConfiguredException>(() =>
+            reader.ReadAsync(
+                new MemoryStream(ImagePreprocessorTests.Image(60, 80)),
+                TestContext.Current.CancellationToken
+            )
+        );
     }
 }

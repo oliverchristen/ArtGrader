@@ -36,7 +36,7 @@ public enum SubmissionStatus
 public static class LevelText
 {
     public static IReadOnlyList<Level> AllDescending { get; } =
-        [Level.Exceeded, Level.Met, Level.PartlyMet, Level.NotMet];
+    [Level.Exceeded, Level.Met, Level.PartlyMet, Level.NotMet];
 
     public static string Label(Level level) =>
         level switch
@@ -50,7 +50,9 @@ public static class LevelText
 
     /// <summary>The level, or the two levels it lies between.</summary>
     public static string Label(Level level, bool between) =>
-        between && level != Level.Exceeded ? T("between {0} and {1}", Label(level), Label(level + 1)) : Label(level);
+        between && level != Level.Exceeded
+            ? T("between {0} and {1}", Label(level), Label(level + 1))
+            : Label(level);
 
     /// <summary>
     /// The sign of a level, as in the grade list: ++, +, −, −−. With the colour it tells the levels apart without colour

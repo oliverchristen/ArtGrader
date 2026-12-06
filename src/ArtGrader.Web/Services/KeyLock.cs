@@ -27,12 +27,19 @@ public static class KeyLock
 
     public static IDataProtectionBuilder LockKeysWith(this IDataProtectionBuilder builder)
     {
-        builder.Services.AddOptions<KeyManagementOptions>()
-            .Configure<IUserSecretStore>((options, store) => options.XmlEncryptor = new UserSecretXmlEncryptor(store));
+        builder
+            .Services.AddOptions<KeyManagementOptions>()
+            .Configure<IUserSecretStore>(
+                (options, store) => options.XmlEncryptor = new UserSecretXmlEncryptor(store)
+            );
         return builder;
     }
 
-    public static int RemovePlaintextKeys(IServiceProvider services, string keysFolder, Action reprotectSecrets)
+    public static int RemovePlaintextKeys(
+        IServiceProvider services,
+        string keysFolder,
+        Action reprotectSecrets
+    )
     {
         var options = services.GetRequiredService<IOptions<KeyManagementOptions>>().Value;
         if (options.XmlEncryptor is null || !Directory.Exists(keysFolder))
@@ -68,7 +75,9 @@ public sealed class UserSecretXmlEncryptor(IUserSecretStore store) : IXmlEncrypt
 {
     public EncryptedXmlInfo Encrypt(XElement plaintextElement)
     {
-        var plain = Encoding.UTF8.GetBytes(plaintextElement.ToString(SaveOptions.DisableFormatting));
+        var plain = Encoding.UTF8.GetBytes(
+            plaintextElement.ToString(SaveOptions.DisableFormatting)
+        );
         var nonce = RandomNumberGenerator.GetBytes(AesGcm.NonceByteSizes.MaxSize);
         var tag = new byte[AesGcm.TagByteSizes.MaxSize];
         var cipher = new byte[plain.Length];
@@ -76,7 +85,10 @@ public sealed class UserSecretXmlEncryptor(IUserSecretStore store) : IXmlEncrypt
         {
             aes.Encrypt(nonce, plain, cipher, tag);
         }
-        var element = new XElement("userLockedKey", new XElement("value", Convert.ToBase64String([.. nonce, .. tag, .. cipher])));
+        var element = new XElement(
+            "userLockedKey",
+            new XElement("value", Convert.ToBase64String([.. nonce, .. tag, .. cipher]))
+        );
         return new EncryptedXmlInfo(element, typeof(UserSecretXmlDecryptor));
     }
 }
@@ -89,9 +101,19 @@ public sealed class UserSecretXmlDecryptor(IServiceProvider services) : IXmlDecr
         var nonceSize = AesGcm.NonceByteSizes.MaxSize;
         var tagSize = AesGcm.TagByteSizes.MaxSize;
         var plain = new byte[data.Length - nonceSize - tagSize];
-        using (var aes = new AesGcm(services.GetRequiredService<IUserSecretStore>().GetOrCreate(), tagSize))
+        using (
+            var aes = new AesGcm(
+                services.GetRequiredService<IUserSecretStore>().GetOrCreate(),
+                tagSize
+            )
+        )
         {
-            aes.Decrypt(data.AsSpan(0, nonceSize), data.AsSpan(nonceSize + tagSize), data.AsSpan(nonceSize, tagSize), plain);
+            aes.Decrypt(
+                data.AsSpan(0, nonceSize),
+                data.AsSpan(nonceSize + tagSize),
+                data.AsSpan(nonceSize, tagSize),
+                plain
+            );
         }
         return XElement.Parse(Encoding.UTF8.GetString(plain));
     }
@@ -113,10 +135,21 @@ public sealed class MacKeychainSecretStore : IUserSecretStore
             return Convert.FromBase64String(value.Trim());
         }
         var created = RandomNumberGenerator.GetBytes(32);
-        var (added, error) = Security("add-generic-password", "-s", Service, "-a", Account, "-U", "-w", Convert.ToBase64String(created));
+        var (added, error) = Security(
+            "add-generic-password",
+            "-s",
+            Service,
+            "-a",
+            Account,
+            "-U",
+            "-w",
+            Convert.ToBase64String(created)
+        );
         if (!added)
         {
-            throw new InvalidOperationException("The key could not be saved in the macOS keychain: " + error);
+            throw new InvalidOperationException(
+                "The key could not be saved in the macOS keychain: " + error
+            );
         }
         return created;
     }

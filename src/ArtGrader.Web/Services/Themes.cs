@@ -24,36 +24,79 @@ public enum AppTheme
 /// </summary>
 public static class Themes
 {
-    private static readonly string[] Sans = ["DM Sans", "Segoe UI", "-apple-system", "BlinkMacSystemFont", "Helvetica Neue", "Arial", "sans-serif"];
+    private static readonly string[] Sans =
+    [
+        "DM Sans",
+        "Segoe UI",
+        "-apple-system",
+        "BlinkMacSystemFont",
+        "Helvetica Neue",
+        "Arial",
+        "sans-serif",
+    ];
 
     /// <summary>All themes in the order the settings show them, with name, description and three colours for the preview.</summary>
-    public static IReadOnlyList<(AppTheme Theme, string Name, string Description, string[] Swatches)> All =>
-    [
-        (AppTheme.Atelier, T("Atelier"), T("Bright colours on white paper."), ["#ffffff", "#1f4fe0", "#ffc31f", "#ec3b2c"]),
-        (AppTheme.Spray, T("Spray"), T("Black spray lines on grey concrete."), ["#c9c7c1", "#0d0d0d", "#ecebe7", "#d1301f"]),
-        (AppTheme.Marker, T("Marker"), T("Pastel markers on brushed steel."), ["#c6c8c7", "#6b3fa0", "#f2a487", "#9cc8b2", "#2f9a6c"]),
-        (AppTheme.Riso, T("Riso"), T("Fluorescent pink and riso blue on grainy paper, printed a little out of register like a school print."), ["#f3ede2", "#ff48b0", "#0078bf", "#ffe800", "#1b1d3a"]),
-    ];
+    public static IReadOnlyList<(
+        AppTheme Theme,
+        string Name,
+        string Description,
+        string[] Swatches
+    )> All =>
+        [
+            (
+                AppTheme.Atelier,
+                T("Atelier"),
+                T("Bright colours on white paper."),
+                ["#ffffff", "#1f4fe0", "#ffc31f", "#ec3b2c"]
+            ),
+            (
+                AppTheme.Spray,
+                T("Spray"),
+                T("Black spray lines on grey concrete."),
+                ["#c9c7c1", "#0d0d0d", "#ecebe7", "#d1301f"]
+            ),
+            (
+                AppTheme.Marker,
+                T("Marker"),
+                T("Pastel markers on brushed steel."),
+                ["#c6c8c7", "#6b3fa0", "#f2a487", "#9cc8b2", "#2f9a6c"]
+            ),
+            (
+                AppTheme.Riso,
+                T("Riso"),
+                T(
+                    "Fluorescent pink and riso blue on grainy paper, printed a little out of register like a school print."
+                ),
+                ["#f3ede2", "#ff48b0", "#0078bf", "#ffe800", "#1b1d3a"]
+            ),
+        ];
 
     /// <summary>The value of the data-theme attribute.</summary>
     public static string Attribute(AppTheme theme) => theme.ToString().ToLowerInvariant();
 
-    public static MudTheme MudThemeFor(AppTheme theme) => theme switch
-    {
-        AppTheme.Spray => Spray,
-        AppTheme.Marker => Marker,
-        AppTheme.Riso => Riso,
-        _ => Atelier,
-    };
+    public static MudTheme MudThemeFor(AppTheme theme) =>
+        theme switch
+        {
+            AppTheme.Spray => Spray,
+            AppTheme.Marker => Marker,
+            AppTheme.Riso => Riso,
+            _ => Atelier,
+        };
 
-    private static Typography Typography => new()
-    {
-        Default = new DefaultTypography { FontFamily = Sans },
-        H4 = new H4Typography { FontFamily = Sans, FontWeight = "800" },
-        H5 = new H5Typography { FontFamily = Sans, FontWeight = "800" },
-        H6 = new H6Typography { FontFamily = Sans, FontWeight = "800" },
-        Button = new ButtonTypography { FontFamily = Sans, FontWeight = "600", TextTransform = "none" },
-    };
+    private static Typography Typography =>
+        new()
+        {
+            Default = new DefaultTypography { FontFamily = Sans },
+            H4 = new H4Typography { FontFamily = Sans, FontWeight = "800" },
+            H5 = new H5Typography { FontFamily = Sans, FontWeight = "800" },
+            H6 = new H6Typography { FontFamily = Sans, FontWeight = "800" },
+            Button = new ButtonTypography
+            {
+                FontFamily = Sans,
+                FontWeight = "600",
+                TextTransform = "none",
+            },
+        };
 
     private static readonly MudTheme Atelier = new()
     {

@@ -15,7 +15,8 @@ public interface IUpdateLauncher
 /// </summary>
 public sealed class UpdateLauncher(
     IHostApplicationLifetime lifetime,
-    ILogger<UpdateLauncher> logger) : IUpdateLauncher
+    ILogger<UpdateLauncher> logger
+) : IUpdateLauncher
 {
     public void Launch(PreparedUpdate update)
     {
@@ -31,7 +32,11 @@ public sealed class UpdateLauncher(
             program = Path.Combine(update.InstallPath, "ArtGrader.exe");
         }
 
-        var start = new ProcessStartInfo(program) { UseShellExecute = false, WorkingDirectory = Path.GetDirectoryName(program)! };
+        var start = new ProcessStartInfo(program)
+        {
+            UseShellExecute = false,
+            WorkingDirectory = Path.GetDirectoryName(program)!,
+        };
         start.ArgumentList.Add(AfterUpdate.Argument);
         start.ArgumentList.Add(Environment.ProcessId.ToString(CultureInfo.InvariantCulture));
         lifetime.ApplicationStopped.Register(() =>
@@ -40,9 +45,13 @@ public sealed class UpdateLauncher(
             {
                 Process.Start(start);
             }
-            catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException)
+            catch (Exception ex)
+                when (ex is System.ComponentModel.Win32Exception or InvalidOperationException)
             {
-                logger.LogError(ex, "The new ArtGrader is installed but did not start. Start it again by hand.");
+                logger.LogError(
+                    ex,
+                    "The new ArtGrader is installed but did not start. Start it again by hand."
+                );
             }
         });
         lifetime.StopApplication();

@@ -10,7 +10,20 @@ namespace ArtGrader.Web.Export.Pdf;
 /// </summary>
 internal static class FontSubset
 {
-    private static readonly HashSet<string> Dropped = ["GSUB", "GPOS", "GDEF", "JSTF", "BASE", "MATH", "kern", "DSIG", "hdmx", "LTSH", "VDMX"];
+    private static readonly HashSet<string> Dropped =
+    [
+        "GSUB",
+        "GPOS",
+        "GDEF",
+        "JSTF",
+        "BASE",
+        "MATH",
+        "kern",
+        "DSIG",
+        "hdmx",
+        "LTSH",
+        "VDMX",
+    ];
 
     private const ushort MoreComponents = 0x20;
     private const ushort ArgsAreWords = 0x01;
@@ -22,19 +35,22 @@ internal static class FontSubset
     public static byte[]? Create(byte[] font, IEnumerable<ushort> glyphs)
     {
         var tables = ReadTables(font);
-        if (tables is null
+        if (
+            tables is null
             || !tables.TryGetValue("head", out var head)
             || !tables.TryGetValue("maxp", out var maxp)
             || !tables.TryGetValue("loca", out var loca)
-            || !tables.TryGetValue("glyf", out var glyf))
+            || !tables.TryGetValue("glyf", out var glyf)
+        )
         {
             return null;
         }
         var longOffsets = BinaryPrimitives.ReadInt16BigEndian(head.AsSpan(50)) == 1;
         var count = BinaryPrimitives.ReadUInt16BigEndian(maxp.AsSpan(4));
-        uint Offset(int glyph) => longOffsets
-            ? BinaryPrimitives.ReadUInt32BigEndian(loca.AsSpan(glyph * 4))
-            : BinaryPrimitives.ReadUInt16BigEndian(loca.AsSpan(glyph * 2)) * 2u;
+        uint Offset(int glyph) =>
+            longOffsets
+                ? BinaryPrimitives.ReadUInt32BigEndian(loca.AsSpan(glyph * 4))
+                : BinaryPrimitives.ReadUInt16BigEndian(loca.AsSpan(glyph * 2)) * 2u;
 
         var keep = new HashSet<ushort> { 0 };
         var pending = new Stack<ushort>(glyphs.Where(g => g < count));
@@ -45,7 +61,10 @@ internal static class FontSubset
                 continue;
             }
             var start = Offset(glyph);
-            if (Offset(glyph + 1) - start >= 10 && BinaryPrimitives.ReadInt16BigEndian(glyf.AsSpan((int)start)) < 0)
+            if (
+                Offset(glyph + 1) - start >= 10
+                && BinaryPrimitives.ReadInt16BigEndian(glyf.AsSpan((int)start)) < 0
+            )
             {
                 foreach (var component in Components(glyf, (int)start + 10))
                 {
@@ -114,8 +133,7 @@ internal static class FontSubset
             {
                 position += 8;
             }
-        }
-        while ((flags & MoreComponents) != 0);
+        } while ((flags & MoreComponents) != 0);
     }
 
     private static Dictionary<string, byte[]>? ReadTables(byte[] font)
@@ -153,7 +171,10 @@ internal static class FontSubset
         BinaryPrimitives.WriteUInt16BigEndian(header.AsSpan(4), (ushort)tags.Count);
         BinaryPrimitives.WriteUInt16BigEndian(header.AsSpan(6), (ushort)(power * 16));
         BinaryPrimitives.WriteUInt16BigEndian(header.AsSpan(8), (ushort)exponent);
-        BinaryPrimitives.WriteUInt16BigEndian(header.AsSpan(10), (ushort)((tags.Count - power) * 16));
+        BinaryPrimitives.WriteUInt16BigEndian(
+            header.AsSpan(10),
+            (ushort)((tags.Count - power) * 16)
+        );
         output.Write(header);
         var headOffset = 0;
         for (var i = 0; i < tags.Count; i++)
@@ -176,7 +197,10 @@ internal static class FontSubset
         }
         var font = output.ToArray();
         header.CopyTo(font, 0);
-        BinaryPrimitives.WriteUInt32BigEndian(font.AsSpan(headOffset + 8), 0xB1B0AFBA - Checksum(font));
+        BinaryPrimitives.WriteUInt32BigEndian(
+            font.AsSpan(headOffset + 8),
+            0xB1B0AFBA - Checksum(font)
+        );
         return font;
     }
 
