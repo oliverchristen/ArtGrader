@@ -80,11 +80,17 @@ public class WindowsFirewallTests
             new("Public", true, true),
         ];
 
-        Assert.Equal(FirewallState.Open, FirewallRules.Evaluate(new(profiles, ["Private"], [])));
-        Assert.Equal(FirewallState.Open, FirewallRules.Evaluate(new(profiles, ["Public"], [])));
+        Assert.Equal(
+            FirewallState.Open,
+            FirewallRules.Evaluate(new FirewallSnapshot(profiles, ["Private"], []))
+        );
+        Assert.Equal(
+            FirewallState.Open,
+            FirewallRules.Evaluate(new FirewallSnapshot(profiles, ["Public"], []))
+        );
         Assert.Equal(
             FirewallState.Blocked,
-            FirewallRules.Evaluate(new(profiles, ["DomainAuthenticated"], []))
+            FirewallRules.Evaluate(new FirewallSnapshot(profiles, ["DomainAuthenticated"], []))
         );
     }
 
@@ -92,7 +98,11 @@ public class WindowsFirewallTests
     public void Every_connected_network_must_be_open()
     {
         var state = FirewallRules.Evaluate(
-            new(Blocking, ["Private", "Public"], [new(true, true, true, "Private")])
+            new FirewallSnapshot(
+                Blocking,
+                ["Private", "Public"],
+                [new FirewallRule(true, true, true, "Private")]
+            )
         );
 
         Assert.Equal(FirewallState.Blocked, state);
@@ -112,8 +122,8 @@ public class WindowsFirewallTests
         Assert.Equal(
             [
                 new FirewallProfile("Domain", true, false),
-                new("Private", true, false),
-                new("Public", false, true),
+                new FirewallProfile("Private", true, false),
+                new FirewallProfile("Public", false, true),
             ],
             snapshot.Profiles
         );
@@ -127,14 +137,11 @@ public class WindowsFirewallTests
         const string program = @"C:\Users\O'Brien\Downloads\ArtGrader-win-x64\ArtGrader.exe";
 
         Assert.Contains(
-            "'C:\\Users\\O''Brien\\Downloads\\ArtGrader-win-x64\\ArtGrader.exe'",
+            @"'C:\Users\O''Brien\Downloads\ArtGrader-win-x64\ArtGrader.exe'",
             WindowsFirewall.ReadScript(program)
         );
         var allow = WindowsFirewall.AllowScript(program);
-        Assert.Contains(
-            "'C:\\Users\\O''Brien\\Downloads\\ArtGrader-win-x64\\ArtGrader.exe'",
-            allow
-        );
+        Assert.Contains(@"'C:\Users\O''Brien\Downloads\ArtGrader-win-x64\ArtGrader.exe'", allow);
         Assert.Contains("-Profile Private,Public", allow);
         Assert.Contains("-Direction Inbound", allow);
     }

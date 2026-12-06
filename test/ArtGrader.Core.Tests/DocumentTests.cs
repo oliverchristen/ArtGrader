@@ -140,8 +140,7 @@ public class DocumentTests
         Assert.Contains(texts, t =>
             t.Contains("<teaching_material>\nFolie 1:\nZentralperspektive\n</teaching_material>")
         );
-        Assert.IsType<TextPart>(shared[^1]);
-        Assert.Contains("<criteria>", ((TextPart)shared[^1]).Text);
+        Assert.Contains("<criteria>", Assert.IsType<TextPart>(shared[^1]).Text);
     }
 
     [Fact]

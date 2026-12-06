@@ -10,6 +10,8 @@ public class GradingResponseValidatorTests
     private static readonly Guid A = Guid.NewGuid();
     private static readonly Guid B = Guid.NewGuid();
     private static readonly Dictionary<string, Guid> Keys = new() { ["K1"] = A, ["K2"] = B };
+    private static readonly string[] Strengths = ["Tiefe", " "];
+    private static readonly string[] NextSteps = ["Sorgfalt"];
 
     private static string Json(params object[] criteria) =>
         JsonSerializer.Serialize(
@@ -18,8 +20,8 @@ public class GradingResponseValidatorTests
                 description = "A city.",
                 criteria,
                 overallComment = "Gut gemacht.",
-                strengths = new[] { "Tiefe", " " },
-                nextSteps = new[] { "Sorgfalt" },
+                strengths = Strengths,
+                nextSteps = NextSteps,
             }
         );
 
@@ -275,7 +277,9 @@ public class SubmissionGradingServiceTests
     private static byte[] WithMetadata(byte[] jpeg, string text)
     {
         var payload = System.Text.Encoding.ASCII.GetBytes(text);
-        var exif = System.Text.Encoding.ASCII.GetBytes("Exif\0\0").Concat(payload).ToArray();
+        byte[] exif = [.. "Exif\0\0"u8, .. payload];
+        return [.. jpeg[..2], .. Segment(0xE1, exif), .. Segment(0xFE, payload), .. jpeg[2..]];
+
         static byte[] Segment(byte marker, byte[] data) =>
             [
                 0xFF,
@@ -284,7 +288,6 @@ public class SubmissionGradingServiceTests
                 (byte)((data.Length + 2) & 0xFF),
                 .. data,
             ];
-        return [.. jpeg[..2], .. Segment(0xE1, exif), .. Segment(0xFE, payload), .. jpeg[2..]];
     }
 
     private static bool Contains(byte[] haystack, string text) =>
@@ -322,7 +325,7 @@ public class RubricImportParseTests
     [Fact]
     public void Categories_and_criteria_keep_order_and_assessor()
     {
-        var json = """
+        const string json = """
             {"categories":[
               {"name":"Perspektivisches Zeichnen","criteria":[{"text":"A","assessedBy":"ai"},{"text":"B","assessedBy":"ai"}]},
               {"name":"Leer","criteria":[]},

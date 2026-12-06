@@ -8,7 +8,7 @@ namespace ArtGrader.Web.Tests;
 public class PhoneSessionTests
 {
     private static readonly DateTimeOffset Start = new(2026, 11, 29, 10, 0, 0, TimeSpan.Zero);
-    private static readonly byte[] Key = Enumerable.Range(0, 32).Select(i => (byte)i).ToArray();
+    private static readonly byte[] Key = [.. Enumerable.Range(0, 32).Select(i => (byte)i)];
 
     private static PhoneSession Session() => new(Guid.NewGuid(), "session1", Key, Start);
 
@@ -169,16 +169,31 @@ public class LanAddressesTests
     public void The_wlan_with_a_router_comes_first_and_virtual_networks_are_left_out()
     {
         var chosen = LanAddresses.Choose([
-            new(
+            new NetworkCandidate(
                 IPAddress.Parse("172.20.0.1"),
                 "vEthernet (WSL)",
                 NetworkInterfaceType.Ethernet,
                 false
             ),
-            new(IPAddress.Parse("10.8.0.2"), "Ethernet 3", NetworkInterfaceType.Ethernet, false),
-            new(IPAddress.Parse("192.168.1.23"), "WLAN", NetworkInterfaceType.Wireless80211, true),
-            new(IPAddress.Parse("8.8.8.8"), "Public", NetworkInterfaceType.Ethernet, true),
-            new(
+            new NetworkCandidate(
+                IPAddress.Parse("10.8.0.2"),
+                "Ethernet 3",
+                NetworkInterfaceType.Ethernet,
+                false
+            ),
+            new NetworkCandidate(
+                IPAddress.Parse("192.168.1.23"),
+                "WLAN",
+                NetworkInterfaceType.Wireless80211,
+                true
+            ),
+            new NetworkCandidate(
+                IPAddress.Parse("8.8.8.8"),
+                "Public",
+                NetworkInterfaceType.Ethernet,
+                true
+            ),
+            new NetworkCandidate(
                 IPAddress.Parse("192.168.56.1"),
                 "VirtualBox Host-Only Network",
                 NetworkInterfaceType.Ethernet,

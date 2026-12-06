@@ -141,9 +141,7 @@ public sealed class PhoneUploadServerTests : IAsyncLifetime
         var key = link[(link.IndexOf("#k=", StringComparison.Ordinal) + 3)..]
             .Replace('-', '+')
             .Replace('_', '/');
-        return Convert.FromBase64String(
-            key.PadRight(key.Length + ((4 - (key.Length % 4)) % 4), '=')
-        );
+        return Convert.FromBase64String(key.PadRight(key.Length + (4 - key.Length % 4) % 4, '='));
     }
 
     [Fact]

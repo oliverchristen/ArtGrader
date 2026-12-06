@@ -22,13 +22,17 @@ public class AccessGateTests
         Action<HttpRequest>? setup = null
     )
     {
-        var context = new DefaultHttpContext();
-        context.Response.Body = new MemoryStream();
-        context.Request.Method = method;
         var query = path.IndexOf('?');
-        context.Request.Path = query < 0 ? path : path[..query];
-        context.Request.QueryString =
-            query < 0 ? QueryString.Empty : new QueryString(path[query..]);
+        var context = new DefaultHttpContext
+        {
+            Response = { Body = new MemoryStream() },
+            Request =
+            {
+                Method = method,
+                Path = query < 0 ? path : path[..query],
+                QueryString = query < 0 ? QueryString.Empty : new QueryString(path[query..]),
+            },
+        };
         setup?.Invoke(context.Request);
         var reached = false;
         await gate.InvokeAsync(context, _ =>

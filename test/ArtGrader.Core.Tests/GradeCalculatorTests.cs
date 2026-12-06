@@ -19,7 +19,7 @@ public class GradeCalculatorTests
         };
 
     private static GradeInput[] Levels(params Level?[] levels) =>
-        levels.Select(l => new GradeInput(1m, l)).ToArray();
+        [.. levels.Select(l => new GradeInput(1m, l))];
 
     [Fact]
     public void All_criteria_exceeded_gives_six()

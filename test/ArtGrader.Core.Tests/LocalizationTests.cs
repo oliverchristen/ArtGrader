@@ -11,7 +11,7 @@ public sealed class LanguageSwitching;
 [Collection(nameof(LanguageSwitching))]
 public partial class LocalizationTests
 {
-    public static TheoryData<AppLanguage> TranslatedLanguages => new(Texts.TranslatedLanguages);
+    public static TheoryData<AppLanguage> TranslatedLanguages => [.. Texts.TranslatedLanguages];
 
     [Theory]
     [MemberData(nameof(TranslatedLanguages))]
@@ -161,7 +161,7 @@ public partial class LocalizationTests
     }
 
     private static HashSet<string> Placeholders(string text) =>
-        Placeholder().Matches(text).Select(m => m.Groups[1].Value).ToHashSet();
+        [.. Placeholder().Matches(text).Select(m => m.Groups[1].Value)];
 
     private static IEnumerable<(string File, string Text)> TextsInCode() =>
         SourceFiles()
@@ -172,7 +172,7 @@ public partial class LocalizationTests
             );
 
     private static string Unescape(string literal) =>
-        literal.Replace("\\\"", "\"").Replace("\\n", "\n").Replace("\\\\", "\\");
+        literal.Replace(@"\""", "\"").Replace(@"\n", "\n").Replace(@"\\", @"\");
 
     private static IEnumerable<string> SourceFiles()
     {

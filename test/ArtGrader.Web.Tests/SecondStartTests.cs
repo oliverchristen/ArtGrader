@@ -27,10 +27,11 @@ public class SecondStartTests
         Action<HttpRequest>? setup = null
     )
     {
-        var context = new DefaultHttpContext();
-        context.Response.Body = new MemoryStream();
-        context.Request.Method = "POST";
-        context.Request.Path = path;
+        var context = new DefaultHttpContext
+        {
+            Response = { Body = new MemoryStream() },
+            Request = { Method = "POST", Path = path },
+        };
         setup?.Invoke(context.Request);
         await gate.InvokeAsync(context, _ => Task.CompletedTask);
         return context;

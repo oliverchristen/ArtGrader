@@ -1,4 +1,6 @@
-﻿using ArtGrader.Core.Ai;
+﻿using System.Text;
+using System.Text.RegularExpressions;
+using ArtGrader.Core.Ai;
 using ArtGrader.Core.Domain;
 using ArtGrader.Web.Export;
 using ArtGrader.Web.Services;
@@ -6,7 +8,7 @@ using ClosedXML.Excel;
 
 namespace ArtGrader.Web.Tests;
 
-public class ExportTests
+public partial class ExportTests
 {
     private static Exam ExampleExam()
     {
@@ -70,7 +72,7 @@ public class ExportTests
         );
 
         Assert.True(pdf.Length > 1000);
-        Assert.Equal("%PDF", System.Text.Encoding.ASCII.GetString(pdf, 0, 4));
+        Assert.Equal("%PDF", Encoding.ASCII.GetString(pdf, 0, 4));
     }
 
     [Fact]
@@ -136,7 +138,7 @@ public class ExportTests
             includeJustifications: true,
             colors: marker
         );
-        Assert.Equal("%PDF", System.Text.Encoding.ASCII.GetString(pdf, 0, 4));
+        Assert.Equal("%PDF", Encoding.ASCII.GetString(pdf, 0, 4));
     }
 
     [Fact]
@@ -162,7 +164,7 @@ public class ExportTests
         Assert.Equal("K3", sheet.Cell(4, 4).GetString());
         var rows = Enumerable
             .Range(5, 2)
-            .ToDictionary(r => sheet.Cell(r, 1).GetString(), r => sheet.Row(r));
+            .ToDictionary(r => sheet.Cell(r, 1).GetString(), sheet.Row);
         Assert.Equal(5.0, rows["Zoë Müller"].Cell(6).GetDouble());
         Assert.True(rows["Noah"].Cell(6).IsEmpty());
         Assert.Equal(3, workbook.Worksheet("Kriterien").RowsUsed().Count() - 1);
@@ -203,7 +205,7 @@ public class ExportTests
 
         var pdf = FeedbackPdf.Create(exam, exam.Submissions, includeJustifications: true);
 
-        Assert.Equal("%PDF", System.Text.Encoding.ASCII.GetString(pdf, 0, 4));
+        Assert.Equal("%PDF", Encoding.ASCII.GetString(pdf, 0, 4));
         Assert.Equal("Selbsteinschätzung: 5.0", FeedbackPdf.SelfAssessmentLine(zoe));
         Assert.Null(FeedbackPdf.SelfAssessmentLine(exam.Submissions[1]));
     }
@@ -216,8 +218,8 @@ public class ExportTests
         var blank = FeedbackPdf.CreateBlank(exam);
         var perWork = FeedbackPdf.CreateBlank(exam, exam.Submissions);
 
-        Assert.Equal("%PDF", System.Text.Encoding.ASCII.GetString(blank, 0, 4));
-        Assert.Equal("%PDF", System.Text.Encoding.ASCII.GetString(perWork, 0, 4));
+        Assert.Equal("%PDF", Encoding.ASCII.GetString(blank, 0, 4));
+        Assert.Equal("%PDF", Encoding.ASCII.GetString(perWork, 0, 4));
         Assert.Equal(1, PageCount(blank));
         Assert.Equal(2, PageCount(perWork));
     }
@@ -254,11 +256,8 @@ public class ExportTests
         Assert.Equal(2, PageCount(pdf));
     }
 
-    private static int PageCount(byte[] pdf) =>
-        System
-            .Text.RegularExpressions.Regex.Matches(
-                System.Text.Encoding.Latin1.GetString(pdf),
-                @"/Type\s*/Page[^s]"
-            )
-            .Count;
+    private static int PageCount(byte[] pdf) => Page().Count(Encoding.Latin1.GetString(pdf));
+
+    [GeneratedRegex(@"/Type\s*/Page[^s]")]
+    private static partial Regex Page();
 }

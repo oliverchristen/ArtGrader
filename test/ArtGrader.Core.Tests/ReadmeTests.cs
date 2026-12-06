@@ -91,20 +91,20 @@ public partial class ReadmeTests
     }
 
     private static List<int> HeadingLevels(string text) =>
-        text.Split('\n')
-            .Where(line => Heading().IsMatch(line))
-            .Select(line => line.TakeWhile(c => c == '#').Count())
-            .ToList();
+        [
+            .. text.Split('\n')
+                .Where(line => Heading().IsMatch(line))
+                .Select(line => line.TakeWhile(c => c == '#').Count()),
+        ];
 
     private static List<string> Links(string text) =>
-        Link().Matches(text).Select(m => m.Groups[1].Value).ToList();
+        [.. Link().Matches(text).Select(m => m.Groups[1].Value)];
 
     private static List<string> Images(string text) =>
-        MarkdownImage()
-            .Matches(text)
-            .Select(m => m.Groups[1].Value)
-            .Concat(HtmlImage().Matches(text).Select(m => m.Groups[1].Value))
-            .ToList();
+        [
+            .. MarkdownImage().Matches(text).Select(m => m.Groups[1].Value),
+            .. HtmlImage().Matches(text).Select(m => m.Groups[1].Value),
+        ];
 
     private static string RepositoryRoot()
     {
@@ -120,7 +120,7 @@ public partial class ReadmeTests
             ?? throw new InvalidOperationException("Repository root not found.");
     }
 
-    [GeneratedRegex(@"^#{1,6} ")]
+    [GeneratedRegex("^#{1,6} ")]
     private static partial Regex Heading();
 
     [GeneratedRegex(@"(?<!!)\[[^\]]*\]\(([^)]+)\)")]
@@ -129,6 +129,10 @@ public partial class ReadmeTests
     [GeneratedRegex(@"!\[[^\]]*\]\(([^)]+)\)")]
     private static partial Regex MarkdownImage();
 
-    [GeneratedRegex(@"<img src=""([^""]+)""")]
+    [GeneratedRegex(
+        """
+        <img src="([^"]+)"
+        """
+    )]
     private static partial Regex HtmlImage();
 }

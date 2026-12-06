@@ -210,7 +210,7 @@ public sealed class PlaceholderNameTests : IAsyncLifetime
         {
             // As stored before the fix, and as the previous migration then classified them.
             await db.Database.ExecuteSqlAsync(
-                $"UPDATE Submissions SET ModelId = {"\"claude-fable-5-1\""}, ModelProvider = 1 WHERE Id = {claude.Id.ToString().ToUpperInvariant()}",
+                $"UPDATE Submissions SET ModelId = '\"claude-fable-5-1\"', ModelProvider = 1 WHERE Id = {claude.Id.ToString().ToUpperInvariant()}",
                 ct
             );
             await db.Database.ExecuteSqlAsync(

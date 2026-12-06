@@ -72,7 +72,7 @@ public class PhoneUploadCryptoTests
             )
         );
         Assert.ThrowsAny<CryptographicException>(() =>
-            PhoneUploadCrypto.Open(key, envelope[..20], aad)
+            PhoneUploadCrypto.Open(key, envelope.AsSpan(..20), aad)
         );
     }
 }

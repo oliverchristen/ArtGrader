@@ -30,7 +30,7 @@ public class PseudonymsTests
     [Fact]
     public void A_number_is_added_when_all_names_are_taken()
     {
-        var name = Pseudonyms.Next(Pseudonyms.All.ToList(), new Random(1));
+        var name = Pseudonyms.Next([.. Pseudonyms.All], new Random(1));
 
         Assert.Matches(@"^\S+ \S+ 2$", name);
     }

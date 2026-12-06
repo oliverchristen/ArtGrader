@@ -237,8 +237,7 @@ public sealed class SelfUpdateTests : IDisposable
         Directory.CreateDirectory(data);
 
         Assert.True(mac.AddToDockOnce(bundle, data));
-        Assert.Single(dock);
-        Assert.Contains("ArtGrader.app", dock[0]);
+        Assert.Contains("ArtGrader.app", Assert.Single(dock));
         Assert.Contains("killall Dock", calls);
 
         dock.Clear();
