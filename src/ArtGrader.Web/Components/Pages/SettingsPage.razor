@@ -40,6 +40,21 @@
         </div>
     </section>
 
+    <section class="sheet">
+        <h2 class="sheet-title">@T("Curriculum")</h2>
+        <p class="sheet-sub">@T("The AI links each criterion to a competence of this curriculum. Criteria that already have a competence keep it.")</p>
+        <div class="choice-grid" role="radiogroup" aria-label="@T("Curriculum")">
+            @foreach (var (kind, name, region) in CurriculumChoices)
+            {
+                var on = Curricula.Current.Kind == kind;
+                <button type="button" role="radio" aria-checked="@(on ? "true" : "false")" class="@($"choice {(on ? "on" : "")}")" @onclick="() => Settings.SaveCurriculum(kind)">
+                    <span class="c-title">@name</span>
+                    <span class="c-text">@region</span>
+                </button>
+            }
+        </div>
+    </section>
+
         <section class="sheet">
             <div class="choice-grid" role="radiogroup" aria-label="@T("AI provider")">
                 <button type="button" role="radio" aria-checked="@(provider == AiProvider.Anthropic)" class="@($"choice {(provider == AiProvider.Anthropic ? "on" : "")}")"
@@ -274,6 +289,13 @@
 </div>
 
 @code {
+    private static IEnumerable<(CurriculumKind Kind, string Name, string Region)> CurriculumChoices =>
+    [
+        (CurriculumKind.Lehrplan21, "Lehrplan 21", T("German-speaking cantons, and Graubünden also in Romansh and Italian")),
+        (CurriculumKind.Per, "Plan d'études romand (PER)", T("French-speaking cantons and the French-speaking parts of Bern, Fribourg and Valais")),
+        (CurriculumKind.PianoDiStudio, "Piano di studio", T("Ticino")),
+    ];
+
     private AiProvider provider;
     /// <summary>The guide for the API key on GitHub, in the app language.</summary>
     private static string KeyGuide =>

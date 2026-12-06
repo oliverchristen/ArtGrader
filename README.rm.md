@@ -17,7 +17,8 @@ Sco IA serva Claude dad Anthropic (cloud) u in model sin l'agen computer (Ollama
 <sub>Tut ils maletgs en quest README: dissegns d'exempel, fatgs cun in program, naginas lavurs vairas da scolaras e
 scolars. Las propostas derivan da Claude Opus 5.5.</sub>
 
-**Fatg per la scola populara svizra.** ArtGrader parta dal stgalim secundar I tenor il Lehrplan 21, da notas da 1 fin 6
+**Fatg per la scola populara svizra.** ArtGrader parta dal stgalim secundar I tenor il Lehrplan 21, il Plan d'études
+romand u il Piano di studio dal Tessin, da notas da 1 fin 6
 (nota = puncts ÷ maximum × 5 + 1), da semesters che cumenzan il 1. d'avust ed il 1. da favrer e da las prescripziuns da
 protecziun da datas dal Volksschulamt Solothurn. Er las instrucziuns a l'IA sa drizzan tenor quai. Per auters pajais,
 chantuns, stgalims da scola u sistems da notas na correspunda ArtGrader forsa betg senza adattaziuns.
@@ -46,10 +47,13 @@ persuna d'instrucziun decida e tge che la scola duess sclerir. Ella s'avra en Ar
      - **Endatar sez:** cumenzar cun ina categoria vida.
 
      Criteris che na sa laschan betg vesair sin ina foto (per exempel «Process ed engaschament») vegnan marcads cun
-     «mo persuna d'instrucziun». Per mintga criteri numna l'IA la cumpetenza correspundenta ord il **Lehrplan 21**
-     (Bildnerisches Gestalten, per exempel «BG.2.B.1 Bildnerische Grundelemente»). Ella tscherna mo ord las
-     12 cumpetenzas dal rom e na po betg inventar in code. In clic sin la cumpetenza l'explitgescha cun agens pleds e
-     maina al text uffizial sin lehrplan.ch (ArtGrader na dastga betg copiar ils texts dal plan d'instrucziun). Tut sa
+     «mo persuna d'instrucziun». Per mintga criteri numna l'IA la cumpetenza correspundenta ord il plan d'instrucziun
+     tschernì en las configuraziuns: **Lehrplan 21** (Bildnerisches Gestalten, per exempel «BG.2.B.1 Bildnerische
+     Grundelemente»), **Plan d'études romand** (Arts visuels, per exempel «A 33 AV») u **Piano di studio** dal Tessin
+     (Educazione visiva ed Educazione alle arti plastiche, per exempel «EV.III.G4»). Senza tscherna sa drizza il plan
+     d'instrucziun tenor la lingua da l'app. L'IA tscherna mo ord las cumpetenzas dal plan d'instrucziun e na po betg
+     inventar in code. In clic sin la cumpetenza l'explitgescha cun agens pleds e maina al text uffizial (ArtGrader na
+     dastga betg copiar ils texts dals plans d'instrucziun). Tut sa
      lascha adattar: formulaziun, urden, pais, cumpetenza. Sch'il material d'instrucziun vegn agiuntà pir suenter ils
      criteris da l'IA, porscha ArtGrader da laschar proponer els da nov. Sch'ils criteris vegnan remplazzads (tras l'IA
      u tras in fegl da valitaziun), resetta ArtGrader suenter in avertiment tut las valitaziuns da la prova: nivels,

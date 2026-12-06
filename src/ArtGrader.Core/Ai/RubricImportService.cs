@@ -117,7 +117,7 @@ public sealed class RubricImportService(IModelGateway claude)
                         Text = criterion.Text.Trim(),
                         Order = criterionIndex++,
                         AssessedBy = criterion.AssessedBy == "teacher" ? AssessedBy.Teacher : AssessedBy.Ai,
-                        Competence = Lehrplan21.Find(criterion.Competence)?.Code,
+                        Competence = Curricula.Current.Find(criterion.Competence)?.Code,
                     });
             }
             if (entity.Criteria.Count > 0)

@@ -16,7 +16,7 @@ public partial class Lehrplan21Tests
         Assert.Equal(codes.Count, codes.Distinct().Count());
         Assert.All(codes, code => Assert.Matches(Code(), code));
         Assert.Contains("BG.2.B.1", codes);
-        Assert.All(Lehrplan21.Competences, c => Assert.False(string.IsNullOrWhiteSpace(c.Aspect + c.Summary)));
+        Assert.All(Lehrplan21.Competences, c => Assert.False(string.IsNullOrWhiteSpace(c.Area + c.Summary)));
     }
 
     [Theory]

@@ -159,5 +159,10 @@
   "Try the demo assignment": "Essayer l'épreuve de démonstration",
   "Five example drawings with finished AI suggestions. You do not need a key for it.": "Cinq dessins d'exemple avec des propositions de l'IA déjà prêtes. Vous n'avez pas besoin de clé pour cela.",
   "Assess without AI": "Évaluer sans IA",
-  "You set every level yourself. The AI only reads data such as criteria and class lists. Where it runs is set in step 1 under ‘AI’.": "Vous fixez vous-même chaque niveau. L'IA lit seulement des données comme les critères et les listes de classe. L'endroit où elle tourne se règle à l'étape 1 sous « IA »."
+  "You set every level yourself. The AI only reads data such as criteria and class lists. Where it runs is set in step 1 under ‘AI’.": "Vous fixez vous-même chaque niveau. L'IA lit seulement des données comme les critères et les listes de classe. L'endroit où elle tourne se règle à l'étape 1 sous « IA ».",
+  "Curriculum": "Plan d'études",
+  "The AI links each criterion to a competence of this curriculum. Criteria that already have a competence keep it.": "L'IA associe chaque critère à une compétence de ce plan d'études. Les critères qui ont déjà une compétence la gardent.",
+  "German-speaking cantons, and Graubünden also in Romansh and Italian": "Cantons germanophones, et les Grisons aussi en romanche et en italien",
+  "French-speaking cantons and the French-speaking parts of Bern, Fribourg and Valais": "Cantons francophones et parties francophones de Berne, Fribourg et du Valais",
+  "Ticino": "Tessin"
 }

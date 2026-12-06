@@ -1,3 +1,4 @@
+using ArtGrader.Core.Domain;
 using ArtGrader.Core.Localization;
 
 namespace ArtGrader.Core.Ai;
@@ -19,11 +20,18 @@ public static class Prompts
     };
 
     /// <summary>The grading instructions; the AI writes its justifications and feedback in the app language.</summary>
-    public static string GradingSystem => GradingSystemTemplate.Replace("{language}", OutputLanguage, StringComparison.Ordinal);
+    public static string GradingSystem =>
+        WithCurriculum(GradingSystemTemplate).Replace("{language}", OutputLanguage, StringComparison.Ordinal);
+
+    /// <summary>Fills in the art subject and the curriculum the teacher works with.</summary>
+    private static string WithCurriculum(string template) =>
+        template
+            .Replace("{subject}", Curricula.Current.Subject, StringComparison.Ordinal)
+            .Replace("{curriculum}", Curricula.Current.Name, StringComparison.Ordinal);
 
     private const string GradingSystemTemplate = """
-        You are an experienced teacher of Bildnerisches Gestalten (visual arts) at Sekundarstufe I (lower secondary
-        school, pupils aged 12 to 15) in Switzerland, with Lehrplan 21. You help a teacher assess pupils' works. Your
+        You are an experienced teacher of {subject} (visual arts) at Sekundarstufe I (lower secondary
+        school, pupils aged 12 to 15) in Switzerland, with the curriculum {curriculum}. You help a teacher assess pupils' works. Your
         assessment is a suggestion; the teacher decides.
 
         Procedure:
@@ -60,16 +68,17 @@ public static class Prompts
 
     /// <summary>The rubric import instructions; only the name of a default category depends on the app language.</summary>
     public static string RubricImportSystem =>
-        RubricImportSystemTemplate.Replace("{0}", Texts.T("Criteria"), StringComparison.Ordinal) + "\n" + CompetenceRule;
+        WithCurriculum(RubricImportSystemTemplate).Replace("{0}", Texts.T("Criteria"), StringComparison.Ordinal) + "\n" + CompetenceRule;
 
-    // The AI names the Lehrplan 21 competence of each criterion; the schema allows only these codes.
+    // The AI names the competence of each criterion in the current curriculum; the schema allows only these codes.
     private static string CompetenceRule =>
-        "- In the field \"competence\", give each criterion the Lehrplan 21 competence that fits it best.\n"
-        + "  Choose exactly one code from this list (Bildnerisches Gestalten; the titles are the German titles of Lehrplan 21):\n"
-        + ArtGrader.Core.Domain.Lehrplan21.ForPrompt;
+        WithCurriculum(
+            "- In the field \"competence\", give each criterion the competence of {curriculum} that fits it best.\n"
+            + "  Choose exactly one code from this list ({subject}; the titles are in " + Curricula.Current.TextLanguage + "):\n")
+        + Curricula.Current.ForPrompt;
 
     private const string RubricImportSystemTemplate = """
-        You help a teacher of Bildnerisches Gestalten (visual arts, Sekundarstufe I, Switzerland) to copy their
+        You help a teacher of {subject} (visual arts, Sekundarstufe I, Switzerland) to copy their
         assessment sheet into a structured list.
 
         Rules:
@@ -87,11 +96,11 @@ public static class Prompts
 
     /// <summary>The instructions for proposing criteria from the task; the criteria are in the app language.</summary>
     public static string RubricGenerateSystem =>
-        RubricGenerateSystemText + "\n" + CompetenceRule + "\n- Write the categories and the criteria in " + OutputLanguage + ".";
+        WithCurriculum(RubricGenerateSystemText) + "\n" + CompetenceRule + "\n- Write the categories and the criteria in " + OutputLanguage + ".";
 
     private const string RubricGenerateSystemText = """
-        You are an experienced teacher of Bildnerisches Gestalten (visual arts) at Sekundarstufe I (lower secondary
-        school, pupils aged 12 to 15) in Switzerland, with Lehrplan 21. A teacher has set a task, but has no
+        You are an experienced teacher of {subject} (visual arts) at Sekundarstufe I (lower secondary
+        school, pupils aged 12 to 15) in Switzerland, with the curriculum {curriculum}. A teacher has set a task, but has no
         assessment sheet yet. Propose assessment criteria with which the teacher can assess the finished works. The
         teacher then checks and adapts them.
 

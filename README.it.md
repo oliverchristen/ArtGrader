@@ -16,7 +16,8 @@ Come IA si usa Claude di Anthropic (cloud) oppure un modello sul tuo computer (O
 <sub>Tutte le immagini di questo README: disegni di esempio creati con un programma, non veri lavori di allievi. Le
 proposte vengono da Claude Opus 5.5.</sub>
 
-**Fatto per la scuola dell'obbligo svizzera.** ArtGrader parte dal livello secondario I secondo il Lehrplan 21, da
+**Fatto per la scuola dell'obbligo svizzera.** ArtGrader parte dal livello secondario I secondo il Piano di studio
+ticinese, il Lehrplan 21 o il Plan d'études romand, da
 note da 1 a 6 (nota = punti ÷ massimo × 5 + 1), da semestri che iniziano il 1° agosto e il 1° febbraio e dalle regole
 sulla protezione dei dati del Volksschulamt Solothurn. Anche le istruzioni all'IA seguono queste regole. Per altri
 paesi, cantoni, livelli scolastici o sistemi di note, ArtGrader quindi può non andare bene senza modifiche.
@@ -44,10 +45,12 @@ docente e che cosa la scuola dovrebbe chiarire. Si apre in ArtGrader in
      - **Inserire da sé:** inizia con una categoria vuota.
 
      I criteri che non si vedono su una foto (per esempio «Processo e impegno») sono segnati «solo docente». Per ogni
-     criterio l'IA indica la competenza corrispondente del **Lehrplan 21** (Bildnerisches Gestalten, per esempio
-     «BG.2.B.1 Bildnerische Grundelemente»). Sceglie solo tra le 12 competenze della materia e non può inventare un
-     codice. Un clic sulla competenza la spiega con parole nostre e porta al testo ufficiale su lehrplan.ch (ArtGrader
-     non può riprendere i testi del piano di studio). Tutto si può cambiare: formulazione, ordine, peso, competenza. Se
+     criterio l'IA indica la competenza corrispondente del piano di studio scelto nelle impostazioni: **Piano di
+     studio** ticinese (Educazione visiva ed Educazione alle arti plastiche, per esempio «EV.III.G4»), **Lehrplan 21**
+     (Bildnerisches Gestalten, per esempio «BG.2.B.1 Bildnerische Grundelemente») o **Plan d'études romand** (Arts
+     visuels, per esempio «A 33 AV»). Senza una scelta, il piano di studio segue la lingua dell'app. L'IA sceglie solo
+     tra le competenze del piano di studio e non può inventare un codice. Un clic sulla competenza la spiega con
+     parole nostre e porta al testo ufficiale (ArtGrader non può riprendere i testi dei piani di studio). Tutto si può cambiare: formulazione, ordine, peso, competenza. Se
      il materiale didattico arriva dopo i criteri dell'IA, ArtGrader propone di farli suggerire di nuovo. Se sostituisci
      i criteri (con l'IA o con una griglia di valutazione), ArtGrader, dopo un avviso, azzera tutte le valutazioni
      della prova: livelli, commenti e note appartengono ai vecchi criteri. Foto e nomi restano. Se cambi a mano

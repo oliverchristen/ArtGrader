@@ -59,7 +59,7 @@ public sealed class RubricCriterion
     public AssessedBy AssessedBy { get; set; } = AssessedBy.Ai;
     public int Order { get; set; }
 
-    /// <summary>The Lehrplan 21 competence the criterion belongs to, as its code, for example «BG.2.B.1». See <see cref="Lehrplan21"/>.</summary>
+    /// <summary>The curriculum competence the criterion belongs to, as its code, for example «BG.2.B.1». See <see cref="Curricula"/>.</summary>
     public string? Competence { get; set; }
 }
 

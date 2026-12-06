@@ -179,7 +179,7 @@
                 {
                     var teacher = criterion.AssessedBy == AssessedBy.Teacher;
                     var index = category.Criteria.IndexOf(criterion);
-                    var competence = Lehrplan21.Find(criterion.Competence);
+                    var competence = Curricula.Find(criterion.Competence);
                     var panel = competencePanels.GetValueOrDefault(criterion.Id);
                     var open = competencePanels.ContainsKey(criterion.Id);
                     <div class="@($"criterion {(teacher ? "teacher" : "")}")" @key="criterion.Id">
@@ -213,14 +213,14 @@
                                 <button type="button" class="competence-chip" aria-expanded="@(open ? "true" : "false")"
                                         title="@T("What does this competence mean?")" @onclick="() => ToggleCompetence(criterion, CompetencePanel.Explain)">
                                     <MudIcon Icon="@Icons.Material.Outlined.School" Size="Size.Small" />
-                                    <span><b>@competence.Code</b> @competence.Aspect</span>
+                                    <span><b>@competence.Code</b> @competence.Area</span>
                                     <MudIcon Icon="@(open ? Icons.Material.Outlined.ExpandLess : Icons.Material.Outlined.ExpandMore)" Size="Size.Small" />
                                 </button>
                             }
                             else
                             {
                                 <button type="button" class="competence-chip empty" aria-expanded="@(open ? "true" : "false")"
-                                        title="@T("Lehrplan 21 competence")" @onclick="() => ToggleCompetence(criterion, CompetencePanel.Pick)">
+                                        title="@T("Competence in the curriculum")" @onclick="() => ToggleCompetence(criterion, CompetencePanel.Pick)">
                                     <MudIcon Icon="@Icons.Material.Outlined.Add" Size="Size.Small" />
                                     <span>@T("Competence")</span>
                                 </button>
@@ -232,7 +232,7 @@
                                 <b>@competence.Summary</b>
                                 <p>@competence.Description</p>
                                 <div class="competence-actions">
-                                    <a href="@competence.Url" target="_blank" rel="noopener">@T("Read the official text in Lehrplan 21")</a>
+                                    <a href="@competence.Url" target="_blank" rel="noopener">@T("Read the official text")</a>
                                     <button type="button" @onclick="() => competencePanels[criterion.Id] = CompetencePanel.Pick">@T("Choose another competence")</button>
                                     <button type="button" class="quiet" @onclick="() => SetCompetence(criterion, null)">@T("Remove")</button>
                                 </div>
@@ -240,15 +240,15 @@
                         }
                         else if (open && panel == CompetencePanel.Pick)
                         {
-                            <div class="competence-panel" role="listbox" aria-label="@T("Lehrplan 21 competence")">
-                                @foreach (var option in Lehrplan21.Competences)
+                            <div class="competence-panel" role="listbox" aria-label="@T("Competence in the curriculum")">
+                                @foreach (var option in Curricula.Current.Competences)
                                 {
                                     var chosen = option.Code == competence?.Code;
                                     <button type="button" role="option" aria-selected="@(chosen ? "true" : "false")"
                                             class="@(chosen ? "competence-option on" : "competence-option")"
                                             @onclick="() => SetCompetence(criterion, option.Code)">
                                         <b>@option.Code</b>
-                                        <span>@option.Aspect: @option.Summary</span>
+                                        <span>@option.Area: @option.Summary</span>
                                     </button>
                                 }
                                 <div class="competence-actions">

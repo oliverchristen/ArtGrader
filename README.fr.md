@@ -16,7 +16,8 @@ L'IA est Claude d'Anthropic (cloud) ou un modèle sur votre propre ordinateur (O
 <sub>Toutes les images de ce README : des dessins d'exemple créés par un programme, pas de vrais travaux d'élèves. Les
 propositions viennent de Claude Opus 5.5.</sub>
 
-**Conçu pour l'école obligatoire suisse.** ArtGrader part du secondaire I selon le Lehrplan 21, de notes de 1 à 6
+**Conçu pour l'école obligatoire suisse.** ArtGrader part du secondaire I selon le Plan d'études romand, le Lehrplan
+21 ou le Piano di studio tessinois, de notes de 1 à 6
 (note = points ÷ maximum × 5 + 1), de semestres qui commencent le 1er août et le 1er février, et des règles de
 protection des données du Volksschulamt Solothurn. Les instructions données à l'IA les suivent aussi. Pour d'autres
 pays, cantons, degrés scolaires ou systèmes de notes, ArtGrader ne convient donc peut-être pas sans adaptations.
@@ -45,11 +46,13 @@ décide et ce que l'école devrait clarifier. Il s'ouvre dans ArtGrader sous
      - **Saisir soi-même :** commencez avec une catégorie vide.
 
      Les critères qui ne se voient pas sur une photo (par exemple « Processus et engagement ») sont marqués
-     « enseignant·e uniquement ». Pour chaque critère, l'IA indique la compétence correspondante du **Lehrplan 21**
-     (Bildnerisches Gestalten, par exemple « BG.2.B.1 Bildnerische Grundelemente »). Elle choisit uniquement parmi les
-     12 compétences de la branche et ne peut pas inventer de code. Un clic sur la compétence l'explique avec nos propres
-     mots et renvoie au texte officiel sur lehrplan.ch (ArtGrader n'a pas le droit de reprendre les textes du plan
-     d'études). Tout peut être modifié : formulation, ordre, pondération, compétence. Si le matériel pédagogique est
+     « enseignant·e uniquement ». Pour chaque critère, l'IA indique la compétence correspondante du plan d'études
+     choisi dans les réglages : **Plan d'études romand** (Arts visuels, par exemple « A 33 AV »), **Lehrplan 21**
+     (Bildnerisches Gestalten, par exemple « BG.2.B.1 Bildnerische Grundelemente ») ou **Piano di studio** tessinois
+     (Educazione visiva et Educazione alle arti plastiche, par exemple « EV.III.G4 »). Sans choix, le plan d'études
+     suit la langue de l'application. L'IA choisit uniquement parmi les compétences du plan d'études et ne peut pas
+     inventer de code. Un clic sur la compétence l'explique avec nos propres mots et renvoie au texte officiel
+     (ArtGrader n'a pas le droit de reprendre les textes des plans d'études). Tout peut être modifié : formulation, ordre, pondération, compétence. Si le matériel pédagogique est
      ajouté après les critères de l'IA, ArtGrader propose de les faire proposer à nouveau. Si les critères sont
      remplacés (par l'IA ou par une grille d'évaluation), ArtGrader réinitialise, après un avertissement, toutes les
      évaluations de l'épreuve : niveaux, commentaires et notes appartiennent aux anciens critères. Les photos et les

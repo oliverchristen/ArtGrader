@@ -14,7 +14,8 @@ The AI is Claude by Anthropic (cloud) or a model on your own computer (Ollama). 
 <sub>All images in this README: sample drawings made with a program, not real student works. The suggestions come
 from Claude Opus 5.5.</sub>
 
-**Built for Swiss compulsory school.** ArtGrader assumes lower secondary school under Lehrplan 21, grades from 1 to 6
+**Built for Swiss compulsory school.** ArtGrader assumes lower secondary school under Lehrplan 21, the Plan d'études
+romand or the Ticino Piano di studio, grades from 1 to 6
 (grade = points ÷ maximum × 5 + 1), semesters starting on 1 August and 1 February, and the data protection rules of
 the Volksschulamt Solothurn. The instructions to the AI follow them too. For other countries, cantons, school levels
 or grading systems, ArtGrader may therefore not fit without changes.
@@ -42,10 +43,12 @@ which data goes where, why the teacher decides and what the school should clarif
      - **Enter yourself:** start with an empty category.
 
      Criteria that cannot be seen on a photo (for example «Process and commitment») are marked «teacher only». For
-     each criterion the AI names the matching competence from **Lehrplan 21** (Bildnerisches Gestalten, for example
-     «BG.2.B.1 Bildnerische Grundelemente»). It chooses only from the 12 competences of the subject and cannot make
-     up a code. A click on the competence explains it in our own words and links to the official text on
-     lehrplan.ch (ArtGrader may not copy the texts of the curriculum). Everything can be changed: wording, order,
+     each criterion the AI names the matching competence from the curriculum chosen in the settings: **Lehrplan 21**
+     (Bildnerisches Gestalten, for example «BG.2.B.1 Bildnerische Grundelemente»), the **Plan d'études romand** (Arts
+     visuels, for example «A 33 AV») or the Ticino **Piano di studio** (Educazione visiva and Educazione alle arti
+     plastiche, for example «EV.III.G4»). Without a choice, the curriculum follows the language of the app. The AI
+     chooses only from the competences of the curriculum and cannot make up a code. A click on the competence explains
+     it in our own words and links to the official text (ArtGrader may not copy the texts of the curricula). Everything can be changed: wording, order,
      weight, competence. If the teaching material is added after the AI criteria, ArtGrader offers to have them
      suggested again. If the criteria are replaced (by the AI or an assessment sheet), ArtGrader resets all
      assessments of the assignment after a warning: levels, comments and grades belong to the old criteria. Photos

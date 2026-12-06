@@ -20,7 +20,7 @@ internal static class Schemas
                                     {
                                         ["text"] = Str(),
                                         ["assessedBy"] = Enum("ai", "teacher"),
-                                        ["competence"] = Enum([.. Lehrplan21.Competences.Select(c => c.Code)]),
+                                        ["competence"] = Enum([.. Curricula.Current.Competences.Select(c => c.Code)]),
                                     })),
                         })),
             });

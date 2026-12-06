@@ -14,7 +14,8 @@ und **macOS** (Intel und Apple Silicon). Alle Daten bleiben auf dem eigenen Comp
 <sub>Alle Bilder in diesem README: Beispielzeichnungen, mit dem Programm erzeugt, keine echten Schülerarbeiten. Die
 Vorschläge stammen von Claude Opus 5.5.</sub>
 
-**Gebaut für die Schweizer Volksschule.** ArtGrader geht von der Sekundarstufe I nach Lehrplan 21 aus, von Noten
+**Gebaut für die Schweizer Volksschule.** ArtGrader geht von der Sekundarstufe I nach Lehrplan 21, Plan d'études
+romand oder Tessiner Piano di studio aus, von Noten
 1 bis 6 (Note = Punkte ÷ Maximum × 5 + 1), von Semestern ab 1. August und 1. Februar und von den Vorgaben zum
 Datenschutz des Volksschulamts Solothurn. Auch die Anweisungen an die KI sind darauf ausgerichtet. Für andere
 Länder, Kantone, Schulstufen oder Notensysteme passt ArtGrader deshalb möglicherweise nicht ohne Anpassungen.
@@ -42,11 +43,13 @@ gehen, warum die Lehrperson entscheidet und was die Schule klären sollte. Sie �
      - **Selbst erfassen:** mit einer leeren Kategorie beginnen.
 
      Kriterien, die man auf einem Foto nicht sehen kann (z. B. «Prozess und Engagement»), werden als «nur
-     Lehrperson» markiert. Zu jedem Kriterium nennt die KI die passende Kompetenz aus dem **Lehrplan 21**
-     (Bildnerisches Gestalten, zum Beispiel «BG.2.B.1 Bildnerische Grundelemente»). Sie wählt nur aus den
-     12 Kompetenzen des Fachs und kann keinen Code erfinden. Ein Klick auf die Kompetenz erklärt sie in eigenen
-     Worten und verlinkt den offiziellen Text auf lehrplan.ch (die Texte des Lehrplans darf ArtGrader nicht
-     übernehmen). Alles lässt sich anpassen: Wortlaut, Reihenfolge,
+     Lehrperson» markiert. Zu jedem Kriterium nennt die KI die passende Kompetenz aus dem Lehrplan, der in den
+     Einstellungen gewählt ist: **Lehrplan 21** (Bildnerisches Gestalten, zum Beispiel «BG.2.B.1 Bildnerische
+     Grundelemente»), **Plan d'études romand** (Arts visuels, zum Beispiel «A 33 AV») oder Tessiner **Piano di
+     studio** (Educazione visiva und Educazione alle arti plastiche, zum Beispiel «EV.III.G4»). Ohne Wahl richtet sich
+     der Lehrplan nach der Sprache der App. Die KI wählt nur aus den Kompetenzen des Lehrplans und kann keinen Code
+     erfinden. Ein Klick auf die Kompetenz erklärt sie in eigenen Worten und verlinkt den offiziellen Text (die Texte
+     der Lehrpläne darf ArtGrader nicht übernehmen). Alles lässt sich anpassen: Wortlaut, Reihenfolge,
      Gewicht, Kompetenz. Kommt das Unterrichtsmaterial erst nach den KI-Kriterien dazu, bietet ArtGrader an, sie neu
      vorschlagen zu lassen. Ersetzt man die Kriterien (durch die KI oder einen Beurteilungsbogen), setzt ArtGrader
      nach einer Warnung alle Bewertungen der Prüfung zurück: Stufen, Kommentare und Noten gehören zu den alten

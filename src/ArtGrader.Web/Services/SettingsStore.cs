@@ -29,6 +29,7 @@ public sealed class SettingsStore : IAiSettingsSource, IUpdatePreferences
         protector = protection.CreateProtector("ArtGrader.ApiKey");
         stored = Load();
         ApplyLanguage(stored.Language);
+        Curricula.Chosen = stored.Curriculum;
     }
 
     public event Action? Changed;
@@ -59,6 +60,20 @@ public sealed class SettingsStore : IAiSettingsSource, IUpdatePreferences
             Persist();
         }
         ApplyLanguage(language);
+        Changed?.Invoke();
+    }
+
+    /// <summary>The curriculum the teacher chose; null follows the language. See <see cref="Curricula"/>.</summary>
+    public CurriculumKind? Curriculum => stored.Curriculum;
+
+    public void SaveCurriculum(CurriculumKind curriculum)
+    {
+        lock (gate)
+        {
+            stored = stored with { Curriculum = curriculum };
+            Persist();
+        }
+        Curricula.Chosen = curriculum;
         Changed?.Invoke();
     }
 
@@ -262,6 +277,7 @@ public sealed class SettingsStore : IAiSettingsSource, IUpdatePreferences
         public string? OllamaModel { get; init; }
         public List<string> RedactTerms { get; init; } = [];
         public AppLanguage Language { get; init; } = AppLanguage.De;
+        public CurriculumKind? Curriculum { get; init; }
         [JsonConverter(typeof(ThemeConverter))]
         public AppTheme Theme { get; init; } = AppTheme.Atelier;
         public bool ExportPoints { get; init; } = true;
