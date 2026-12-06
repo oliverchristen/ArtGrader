@@ -11,6 +11,8 @@
 
   <PropertyGroup Condition="$(RuntimeIdentifier.StartsWith('win'))">
     <OutputType>WinExe</OutputType>
+    <!-- Made from wwwroot/favicon.svg, as build/mac/AppIcon.icns. Windows shows it in Explorer, the Start menu and the taskbar. -->
+    <ApplicationIcon>ArtGrader.ico</ApplicationIcon>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(RuntimeIdentifier)' != ''">
