@@ -70,7 +70,7 @@ internal sealed class RecordingGateway : IModelGateway
     public Task<ModelJsonResponse> CompleteJsonAsync(ModelJsonRequest request, CancellationToken cancellationToken)
     {
         LastRequest = request;
-        const string json = """{"description":"x","criteria":[{"criterionId":"K1","level":"erfuellt","justification":"j","confidence":"hoch"}],"overallComment":"o","strengths":[],"nextSteps":[]}""";
+        const string json = """{"description":"x","criteria":[{"criterionId":"K1","level":"met","justification":"j","confidence":"high"}],"overallComment":"o","strengths":[],"nextSteps":[]}""";
         return Task.FromResult(new ModelJsonResponse(json, "m", new ModelUsage(0, 0, 0, 0)));
     }
 }
@@ -96,7 +96,7 @@ public class LocalOnlyRoutingTests
     }
 
     private static ModelJsonRequest Request(bool localOnly) =>
-        new("System", [new TextPart("Aufgabe")], [new TextPart("Bild")], new JsonObject { ["type"] = "object" }, LocalOnly: localOnly);
+        new("System", [new TextPart("Task")], [new TextPart("Image")], new JsonObject { ["type"] = "object" }, LocalOnly: localOnly);
 
     private static (RoutingModelGateway Gateway, FakeOllama Ollama) Create(string? ollamaModel)
     {

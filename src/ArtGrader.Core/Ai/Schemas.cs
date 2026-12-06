@@ -29,18 +29,18 @@ internal static class Schemas
         Obj(
             new JsonObject
             {
-                ["description"] = Str("Kurze sachliche Beschreibung dessen, was auf den Fotos zu sehen ist (2-4 Sätze)."),
+                ["description"] = Str("A short, factual description of what the photos show (2 to 4 sentences)."),
                 ["criteria"] = Arr(
                     Obj(
                         new JsonObject
                         {
                             ["criterionId"] = Str(),
-                            ["level"] = Enum("uebertroffen", "erfuellt", "teilweise", "nicht"),
-                            ["between"] = Bool("true: die Arbeit liegt zwischen «level» und der nächsthöheren Stufe."),
+                            ["level"] = Enum("exceeded", "met", "partly", "not"),
+                            ["between"] = Bool("true: the work is between \"level\" and the next higher level."),
                             ["justification"] = Str(),
-                            ["confidence"] = Enum("hoch", "mittel", "tief"),
+                            ["confidence"] = Enum("high", "medium", "low"),
                         })),
-                ["overallComment"] = Str("Gesamtrückmeldung an die Schülerin oder den Schüler, 2-4 Sätze."),
+                ["overallComment"] = Str("Overall feedback to the pupil, 2 to 4 sentences."),
                 ["strengths"] = Arr(Str()),
                 ["nextSteps"] = Arr(Str()),
             });

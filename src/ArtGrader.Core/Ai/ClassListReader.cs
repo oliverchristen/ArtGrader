@@ -13,11 +13,11 @@ namespace ArtGrader.Core.Ai;
 public sealed class ClassListReader(OllamaGateway ollama, IAiSettingsSource settings)
 {
     private const string System = """
-        Du liest eine Klassenliste von einem Foto ab, damit eine Lehrperson die Namen nicht abtippen muss.
-        Gib die Namen der Schülerinnen und Schüler in der Reihenfolge der Liste zurück, jeden Namen genau so, wie er
-        geschrieben ist: Vorname und Nachname, wie sie auf der Liste stehen.
-        Keine Überschriften, Klassenbezeichnungen, Daten, Nummern, Namen von Lehrpersonen oder andere Angaben.
-        Wenn du keine Namen lesen kannst, gib eine leere Liste zurück.
+        You read a class list from a photo, so that a teacher does not have to type the names.
+        Return the names of the pupils in the order of the list, each name exactly as it is written: first name and
+        last name, as they are on the list.
+        No headings, class names, dates, numbers, names of teachers or other information.
+        If you cannot read any names, return an empty list.
         """;
 
     public async Task<string?> AvailableModelAsync(CancellationToken cancellationToken)
@@ -42,7 +42,7 @@ public sealed class ClassListReader(OllamaGateway ollama, IAiSettingsSource sett
             new ModelJsonRequest(
                 System,
                 [],
-                [new ImagePart(jpeg), new TextPart("Lies die Namen von dieser Klassenliste ab.")],
+                [new ImagePart(jpeg), new TextPart("Read the names from this class list.")],
                 Schema(),
                 MaxTokens: 2000,
                 Quick: true,
@@ -51,7 +51,7 @@ public sealed class ClassListReader(OllamaGateway ollama, IAiSettingsSource sett
             cancellationToken);
         try
         {
-            var names = JsonNode.Parse(response.Json)?["namen"]?.AsArray() ?? [];
+            var names = JsonNode.Parse(response.Json)?["names"]?.AsArray() ?? [];
             return ClassList.Parse(string.Join("\n", names.Select(n => (string?)n ?? "")));
         }
         catch (Exception ex) when (ex is JsonException or InvalidOperationException)
@@ -65,9 +65,9 @@ public sealed class ClassListReader(OllamaGateway ollama, IAiSettingsSource sett
         ["type"] = "object",
         ["properties"] = new JsonObject
         {
-            ["namen"] = new JsonObject { ["type"] = "array", ["items"] = new JsonObject { ["type"] = "string" } },
+            ["names"] = new JsonObject { ["type"] = "array", ["items"] = new JsonObject { ["type"] = "string" } },
         },
-        ["required"] = new JsonArray("namen"),
+        ["required"] = new JsonArray("names"),
         ["additionalProperties"] = false,
     };
 }

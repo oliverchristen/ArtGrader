@@ -42,8 +42,8 @@ public class RubricGenerationTests
         Assert.Equal(Prompts.RubricGenerateSystem, request.SystemPrompt);
         Assert.True(request.LocalOnly);
         var texts = request.SharedContext.OfType<TextPart>().Select(t => t.Text).ToList();
-        Assert.Contains(texts, t => t.Contains("<aufgabe>", StringComparison.Ordinal) && t.Contains("Stadt von oben", StringComparison.Ordinal));
-        Assert.Contains(texts, t => t.Contains("<unterrichtsmaterial>", StringComparison.Ordinal) && t.Contains("Fluchtpunkt", StringComparison.Ordinal));
+        Assert.Contains(texts, t => t.Contains("<task>", StringComparison.Ordinal) && t.Contains("Stadt von oben", StringComparison.Ordinal));
+        Assert.Contains(texts, t => t.Contains("<teaching_material>", StringComparison.Ordinal) && t.Contains("Fluchtpunkt", StringComparison.Ordinal));
         Assert.Same(page, request.SharedContext.OfType<ImagePart>().Single().Jpeg);
     }
 
@@ -62,6 +62,6 @@ public class RubricGenerationTests
     public void The_ai_is_told_to_mark_what_a_photo_cannot_show_for_the_teacher()
     {
         Assert.Contains("teacher", Prompts.RubricGenerateSystem, StringComparison.Ordinal);
-        Assert.Contains("Foto", Prompts.RubricGenerateSystem, StringComparison.Ordinal);
+        Assert.Contains("photo", Prompts.RubricGenerateSystem, StringComparison.Ordinal);
     }
 }

@@ -35,7 +35,7 @@ public class OllamaGatewayTests
     private const string Ok = """{"message":{"role":"assistant","content":"{\"ok\":true}"},"done_reason":"stop","prompt_eval_count":1200,"eval_count":300}""";
 
     private static ModelJsonRequest Request(params ContentPart[] content) =>
-        new("System", [new TextPart("Aufgabe")], content, new JsonObject { ["type"] = "object" });
+        new("System", [new TextPart("Task")], content, new JsonObject { ["type"] = "object" });
 
     [Theory]
     [InlineData("http://localhost:11434", true)]
@@ -80,7 +80,7 @@ public class OllamaGatewayTests
         var fake = new FakeOllama((HttpStatusCode.OK, Ok));
         var gateway = new OllamaGateway(new HttpClient(fake), new Settings());
 
-        var response = await gateway.CompleteJsonAsync(Request(new TextPart("Bild 1 von 1:"), new ImagePart([1, 2, 3])), TestContext.Current.CancellationToken);
+        var response = await gateway.CompleteJsonAsync(Request(new TextPart("Image 1 of 1:"), new ImagePart([1, 2, 3])), TestContext.Current.CancellationToken);
 
         var body = fake.Requests.Single();
         Assert.Equal("qwen3-vl:32b", body["model"]!.GetValue<string>());
@@ -89,7 +89,7 @@ public class OllamaGatewayTests
         Assert.Equal("object", body["format"]!["type"]!.GetValue<string>());
         var user = body["messages"]![1]!;
         Assert.Equal(Convert.ToBase64String([1, 2, 3]), user["images"]![0]!.GetValue<string>());
-        Assert.Contains("Aufgabe", user["content"]!.GetValue<string>());
+        Assert.Contains("Task", user["content"]!.GetValue<string>());
         Assert.Equal("""{"ok":true}""", response.Json);
         Assert.Equal(1200, response.Usage.InputTokens);
     }

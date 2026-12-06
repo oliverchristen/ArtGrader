@@ -65,18 +65,18 @@ public static class GradingResponseValidator
     private static Level ParseLevel(string? level) =>
         level?.Trim().ToLowerInvariant() switch
         {
-            "uebertroffen" => Level.Exceeded,
-            "erfuellt" => Level.Met,
-            "teilweise" => Level.PartlyMet,
-            "nicht" => Level.NotMet,
+            "exceeded" => Level.Exceeded,
+            "met" => Level.Met,
+            "partly" => Level.PartlyMet,
+            "not" => Level.NotMet,
             _ => throw new ModelException(T("The AI returned an invalid level ‘{0}’. Please assess again.", level)),
         };
 
     private static Confidence ParseConfidence(string? confidence) =>
         confidence?.Trim().ToLowerInvariant() switch
         {
-            "hoch" => Confidence.High,
-            "tief" => Confidence.Low,
+            "high" => Confidence.High,
+            "low" => Confidence.Low,
             _ => Confidence.Medium,
         };
 

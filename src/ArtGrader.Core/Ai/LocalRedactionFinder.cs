@@ -31,19 +31,22 @@ public sealed class LocalRedactionFinder(OllamaGateway ollama, IAiSettingsSource
         return model;
     }
 
-    private const string System = """
-        Du hilfst einer Lehrperson, ein Dokument für den Unterricht zu anonymisieren, bevor es an eine KI geht.
-        Finde alle Stellen, die auf die Schule oder auf Personen hinweisen: Name der Schule oder des Schulhauses,
-        Ort oder Gemeinde der Schule, Namen und Kürzel von Lehrpersonen, Namen von Schülerinnen und Schülern,
-        Klassenbezeichnungen (zum Beispiel «2b»), Adressen, E-Mail-Adressen, Telefonnummern und Webadressen.
+    /// <summary>The instructions; the AI names its reasons in the app language, because the teacher reads them.</summary>
+    private static string System => SystemTemplate.Replace("{language}", Prompts.OutputLanguage, StringComparison.Ordinal);
 
-        Keine Treffer sind: Inhalte der Aufgabe, Fachbegriffe, Beurteilungskriterien, Jahreszahlen, Namen und Kürzel
-        von Schulfächern (zum Beispiel «BG» für Bildnerisches Gestalten, «TTG», «NMG») und allgemeine Wörter wie
-        «Schülerin», «Lehrperson», «Klasse» oder «Name».
+    private const string SystemTemplate = """
+        You help a teacher to make a document for school anonymous before it goes to an AI.
+        Find all passages that point to the school or to persons: the name of the school or of the school building,
+        the place or municipality of the school, names and initials of teachers, names of pupils, names of classes
+        (for example «2b»), addresses, e-mail addresses, telephone numbers and web addresses.
 
-        Gib jede Stelle genau so zurück, wie sie im Text steht, mit gleicher Schreibweise und ohne zusätzliche Wörter.
-        Nenne zu jeder Stelle kurz den Grund, zum Beispiel «Schulhaus», «Ort», «Lehrperson».
-        Wenn es keine solchen Stellen gibt, gib eine leere Liste zurück.
+        These are not passages to find: the content of the task, technical terms, assessment criteria, years, names
+        and abbreviations of school subjects (for example «BG» for Bildnerisches Gestalten, «TTG», «NMG») and general
+        words such as «Schülerin», «Lehrperson», «Klasse», «élève», «classe» or «Name».
+
+        Return each passage exactly as it is in the text, with the same spelling and without additional words.
+        Give a short reason for each passage, in {language}, for example "school building", "place", "teacher".
+        If there are no such passages, return an empty list.
         """;
 
     public async Task<IReadOnlyList<(string Text, string Reason)>> FindAsync(string text, CancellationToken cancellationToken)
@@ -59,7 +62,7 @@ public sealed class LocalRedactionFinder(OllamaGateway ollama, IAiSettingsSource
             new ModelJsonRequest(
                 System,
                 [],
-                [new TextPart("<dokument>\n" + document + "\n</dokument>")],
+                [new TextPart("<document>\n" + document + "\n</document>")],
                 Schema(),
                 MaxTokens: 2000,
                 Quick: true,
@@ -69,9 +72,9 @@ public sealed class LocalRedactionFinder(OllamaGateway ollama, IAiSettingsSource
 
         try
         {
-            var passages = JsonNode.Parse(response.Json)?["stellen"]?.AsArray() ?? [];
+            var passages = JsonNode.Parse(response.Json)?["passages"]?.AsArray() ?? [];
             return passages
-                .Select(p => ((string?)p?["text"] ?? "", (string?)p?["grund"] ?? ""))
+                .Select(p => ((string?)p?["text"] ?? "", (string?)p?["reason"] ?? ""))
                 .Where(p => p.Item1.Trim().Length >= 2 && text.Contains(p.Item1.Trim(), StringComparison.OrdinalIgnoreCase))
                 .Select(p => (p.Item1.Trim(), p.Item2.Trim()))
                 .ToList();
@@ -87,7 +90,7 @@ public sealed class LocalRedactionFinder(OllamaGateway ollama, IAiSettingsSource
         ["type"] = "object",
         ["properties"] = new JsonObject
         {
-            ["stellen"] = new JsonObject
+            ["passages"] = new JsonObject
             {
                 ["type"] = "array",
                 ["items"] = new JsonObject
@@ -96,14 +99,14 @@ public sealed class LocalRedactionFinder(OllamaGateway ollama, IAiSettingsSource
                     ["properties"] = new JsonObject
                     {
                         ["text"] = new JsonObject { ["type"] = "string" },
-                        ["grund"] = new JsonObject { ["type"] = "string" },
+                        ["reason"] = new JsonObject { ["type"] = "string" },
                     },
-                    ["required"] = new JsonArray("text", "grund"),
+                    ["required"] = new JsonArray("text", "reason"),
                     ["additionalProperties"] = false,
                 },
             },
         },
-        ["required"] = new JsonArray("stellen"),
+        ["required"] = new JsonArray("passages"),
         ["additionalProperties"] = false,
     };
 }

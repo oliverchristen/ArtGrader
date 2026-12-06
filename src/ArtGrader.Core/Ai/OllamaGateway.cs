@@ -38,7 +38,7 @@ public sealed class OllamaGateway(HttpClient http, IAiSettingsSource settingsSou
                     break;
                 case ImagePart image:
                     images.Add(Convert.ToBase64String(image.Jpeg));
-                    text.Append($"[Bild {images.Count} ist angehängt]\n\n");
+                    text.Append($"[Image {images.Count} is attached]\n\n");
                     break;
             }
         }

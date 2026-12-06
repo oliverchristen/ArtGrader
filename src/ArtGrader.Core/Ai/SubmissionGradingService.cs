@@ -68,7 +68,7 @@ public sealed class SubmissionGradingService(IModelGateway claude)
                 new MemoryStream(images[i]),
                 ImagePreprocessor.ModelMaxSide,
                 cancellationToken);
-            content.Add(new TextPart($"Bild {i + 1} von {images.Count}:"));
+            content.Add(new TextPart($"Image {i + 1} of {images.Count}:"));
             content.Add(new ImagePart(jpeg));
         }
         content.Add(new TextPart(Prompts.GradingInstruction(images.Count)));
@@ -82,8 +82,8 @@ public sealed class SubmissionGradingService(IModelGateway claude)
     }
 
     private const string LessonNote =
-        "Das Unterrichtsmaterial zeigt, was im Unterricht behandelt wurde. Nutze es nur als Hintergrund, "
-            + "um die Kriterien richtig zu verstehen. Beurteile ausschliesslich nach den Kriterien.";
+        "The teaching material shows what the lessons covered. Use it only as background, "
+            + "to understand the criteria correctly. Assess only against the criteria.";
 
     public static IReadOnlyDictionary<string, Guid> CriterionKeys(IReadOnlyList<GradingCriterion> criteria) =>
         criteria.Select((c, i) => (Key: $"K{i + 1}", c.Id)).ToDictionary(x => x.Key, x => x.Id);
@@ -93,17 +93,17 @@ public sealed class SubmissionGradingService(IModelGateway claude)
         var parts = new List<ContentPart>();
         for (var i = 0; i < context.ExercisePages.Count; i++)
         {
-            parts.Add(new TextPart($"Aufgabenblatt, Seite {i + 1} von {context.ExercisePages.Count}:"));
+            parts.Add(new TextPart($"Task sheet, page {i + 1} of {context.ExercisePages.Count}:"));
             parts.Add(new ImagePart(context.ExercisePages[i]));
         }
         if (!string.IsNullOrWhiteSpace(context.ExerciseText))
         {
-            parts.Add(new TextPart("<aufgabe>\n" + context.ExerciseText.Trim() + "\n</aufgabe>"));
+            parts.Add(new TextPart("<task>\n" + context.ExerciseText.Trim() + "\n</task>"));
         }
         var lessonPages = context.LessonPages ?? [];
         for (var i = 0; i < lessonPages.Count; i++)
         {
-            parts.Add(new TextPart($"Unterrichtsmaterial, Seite {i + 1} von {lessonPages.Count}:"));
+            parts.Add(new TextPart($"Teaching material, page {i + 1} of {lessonPages.Count}:"));
             parts.Add(new ImagePart(lessonPages[i]));
         }
         if (lessonPages.Count > 0 && string.IsNullOrWhiteSpace(context.LessonText))
@@ -117,22 +117,22 @@ public sealed class SubmissionGradingService(IModelGateway claude)
             {
                 lesson = lesson[..GradingContext.MaxLessonCharacters];
             }
-            parts.Add(new TextPart("<unterrichtsmaterial>\n" + lesson + "\n</unterrichtsmaterial>\n" + LessonNote));
+            parts.Add(new TextPart("<teaching_material>\n" + lesson + "\n</teaching_material>\n" + LessonNote));
         }
 
         var byId = context.Criteria.ToDictionary(c => c.Id);
-        var rubric = new StringBuilder("<kriterien>\n");
+        var rubric = new StringBuilder("<criteria>\n");
         foreach (var group in keys.Select(k => (k.Key, Criterion: byId[k.Value])).GroupBy(x => x.Criterion.Category))
         {
-            rubric.Append("Kategorie: ").Append(group.Key).Append('\n');
+            rubric.Append("Category: ").Append(group.Key).Append('\n');
             foreach (var (key, criterion) in group)
             {
                 rubric.Append("- ").Append(key).Append(": ").Append(criterion.Text).Append('\n');
             }
         }
-        rubric.Append("</kriterien>\n");
-        rubric.Append("Gib für jedes Kriterium (").Append(string.Join(", ", keys.Keys)).Append(") genau einen Eintrag zurück. ");
-        rubric.Append("Verwende die Kennung (z. B. K1) als criterionId.");
+        rubric.Append("</criteria>\n");
+        rubric.Append("Return exactly one entry for each criterion (").Append(string.Join(", ", keys.Keys)).Append("). ");
+        rubric.Append("Use the key (for example K1) as criterionId.");
         parts.Add(new TextPart(rubric.ToString()));
         return parts;
     }

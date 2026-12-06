@@ -22,13 +22,13 @@ public class GradingResponseValidatorTests
                 nextSteps = new[] { "Sorgfalt" },
             });
 
-    private static object C(string id, string level = "erfuellt", string confidence = "hoch") =>
+    private static object C(string id, string level = "met", string confidence = "high") =>
         new { criterionId = id, level, justification = " Begründung ", confidence };
 
     [Fact]
     public void Valid_response_is_mapped_to_criterion_ids()
     {
-        var result = GradingResponseValidator.Parse(Json(C("K1", "uebertroffen"), C("k2", "nicht", "tief")), Keys);
+        var result = GradingResponseValidator.Parse(Json(C("K1", "exceeded"), C("k2", "not", "low")), Keys);
 
         Assert.Collection(
             result.Criteria,
@@ -51,8 +51,8 @@ public class GradingResponseValidatorTests
     public void Level_between_two_levels_is_read_and_never_above_exceeded()
     {
         var json = Json(
-            new { criterionId = "K1", level = "teilweise", between = true, justification = "", confidence = "mittel" },
-            new { criterionId = "K2", level = "uebertroffen", between = true, justification = "", confidence = "mittel" });
+            new { criterionId = "K1", level = "partly", between = true, justification = "", confidence = "medium" },
+            new { criterionId = "K2", level = "exceeded", between = true, justification = "", confidence = "medium" });
 
         var result = GradingResponseValidator.Parse(json, Keys);
 
@@ -108,7 +108,7 @@ public class SubmissionGradingServiceTests
                 new
                 {
                     description = "x",
-                    criteria = keys.Select(k => new { criterionId = k, level = "erfuellt", justification = "j", confidence = "mittel" }),
+                    criteria = keys.Select(k => new { criterionId = k, level = "met", justification = "j", confidence = "medium" }),
                     overallComment = "o",
                     strengths = Array.Empty<string>(),
                     nextSteps = Array.Empty<string>(),
@@ -202,7 +202,7 @@ public class SubmissionGradingServiceTests
         await new SubmissionGradingService(claude).GradeAsync(GradingContext.From(ExampleExam(), null), [Photo(), Photo()], TestContext.Current.CancellationToken);
 
         var content = claude.Requests[0].Content;
-        Assert.Equal("Bild 1 von 2:", ((TextPart)content[0]).Text);
+        Assert.Equal("Image 1 of 2:", ((TextPart)content[0]).Text);
         using var codec = SKCodec.Create(new MemoryStream(((ImagePart)content[1]).Jpeg));
         Assert.Equal(1568, Math.Max(codec.Info.Width, codec.Info.Height));
         Assert.Equal(2, content.OfType<ImagePart>().Count());

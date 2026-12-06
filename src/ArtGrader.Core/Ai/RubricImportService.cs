@@ -21,12 +21,12 @@ public sealed class RubricImportService(IModelGateway claude)
         var shared = new List<ContentPart>();
         for (var i = 0; i < rubricPages.Count; i++)
         {
-            shared.Add(new TextPart($"Beurteilungsbogen, Seite {i + 1} von {rubricPages.Count}:"));
+            shared.Add(new TextPart($"Assessment sheet, page {i + 1} of {rubricPages.Count}:"));
             shared.Add(new ImagePart(rubricPages[i]));
         }
         if (!string.IsNullOrWhiteSpace(rubricText))
         {
-            shared.Add(new TextPart("<beurteilungsbogen>\n" + rubricText.Trim() + "\n</beurteilungsbogen>"));
+            shared.Add(new TextPart("<assessment_sheet>\n" + rubricText.Trim() + "\n</assessment_sheet>"));
         }
 
         var response = await claude.CompleteJsonAsync(
@@ -59,26 +59,26 @@ public sealed class RubricImportService(IModelGateway claude)
         var shared = new List<ContentPart>();
         for (var i = 0; i < exercisePages.Count; i++)
         {
-            shared.Add(new TextPart($"Aufgabenstellung, Seite {i + 1} von {exercisePages.Count}:"));
+            shared.Add(new TextPart($"Task, page {i + 1} of {exercisePages.Count}:"));
             shared.Add(new ImagePart(exercisePages[i]));
         }
         if (!string.IsNullOrWhiteSpace(exerciseText))
         {
-            shared.Add(new TextPart("<aufgabe>\n" + exerciseText.Trim() + "\n</aufgabe>"));
+            shared.Add(new TextPart("<task>\n" + exerciseText.Trim() + "\n</task>"));
         }
         if (!string.IsNullOrWhiteSpace(lessonText))
         {
             var lesson = lessonText.Trim();
-            shared.Add(new TextPart("<unterrichtsmaterial>\n"
+            shared.Add(new TextPart("<teaching_material>\n"
                 + (lesson.Length > GradingContext.MaxLessonCharacters ? lesson[..GradingContext.MaxLessonCharacters] : lesson)
-                + "\n</unterrichtsmaterial>"));
+                + "\n</teaching_material>"));
         }
 
         var response = await claude.CompleteJsonAsync(
             new ModelJsonRequest(
                 Prompts.RubricGenerateSystem,
                 shared,
-                [new TextPart("Schlage Beurteilungskriterien für diese Aufgabe vor, in der verlangten JSON-Struktur.")],
+                [new TextPart("Propose assessment criteria for this task, in the requested JSON structure.")],
                 Schemas.Rubric(),
                 LocalOnly: localOnly),
             cancellationToken);

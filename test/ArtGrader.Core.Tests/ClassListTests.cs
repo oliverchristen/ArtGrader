@@ -64,7 +64,7 @@ public class ClassListTests
     [Fact]
     public async Task A_photo_of_the_class_list_is_read_by_the_local_model_even_when_claude_is_chosen()
     {
-        var fake = new FakeOllama("""{"namen":["1. Lea Brunner","Noah Keller","Klasse 2b","Noah Keller"]}""");
+        var fake = new FakeOllama("""{"names":["1. Lea Brunner","Noah Keller","Klasse 2b","Noah Keller"]}""");
         var settings = new ClaudeSelected();
         var reader = new ClassListReader(new OllamaGateway(new HttpClient(fake), settings), settings);
 

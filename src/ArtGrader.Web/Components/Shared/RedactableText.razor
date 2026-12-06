@@ -76,8 +76,6 @@
 </div>
 
 @code {
-    public const string Redacted = RedactionSuggestions.Marker;
-
     [Parameter] public string Value { get; set; } = "";
     [Parameter] public EventCallback<string> ValueChanged { get; set; }
     [Parameter] public string Label { get; set; } = "";

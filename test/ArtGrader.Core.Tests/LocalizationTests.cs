@@ -80,20 +80,20 @@ public partial class LocalizationTests
         try
         {
             Language.Current = AppLanguage.De;
-            Assert.Contains("Schweizer Rechtschreibung", Prompts.GradingSystem);
+            Assert.Contains("German, with Swiss spelling", Prompts.GradingSystem);
 
             Language.Current = AppLanguage.En;
-            Assert.Contains("Englisch (britische Rechtschreibung)", Prompts.GradingSystem);
-            Assert.DoesNotContain("Schweizer Rechtschreibung", Prompts.GradingSystem);
+            Assert.Contains("in British English", Prompts.GradingSystem);
+            Assert.DoesNotContain("Swiss spelling", Prompts.GradingSystem);
 
             Language.Current = AppLanguage.Fr;
-            Assert.Contains("auf Französisch", Prompts.GradingSystem);
+            Assert.Contains("in French", Prompts.GradingSystem);
 
             Language.Current = AppLanguage.It;
-            Assert.Contains("auf Italienisch", Prompts.GradingSystem);
+            Assert.Contains("in Italian", Prompts.GradingSystem);
 
             Language.Current = AppLanguage.Rm;
-            Assert.Contains("auf Rumantsch Grischun", Prompts.GradingSystem);
+            Assert.Contains("Rumantsch Grischun", Prompts.GradingSystem);
         }
         finally
         {

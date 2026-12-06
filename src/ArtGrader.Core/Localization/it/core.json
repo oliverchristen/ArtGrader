@@ -75,5 +75,6 @@
   "Please open ArtGrader again": "Riapri ArtGrader",
   "So that nobody else can get to your exams, ArtGrader only opens through the app itself.": "Affinché nessun altro possa accedere alle tue prove, ArtGrader si apre solo tramite l'app stessa.",
   "Double-click the ArtGrader icon. The browser then opens by itself.": "Fai doppio clic sull'icona di ArtGrader. Il browser si apre da solo.",
-  "between {0} and {1}": "tra {0} e {1}"
+  "between {0} and {1}": "tra {0} e {1}",
+  "[redacted]": "[oscurato]"
 }

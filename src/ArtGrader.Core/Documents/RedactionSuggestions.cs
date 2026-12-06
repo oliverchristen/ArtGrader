@@ -7,7 +7,14 @@ public sealed record RedactionHit(int Start, int Length, string Text, string Rea
 
 public static partial class RedactionSuggestions
 {
-    public const string Marker = "[geschwärzt]";
+    /// <summary>The text that replaces a redacted passage, in the app language.</summary>
+    public static string Marker => T("[redacted]");
+
+    /// <summary>
+    /// True for the text that replaced a redacted passage, in any language, also from an older version: a short word
+    /// in square brackets. It is never personal data.
+    /// </summary>
+    public static bool IsMarker(string text) => MarkerPattern().IsMatch(text);
 
     public static IReadOnlyList<RedactionHit> Find(string text, IEnumerable<string> terms, IEnumerable<(string Text, string Reason)>? modelPassages = null)
     {
@@ -32,7 +39,7 @@ public static partial class RedactionSuggestions
     /// </summary>
     public static IReadOnlyList<string> NewTerms(IEnumerable<RedactionHit> redacted, IEnumerable<string> terms, IEnumerable<(string Text, string Reason)> modelPassages) =>
         modelPassages.Select(p => p.Text.Trim())
-            .Where(p => p.Length >= 2 && p != Marker)
+            .Where(p => p.Length >= 2 && !IsMarker(p))
             .Where(p => redacted.Any(h => string.Equals(h.Text, p, StringComparison.OrdinalIgnoreCase)))
             .Where(p => !terms.Any(t => string.Equals(t.Trim(), p, StringComparison.OrdinalIgnoreCase)))
             .Distinct(StringComparer.OrdinalIgnoreCase)
@@ -49,7 +56,7 @@ public static partial class RedactionSuggestions
 
     private static IEnumerable<RedactionHit> Occurrences(string text, string term, string reason)
     {
-        if (term.Length < 2 || term == Marker)
+        if (term.Length < 2 || IsMarker(term))
         {
             yield break;
         }
@@ -79,6 +86,9 @@ public static partial class RedactionSuggestions
         }
         return merged;
     }
+
+    [GeneratedRegex(@"^\[\p{L}+\]$")]
+    private static partial Regex MarkerPattern();
 
     [GeneratedRegex(@"[\w.+-]+@[\w-]+(\.[\w-]+)+")]
     private static partial Regex Email();

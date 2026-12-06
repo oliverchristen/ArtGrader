@@ -71,7 +71,7 @@ public class RedactionSuggestionTests
     [Fact]
     public async Task Local_model_runs_on_ollama_even_when_claude_is_selected_and_only_real_passages_are_kept()
     {
-        var fake = new FakeOllama("""{"stellen":[{"text":"S. Beispiel","grund":"Lehrperson"},{"text":"Schule Erfunden","grund":"Schulhaus"},{"text":"Lindengut Musterwil","grund":"Schulhaus"}]}""");
+        var fake = new FakeOllama("""{"passages":[{"text":"S. Beispiel","reason":"Lehrperson"},{"text":"Schule Erfunden","reason":"Schulhaus"},{"text":"Lindengut Musterwil","reason":"Schulhaus"}]}""");
 
         var settings = new ClaudeSelected();
         var found = await new LocalRedactionFinder(new OllamaGateway(new HttpClient(fake), settings), settings).FindAsync(Exercise, TestContext.Current.CancellationToken);

@@ -39,7 +39,7 @@ public sealed class PhoneUploadServerTests : IAsyncLifetime
         {
             var body = request.RequestUri!.AbsolutePath == "/api/tags"
                 ? """{"models":[{"name":"qwen3.8:27b","size":17700000000}]}"""
-                : """{"model":"qwen3.8:27b","message":{"role":"assistant","content":"{\"namen\":[\"Mia Huber\",\"Lea Brunner\"]}"},"done_reason":"stop"}""";
+                : """{"model":"qwen3.8:27b","message":{"role":"assistant","content":"{\"names\":[\"Mia Huber\",\"Lea Brunner\"]}"},"done_reason":"stop"}""";
             return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(body, System.Text.Encoding.UTF8, "application/json") });
         }
     }

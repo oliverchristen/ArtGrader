@@ -93,12 +93,12 @@ public class DocumentTests
         await new SubmissionGradingService(gateway).GradeAsync(GradingContext.From(exam, [page]), [ImagePreprocessorTests.Image(20, 20)], TestContext.Current.CancellationToken);
 
         var shared = gateway.LastRequest!.SharedContext;
-        Assert.Equal("Aufgabenblatt, Seite 1 von 1:", ((TextPart)shared[0]).Text);
+        Assert.Equal("Task sheet, page 1 of 1:", ((TextPart)shared[0]).Text);
         Assert.Same(page, ((ImagePart)shared[1]).Jpeg);
         var texts = shared.OfType<TextPart>().Select(t => t.Text).ToList();
-        Assert.Contains(texts, t => t.Contains("<unterrichtsmaterial>\nFolie 1:\nZentralperspektive\n</unterrichtsmaterial>"));
+        Assert.Contains(texts, t => t.Contains("<teaching_material>\nFolie 1:\nZentralperspektive\n</teaching_material>"));
         Assert.IsType<TextPart>(shared[^1]);
-        Assert.Contains("<kriterien>", ((TextPart)shared[^1]).Text);
+        Assert.Contains("<criteria>", ((TextPart)shared[^1]).Text);
     }
 
     [Fact]
@@ -111,9 +111,9 @@ public class DocumentTests
             GradingContext.From(ImageCoverTests.OneCriterion(new Exam()), null, [slide]), [ImagePreprocessorTests.Image(20, 20)], TestContext.Current.CancellationToken);
 
         var shared = gateway.LastRequest!.SharedContext;
-        Assert.Contains(shared, p => p is TextPart { Text: "Unterrichtsmaterial, Seite 1 von 1:" });
+        Assert.Contains(shared, p => p is TextPart { Text: "Teaching material, page 1 of 1:" });
         Assert.Contains(shared, p => p is ImagePart i && ReferenceEquals(i.Jpeg, slide));
-        Assert.Contains(shared, p => p is TextPart t && t.Text.StartsWith("Das Unterrichtsmaterial zeigt"));
+        Assert.Contains(shared, p => p is TextPart t && t.Text.StartsWith("The teaching material shows"));
     }
 
     [Fact]
@@ -124,7 +124,7 @@ public class DocumentTests
 
         await new SubmissionGradingService(gateway).GradeAsync(GradingContext.From(exam, null), [ImagePreprocessorTests.Image(20, 20)], TestContext.Current.CancellationToken);
 
-        var lesson = gateway.LastRequest!.SharedContext.OfType<TextPart>().Single(t => t.Text.StartsWith("<unterrichtsmaterial>")).Text;
+        var lesson = gateway.LastRequest!.SharedContext.OfType<TextPart>().Single(t => t.Text.StartsWith("<teaching_material>")).Text;
         Assert.Equal(GradingContext.MaxLessonCharacters, lesson.Count(c => c == 'x'));
     }
 
