@@ -1,3 +1,4 @@
+using System.Globalization;
 using ArtGrader.Core.Domain;
 
 namespace ArtGrader.Core.Tests;
@@ -11,7 +12,10 @@ public class SemesterTests
     [InlineData("2027-07-31", "2027-02-01")]
     public void Semesters_start_in_august_and_february(string date, string start)
     {
-        Assert.Equal(DateOnly.Parse(start), Semester.StartOf(DateOnly.Parse(date)));
+        Assert.Equal(
+            DateOnly.Parse(start, CultureInfo.InvariantCulture),
+            Semester.StartOf(DateOnly.Parse(date, CultureInfo.InvariantCulture))
+        );
     }
 
     [Theory]
@@ -26,6 +30,12 @@ public class SemesterTests
         bool expected
     )
     {
-        Assert.Equal(expected, Semester.HasEnded(DateOnly.Parse(exam), DateOnly.Parse(today)));
+        Assert.Equal(
+            expected,
+            Semester.HasEnded(
+                DateOnly.Parse(exam, CultureInfo.InvariantCulture),
+                DateOnly.Parse(today, CultureInfo.InvariantCulture)
+            )
+        );
     }
 }

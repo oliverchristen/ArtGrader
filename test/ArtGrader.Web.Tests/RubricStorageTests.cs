@@ -1,4 +1,5 @@
 using ArtGrader.Core.Domain;
+using ArtGrader.Core.Grading;
 using ArtGrader.Web.Data;
 using Microsoft.EntityFrameworkCore;
 
@@ -74,12 +75,7 @@ public sealed class RubricStorageTests : IAsyncLifetime
 
         var reloaded = (await repository.GetAsync(exam.Id))!;
         Assert.Equal(4.75m, reloaded.Submissions.Single().SelfAssessment);
-        Assert.Null(
-            ArtGrader.Core.Grading.GradeCalculator.FinalGrade(
-                reloaded,
-                reloaded.Submissions.Single()
-            )
-        );
+        Assert.Null(GradeCalculator.FinalGrade(reloaded, reloaded.Submissions.Single()));
 
         await repository.SetSelfAssessmentAsync(work.Id, null);
         Assert.Null((await repository.GetAsync(exam.Id))!.Submissions.Single().SelfAssessment);

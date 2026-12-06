@@ -101,13 +101,13 @@ public class WindowsFirewallTests
     [Fact]
     public void The_answer_of_powershell_is_read_whether_lists_have_one_entry_or_more()
     {
-        const string Json = """
+        const string json = """
             {"Profiles":[{"Name":"Domain","DefaultInboundAction":"Block","Enabled":"True"},{"Name":"Private","DefaultInboundAction":"NotConfigured","Enabled":"True"},{"Name":"Public","DefaultInboundAction":"Allow","Enabled":"False"}],
              "Networks":"Public",
              "Rules":{"Enabled":"True","Direction":"Inbound","Action":"Block","Profile":"Private, Public"}}
             """;
 
-        var snapshot = WindowsFirewall.Parse(Json);
+        var snapshot = WindowsFirewall.Parse(json);
 
         Assert.Equal(
             [
@@ -124,13 +124,13 @@ public class WindowsFirewallTests
     [Fact]
     public void The_program_path_is_quoted_safely_in_the_scripts()
     {
-        const string Program = @"C:\Users\O'Brien\Downloads\ArtGrader-win-x64\ArtGrader.exe";
+        const string program = @"C:\Users\O'Brien\Downloads\ArtGrader-win-x64\ArtGrader.exe";
 
         Assert.Contains(
             "'C:\\Users\\O''Brien\\Downloads\\ArtGrader-win-x64\\ArtGrader.exe'",
-            WindowsFirewall.ReadScript(Program)
+            WindowsFirewall.ReadScript(program)
         );
-        var allow = WindowsFirewall.AllowScript(Program);
+        var allow = WindowsFirewall.AllowScript(program);
         Assert.Contains(
             "'C:\\Users\\O''Brien\\Downloads\\ArtGrader-win-x64\\ArtGrader.exe'",
             allow

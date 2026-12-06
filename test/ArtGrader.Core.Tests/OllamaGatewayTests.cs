@@ -160,7 +160,7 @@ public class OllamaGatewayTests
     {
         var fake = new FakeOllama((HttpStatusCode.OK, Ok));
 
-        await new OllamaGateway(new HttpClient(fake), new Settings("high")).CompleteJsonAsync(
+        await new OllamaGateway(new HttpClient(fake), new Settings()).CompleteJsonAsync(
             Request() with
             {
                 Quick = true,
@@ -190,7 +190,7 @@ public class OllamaGatewayTests
     {
         var fake = new FakeOllama((HttpStatusCode.OK, Ok));
 
-        await new OllamaGateway(new HttpClient(fake), new Settings("high")).CompleteJsonAsync(
+        await new OllamaGateway(new HttpClient(fake), new Settings()).CompleteJsonAsync(
             Request(),
             TestContext.Current.CancellationToken
         );

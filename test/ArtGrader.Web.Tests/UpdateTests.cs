@@ -1,5 +1,6 @@
 using System.IO.Compression;
 using System.Net;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
@@ -231,12 +232,12 @@ public sealed class UpdateTests : IDisposable
     [Fact]
     public async Task After_later_a_newer_version_is_offered()
     {
-        var releases = Releases(Release("v0.3"));
-        var updater = Updater(_ => Json(releases));
+        var releases = new StrongBox<string>(Releases(Release("v0.3")));
+        var updater = Updater(_ => Json(releases.Value!));
         await updater.CheckAsync(manual: false, TestContext.Current.CancellationToken);
         updater.Later();
 
-        releases = Releases(Release("v0.4"), Release("v0.3"));
+        releases.Value = Releases(Release("v0.4"), Release("v0.3"));
 
         Assert.Equal(
             UpdateCheckOutcome.Available,
@@ -248,29 +249,29 @@ public sealed class UpdateTests : IDisposable
     [Fact]
     public async Task While_ArtGrader_runs_it_checks_at_start_and_then_every_hour()
     {
-        var requests = 0;
+        var requests = new StrongBox<int>(0);
         var clock = new FakeTimeProvider();
         using var check = new PeriodicUpdateCheck(
             Updater(_ =>
             {
-                Interlocked.Increment(ref requests);
+                Interlocked.Increment(ref requests.Value);
                 return Json(Releases(Release("v0.2")));
             }),
             clock
         );
 
         await check.StartAsync(TestContext.Current.CancellationToken);
-        await Eventually(() => Volatile.Read(ref requests) == 1);
+        await Eventually(() => Volatile.Read(ref requests.Value) == 1);
 
         clock.Advance(TimeSpan.FromMinutes(59));
         await Task.Delay(100, TestContext.Current.CancellationToken);
-        Assert.Equal(1, Volatile.Read(ref requests));
+        Assert.Equal(1, Volatile.Read(ref requests.Value));
 
         clock.Advance(TimeSpan.FromMinutes(1));
-        await Eventually(() => Volatile.Read(ref requests) == 2);
+        await Eventually(() => Volatile.Read(ref requests.Value) == 2);
 
         clock.Advance(TimeSpan.FromHours(1));
-        await Eventually(() => Volatile.Read(ref requests) == 3);
+        await Eventually(() => Volatile.Read(ref requests.Value) == 3);
         await check.StopAsync(TestContext.Current.CancellationToken);
     }
 
@@ -278,12 +279,12 @@ public sealed class UpdateTests : IDisposable
     public async Task The_hourly_check_follows_the_setting()
     {
         preferences.CheckAutomatically = false;
-        var requests = 0;
+        var requests = new StrongBox<int>(0);
         var clock = new FakeTimeProvider();
         using var check = new PeriodicUpdateCheck(
             Updater(_ =>
             {
-                Interlocked.Increment(ref requests);
+                Interlocked.Increment(ref requests.Value);
                 return Json(Releases(Release("v0.2")));
             }),
             clock
@@ -292,11 +293,11 @@ public sealed class UpdateTests : IDisposable
 
         clock.Advance(TimeSpan.FromHours(1));
         await Task.Delay(100, TestContext.Current.CancellationToken);
-        Assert.Equal(0, Volatile.Read(ref requests));
+        Assert.Equal(0, Volatile.Read(ref requests.Value));
 
         preferences.CheckAutomatically = true;
         clock.Advance(TimeSpan.FromHours(1));
-        await Eventually(() => Volatile.Read(ref requests) == 1);
+        await Eventually(() => Volatile.Read(ref requests.Value) == 1);
         await check.StopAsync(TestContext.Current.CancellationToken);
     }
 

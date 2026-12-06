@@ -1,6 +1,7 @@
 ﻿using ArtGrader.Core.Ai;
 using ArtGrader.Core.Domain;
 using ArtGrader.Web.Export;
+using ArtGrader.Web.Services;
 using ClosedXML.Excel;
 
 namespace ArtGrader.Web.Tests;
@@ -123,8 +124,8 @@ public class ExportTests
     [Fact]
     public void Pdf_takes_the_colours_of_the_chosen_theme()
     {
-        var atelier = PdfColors.For(ArtGrader.Web.Services.AppTheme.Atelier);
-        var marker = PdfColors.For(ArtGrader.Web.Services.AppTheme.Marker);
+        var atelier = PdfColors.For(AppTheme.Atelier);
+        var marker = PdfColors.For(AppTheme.Marker);
 
         Assert.Equal("#1f4fe0", atelier.Ai);
         Assert.Equal("#6b3fa0", marker.Ai);
@@ -141,14 +142,12 @@ public class ExportTests
     [Fact]
     public void The_riso_theme_prints_its_blue_and_pink_on_the_sheets_and_pages()
     {
-        var pdf = PdfColors.For(ArtGrader.Web.Services.AppTheme.Riso);
-        var page = ArtGrader.Web.Services.PageColors.For(ArtGrader.Web.Services.AppTheme.Riso);
+        var pdf = PdfColors.For(AppTheme.Riso);
+        var page = PageColors.For(AppTheme.Riso);
 
         Assert.Equal("#0078bf", pdf.Ai);
         Assert.Equal("#ff48b0", page.First);
-        Assert.Contains(ArtGrader.Web.Services.Themes.All, t =>
-            t.Theme == ArtGrader.Web.Services.AppTheme.Riso
-        );
+        Assert.Contains(Themes.All, t => t.Theme == AppTheme.Riso);
     }
 
     [Fact]

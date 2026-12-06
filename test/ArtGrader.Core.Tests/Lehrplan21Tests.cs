@@ -1,4 +1,3 @@
-using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using ArtGrader.Core.Ai;
 using ArtGrader.Core.Domain;
@@ -59,13 +58,13 @@ public partial class Lehrplan21Tests
     [Fact]
     public void The_competence_of_each_criterion_is_kept_and_an_unknown_one_dropped()
     {
-        const string Json = """
+        const string json = """
             {"categories":[{"name":"Perspektive","criteria":[
               {"text":"Die Fluchtlinien treffen sich.","assessedBy":"ai","competence":"BG.2.B.1"},
               {"text":"Sorgfältig gezeichnet.","assessedBy":"ai","competence":"BG.7.X.1"}]}]}
             """;
 
-        var criteria = RubricImportService.Parse(Json).Single().Criteria;
+        var criteria = RubricImportService.Parse(json).Single().Criteria;
 
         Assert.Equal(["BG.2.B.1", null], criteria.Select(k => k.Competence));
     }

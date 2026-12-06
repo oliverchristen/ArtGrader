@@ -1,6 +1,3 @@
-using System.Net;
-using System.Text;
-using System.Text.Json.Nodes;
 using ArtGrader.Core.Ai;
 using ArtGrader.Core.Documents;
 

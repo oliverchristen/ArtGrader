@@ -305,7 +305,7 @@ public sealed class PlaceholderNameTests : IAsyncLifetime
     [Fact]
     public async Task Deleting_photos_keeps_grades_and_other_exams()
     {
-        var work = await repository.AddSubmissionAsync(
+        await repository.AddSubmissionAsync(
             exam.Id,
             "Lena Muster",
             [Image("a.jpg"), Image("b.jpg")]

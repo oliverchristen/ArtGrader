@@ -16,13 +16,13 @@ public class RubricGenerationTests
         )
         {
             LastRequest = request;
-            const string Json = """
+            const string json = """
                 {"categories":[
                   {"name":"Zentralperspektive","criteria":[{"text":"Die Fluchtlinien treffen sich im Fluchtpunkt.","assessedBy":"ai"}]},
                   {"name":"Arbeitsprozess","criteria":[{"text":"Hat ausdauernd und konzentriert gearbeitet.","assessedBy":"teacher"}]}
                 ]}
                 """;
-            return Task.FromResult(new ModelJsonResponse(Json, "m", new ModelUsage(0, 0, 0, 0)));
+            return Task.FromResult(new ModelJsonResponse(json, "m", new ModelUsage(0, 0, 0, 0)));
         }
     }
 
