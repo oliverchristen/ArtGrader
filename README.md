@@ -224,8 +224,8 @@ Under **Settings → Local (Ollama)** a model on your own computer assesses the 
 computer, and there are no costs. In return it is slower and less accurate.
 
 1. Install and start [Ollama](https://ollama.com/download).
-2. In ArtGrader, choose «Local (Ollama)» under Settings and download a model. Recommended is `qwen3.8:27b` (18 GB,
-   from 32 GB of memory) in the mode «Fast». Other image models can be loaded in the terminal with
+2. In ArtGrader, choose «Local (Ollama)» under Settings and download a model. Recommended is `gemma4:31b` (20 GB, from
+   32 GB of memory) in the mode «Fast». About four times faster, but less close to Claude, is `gemma4:26b` (19 GB). Other image models can be loaded in the terminal with
    `ollama pull <name>`.
 3. Choose the model. Settings are saved automatically.
 

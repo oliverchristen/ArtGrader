@@ -243,7 +243,8 @@ l'ordinateur, et il n'y a pas de coûts. En contrepartie, il est plus lent et mo
 
 1. Installez et démarrez [Ollama](https://ollama.com/download).
 2. Dans ArtGrader, choisissez « Local (Ollama) » sous Paramètres et téléchargez un modèle. Le modèle recommandé est
-   `qwen3.8:27b` (18 Go, à partir de 32 Go de mémoire) en mode « Rapide ». D'autres modèles d'image peuvent être
+   `gemma4:31b` (20 Go, à partir de 32 Go de mémoire) en mode « Rapide ». Environ quatre fois plus rapide, mais moins
+   proche de Claude : `gemma4:26b` (19 Go). D'autres modèles d'image peuvent être
    chargés dans le terminal avec `ollama pull <name>`.
 3. Choisissez le modèle. Les paramètres sont enregistrés automatiquement.
 

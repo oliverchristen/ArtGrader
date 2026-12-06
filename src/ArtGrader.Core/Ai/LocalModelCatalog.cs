@@ -15,41 +15,51 @@ public sealed record LocalModel(
 public static class LocalModelCatalog
 {
     // A property, not a stored list, so the titles and descriptions follow the current language.
+    // The order is the order of preference. Comparison of December 2026 with 14 works against Claude Opus; times
+    // without thinking measured, with thinking estimated from the ratio of qwen3.8 (about 2.8 times longer).
     public static IReadOnlyList<LocalModel> Recommended =>
     [
         new(
-            "qwen3.8:27b",
+            "gemma4:31b",
             T("Recommended"),
-            T("Closest to Claude in our comparison: places the works most similarly. Newer model, slightly smaller."),
+            T("Closest to Claude in our comparison: places the works most similarly. The slowest of the three."),
+            20.4,
+            32,
+            "7–8",
+            "3"),
+        new(
+            "gemma4:26b",
+            T("Quick"),
+            T("About four times faster than the recommended model, and places the works less similarly to Claude."),
+            18.7,
+            32,
+            "1–2",
+            T("under 1")),
+        new(
+            "qwen3.8:27b",
+            T("Alternative"),
+            T("The previous recommendation. Faster than the recommended model, but places the works least similarly to Claude."),
             17.7,
             32,
-            T("more than 2"),
+            "5–6",
             "2"),
-        new(
-            "qwen3-vl:32b",
-            T("Accurate"),
-            T("The strongest image model that runs on a Mac with 48 GB. Reads every part of the image with full computing power."),
-            20.9,
-            32,
-            "9–10",
-            "4–5",
-            "qwen3-vl:32b-instruct"),
-        new(
-            "qwen3-vl:30b",
-            T("Quick"),
-            T("Same size, but only a small part of the model works on each word (mixture of experts). Much faster, slightly less accurate."),
-            19.6,
-            32,
-            "2–3",
-            T("under 1"),
-            "qwen3-vl:30b-a3b-instruct"),
     ];
 
     public static LocalModel? Find(string? name) => Recommended.FirstOrDefault(m => m.Name == name);
 
-    public static string? FastVariantOf(string model) => Find(model)?.FastVariant;
+    // Models that left the catalog keep their fast variant, so that a teacher who chose one keeps its speed.
+    private static readonly Dictionary<string, string> FormerFastVariants = new()
+    {
+        ["qwen3-vl:32b"] = "qwen3-vl:32b-instruct",
+        ["qwen3-vl:30b"] = "qwen3-vl:30b-a3b-instruct",
+    };
 
-    public static bool IsKnown(string name) => Recommended.Any(m => m.Name == name || m.FastVariant == name);
+    public static string? FastVariantOf(string model) =>
+        Find(model)?.FastVariant ?? FormerFastVariants.GetValueOrDefault(model);
+
+    /// <summary>A model of the catalog or a fast variant; the settings list the other installed models apart.</summary>
+    public static bool IsKnown(string name) =>
+        Recommended.Any(m => m.Name == name || m.FastVariant == name) || FormerFastVariants.ContainsValue(name);
 
     /// <summary>The model for local-only tasks: the chosen one if installed, else a recommended one, else any.</summary>
     public static string? PickInstalled(IEnumerable<string> installed, string? chosen)

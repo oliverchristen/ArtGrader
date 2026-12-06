@@ -229,8 +229,9 @@ In **Impostazioni → Locale (Ollama)** un modello sul tuo computer valuta i lav
 non ci sono costi. In cambio è più lento e meno preciso.
 
 1. Installa e avvia [Ollama](https://ollama.com/download).
-2. In ArtGrader, nelle Impostazioni scegli «Locale (Ollama)» e scarica un modello. È consigliato `qwen3.8:27b`
-   (18 GB, da 32 GB di memoria) in modalità «Veloce». Altri modelli per immagini si possono caricare nel terminale
+2. In ArtGrader, nelle Impostazioni scegli «Locale (Ollama)» e scarica un modello. È consigliato `gemma4:31b` (20 GB,
+   da 32 GB di memoria) in modalità «Veloce». Circa quattro volte più veloce, ma meno vicino a Claude, è `gemma4:26b`
+   (19 GB). Altri modelli per immagini si possono caricare nel terminale
    con `ollama pull <name>`.
 3. Scegli il modello. Le impostazioni vengono salvate automaticamente.
 

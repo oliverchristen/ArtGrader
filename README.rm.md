@@ -238,8 +238,9 @@ Sut **Parameters → Local (Ollama)** valitescha in model sin l'agen computer la
 computer, e n'i na dat nagins custs. En cumpensaziun è el pli plaun e main precis.
 
 1. Installar ed aviar [Ollama](https://ollama.com/download).
-2. En ArtGrader tscherner sut Parameters «Local (Ollama)» e telechargiar in model. Recumandà è `qwen3.8:27b` (18 GB,
-   a partir da 32 GB memoria da lavur) en il modus «Rapid». Auters models da maletgs sa laschan chargiar en il
+2. En ArtGrader tscherner sut Parameters «Local (Ollama)» e telechargiar in model. Recumandà è `gemma4:31b` (20 GB, a
+   partir da 32 GB memoria da lavur) en il modus «Rapid». Var quatter giadas pli svelt, ma main datiers da Claude, è
+   `gemma4:26b` (19 GB). Auters models da maletgs sa laschan chargiar en il
    terminal cun `ollama pull <name>`.
 3. Tscherner il model. Ils parameters vegnan memorisads automaticamain.
 

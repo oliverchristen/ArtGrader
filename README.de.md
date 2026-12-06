@@ -231,8 +231,9 @@ Unter **Einstellungen → Lokal (Ollama)** bewertet ein Modell auf dem eigenen C
 Computer, und es entstehen keine Kosten. Dafür ist es langsamer und weniger genau.
 
 1. [Ollama](https://ollama.com/download) installieren und starten.
-2. In ArtGrader unter Einstellungen «Lokal (Ollama)» wählen und ein Modell herunterladen. Empfohlen ist
-   `qwen3.8:27b` (18 GB, ab 32 GB Arbeitsspeicher) im Modus «Schnell». Andere Bildmodelle lassen sich im Terminal
+2. In ArtGrader unter Einstellungen «Lokal (Ollama)» wählen und ein Modell herunterladen. Empfohlen ist `gemma4:31b`
+   (20 GB, ab 32 GB Arbeitsspeicher) im Modus «Schnell». Etwa viermal schneller, aber weniger nahe an Claude, ist
+   `gemma4:26b` (19 GB). Andere Bildmodelle lassen sich im Terminal
    mit `ollama pull <name>` laden.
 3. Das Modell auswählen. Einstellungen werden automatisch gespeichert.
 
