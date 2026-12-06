@@ -18,6 +18,7 @@ foreach ($rid in $Runtimes) {
         if ($LASTEXITCODE -ne 0) { throw "publish failed for $rid" }
         New-Item -ItemType Directory -Force (Join-Path $app 'MacOS') | Out-Null
         Copy-Item (Join-Path $root 'build/mac/Info.plist') $app
+        Copy-Item (Join-Path $root 'build/mac/AppIcon.icns') (Join-Path $app 'Resources')
         Copy-Item (Join-Path $root 'build/mac/ArtGrader') (Join-Path $app 'MacOS')
         Copy-Item (Join-Path $root 'build/install.sh') $out
         Write-Host "${rid}: copy the folder to the Mac and run 'bash install.sh' there."
