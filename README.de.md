@@ -193,7 +193,16 @@ sich eine Seite von ArtGrader, ohne App und ohne Anmeldung.
 5. Unter **Einstellungen** Claude oder ein lokales Modell wählen (siehe unten). Für Claude einen API-Schlüssel
    eintragen.
 
-Auf dem Mac kann Homebrew die Schritte 1 und 2 machen:
+Ein Befehl kann stattdessen die Schritte 1 und 2 machen. Unter Windows mit winget, das in Windows 10 und 11 eingebaut
+ist (in PowerShell oder im Terminal):
+
+```powershell
+winget install OliverChristen.ArtGrader
+```
+
+Danach startet der Befehl `artgrader` ArtGrader. winget macht keinen Eintrag im Startmenü.
+
+Auf dem Mac mit Homebrew, wenn es installiert ist (im Programm «Terminal»):
 
 ```sh
 brew tap oliverchristen/artgrader https://github.com/oliverchristen/ArtGrader

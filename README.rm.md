@@ -199,7 +199,16 @@ ina pagina dad ArtGrader, senza app e senza annunzia.
    cursa nagina valitaziun, terminescha ArtGrader sez.
 5. Sut **Parameters** tscherner Claude u in model local (guarda sutvart). Per Claude endatar ina clav API.
 
-Sin il Mac po Homebrew far ils pass 1 e 2:
+In cumond po far empè ils pass 1 e 2. Sin Windows cun winget, che fa part da Windows 10 ed 11 (en PowerShell u en il
+Terminal):
+
+```powershell
+winget install OliverChristen.ArtGrader
+```
+
+Lura avra il cumond `artgrader` ArtGrader. winget na fa nagina endataziun en il menu da start.
+
+Sin il Mac cun Homebrew, sch'el è installà (en il program «Terminal»):
 
 ```sh
 brew tap oliverchristen/artgrader https://github.com/oliverchristen/ArtGrader

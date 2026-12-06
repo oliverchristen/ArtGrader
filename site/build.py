@@ -60,6 +60,8 @@ def main(out: Path) -> None:
         values["lang"] = lang
         values["base_url"] = BASE_URL
         values["alternates"] = alternates
+        values["copy_json"] = json.dumps(t["copy"])
+        values["copied_json"] = json.dumps(t["copied"])
         values["language_links"] = " ".join(
             f'<a href="../{other}/" lang="{o["html_lang"]}" title="{html.escape(o["name"])}"'
             + (' aria-current="page"' if other == lang else "")

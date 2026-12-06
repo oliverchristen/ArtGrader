@@ -33,7 +33,7 @@
       <a class="btn" data-os="mac" href="https://github.com/oliverchristen/ArtGrader/releases/latest/download/ArtGrader-osx-arm64.zip">{{dl_mac_arm}}</a>
       <a class="btn" data-os="mac" href="https://github.com/oliverchristen/ArtGrader/releases/latest/download/ArtGrader-osx-x64.zip">{{dl_mac_intel}}</a>
     </div>
-    <p class="meta">{{dl_meta}} · <a href="#install">{{dl_help}}</a></p>
+    <p class="meta">{{dl_meta}} · <a href="#install">{{dl_cmd}}</a></p>
     <figure class="shot hero-shot">
       <img src="../screenshots/{{lang}}/review.webp" alt="{{review_alt}}">
       <figcaption>{{shot_note}}</figcaption>
@@ -87,14 +87,19 @@
     <div class="two">
       <div>
         <h3>Windows</h3>
+        <p>{{install_winget}}</p>
+        <div class="command"><pre><code>winget install OliverChristen.ArtGrader</code></pre><button type="button" class="copy">{{copy}}</button></div>
+        <p>{{install_winget_start}}</p>
+        <h4>{{install_zip}}</h4>
         <p>{{install_win}}</p>
       </div>
       <div>
         <h3>macOS</h3>
-        <p>{{install_mac}}</p>
         <p>{{install_brew}}</p>
-        <pre><code>brew tap oliverchristen/artgrader https://github.com/oliverchristen/ArtGrader
-brew install --cask artgrader</code></pre>
+        <div class="command"><pre><code>brew tap oliverchristen/artgrader https://github.com/oliverchristen/ArtGrader
+brew install --cask artgrader</code></pre><button type="button" class="copy">{{copy}}</button></div>
+        <h4>{{install_zip}}</h4>
+        <p>{{install_mac}}</p>
       </div>
     </div>
     <p>{{install_update}} <a href="https://github.com/oliverchristen/ArtGrader/blob/main/{{readme}}#{{readme_install_anchor}}">{{install_more}}</a></p>
@@ -113,6 +118,13 @@ brew install --cask artgrader</code></pre>
     for (const a of document.querySelectorAll(".downloads .btn")) {
       a.classList.toggle("other", a.dataset.os !== os);
     }
+  }
+  for (const button of document.querySelectorAll(".command .copy")) {
+    button.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(button.previousElementSibling.textContent);
+      button.textContent = {{copied_json}};
+      setTimeout(() => (button.textContent = {{copy_json}}), 2000);
+    });
   }
 </script>
 </body>

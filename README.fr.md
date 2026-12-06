@@ -202,7 +202,16 @@ scanne, et une page d'ArtGrader s'ouvre, sans application et sans connexion.
    qu'aucune évaluation n'est en cours, ArtGrader se ferme de lui-même.
 5. Sous **Paramètres**, choisissez Claude ou un modèle local (voir plus bas). Pour Claude, saisissez une clé API.
 
-Sur le Mac, Homebrew peut faire les étapes 1 et 2 :
+Une commande peut faire les étapes 1 et 2 à la place. Sous Windows avec winget, intégré à Windows 10 et 11 (dans
+PowerShell ou le Terminal) :
+
+```powershell
+winget install OliverChristen.ArtGrader
+```
+
+Ensuite, la commande `artgrader` démarre ArtGrader. winget ne crée pas d'entrée dans le menu Démarrer.
+
+Sur le Mac avec Homebrew, s'il est installé (dans le programme « Terminal ») :
 
 ```sh
 brew tap oliverchristen/artgrader https://github.com/oliverchristen/ArtGrader
