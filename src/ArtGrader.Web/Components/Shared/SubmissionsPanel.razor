@@ -98,7 +98,7 @@
         </div>
     }
 
-    <div class="next-step">
+    <div class="next-step step-foot">
         @if (Exam.Submissions.Count == 0)
         {
             <span class="muted">@T("Drop the photos of the works above.")</span>
@@ -220,7 +220,7 @@ else
         </div>
     }
 
-    <div class="next-step">
+    <div class="next-step step-foot">
         @if (NextToReview() is { } open)
         {
             <span class="muted">@T("Check each work and complete it.")</span>
