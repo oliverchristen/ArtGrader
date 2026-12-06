@@ -71,6 +71,8 @@
   <!-- The encryption of the phone page (see PhoneUpload/PhonePage.cs), inlined into the page. -->
   <ItemGroup>
     <EmbeddedResource Include="PhoneUpload\phone-crypto.js" LogicalName="phone-crypto.js" />
+    <EmbeddedResource Include="wwwroot\favicon.svg" LogicalName="phone-icon.svg" />
+    <EmbeddedResource Include="wwwroot\fonts\dm-sans-latin-wght-normal.woff2" LogicalName="phone-font.woff2" />
   </ItemGroup>
 
 </Project>

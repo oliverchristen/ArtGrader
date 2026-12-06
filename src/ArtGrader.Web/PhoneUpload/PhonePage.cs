@@ -9,36 +9,92 @@ namespace ArtGrader.Web.PhoneUpload;
 /// <summary>The page the phone opens from the QR code. It loads nothing else: script and styles are inline.</summary>
 public static class PhonePage
 {
-    private static readonly Lazy<string> Crypto = new(() =>
+    private static readonly Lazy<string> Crypto = new(() => Resource("phone-crypto.js"));
+
+    private static readonly Lazy<string> Icon = new(() => "data:image/svg+xml;base64," + Convert.ToBase64String(ResourceBytes("phone-icon.svg")));
+
+    private static readonly Lazy<string> Font = new(() => Convert.ToBase64String(ResourceBytes("phone-font.woff2")));
+
+    private static byte[] ResourceBytes(string name)
     {
-        using var stream = typeof(PhonePage).Assembly.GetManifestResourceStream("phone-crypto.js")!;
-        return new StreamReader(stream).ReadToEnd();
-    });
+        using var stream = typeof(PhonePage).Assembly.GetManifestResourceStream(name)!;
+        using var bytes = new MemoryStream();
+        stream.CopyTo(bytes);
+        return bytes.ToArray();
+    }
+
+    private static string Resource(string name) => new StreamReader(new MemoryStream(ResourceBytes(name))).ReadToEnd();
+
+    private const string CameraIcon = """<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM9 2 7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>""";
+
+    private const string ImageIcon = """<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>""";
+
+    private const string NextIcon = """<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>""";
+
+    private const string CheckIcon = """<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>""";
 
     private const string Style = """
         :root { color-scheme: light; }
         * { box-sizing: border-box; }
-        body { margin: 0; background: var(--bg); color: var(--ink);
-               font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
-        main { max-width: 34rem; margin: 0 auto; padding: 20px 16px 40px; }
-        h1 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; margin: 4px 0 6px; }
-        p { color: var(--ink-soft); line-height: 1.45; margin: 0 0 14px; }
-        .work { font-weight: 700; font-size: 1.1rem; margin: 18px 0 10px; }
+        body { margin: 0; min-height: 100vh; background-color: var(--bg); background-image: var(--texture); color: var(--ink);
+               font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+               -webkit-font-smoothing: antialiased; }
+        .topbar { display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-bottom: 2px solid var(--ink);
+               background: color-mix(in srgb, var(--bg) 92%, transparent); }
+        .topbar img { width: 34px; height: 34px; }
+        .brand-name { display: block; font-size: 1.2rem; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+        .brand-name em { font-style: normal; padding-bottom: 3px; background: var(--underline) bottom / 100% 6px no-repeat; }
+        .brand-sub { display: block; font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); margin-top: 7px; }
+        main { max-width: 34rem; margin: 0 auto; padding: 18px 16px 30px; }
+        .sheet { background: var(--card); border: 2px solid var(--ink); border-radius: var(--radius); padding: 18px 16px 16px; }
+        .eyebrow { font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; display: flex; align-items: center;
+               gap: 8px; margin-bottom: 8px; }
+        .eyebrow::before { content: ""; width: 20px; height: 9px; border-radius: 999px; background: var(--mark); flex: none; }
+        h1 { font-size: 1.75rem; font-weight: 800; letter-spacing: -.035em; line-height: 1.05; margin: 0 0 8px; }
+        .lede { color: var(--ink-soft); line-height: 1.45; margin: 0 0 18px; font-size: .95rem; }
+        .work { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 12px; }
+        .step { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: #fff; border-radius: 999px;
+               padding: 6px 16px 6px 6px; font-weight: 700; }
+        .step .number { width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+               background: var(--accent); color: var(--ink); font-weight: 800; }
+        .count { color: var(--ink-soft); font-size: .9rem; font-weight: 600; }
         .actions { display: grid; gap: 10px; }
-        label.button, button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px;
-               border-radius: var(--radius); border: 2px solid var(--ink); font: inherit; font-weight: 700; font-size: 1.05rem;
-               background: var(--card); color: var(--ink); padding: 0 16px; cursor: pointer; }
-        label.primary { background: var(--ink); color: var(--card); }
-        button:disabled { opacity: .35; }
+        .button { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; border-radius: 999px;
+               border: 2px solid var(--ink); background: var(--card); color: var(--ink); font: inherit; font-weight: 700;
+               font-size: 1.02rem; padding: 0 18px; cursor: pointer; }
+        .button svg { width: 22px; height: 22px; fill: currentColor; flex: none; }
+        .button.primary { background: var(--ink); color: #fff; min-height: 60px; font-size: 1.08rem; }
+        .button.primary svg { fill: var(--accent); }
+        .button:disabled { opacity: .35; }
         input[type=file] { display: none; }
-        .status { margin: 14px 0 0; min-height: 1.4em; color: var(--ink-soft); }
-        .error { color: var(--error); font-weight: 600; }
-        .photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 14px; }
-        .photo { position: relative; aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: var(--line); }
-        .photo img { width: 100%; height: 100%; object-fit: cover; }
-        .photo span { position: absolute; right: 4px; bottom: 4px; background: var(--card); border-radius: 999px;
-               font-size: .8rem; line-height: 1; padding: 4px 6px; }
+        .status { display: flex; align-items: center; gap: 8px; margin: 16px 2px 0; min-height: 1.4em; color: var(--ink-soft);
+               font-weight: 600; font-size: .92rem; }
+        .status .dot { display: none; width: 18px; height: 18px; border-radius: 50%; background: var(--done); flex: none;
+               align-items: center; justify-content: center; }
+        .status .dot svg { width: 13px; height: 13px; fill: #fff; }
+        .status.done .dot { display: inline-flex; }
+        .status.sending .dot { display: inline-flex; background: var(--ink-faint); }
+        .status.sending .dot svg { display: none; }
+        .status.error { color: var(--error); }
+        .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 0 4px; }
+        .photos:not(:empty) { margin-top: 22px; }
+        .photo { position: relative; background: #fff; padding: 5px 5px 7px; border: 2px solid var(--ink); }
+        .photo:nth-child(3n+1) { transform: rotate(-1.4deg); }
+        .photo:nth-child(3n+2) { transform: rotate(1deg); }
+        .photo:nth-child(3n) { transform: rotate(-.5deg); }
+        .photo::before { content: ""; position: absolute; top: -8px; left: 50%; width: 13px; height: 13px; border-radius: 50%;
+               transform: translateX(-50%); border: 2px solid var(--ink); background: var(--pin1); }
+        .photo:nth-child(3n+2)::before { background: var(--pin2); }
+        .photo:nth-child(3n)::before { background: var(--pin3); }
+        .photo img, .photo .blank { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: var(--line); }
+        .photo .mark { position: absolute; right: -7px; bottom: -7px; width: 24px; height: 24px; border-radius: 50%; background: var(--done);
+               border: 2px solid var(--card); display: flex; align-items: center; justify-content: center; color: #fff;
+               font-weight: 800; font-size: .8rem; line-height: 1; }
+        .photo .mark svg { width: 15px; height: 15px; fill: #fff; }
+        .photo.sending img { opacity: .45; }
+        .photo.sending .mark { background: var(--ink-faint); }
         .photo.failed img { opacity: .35; }
+        .photo.failed .mark { background: var(--error); }
         """;
 
     public static string Html(string sessionId, PhoneTarget target = PhoneTarget.Works, PageColors? colors = null)
@@ -50,20 +106,24 @@ public static class PhonePage
             PhoneTarget.Lesson => (T("Photos of the teaching material"), T("Photograph each page. The pages appear on the computer, where you can black out the school's name.")),
             PhoneTarget.Rubric => (T("Photos of the assessment sheet"), T("Photograph each page of the assessment sheet. The pages appear on the computer, where you can black out the school's name.")),
             PhoneTarget.ClassList => (T("Photo of the class list"), T("Photograph the class list. The local model on the computer reads the names; the photo is not kept.")),
-            _ => (T("Photos for ArtGrader"), T("Photograph each work. When a work is complete, tap «Next work». The photos appear on the computer.")),
+            _ => (T("Photograph the works"), T("Photograph each work. When a work is complete, tap «Next work». The photos appear on the computer.")),
         };
         var texts = JsonSerializer.Serialize(new Dictionary<string, string>
         {
             ["work"] = T("Work {0}"),
+            ["photo"] = T("1 photo"),
+            ["photos"] = T("{0} photos"),
             ["sent"] = T("{0} photos sent"),
             ["sending"] = T("Sending …"),
             ["badLink"] = T("The link is not complete. Scan the QR code on the computer again."),
             ["unreachable"] = T("ArtGrader cannot be reached. Is the phone in the same WLAN as the computer?"),
             ["failed"] = T("Not sent"),
         });
-        var config = JsonSerializer.Serialize(new { session = sessionId, maxSide = ImagePreprocessor.StorageMaxSide, works });
-        var workLine = works ? """<div class="work" id="work"></div>""" : "";
-        var nextButton = works ? $"""<button id="next" type="button" disabled>{Encode(T("Next work"))}</button>""" : "";
+        var config = JsonSerializer.Serialize(new { session = sessionId, maxSide = ImagePreprocessor.StorageMaxSide, works, check = CheckIcon });
+        var workLine = works
+            ? """<div class="work"><span class="step"><span class="number" id="number"></span><span id="work"></span></span><span class="count" id="count"></span></div>"""
+            : "";
+        var nextButton = works ? $"""<button class="button" id="next" type="button" disabled>{Encode(T("Next work"))}{NextIcon}</button>""" : "";
         return $$"""
             <!doctype html>
             <html lang="{{Language.HtmlLang}}">
@@ -72,20 +132,25 @@ public static class PhonePage
               <meta name="viewport" content="width=device-width, initial-scale=1" />
               <meta name="referrer" content="no-referrer" />
               <title>ArtGrader</title>
-              <style>{{(colors ?? PageColors.Atelier).CssVariables()}}{{Style}}</style>
+              <link rel="icon" href="{{Icon.Value}}" type="image/svg+xml" />
+              <style>{{Head(colors)}}</style>
             </head>
             <body>
+              {{TopBar()}}
               <main>
-                <h1>{{Encode(heading)}}</h1>
-                <p>{{Encode(intro)}}</p>
-                {{workLine}}
-                <div class="actions">
-                  <label class="button primary">{{Encode(T("Take photo"))}}<input id="camera" type="file" accept="image/jpeg" capture="environment" /></label>
-                  <label class="button">{{Encode(T("Choose from photos"))}}<input id="library" type="file" accept="image/jpeg" multiple /></label>
-                  {{nextButton}}
-                </div>
-                <div class="status" id="status" role="status" aria-live="polite"></div>
-                <div class="photos" id="photos"></div>
+                <section class="sheet">
+                  <div class="eyebrow">{{Encode(T("Photos from the phone"))}}</div>
+                  <h1>{{Encode(heading)}}</h1>
+                  <p class="lede">{{Encode(intro)}}</p>
+                  {{workLine}}
+                  <div class="actions">
+                    <label class="button primary">{{CameraIcon}}{{Encode(T("Take photo"))}}<input id="camera" type="file" accept="image/jpeg" capture="environment" /></label>
+                    <label class="button">{{ImageIcon}}{{Encode(T("Choose from photos"))}}<input id="library" type="file" accept="image/jpeg" multiple /></label>
+                    {{nextButton}}
+                  </div>
+                  <div class="status" id="status" role="status" aria-live="polite"><span class="dot">{{CheckIcon}}</span><span id="status-text"></span></div>
+                  <div class="photos" id="photos"></div>
+                </section>
               </main>
               <script>{{Crypto.Value}}</script>
               <script>{{Script(texts, config)}}</script>
@@ -101,15 +166,31 @@ public static class PhonePage
           <meta charset="utf-8" />
           <meta name="viewport" content="width=device-width, initial-scale=1" />
           <title>ArtGrader</title>
-          <style>{{(colors ?? PageColors.Atelier).CssVariables()}}{{Style}}</style>
+          <link rel="icon" href="{{Icon.Value}}" type="image/svg+xml" />
+          <style>{{Head(colors)}}</style>
         </head>
         <body>
+          {{TopBar()}}
           <main>
-            <h1>{{Encode(T("This connection has ended"))}}</h1>
-            <p>{{Encode(T("The connection to ArtGrader has ended. Scan the QR code on the computer again."))}}</p>
+            <section class="sheet">
+              <div class="eyebrow">{{Encode(T("Photos from the phone"))}}</div>
+              <h1>{{Encode(T("This connection has ended"))}}</h1>
+              <p class="lede">{{Encode(T("The connection to ArtGrader has ended. Scan the QR code on the computer again."))}}</p>
+            </section>
           </main>
         </body>
         </html>
+        """;
+
+    private static string Head(PageColors? colors)
+    {
+        var theme = colors ?? PageColors.Atelier;
+        return $$"""@font-face { font-family: "DM Sans"; src: url(data:font/woff2;base64,{{Font.Value}}) format("woff2"); font-weight: 100 1000; }"""
+            + theme.CssVariables() + Style + theme.Extra;
+    }
+
+    private static string TopBar() => $"""
+        <header class="topbar"><img src="{Icon.Value}" alt="" /><span><span class="brand-name">Art<em>Grader</em></span><span class="brand-sub">{Encode(T("Visual Arts"))}</span></span></header>
         """;
 
     private static string Encode(string text) => System.Net.WebUtility.HtmlEncode(text);
@@ -120,9 +201,9 @@ public static class PhonePage
             const config = {{config}};
             const $ = (id) => document.getElementById(id);
             const format = (text, value) => text.replace('{0}', value);
-            const status = (text, error) => {
-                $('status').textContent = text;
-                $('status').className = error ? 'status error' : 'status';
+            const status = (text, kind) => {
+                $('status-text').textContent = text;
+                $('status').className = kind ? `status ${kind}` : 'status';
             };
 
             const fromBase64Url = (text) => {
@@ -143,7 +224,7 @@ public static class PhonePage
                 key = null;
             }
             if (!key || key.length !== 32) {
-                status(texts.badLink, true);
+                status(texts.badLink, 'error');
                 document.querySelectorAll('input, button').forEach((e) => (e.disabled = true));
                 return;
             }
@@ -158,7 +239,9 @@ public static class PhonePage
                 if (!config.works) {
                     return;
                 }
+                $('number').textContent = state.number;
                 $('work').textContent = format(texts.work, state.number);
+                $('count').textContent = state.photos === 1 ? texts.photo : format(texts.photos, state.photos);
                 $('next').disabled = state.photos === 0;
             };
             show();
@@ -230,30 +313,35 @@ public static class PhonePage
                 save();
                 show();
                 const tile = document.createElement('div');
-                tile.className = 'photo';
+                tile.className = 'photo sending';
+                const blank = document.createElement('div');
+                blank.className = 'blank';
                 const mark = document.createElement('span');
+                mark.className = 'mark';
                 mark.textContent = '…';
-                tile.append(mark);
+                tile.append(blank, mark);
                 $('photos').prepend(tile);
                 waiting++;
-                status(texts.sending);
+                status(texts.sending, 'sending');
                 queue = queue.then(async () => {
                     try {
                         const blob = await prepare(file);
                         const image = document.createElement('img');
                         image.alt = '';
                         image.src = URL.createObjectURL(blob);
-                        tile.prepend(image);
+                        blank.replaceWith(image);
                         await send(work, blob);
-                        mark.textContent = '✓';
+                        tile.classList.remove('sending');
+                        mark.innerHTML = config.check;
                         state.sent++;
                         save();
-                        status(format(texts.sent, state.sent));
+                        status(format(texts.sent, state.sent), waiting > 1 ? 'sending' : 'done');
                     } catch (error) {
+                        tile.classList.remove('sending');
                         tile.classList.add('failed');
                         mark.textContent = '✗';
                         mark.title = texts.failed;
-                        status(error.message, true);
+                        status(error.message, 'error');
                     } finally {
                         waiting--;
                     }

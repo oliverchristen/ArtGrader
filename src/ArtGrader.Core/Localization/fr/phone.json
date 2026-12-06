@@ -45,5 +45,7 @@
   "The phone must be in the same WLAN as this computer. Each photo becomes a page; the first photo replaces what was uploaded before.": "Le téléphone doit être sur le même Wi-Fi que cet ordinateur. Chaque photo devient une page ; la première photo remplace ce qui avait été téléversé.",
   "The phone must be in the same WLAN as this computer. The local model reads the names; the photo is not kept.": "Le téléphone doit être sur le même Wi-Fi que cet ordinateur. Le modèle local lit les noms ; la photo n'est pas conservée.",
   "1 photo received": "1 photo reçue",
-  "Not working?": "Ça ne marche pas ?"
+  "Not working?": "Ça ne marche pas ?",
+  "Photograph the works": "Photographier les travaux",
+  "Photos from the phone": "Photos du téléphone"
 }
