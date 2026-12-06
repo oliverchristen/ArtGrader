@@ -192,6 +192,13 @@ sich eine Seite von ArtGrader, ohne App und ohne Anmeldung.
 5. Unter **Einstellungen** Claude oder ein lokales Modell wählen (siehe unten). Für Claude einen API-Schlüssel
    eintragen.
 
+Auf dem Mac kann Homebrew die Schritte 1 und 2 machen:
+
+```sh
+brew tap oliverchristen/artgrader https://github.com/oliverchristen/ArtGrader
+brew install --cask artgrader
+```
+
 ### Aktualisieren
 
 Beim Start und danach jede Stunde fragt ArtGrader bei GitHub nach, ob es eine neue Version gibt. Gibt es eine, erscheint oben ein Hinweis:

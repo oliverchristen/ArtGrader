@@ -1,0 +1,54 @@
+name: homebrew
+
+# Installs ArtGrader with the Homebrew cask (Casks/artgrader.rb) from the newest release and checks that it starts.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Casks/**'
+      - '.github/workflows/homebrew.yml'
+  pull_request:
+    paths:
+      - 'Casks/**'
+      - '.github/workflows/homebrew.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the style of the cask
+        run: brew style Casks/artgrader.rb
+
+      - name: Install the cask from a local tap
+        run: |
+          brew tap-new --no-git local/artgrader
+          tap="$(brew --repository)/Library/Taps/local/homebrew-artgrader"
+          mkdir -p "$tap/Casks"
+          cp Casks/artgrader.rb "$tap/Casks/"
+          brew install --cask local/artgrader/artgrader
+
+      - name: Start ArtGrader
+        env:
+          ARTGRADER_NO_BROWSER: '1'
+        run: |
+          /Applications/ArtGrader.app/Contents/MacOS/ArtGrader &
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:5080/api/ping; then
+              echo
+              echo "ArtGrader answers."
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "ArtGrader did not answer within 60 seconds." >&2
+          exit 1
+
+      - name: Uninstall
+        if: always()
+        run: brew uninstall --cask --zap local/artgrader/artgrader || true

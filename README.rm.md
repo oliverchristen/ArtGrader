@@ -198,6 +198,13 @@ ina pagina dad ArtGrader, senza app e senza annunzia.
    cursa nagina valitaziun, terminescha ArtGrader sez.
 5. Sut **Parameters** tscherner Claude u in model local (guarda sutvart). Per Claude endatar ina clav API.
 
+Sin il Mac po Homebrew far ils pass 1 e 2:
+
+```sh
+brew tap oliverchristen/artgrader https://github.com/oliverchristen/ArtGrader
+brew install --cask artgrader
+```
+
 ### Actualisar
 
 A l'aviada e lura mintga ura dumonda ArtGrader GitHub, sch'i dat ina nova versiun. Sch'i dat ina, cumpara survart in

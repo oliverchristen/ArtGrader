@@ -201,6 +201,13 @@ scanne, et une page d'ArtGrader s'ouvre, sans application et sans connexion.
    qu'aucune évaluation n'est en cours, ArtGrader se ferme de lui-même.
 5. Sous **Paramètres**, choisissez Claude ou un modèle local (voir plus bas). Pour Claude, saisissez une clé API.
 
+Sur le Mac, Homebrew peut faire les étapes 1 et 2 :
+
+```sh
+brew tap oliverchristen/artgrader https://github.com/oliverchristen/ArtGrader
+brew install --cask artgrader
+```
+
 ### Mettre à jour
 
 Au démarrage, puis toutes les heures, ArtGrader demande à GitHub s'il existe une nouvelle version. Si c'est le cas, un
