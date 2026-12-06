@@ -71,7 +71,7 @@ public class ClassListTests
         var names = await reader.ReadAsync(new MemoryStream(ImagePreprocessorTests.Image(600, 800)), TestContext.Current.CancellationToken);
 
         Assert.Equal(["Lea Brunner", "Noah Keller"], names);
-        Assert.Equal("qwen3.8:27b", (string)fake.Request!["model"]!);
+        Assert.Equal(FakeOllama.InstalledModel, (string)fake.Request!["model"]!);
         Assert.Single(fake.Request["messages"]![1]!["images"]!.AsArray());
     }
 

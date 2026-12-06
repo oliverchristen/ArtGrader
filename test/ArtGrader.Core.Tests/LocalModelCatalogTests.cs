@@ -5,9 +5,9 @@ namespace ArtGrader.Core.Tests;
 public sealed class LocalModelCatalogTests
 {
     [Fact]
-    public void The_catalog_offers_gemma_4_first_and_qwen_3_8_as_an_alternative()
+    public void The_catalog_offers_the_two_gemma_4_models()
     {
-        Assert.Equal(["gemma4:31b", "gemma4:26b", "qwen3.8:27b"], LocalModelCatalog.Recommended.Select(m => m.Name));
+        Assert.Equal(["gemma4:31b", "gemma4:26b"], LocalModelCatalog.Recommended.Select(m => m.Name));
     }
 
     [Fact]

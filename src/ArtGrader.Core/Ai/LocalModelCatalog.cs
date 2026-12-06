@@ -22,7 +22,7 @@ public static class LocalModelCatalog
         new(
             "gemma4:31b",
             T("Recommended"),
-            T("Closest to Claude in our comparison: places the works most similarly. The slowest of the three."),
+            T("Closest to Claude in our comparison: places the works most similarly. The slower of the two."),
             20.4,
             32,
             "7–8",
@@ -35,14 +35,6 @@ public static class LocalModelCatalog
             32,
             "1–2",
             T("under 1")),
-        new(
-            "qwen3.8:27b",
-            T("Alternative"),
-            T("The previous recommendation. Faster than the recommended model, but places the works least similarly to Claude."),
-            17.7,
-            32,
-            "5–6",
-            "2"),
     ];
 
     public static LocalModel? Find(string? name) => Recommended.FirstOrDefault(m => m.Name == name);

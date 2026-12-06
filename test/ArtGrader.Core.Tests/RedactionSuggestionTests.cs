@@ -78,7 +78,7 @@ public class RedactionSuggestionTests
 
         Assert.Equal([("S. Beispiel", "Lehrperson"), ("Lindengut Musterwil", "Schulhaus")], found);
         Assert.False((bool)fake.Request!["think"]!);
-        Assert.Equal("qwen3.8:27b", (string)fake.Request["model"]!);
+        Assert.Equal(FakeOllama.InstalledModel, (string)fake.Request["model"]!);
         Assert.Contains("Lindengut Musterwil", (string)fake.Request["messages"]![1]!["content"]!);
         var hits = RedactionSuggestions.Find(Exercise, [], found);
         Assert.Contains(hits, h => h is { Text: "S. Beispiel", Reason: "Lehrperson" });
