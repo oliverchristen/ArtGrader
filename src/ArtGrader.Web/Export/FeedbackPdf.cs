@@ -34,9 +34,9 @@ public static class FeedbackPdf
             ? T("{0:0.##} of {1:0.##} points", result.Points, result.MaxPoints)
             : null;
 
-    /// <summary>The line «Self-assessment: 4.5», or null when the student has not given themselves a grade.</summary>
-    public static string? SelfAssessmentLine(Submission submission) =>
-        submission.SelfAssessment is { } self ? T("Self-assessment: {0:0.0#}", self) : null;
+    /// <summary>The grade in the small circle below the grade, or null when the student has not given themselves a grade.</summary>
+    public static string? SelfAssessmentGrade(Submission submission) =>
+        submission.SelfAssessment?.ToString("0.0#", Language.Culture);
 
     public static byte[] Create(
         Exam exam,
@@ -390,45 +390,15 @@ public static class FeedbackPdf
                         {
                             name.Item().PaddingTop(4).Text(points, soft);
                         }
-                        if (SelfAssessmentLine(submission) is { } self)
-                        {
-                            name.Item().PaddingTop(2).Text(self, soft);
-                        }
                     });
                 row.ConstantItem(78)
-                    .Height(78)
-                    .Border(2.5f, c.Grade, radius: 39)
-                    .AlignCenter()
-                    .AlignMiddle()
-                    .Column(0, stamp =>
+                    .Column(0, stamps =>
                     {
-                        stamp
-                            .Item()
-                            .AlignCenter()
-                            .Text(
-                                grade is null
-                                    ? "–"
-                                    : grade.Value.ToString("0.0#", Language.Culture),
-                                text with
-                                {
-                                    Size = 26,
-                                    Bold = true,
-                                    Color = Color(c.Grade),
-                                }
-                            );
-                        stamp
-                            .Item()
-                            .AlignCenter()
-                            .Text(
-                                T("GRADE"),
-                                text with
-                                {
-                                    Size = 6.5f,
-                                    Bold = true,
-                                    LetterSpacing = 0.15f,
-                                    Color = Color(c.Grade),
-                                }
-                            );
+                        GradeStamp(stamps.Item(), grade, c);
+                        if (SelfAssessmentGrade(submission) is { } self)
+                        {
+                            SelfAssessmentStamp(stamps.Item().PaddingTop(5), self, c);
+                        }
                     });
             });
 
@@ -476,6 +446,79 @@ public static class FeedbackPdf
                         );
                 });
         }
+    }
+
+    /// <summary>The grade that the teacher set, large in a circle.</summary>
+    private static void GradeStamp(Slot slot, decimal? grade, PdfColors c)
+    {
+        var text = Style(c);
+        slot.Height(78)
+            .Border(2.5f, c.Grade, radius: 39)
+            .AlignCenter()
+            .AlignMiddle()
+            .Column(0, stamp =>
+            {
+                stamp
+                    .Item()
+                    .AlignCenter()
+                    .Text(
+                        grade is null ? "–" : grade.Value.ToString("0.0#", Language.Culture),
+                        text with
+                        {
+                            Size = 26,
+                            Bold = true,
+                            Color = Color(c.Grade),
+                        }
+                    );
+                stamp
+                    .Item()
+                    .AlignCenter()
+                    .Text(
+                        T("GRADE"),
+                        text with
+                        {
+                            Size = 6.5f,
+                            Bold = true,
+                            LetterSpacing = 0.15f,
+                            Color = Color(c.Grade),
+                        }
+                    );
+            });
+    }
+
+    /// <summary>
+    /// The grade that the student gave themselves: a smaller, thinner circle below the grade, so that the two grades
+    /// can be compared at a glance, with its label below it. It never counts for the grade.
+    /// </summary>
+    private static void SelfAssessmentStamp(Slot slot, string self, PdfColors c)
+    {
+        const float size = 44;
+        var soft = Style(c) with { Color = Color(c.InkSoft) };
+        slot.Column(0, stamp =>
+        {
+            stamp
+                .Item()
+                .AlignCenter()
+                .Width(size)
+                .Height(size)
+                .Border(1.25f, c.InkSoft, radius: size / 2)
+                .AlignCenter()
+                .AlignMiddle()
+                .Text(self, soft with { Size = 14, Bold = true });
+            stamp
+                .Item()
+                .PaddingTop(3)
+                .AlignCenter()
+                .Text(
+                    T("SELF-ASSESSMENT"),
+                    soft with
+                    {
+                        Size = 5.5f,
+                        Bold = true,
+                        LetterSpacing = 0.05f,
+                    }
+                );
+        });
     }
 
     /// <summary>For the self-assessment: the name (or a line to write it on) and an empty circle for the own grade.</summary>

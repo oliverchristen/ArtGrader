@@ -206,8 +206,8 @@ public partial class ExportTests
         var pdf = FeedbackPdf.Create(exam, exam.Submissions, includeJustifications: true);
 
         Assert.Equal("%PDF", Encoding.ASCII.GetString(pdf, 0, 4));
-        Assert.Equal("Selbsteinschätzung: 5.0", FeedbackPdf.SelfAssessmentLine(zoe));
-        Assert.Null(FeedbackPdf.SelfAssessmentLine(exam.Submissions[1]));
+        Assert.Equal("5.0", FeedbackPdf.SelfAssessmentGrade(zoe));
+        Assert.Null(FeedbackPdf.SelfAssessmentGrade(exam.Submissions[1]));
     }
 
     [Fact]
