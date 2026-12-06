@@ -41,6 +41,8 @@ def main(out: Path) -> None:
     out.mkdir(parents=True)
 
     shutil.copy(SITE / "site.css", out / "site.css")
+    for script in ("install.sh", "install.ps1"):
+        shutil.copy(SITE / script, out / script)
     shutil.copy(ROOT / "src/ArtGrader.Web/wwwroot/favicon.svg", out / "favicon.svg")
     fonts = out / "fonts"
     fonts.mkdir()

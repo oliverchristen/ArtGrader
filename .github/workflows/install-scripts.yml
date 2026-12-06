@@ -1,0 +1,91 @@
+name: install scripts
+
+# Runs the one-line install scripts of the website (site/install.ps1, site/install.sh) with the newest release, as a
+# teacher does, and checks that ArtGrader then answers. On Windows also the removal through Settings > Apps.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/install.*'
+      - 'build/install.sh'
+      - '.github/workflows/install-scripts.yml'
+  pull_request:
+    paths:
+      - 'site/install.*'
+      - 'build/install.sh'
+      - '.github/workflows/install-scripts.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Windows PowerShell 5.1, as teachers have it, and the script read as text, as "irm | iex" does.
+      - name: Install with install.ps1
+        shell: powershell
+        env:
+          ARTGRADER_NO_START: '1'
+        run: Get-Content -Raw site/install.ps1 | Invoke-Expression
+
+      - name: Check the installation
+        shell: pwsh
+        run: |
+          $exe = Join-Path $env:LOCALAPPDATA 'Programs\ArtGrader\ArtGrader.exe'
+          if (-not (Test-Path $exe)) { throw "$exe is missing." }
+          if (Get-Item $exe -Stream Zone.Identifier -ErrorAction SilentlyContinue) { throw 'ArtGrader.exe has the mark of the web.' }
+          $shortcut = Join-Path ([Environment]::GetFolderPath('Programs')) 'ArtGrader.lnk'
+          if (-not (Test-Path $shortcut)) { throw 'The Start menu entry is missing.' }
+          Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\ArtGrader' | Format-List DisplayName, UninstallString
+
+      - name: Start ArtGrader
+        shell: pwsh
+        run: |
+          $env:ARTGRADER_NO_BROWSER = '1'
+          $process = Start-Process (Join-Path $env:LOCALAPPDATA 'Programs\ArtGrader\ArtGrader.exe') -PassThru
+          foreach ($i in 1..60) {
+            try {
+              Invoke-RestMethod http://localhost:5080/api/ping
+              Write-Host 'ArtGrader answers.'
+              Stop-Process -Id $process.Id
+              Wait-Process -Id $process.Id -Timeout 30
+              exit 0
+            }
+            catch { Start-Sleep -Seconds 1 }
+          }
+          throw 'ArtGrader did not answer within 60 seconds.'
+
+      - name: Remove ArtGrader as Settings > Apps does
+        shell: pwsh
+        run: |
+          $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\ArtGrader'
+          cmd /c (Get-ItemProperty $key).UninstallString
+          if (Test-Path (Join-Path $env:LOCALAPPDATA 'Programs\ArtGrader')) { throw 'The program folder is still there.' }
+          if (Test-Path $key) { throw 'The entry in Settings > Apps is still there.' }
+
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install with install.sh
+        env:
+          ARTGRADER_NO_BROWSER: '1'
+        run: bash < site/install.sh
+
+      - name: Check that ArtGrader answers
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:5080/api/ping; then
+              echo
+              echo "ArtGrader answers."
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "ArtGrader did not answer within 60 seconds." >&2
+          exit 1

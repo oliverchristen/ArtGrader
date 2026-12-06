@@ -387,7 +387,9 @@ dotnet run --project src/ArtGrader.Web            # http://localhost:5080
   classic personal access token with the scope `public_repo`; without it the job only shows a warning.
 - Website: `site/build.py` builds it from `site/` (template, texts in `texts.json`, CSS), the screenshots and the
   overview for school management in `docs/`. The workflow `pages.yml` publishes it on GitHub Pages after each change
-  on `main`. Local preview: `python site/build.py` and `python -m http.server -d _site`.
+  on `main`. Local preview: `python site/build.py` and `python -m http.server -d _site`. The one-line install
+  scripts `site/install.ps1` and `site/install.sh` are served from the website; `install-scripts.yml` runs them on
+  Windows and macOS with the newest release.
 - Schema changes: `dotnet ef migrations add <Name> --project src/ArtGrader.Web --output-dir Data/Migrations`.
   Migrations are applied automatically at the start.
 - The keys for the API key (ASP.NET Data Protection) are bound to the user with DPAPI on Windows, and through a key
