@@ -50,10 +50,13 @@
     </div>
 </header>
 
-<main class="page">
-    <UpdateBanner />
-    @Body
-</main>
+@* The frame cuts off what sticks out sideways, such as the exam header, which is as wide as the window. *@
+<div class="page-frame">
+    <main class="page">
+        <UpdateBanner />
+        @Body
+    </main>
+</div>
 
 <div id="blazor-error-ui" data-nosnippet>
     @T("An unexpected error has occurred.")

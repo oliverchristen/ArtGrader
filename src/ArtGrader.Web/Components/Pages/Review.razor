@@ -292,35 +292,37 @@ else
                 }
             </section>
 
-            <div class="next-step step-foot">
-                @if (submission.Status == SubmissionStatus.Completed)
-                {
-                    <span class="muted">@T("Completed.")</span>
-                    @if (next is not null)
-                    {
-                        <MudButton Class="btn-ink" Size="Size.Large" Href="@Url(next)" EndIcon="@Icons.Material.Filled.ArrowForward">@T("Next work")</MudButton>
-                    }
-                    else
-                    {
-                        <MudButton Class="btn-ink" Size="Size.Large" OnClick="GoToGrades" EndIcon="@Icons.Material.Filled.ArrowForward">@T("Continue to Grades")</MudButton>
-                    }
-                }
-                else
-                {
-                    @if (grade is null && !busy && result.MissingCount > 0)
-                    {
-                        <span class="muted">@OpenText(result.MissingCount)</span>
-                    }
-                    else if (AiOnlyCount() > 0)
-                    {
-                        <span class="muted">@T("Levels you leave unchanged count as accepted by you.")</span>
-                    }
-                    <MudButton Class="btn-ink" Size="Size.Large" StartIcon="@(grade is null ? Icons.Material.Outlined.ArrowUpward : Icons.Material.Filled.Check)" Disabled="@busy" OnClick="PrimaryAsync">
-                        @PrimaryLabel(grade, result, nextOpen)
-                    </MudButton>
-                }
-            </div>
         </div>
+    </div>
+
+    @* Below the grid, so that the footer also sticks while the photo is in view on a narrow screen. *@
+    <div class="next-step step-foot">
+        @if (submission.Status == SubmissionStatus.Completed)
+        {
+            <span class="muted">@T("Completed.")</span>
+            @if (next is not null)
+            {
+                <MudButton Class="btn-ink" Size="Size.Large" Href="@Url(next)" EndIcon="@Icons.Material.Filled.ArrowForward">@T("Next work")</MudButton>
+            }
+            else
+            {
+                <MudButton Class="btn-ink" Size="Size.Large" OnClick="GoToGrades" EndIcon="@Icons.Material.Filled.ArrowForward">@T("Continue to Grades")</MudButton>
+            }
+        }
+        else
+        {
+            @if (grade is null && !busy && result.MissingCount > 0)
+            {
+                <span class="muted">@OpenText(result.MissingCount)</span>
+            }
+            else if (AiOnlyCount() > 0)
+            {
+                <span class="muted">@T("Levels you leave unchanged count as accepted by you.")</span>
+            }
+            <MudButton Class="btn-ink" Size="Size.Large" StartIcon="@(grade is null ? Icons.Material.Outlined.ArrowUpward : Icons.Material.Filled.Check)" Disabled="@busy" OnClick="PrimaryAsync">
+                @PrimaryLabel(grade, result, nextOpen)
+            </MudButton>
+        }
     </div>
 }
 

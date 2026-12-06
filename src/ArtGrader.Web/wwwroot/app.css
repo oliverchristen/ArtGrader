@@ -195,11 +195,15 @@ html {
     background: #fff;
 }
 
+/* Clips without being a scroll container, so sticky bars still stick to the window. */
+.page-frame {
+    overflow-x: clip;
+}
+
 .page {
     max-width: 1440px;
     margin: 0 auto;
     padding: 32px 32px 64px;
-    overflow-x: clip;
 }
 
 @media (max-width: 700px) {
@@ -249,13 +253,14 @@ html {
 
 /* ---------- Exam header: stays visible while scrolling, fields edit in place ---------- */
 
+/* As wide as the window, like the top bar; its content stays in line with the page column. */
 .exam-head {
     position: sticky;
     top: var(--topbar-height, 68px);
     z-index: 50;
     background: var(--card, #fff);
-    margin: -32px -32px 24px;
-    padding: 0 32px;
+    margin: -32px calc(50% - 50vw) 24px;
+    padding: 0 calc(50vw - 50%);
     border-bottom: 1.5px solid var(--line-strong);
     box-shadow: 0 10px 18px -16px rgba(0, 0, 0, .45);
 }
@@ -450,8 +455,7 @@ html:has(.exam-head.compact) {
 
 @media (max-width: 700px) {
     .exam-head {
-        margin: -32px -16px 20px;
-        padding: 0 16px;
+        margin-bottom: 20px;
     }
 }
 
@@ -482,30 +486,35 @@ html:has(.exam-head.compact) {
     margin-top: 8px;
 }
 
-/* The way to the next step stays at the bottom of the window, like the exam header at the top. */
+/* The way to the next step floats at the bottom right of the window, a small card that is only as wide as its content. */
 .next-step.step-foot {
     position: sticky;
-    bottom: 0;
+    bottom: 16px;
     z-index: 45;
-    margin-left: -32px;
-    margin-right: -32px;
-    padding: 14px 32px;
+    width: fit-content;
+    max-width: 100%;
+    margin-left: auto;
+    padding: 10px;
     background: var(--card, #fff);
-    border-top: 1.5px solid var(--line-strong);
-    box-shadow: 0 -10px 18px -16px rgba(0, 0, 0, .45);
+    border: 2px solid var(--stroke);
+    border-radius: var(--radius);
+    box-shadow: 0 12px 24px -14px rgba(0, 0, 0, .4);
 }
 
-/* At the end of the page the footer lies on the bottom edge, with no gap below it. */
+/* At the end of the page the footer keeps the same distance to the bottom edge as while it floats. */
 .page:has(.step-foot) {
-    padding-bottom: 0;
+    padding-bottom: 16px;
 }
 
 @media (max-width: 700px) {
     .next-step.step-foot {
-        margin-left: -16px;
-        margin-right: -16px;
-        padding: 12px 16px;
+        width: auto;
+        margin-left: 0;
     }
+}
+
+.step-foot > .muted {
+    padding-left: 8px;
 }
 
 .home-flow {
@@ -3468,7 +3477,8 @@ code {
 /* Lines look sprayed: a soft haze around every hard edge. */
 :root[data-theme="spray"] .sheet,
 :root[data-theme="spray"] .choice.on,
-:root[data-theme="spray"] .exam-head {
+:root[data-theme="spray"] .exam-head,
+:root[data-theme="spray"] .step-foot {
     box-shadow: var(--overspray);
 }
 
@@ -3597,7 +3607,8 @@ code {
 
 /* Sheets lie on the steel like the markers: a soft shadow below. */
 :root[data-theme="marker"] .sheet,
-:root[data-theme="marker"] .exam-head {
+:root[data-theme="marker"] .exam-head,
+:root[data-theme="marker"] .step-foot {
     box-shadow: 0 14px 26px -20px rgba(0, 0, 0, .55);
 }
 
@@ -3697,7 +3708,8 @@ code {
 }
 
 :root[data-theme="riso"] .sheet,
-:root[data-theme="riso"] .exam-head {
+:root[data-theme="riso"] .exam-head,
+:root[data-theme="riso"] .step-foot {
     box-shadow: 4px 4px 0 rgba(0, 120, 191, .28);
 }
 
