@@ -1,0 +1,5 @@
+root = true
+
+[*.razor]
+# Rider checks link paths against the files in wwwroot and does not know the routes of the Blazor pages.
+resharper_html_path_error_highlighting = none
