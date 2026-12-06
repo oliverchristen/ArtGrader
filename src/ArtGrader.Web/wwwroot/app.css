@@ -3357,11 +3357,11 @@ code {
     border: 2px solid var(--stroke);
 }
 
-/* ---------- Theme «Harald Naegeli» ----------
-   In homage to the Sprayer von Zürich: wiry black spray lines on grey concrete, a little overspray, paint that drips.
+/* ---------- Theme «Spray» ----------
+   Wiry black spray lines on grey concrete, a little overspray, paint that drips.
    Only colours and surfaces change; the layout stays the same. */
 
-:root[data-theme="naegeli"] {
+:root[data-theme="spray"] {
     --paper: #c9c7c1;
     --paper-deep: #b9b6af;
     --card: #ecebe7;
@@ -3380,13 +3380,13 @@ code {
 }
 
 /* Concrete: fine grain over the grey. */
-:root[data-theme="naegeli"] body {
+:root[data-theme="spray"] body {
     background-color: var(--paper);
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.22'/></svg>");
 }
 
 /* A wiry figure sprayed on the wall, out of the way in the corner. */
-:root[data-theme="naegeli"] body::after {
+:root[data-theme="spray"] body::after {
     content: "";
     position: fixed;
     right: 28px;
@@ -3399,96 +3399,96 @@ code {
     background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 330'><filter id='s'><feGaussianBlur stdDeviation='.7'/></filter><g fill='none' stroke='%230d0d0d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' filter='url(%23s)'><circle cx='104' cy='38' r='15'/><path d='M103 53 C 96 100, 108 140, 99 196'/><path d='M52 104 C 74 108, 88 98, 101 92 C 118 86, 136 64, 158 52'/><path d='M99 196 C 86 236, 78 268, 66 306'/><path d='M99 196 C 114 238, 121 266, 136 304'/><path d='M158 52 C 166 47, 171 40, 170 31'/><path d='M158 52 L 158 80'/><path d='M66 306 L 66 324'/><path d='M136 304 L 136 316'/></g><g fill='%230d0d0d' filter='url(%23s)'><circle cx='158' cy='82' r='2.6'/><circle cx='66' cy='326' r='2.4'/><circle cx='136' cy='318' r='2.2'/></g></svg>") bottom right / contain no-repeat;
 }
 
-:root[data-theme="naegeli"] .page,
-:root[data-theme="naegeli"] .topbar {
+:root[data-theme="spray"] .page,
+:root[data-theme="spray"] .topbar {
     position: relative;
     z-index: 1;
 }
 
-:root[data-theme="naegeli"] .topbar {
+:root[data-theme="spray"] .topbar {
     position: sticky;
     z-index: 100;
     background: rgba(201, 199, 193, .92);
 }
 
 @media (max-width: 1100px) {
-    :root[data-theme="naegeli"] body::after {
+    :root[data-theme="spray"] body::after {
         display: none;
     }
 }
 
 /* The ArtGrader underline becomes a black spray line that runs. */
-:root[data-theme="naegeli"] .brand-name em {
+:root[data-theme="spray"] .brand-name em {
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'><filter id='s'><feGaussianBlur stdDeviation='.4'/></filter><path d='M2 5 C 20 1, 35 8, 52 4 S 85 2, 98 5' fill='none' stroke='%230d0d0d' stroke-width='3' stroke-linecap='round' filter='url(%23s)'/></svg>");
 }
 
 /* Lines look sprayed: a soft haze around every hard edge. */
-:root[data-theme="naegeli"] .sheet,
-:root[data-theme="naegeli"] .choice.on,
-:root[data-theme="naegeli"] .exam-head {
+:root[data-theme="spray"] .sheet,
+:root[data-theme="spray"] .choice.on,
+:root[data-theme="spray"] .exam-head {
     box-shadow: var(--overspray);
 }
 
-:root[data-theme="naegeli"] .choice.on {
+:root[data-theme="spray"] .choice.on {
     box-shadow: var(--overspray), 4px 4px 0 var(--stroke);
 }
 
-:root[data-theme="naegeli"] .choice,
-:root[data-theme="naegeli"] .model-card {
+:root[data-theme="spray"] .choice,
+:root[data-theme="spray"] .model-card {
     background: var(--card);
 }
 
-:root[data-theme="naegeli"] h1,
-:root[data-theme="naegeli"] h2,
-:root[data-theme="naegeli"] .page-title,
-:root[data-theme="naegeli"] .sheet-title,
-:root[data-theme="naegeli"] .brand-name {
+:root[data-theme="spray"] h1,
+:root[data-theme="spray"] h2,
+:root[data-theme="spray"] .page-title,
+:root[data-theme="spray"] .sheet-title,
+:root[data-theme="spray"] .brand-name {
     text-shadow: 0 0 1.5px rgba(13, 13, 13, .45);
 }
 
-:root[data-theme="naegeli"] .btn-ink.mud-button-root {
+:root[data-theme="spray"] .btn-ink.mud-button-root {
     border-radius: 3px;
     box-shadow: 0 0 5px rgba(13, 13, 13, .35);
 }
 
-:root[data-theme="naegeli"] .btn-ink.mud-button-root:hover {
+:root[data-theme="spray"] .btn-ink.mud-button-root:hover {
     background: var(--terracotta);
 }
 
-:root[data-theme="naegeli"] ::selection {
+:root[data-theme="spray"] ::selection {
     background: rgba(13, 13, 13, .18);
 }
 
 /* Highlights: a sprayed black stroke with a drip instead of the yellow marker and the red dash. */
-:root[data-theme="naegeli"] .page-title em {
+:root[data-theme="spray"] .page-title em {
     background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 14' preserveAspectRatio='none'><filter id='s'><feGaussianBlur stdDeviation='.5'/></filter><g filter='url(%23s)' stroke='%230d0d0d' stroke-linecap='round' fill='none'><path d='M2 5 C 25 2, 60 7, 98 3' stroke-width='3'/><path d='M71 5 L 71 12' stroke-width='1.6'/></g></svg>") bottom / 100% .32em no-repeat;
     padding-bottom: .12em;
 }
 
-:root[data-theme="naegeli"] .eyebrow::before {
+:root[data-theme="spray"] .eyebrow::before {
     background: var(--ink);
     height: 4px;
     box-shadow: 0 0 3px rgba(13, 13, 13, .5);
 }
 
-:root[data-theme="naegeli"] {
+:root[data-theme="spray"] {
     --accent: #f4f1e6;
 }
 
-:root[data-theme="naegeli"] .exam-cover {
+:root[data-theme="spray"] .exam-cover {
     background: var(--paper-deep);
 }
 
-:root[data-theme="naegeli"] .work .work-photo::before {
+:root[data-theme="spray"] .work .work-photo::before {
     background: rgba(236, 235, 231, .85);
 }
 
-:root[data-theme="naegeli"] .grade-stamp,
-:root[data-theme="naegeli"] .stamp {
+:root[data-theme="spray"] .grade-stamp,
+:root[data-theme="spray"] .stamp {
     box-shadow: 0 0 6px rgba(13, 13, 13, .35);
 }
 
-:root[data-theme="naegeli"] .brush-progress span {
+:root[data-theme="spray"] .brush-progress span {
     background: var(--ink);
 }
 

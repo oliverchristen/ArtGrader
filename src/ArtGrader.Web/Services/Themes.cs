@@ -8,8 +8,8 @@ public enum AppTheme
     /// <summary>Bright primary colours on white paper; the original look.</summary>
     Atelier,
 
-    /// <summary>Black spray lines on grey concrete, in homage to Harald Naegeli, the «Sprayer von Zürich».</summary>
-    Naegeli,
+    /// <summary>Black spray lines on grey concrete.</summary>
+    Spray,
 
     /// <summary>Pastel paint markers (violet, salmon, mint, green) on brushed steel.</summary>
     Marker,
@@ -30,7 +30,7 @@ public static class Themes
     public static IReadOnlyList<(AppTheme Theme, string Name, string Description, string[] Swatches)> All =>
     [
         (AppTheme.Atelier, T("Atelier"), T("Bright colours on white paper."), ["#ffffff", "#1f4fe0", "#ffc31f", "#ec3b2c"]),
-        (AppTheme.Naegeli, "Harald Naegeli", T("Black spray lines on grey concrete, in homage to the Sprayer of Zurich."), ["#c9c7c1", "#0d0d0d", "#ecebe7", "#d1301f"]),
+        (AppTheme.Spray, T("Spray"), T("Black spray lines on grey concrete."), ["#c9c7c1", "#0d0d0d", "#ecebe7", "#d1301f"]),
         (AppTheme.Marker, T("Marker"), T("Pastel markers on brushed steel."), ["#c6c8c7", "#6b3fa0", "#f2a487", "#9cc8b2", "#2f9a6c"]),
         (AppTheme.Riso, T("Riso"), T("Fluorescent pink and riso blue on grainy paper, printed a little out of register like a school print."), ["#f3ede2", "#ff48b0", "#0078bf", "#ffe800", "#1b1d3a"]),
     ];
@@ -40,7 +40,7 @@ public static class Themes
 
     public static MudTheme MudThemeFor(AppTheme theme) => theme switch
     {
-        AppTheme.Naegeli => Naegeli,
+        AppTheme.Spray => Spray,
         AppTheme.Marker => Marker,
         AppTheme.Riso => Riso,
         _ => Atelier,
@@ -78,7 +78,7 @@ public static class Themes
         LayoutProperties = new LayoutProperties { DefaultBorderRadius = "10px" },
     };
 
-    private static readonly MudTheme Naegeli = new()
+    private static readonly MudTheme Spray = new()
     {
         PaletteLight = new PaletteLight
         {

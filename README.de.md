@@ -97,7 +97,7 @@ rätoromanische Übersetzung ist maschinell erstellt und sollte von jemandem mit
 werden.
 
 Unter **Einstellungen → Design** gibt es vier Designs: «Atelier» mit kräftigen Farben auf weissem Papier,
-«Harald Naegeli» mit schwarzen Spraylinien auf grauem Beton, eine Hommage an den Sprayer von Zürich, «Marker» mit
+«Spray» mit schwarzen Spraylinien auf grauem Beton, «Marker» mit
 Violett, Lachs, Mint und Grün wie Pastellmarker auf gebürstetem Stahl, und «Riso» mit Leuchtpink und Riso-Blau auf
 körnigem Papier, leicht versetzt gedruckt wie ein Schuldruck. Das Design ändert das Aussehen von ArtGrader und den
 Beurteilungsbögen (PDF), nicht die Beurteilungen oder die Noten.

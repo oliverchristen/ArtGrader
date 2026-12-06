@@ -1,6 +1,7 @@
 ﻿using System.Text.Json;
 using System.Text.Json.Serialization;
 using ArtGrader.Core.Ai;
+using ArtGrader.Core.Domain;
 using ArtGrader.Core.Localization;
 using ArtGrader.Core.Storage;
 using ArtGrader.Web.Services.Updates;
@@ -41,10 +42,10 @@ public sealed class SettingsStore : IAiSettingsSource, IUpdatePreferences
     public bool IsConfigured =>
         stored.Provider == AiProvider.Ollama ? !string.IsNullOrWhiteSpace(stored.OllamaModel) : KeyFromEnvironment || HasStoredKey;
 
-    public bool CanGrade(ArtGrader.Core.Domain.Exam exam) =>
+    public bool CanGrade(Exam exam) =>
         exam.LocalOnly ? !string.IsNullOrWhiteSpace(stored.OllamaModel) : IsConfigured;
 
-    public bool RunsLocally(ArtGrader.Core.Domain.Exam exam) => stored.Provider == AiProvider.Ollama || exam.LocalOnly;
+    public bool RunsLocally(Exam exam) => stored.Provider == AiProvider.Ollama || exam.LocalOnly;
 
     public IReadOnlyList<string> RedactTerms => stored.RedactTerms;
 
@@ -261,12 +262,31 @@ public sealed class SettingsStore : IAiSettingsSource, IUpdatePreferences
         public string? OllamaModel { get; init; }
         public List<string> RedactTerms { get; init; } = [];
         public AppLanguage Language { get; init; } = AppLanguage.De;
+        [JsonConverter(typeof(ThemeConverter))]
         public AppTheme Theme { get; init; } = AppTheme.Atelier;
         public bool ExportPoints { get; init; } = true;
         public bool ExportJustifications { get; init; }
         public int GradeListPhotoSize { get; init; } = 64;
         public bool CheckForUpdates { get; init; } = true;
         public string? SkippedVersion { get; init; }
+    }
+
+    /// <summary>
+    /// Reads the theme by its name. Versions up to 1.0.0 stored the spray theme as «Naegeli»; an unknown name gives the
+    /// default theme, so that the other settings are kept.
+    /// </summary>
+    private sealed class ThemeConverter : JsonConverter<AppTheme>
+    {
+        public override AppTheme Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
+            reader.GetString() switch
+            {
+                "Naegeli" => AppTheme.Spray,
+                var name when Enum.TryParse<AppTheme>(name, out var theme) && Enum.IsDefined(theme) => theme,
+                _ => AppTheme.Atelier,
+            };
+
+        public override void Write(Utf8JsonWriter writer, AppTheme value, JsonSerializerOptions options) =>
+            writer.WriteStringValue(value.ToString());
     }
 }
 

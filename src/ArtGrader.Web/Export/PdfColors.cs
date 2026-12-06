@@ -30,7 +30,7 @@ public sealed record PdfColors(
         "#1f4fe0", "#e5ecff", "#1236a8",
         "#0f9a63", "#8bd067", "#ffc31f", "#ec3b2c");
 
-    public static readonly PdfColors Naegeli = new(
+    public static readonly PdfColors Spray = new(
         "#0d0d0d", "#3d3c39", "#b3b0a9", "#ecebe7", "#d1301f", CalmGrade,
         "#1f4fe0", "#e5ecff", "#1236a8",
         "#0f9a63", "#8bd067", "#ffc31f", "#d1301f");
@@ -47,7 +47,7 @@ public sealed record PdfColors(
 
     public static PdfColors For(AppTheme theme) => theme switch
     {
-        AppTheme.Naegeli => Naegeli,
+        AppTheme.Spray => Spray,
         AppTheme.Marker => Marker,
         AppTheme.Riso => Riso,
         _ => Atelier,

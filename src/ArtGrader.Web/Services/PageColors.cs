@@ -52,7 +52,7 @@ public sealed record PageColors(
         Underline = "#ec3b2c",
     };
 
-    public static readonly PageColors Naegeli = new("#c9c7c1", "#ecebe7", "#0d0d0d", "#3d3c39", "#b9b6af", "#a61f14", "#d1301f", "#ecebe7", 3)
+    public static readonly PageColors Spray = new("#c9c7c1", "#ecebe7", "#0d0d0d", "#3d3c39", "#b9b6af", "#a61f14", "#d1301f", "#ecebe7", 3)
     {
         InkFaint = "#67645e",
         Accent = "#f4f1e6",
@@ -97,7 +97,7 @@ public sealed record PageColors(
 
     public static PageColors For(AppTheme theme) => theme switch
     {
-        AppTheme.Naegeli => Naegeli,
+        AppTheme.Spray => Spray,
         AppTheme.Marker => Marker,
         AppTheme.Riso => Riso,
         _ => Atelier,

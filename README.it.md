@@ -95,8 +95,8 @@ in alto a destra). La lingua vale anche per le griglie di valutazione e per i te
 compaiono nel formato svizzero di ogni lingua. Le traduzioni in francese, italiano e romancio sono fatte automaticamente
 e dovrebbero essere controllate da una persona di madrelingua.
 
-In **Impostazioni → Tema** ci sono quattro temi: «Atelier» con colori forti su carta bianca, «Harald Naegeli» con
-linee nere a spray su cemento grigio, un omaggio allo Sprayer di Zurigo, «Marcatori» con viola, salmone, menta e verde
+In **Impostazioni → Tema** ci sono quattro temi: «Atelier» con colori forti su carta bianca, «Spray» con
+linee nere a spray su cemento grigio, «Marcatori» con viola, salmone, menta e verde
 come marcatori pastello su acciaio spazzolato, e «Riso» con rosa fluo e blu riso su carta granulosa, stampati un po'
 fuori registro come una stampa scolastica. Il tema cambia l'aspetto di ArtGrader e delle griglie di valutazione (PDF),
 non le valutazioni né le note.

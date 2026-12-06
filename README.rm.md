@@ -100,8 +100,8 @@ dretga). La lingua vala er per ils fegls da valitaziun e per ils texts che l'IA 
 format svizzer da la lingua respectiva. Las translaziuns franzosa, taliana e rumantscha èn fatgas a maschina e duessan
 vegnir controlladas d'ina persuna da lingua materna.
 
-Sut **Parameters → Design** datti quatter designs: «Atelier» cun colurs vivas sin palpiri alv, «Harald Naegeli» cun
-lingias nairas spraiadas sin betun grisch, en undrament al Sprayer da Turitg, «Marcaturs» cun violet, salmun, menta e
+Sut **Parameters → Design** datti quatter designs: «Atelier» cun colurs vivas sin palpiri alv, «Spray» cun
+lingias nairas spraiadas sin betun grisch, «Marcaturs» cun violet, salmun, menta e
 verd sco marcaturs pastel sin atschal sfruscha, e «Riso» cun rosa fluorescent e blau riso sin palpiri granulus, stampà
 in pau spustà sco in stampa da scola. Il design mida l'apparientscha dad ArtGrader e dals fegls da valitaziun (PDF),
 betg las valitaziuns u las notas.

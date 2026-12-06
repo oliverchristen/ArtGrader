@@ -100,8 +100,8 @@ droite). La langue s'applique aussi aux grilles d'évaluation et aux textes que 
 apparaissent au format suisse de chaque langue. Les traductions française, italienne et romanche sont faites par une
 machine et devraient être vérifiées par une personne de langue maternelle.
 
-Sous **Paramètres → Thème**, il y a quatre thèmes : « Atelier » avec des couleurs vives sur papier blanc, « Harald
-Naegeli » avec des lignes noires à la bombe sur béton gris, en hommage au Sprayer de Zurich, « Marqueurs » avec du
+Sous **Paramètres → Thème**, il y a quatre thèmes : « Atelier » avec des couleurs vives sur papier blanc, « Spray »
+avec des lignes noires à la bombe sur béton gris, « Marqueurs » avec du
 violet, du saumon, de la menthe et du vert comme des marqueurs pastel sur acier brossé, et « Riso » avec du rose fluo
 et du bleu riso sur papier granuleux, imprimés un peu décalés comme un tirage d'école. Le thème change l'apparence
 d'ArtGrader et des grilles d'évaluation (PDF), pas les évaluations ni les notes.
