@@ -380,9 +380,11 @@ dotnet run --project src/ArtGrader.Web            # http://localhost:5080
   Pillow: `Image.open("icon.png").save("AppIcon.icns")`.
 - Release: a tag `v0.3` builds the packages and attaches them to the GitHub release `v0.3` (job `release` in
   `build.yml`). The tag must match `<Version>` in `ArtGrader.Web.csproj`, or the job stops. Update the version in
-  `build/mac/Info.plist` by hand. Then update the winget manifests in `build/winget/manifest` and submit them to
-  microsoft/winget-pkgs (see `build/winget/README.md`), and set the version and the SHA-256 of the two Mac files in
-  the Homebrew cask `Casks/artgrader.rb`.
+  `build/mac/Info.plist` by hand. After the release, the job `packages` sets the version and the SHA-256 values in
+  the Homebrew cask (`Casks/artgrader.rb`) and the winget manifests (`build/winget/manifest`) with
+  `build/update-packages.py`, commits them to `main` and starts `homebrew.yml`. Pull `main` after a release. The job
+  `winget` then submits the manifests to microsoft/winget-pkgs. It needs the repository secret `WINGET_TOKEN`, a
+  classic personal access token with the scope `public_repo`; without it the job only shows a warning.
 - Website: `site/build.py` builds it from `site/` (template, texts in `texts.json`, CSS), the screenshots and the
   overview for school management in `docs/`. The workflow `pages.yml` publishes it on GitHub Pages after each change
   on `main`. Local preview: `python site/build.py` and `python -m http.server -d _site`.

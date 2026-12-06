@@ -1,8 +1,8 @@
 # Homebrew cask. This repository is its own tap:
 #   brew tap oliverchristen/artgrader https://github.com/oliverchristen/ArtGrader
 #   brew install --cask artgrader
-# For a release, set the version and the SHA-256 of the two Mac files (see build/winget/README.md for the command).
-# Installations that exist update themselves.
+# After a release, the job packages in .github/workflows/build.yml sets the version and the SHA-256 values
+# (build/update-packages.py). Installations that exist update themselves.
 cask "artgrader" do
   arch arm: "arm64", intel: "x64"
 

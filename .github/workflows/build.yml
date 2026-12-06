@@ -76,3 +76,63 @@ jobs:
             gh release create "$GITHUB_REF_NAME" --latest --generate-notes --title "ArtGrader ${GITHUB_REF_NAME#v}"
           fi
           gh release upload "$GITHUB_REF_NAME" artifacts/*.zip --clobber
+
+  # After the release: set the new version and the SHA-256 values in the Homebrew cask and the winget manifests, commit
+  # them to main and check the cask on a Mac (workflow homebrew.yml).
+  packages:
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Set the release in the Homebrew cask and the winget manifests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 build/update-packages.py "${GITHUB_REF_NAME#v}"
+
+      - name: Commit the changes to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Casks build/winget/manifest
+          if git diff --cached --quiet; then
+            echo "The cask and the manifests already name ${GITHUB_REF_NAME#v}."
+          else
+            git commit -m "Set ArtGrader ${GITHUB_REF_NAME#v} in the Homebrew cask and the winget manifests"
+            git push origin main
+          fi
+
+      # A push with the workflow token starts no workflow, so start the check of the cask here.
+      - name: Check the Homebrew cask
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run homebrew.yml --ref main
+
+  # Submits the winget manifests to microsoft/winget-pkgs as a pull request. Needs the secret WINGET_TOKEN: a classic
+  # personal access token of the maintainer with the scope public_repo; wingetcreate forks winget-pkgs into that account.
+  winget:
+    needs: packages
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Submit the manifests to winget-pkgs
+        shell: pwsh
+        env:
+          WINGET_CREATE_GITHUB_TOKEN: ${{ secrets.WINGET_TOKEN }}
+        run: |
+          if (-not $env:WINGET_CREATE_GITHUB_TOKEN) {
+            Write-Output "::warning::The secret WINGET_TOKEN is missing. Submit build/winget/manifest by hand (see build/winget/README.md)."
+            exit 0
+          }
+          $version = $env:GITHUB_REF_NAME.TrimStart('v')
+          Invoke-WebRequest https://aka.ms/wingetcreate/latest -OutFile wingetcreate.exe
+          .\wingetcreate.exe submit --no-open --prtitle "New version: OliverChristen.ArtGrader version $version" build/winget/manifest
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
