@@ -2,12 +2,7 @@ using ArtGrader.Core.Domain;
 
 namespace ArtGrader.Core.Grading;
 
-public sealed record GradeInput(
-    Guid CriterionId,
-    decimal Weight,
-    Level? Level,
-    bool Between = false
-);
+public sealed record GradeInput(decimal Weight, Level? Level, bool Between = false);
 
 public sealed record GradeResult(
     decimal Points,
@@ -57,7 +52,6 @@ public static class GradeCalculator
                         a.CriterionId == c.Id
                     );
                     return new GradeInput(
-                        c.Id,
                         c.Weight,
                         assessment?.EffectiveLevel,
                         assessment?.EffectiveBetween ?? false

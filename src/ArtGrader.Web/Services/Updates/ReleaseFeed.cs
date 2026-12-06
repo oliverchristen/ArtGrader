@@ -6,7 +6,7 @@ namespace ArtGrader.Web.Services.Updates;
 
 public sealed record ReleaseAsset(string Name, Uri DownloadUrl, long Size, string Sha256);
 
-public sealed record AppRelease(Version Version, string Tag, string PageUrl, ReleaseAsset Asset);
+public sealed record AppRelease(Version Version, string PageUrl, ReleaseAsset Asset);
 
 /// <summary>Reads the releases of ArtGrader on GitHub and selects the package for this computer.</summary>
 public static partial class ReleaseFeed
@@ -81,7 +81,6 @@ public static partial class ReleaseFeed
         }
         return new AppRelease(
             version,
-            release.TagName!,
             release.HtmlUrl ?? $"https://github.com/{Repository}/releases",
             new ReleaseAsset(assetName, url, asset.Size, digest.Groups[1].Value.ToLowerInvariant())
         );

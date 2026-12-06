@@ -19,7 +19,7 @@ public class GradeCalculatorTests
         };
 
     private static GradeInput[] Levels(params Level?[] levels) =>
-        levels.Select(l => new GradeInput(Guid.NewGuid(), 1m, l)).ToArray();
+        levels.Select(l => new GradeInput(1m, l)).ToArray();
 
     [Fact]
     public void All_criteria_exceeded_gives_six()
@@ -114,11 +114,7 @@ public class GradeCalculatorTests
     [Fact]
     public void Weights_change_the_share_of_a_criterion()
     {
-        var inputs = new[]
-        {
-            new GradeInput(Guid.NewGuid(), 3m, Level.Exceeded),
-            new GradeInput(Guid.NewGuid(), 1m, Level.NotMet),
-        };
+        var inputs = new[] { new GradeInput(3m, Level.Exceeded), new GradeInput(1m, Level.NotMet) };
 
         var result = GradeCalculator.Calculate(inputs, Defaults);
 
@@ -199,7 +195,7 @@ public class GradeCalculatorTests
 
         // 3/2/1/0 points: between «met» and «exceeded» is 2.5 of 3 points, so 1 + 2.5 / 3 * 5 = 5.17 → 5.
         var result = GradeCalculator.Calculate(
-            [new GradeInput(Guid.NewGuid(), 1m, Level.Met, Between: true)],
+            [new GradeInput(1m, Level.Met, Between: true)],
             Defaults
         );
         Assert.Equal(2.5m, result.Points);

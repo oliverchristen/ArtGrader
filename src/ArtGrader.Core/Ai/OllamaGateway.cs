@@ -216,9 +216,7 @@ public sealed class OllamaGateway(HttpClient http, IAiSettingsSource settingsSou
                 {
                     continue;
                 }
-                progress.Report(
-                    new PullProgress(update.Status ?? "", update.Completed, update.Total)
-                );
+                progress.Report(new PullProgress(update.Completed, update.Total));
                 if (update.Status == "success")
                 {
                     return;
@@ -379,7 +377,7 @@ public sealed class OllamaGateway(HttpClient http, IAiSettingsSource settingsSou
 
 public sealed record OllamaModelInfo(string Name, long SizeBytes, bool Cloud = false);
 
-public sealed record PullProgress(string Status, long Completed, long Total)
+public sealed record PullProgress(long Completed, long Total)
 {
     public double? Fraction => Total > 0 ? (double)Completed / Total : null;
 }
