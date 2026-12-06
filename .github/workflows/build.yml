@@ -112,27 +112,3 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run homebrew.yml --ref main
-
-  # Submits the winget manifests to microsoft/winget-pkgs as a pull request. Needs the secret WINGET_TOKEN: a classic
-  # personal access token of the maintainer with the scope public_repo; wingetcreate forks winget-pkgs into that account.
-  winget:
-    needs: packages
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: main
-
-      - name: Submit the manifests to winget-pkgs
-        shell: pwsh
-        env:
-          WINGET_CREATE_GITHUB_TOKEN: ${{ secrets.WINGET_TOKEN }}
-        run: |
-          if (-not $env:WINGET_CREATE_GITHUB_TOKEN) {
-            Write-Output "::warning::The secret WINGET_TOKEN is missing. Submit build/winget/manifest by hand (see build/winget/README.md)."
-            exit 0
-          }
-          $version = $env:GITHUB_REF_NAME.TrimStart('v')
-          Invoke-WebRequest https://aka.ms/wingetcreate/latest -OutFile wingetcreate.exe
-          .\wingetcreate.exe submit --no-open --prtitle "New version: OliverChristen.ArtGrader version $version" build/winget/manifest
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
