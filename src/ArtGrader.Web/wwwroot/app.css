@@ -1882,6 +1882,23 @@ button.frame {
     min-height: 34px;
 }
 
+/* On the page of a work the tools stay below the exam header while the photo is in view. */
+.flow > .cover-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+html:has(.exam-head) .flow > .cover-editor > .cover-tools {
+    position: sticky;
+    top: var(--exam-head-bottom, 68px);
+    z-index: 40;
+    margin: 0 -8px 10px;
+    padding: 8px;
+    background: var(--paper);
+    border-radius: 0 0 var(--radius) var(--radius);
+}
+
 .cover-hint {
     font-size: .85rem;
     color: var(--ink-soft);

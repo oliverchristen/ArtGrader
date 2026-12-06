@@ -1,6 +1,8 @@
 ﻿@using ArtGrader.Core.Images
 @inject IJSRuntime JS
 
+@* The tools and the photo are in one box, so that the sticky tools stop at the end of the photo. *@
+<div class="cover-editor">
 <div class="cover-tools">
     @switch (mode)
     {
@@ -62,6 +64,7 @@
                  @onpointerdown="StartDragAsync" @onpointermove="Move" @onpointerup="FinishAsync" @onpointerleave="FinishAsync"></div>
         }
     </div>
+</div>
 </div>
 
 @code {
