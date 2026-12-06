@@ -6,9 +6,9 @@
 cask "artgrader" do
   arch arm: "arm64", intel: "x64"
 
-  version "1.1.0"
-  sha256 arm:   "83650c1d646c135cf30fa551d0815969feb4ebbbd46079f67b35110594188f91",
-         intel: "47f0e89bf639ac452dafd526e64c1d034796c4ba6e46e53bfdcb9c95a6a85686"
+  version "1.1.1"
+  sha256 arm:   "ee20537e696c8ac77eba48db800f3053c02d31d627f71a18c609f3d3b50fef06",
+         intel: "f9be1bed07c59c736a834fff81ad67d7a79ae61798d2bf3f0c3babd2e02986c7"
 
   url "https://github.com/oliverchristen/ArtGrader/releases/download/v#{version}/ArtGrader-osx-#{arch}.zip"
   name "ArtGrader"
