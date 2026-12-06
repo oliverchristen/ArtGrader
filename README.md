@@ -370,8 +370,9 @@ dotnet run --project src/ArtGrader.Web            # http://localhost:5080
   Pillow: `Image.open("icon.png").save("AppIcon.icns")`.
 - Release: a tag `v0.3` builds the packages and attaches them to the GitHub release `v0.3` (job `release` in
   `build.yml`). The tag must match `<Version>` in `ArtGrader.Web.csproj`, or the job stops. Update the version in
-  `build/mac/Info.plist` by hand. The Homebrew cask (`Casks/artgrader.rb`) always installs the newest release and
-  needs no change.
+  `build/mac/Info.plist` by hand. Then update the winget manifests in `build/winget/manifest` and submit them to
+  microsoft/winget-pkgs (see `build/winget/README.md`). The Homebrew cask (`Casks/artgrader.rb`) always installs the
+  newest release and needs no change.
 - Schema changes: `dotnet ef migrations add <Name> --project src/ArtGrader.Web --output-dir Data/Migrations`.
   Migrations are applied automatically at the start.
 - The keys for the API key (ASP.NET Data Protection) are bound to the user with DPAPI on Windows, and through a key
