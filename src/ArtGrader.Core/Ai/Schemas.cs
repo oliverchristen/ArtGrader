@@ -29,7 +29,7 @@ internal static class Schemas
         Obj(
             new JsonObject
             {
-                ["beschreibung"] = Str("Kurze sachliche Beschreibung dessen, was auf den Fotos zu sehen ist (2-4 Sätze)."),
+                ["description"] = Str("Kurze sachliche Beschreibung dessen, was auf den Fotos zu sehen ist (2-4 Sätze)."),
                 ["criteria"] = Arr(
                     Obj(
                         new JsonObject

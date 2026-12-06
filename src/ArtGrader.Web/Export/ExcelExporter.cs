@@ -117,7 +117,7 @@ public static class ExcelExporter
     {
         foreach (var level in LevelText.AllDescending)
         {
-            if (level != Level.Uebertroffen)
+            if (level != Level.Exceeded)
             {
                 yield return (level, true);
             }
@@ -127,7 +127,7 @@ public static class ExcelExporter
 
     private static void PaintLevel(IXLCell cell, Level level, bool between, PdfColors c)
     {
-        between = between && level != Level.Uebertroffen;
+        between = between && level != Level.Exceeded;
         cell.Value = LevelText.Sign(level, between);
         cell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
         cell.Style.Font.Bold = true;

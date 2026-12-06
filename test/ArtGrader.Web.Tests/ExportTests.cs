@@ -13,7 +13,7 @@ public class ExportTests
         {
             Title = "Stadt von oben",
             SchoolClass = "2b",
-            Settings = new GradingSettings { PointsUebertroffen = 3, PointsErfuellt = 2, PointsTeilweise = 1, PointsNicht = 0, RoundingStep = 0.5m },
+            Settings = new GradingSettings { PointsExceeded = 3, PointsMet = 2, PointsPartlyMet = 1, PointsNotMet = 0, RoundingStep = 0.5m },
         };
         var perspective = new RubricCategory { Name = "Perspektivisches Zeichnen", Order = 0 };
         perspective.Criteria.Add(new RubricCriterion { Text = "Die Zeichnung ist perspektivisch korrekt.", Order = 0 });
@@ -25,13 +25,13 @@ public class ExportTests
         var complete = new Submission { StudentName = "Zoë Müller", TeacherComment = "Sehr «räumlich» – toll gemacht! Nächstes Mal: Dächer “detailreicher”, z. B. Pools…" };
         var criteria = exam.OrderedCriteria().ToList();
         var first = complete.AssessmentFor(criteria[0].Id);
-        first.AiLevel = Level.Erfuellt;
+        first.AiLevel = Level.Met;
         first.AiJustification = "Die Fluchtlinien laufen sauber zum Fluchtpunkt; nur unten rechts weichen sie ab.";
-        complete.AssessmentFor(criteria[1].Id).AiLevel = Level.Uebertroffen;
-        complete.AssessmentFor(criteria[2].Id).TeacherLevel = Level.Erfuellt;
+        complete.AssessmentFor(criteria[1].Id).AiLevel = Level.Exceeded;
+        complete.AssessmentFor(criteria[2].Id).TeacherLevel = Level.Met;
 
         var open = new Submission { StudentName = "Noah" };
-        open.AssessmentFor(criteria[0].Id).AiLevel = Level.Teilweise;
+        open.AssessmentFor(criteria[0].Id).AiLevel = Level.PartlyMet;
         exam.Submissions.AddRange([complete, open]);
         return exam;
     }
@@ -48,8 +48,8 @@ public class ExportTests
     [Fact]
     public void Pdf_states_that_ai_helped_which_model_it_was_and_whether_the_teacher_has_completed_it()
     {
-        var done = new Submission { ModelId = "claude-opus-5-5", ModelProvider = AiProvider.Anthropic, Status = SubmissionStatus.Abgeschlossen };
-        var draft = new Submission { ModelId = "qwen3.8:27b", ModelProvider = AiProvider.Ollama, Status = SubmissionStatus.Vorschlag };
+        var done = new Submission { ModelId = "claude-opus-5-5", ModelProvider = AiProvider.Anthropic, Status = SubmissionStatus.Completed };
+        var draft = new Submission { ModelId = "qwen3.8:27b", ModelProvider = AiProvider.Ollama, Status = SubmissionStatus.Suggested };
 
         Assert.Equal(
             "Die Einschätzung wurde mit Unterstützung einer KI vorbereitet (Claude, Modell claude-opus-5-5). Die Lehrperson hat jedes Kriterium geprüft und die Note festgelegt.",
@@ -57,7 +57,7 @@ public class ExportTests
         Assert.Equal(
             "Entwurf: Die Einschätzung wurde mit Unterstützung einer KI vorbereitet (lokales Modell qwen3.8:27b). Die Lehrperson hat sie noch nicht abgeschlossen.",
             FeedbackPdf.AiNoticeFor(draft));
-        Assert.Null(FeedbackPdf.AiNoticeFor(new Submission { Status = SubmissionStatus.Abgeschlossen }));
+        Assert.Null(FeedbackPdf.AiNoticeFor(new Submission { Status = SubmissionStatus.Completed }));
     }
 
     [Fact]
@@ -124,7 +124,7 @@ public class ExportTests
     {
         var exam = ExampleExam();
         var noah = exam.Submissions[1];
-        noah.AssessmentFor(exam.OrderedCriteria().First().Id).SetTeacherLevel(Level.Erfuellt, between: true);
+        noah.AssessmentFor(exam.OrderedCriteria().First().Id).SetTeacherLevel(Level.Met, between: true);
         noah.SelfAssessment = 4.5m;
 
         using var workbook = new XLWorkbook(new MemoryStream(ExcelExporter.Create(exam)));
@@ -145,7 +145,7 @@ public class ExportTests
     {
         var exam = ExampleExam();
         var zoe = exam.Submissions[0];
-        zoe.AssessmentFor(exam.OrderedCriteria().First().Id).SetTeacherLevel(Level.Teilweise, between: true);
+        zoe.AssessmentFor(exam.OrderedCriteria().First().Id).SetTeacherLevel(Level.PartlyMet, between: true);
         zoe.SelfAssessment = 5m;
         var noah = exam.Submissions[1].AssessmentFor(exam.OrderedCriteria().First().Id);
         noah.AiBetween = true;

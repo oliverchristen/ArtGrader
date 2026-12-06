@@ -10,10 +10,10 @@ public class GradeCalculatorTests
 
     private static GradingSettings ZeroToThree(decimal roundingStep) => new()
     {
-        PointsUebertroffen = 3,
-        PointsErfuellt = 2,
-        PointsTeilweise = 1,
-        PointsNicht = 0,
+        PointsExceeded = 3,
+        PointsMet = 2,
+        PointsPartlyMet = 1,
+        PointsNotMet = 0,
         RoundingStep = roundingStep,
     };
 
@@ -23,7 +23,7 @@ public class GradeCalculatorTests
     [Fact]
     public void All_criteria_exceeded_gives_six()
     {
-        var result = GradeCalculator.Calculate(Levels(Level.Uebertroffen, Level.Uebertroffen, Level.Uebertroffen), Defaults);
+        var result = GradeCalculator.Calculate(Levels(Level.Exceeded, Level.Exceeded, Level.Exceeded), Defaults);
         Assert.Equal(6m, result.Grade);
     }
 
@@ -31,11 +31,11 @@ public class GradeCalculatorTests
     public void New_exams_use_six_to_three_points_and_quarter_grades()
     {
         var defaults = new GradingSettings();
-        Assert.Equal((6, 5, 4, 3), (defaults.PointsUebertroffen, defaults.PointsErfuellt, defaults.PointsTeilweise, defaults.PointsNicht));
+        Assert.Equal((6, 5, 4, 3), (defaults.PointsExceeded, defaults.PointsMet, defaults.PointsPartlyMet, defaults.PointsNotMet));
         Assert.Equal(0.25m, defaults.RoundingStep);
 
-        Assert.Equal(3.5m, GradeCalculator.Calculate(Levels(Level.Nicht, Level.Nicht), defaults).Grade);
-        Assert.Equal(4.75m, GradeCalculator.Calculate(Levels(Level.Erfuellt, Level.Teilweise, Level.Erfuellt, Level.Teilweise), defaults).Grade);
+        Assert.Equal(3.5m, GradeCalculator.Calculate(Levels(Level.NotMet, Level.NotMet), defaults).Grade);
+        Assert.Equal(4.75m, GradeCalculator.Calculate(Levels(Level.Met, Level.PartlyMet, Level.Met, Level.PartlyMet), defaults).Grade);
     }
 
     [Theory]
@@ -47,21 +47,21 @@ public class GradeCalculatorTests
     [InlineData(3, 2, 1, -1, false)]
     public void Points_must_decrease_from_exceeded_to_not_met(int exceeded, int met, int partly, int notMet, bool valid)
     {
-        var settings = new GradingSettings { PointsUebertroffen = exceeded, PointsErfuellt = met, PointsTeilweise = partly, PointsNicht = notMet };
+        var settings = new GradingSettings { PointsExceeded = exceeded, PointsMet = met, PointsPartlyMet = partly, PointsNotMet = notMet };
         Assert.Equal(valid, settings.HasDescendingPoints);
     }
 
     [Fact]
     public void All_criteria_not_met_gives_one()
     {
-        var result = GradeCalculator.Calculate(Levels(Level.Nicht, Level.Nicht), Defaults);
+        var result = GradeCalculator.Calculate(Levels(Level.NotMet, Level.NotMet), Defaults);
         Assert.Equal(1m, result.Grade);
     }
 
     [Fact]
     public void Twenty_two_of_thirty_points_gives_four_and_a_half()
     {
-        var levels = Enumerable.Repeat<Level?>(Level.Erfuellt, 8).Concat([Level.Uebertroffen, Level.Uebertroffen]).ToArray();
+        var levels = Enumerable.Repeat<Level?>(Level.Met, 8).Concat([Level.Exceeded, Level.Exceeded]).ToArray();
         var result = GradeCalculator.Calculate(Levels(levels), Defaults);
 
         Assert.Equal(22m, result.Points);
@@ -72,7 +72,7 @@ public class GradeCalculatorTests
     [Fact]
     public void All_criteria_met_gives_four_and_a_half_when_rounded_to_halves()
     {
-        var result = GradeCalculator.Calculate(Levels(Level.Erfuellt, Level.Erfuellt, Level.Erfuellt), Defaults);
+        var result = GradeCalculator.Calculate(Levels(Level.Met, Level.Met, Level.Met), Defaults);
         Assert.Equal(4.5m, result.Grade);
     }
 
@@ -81,8 +81,8 @@ public class GradeCalculatorTests
     {
         var inputs = new[]
         {
-            new GradeInput(Guid.NewGuid(), 3m, Level.Uebertroffen),
-            new GradeInput(Guid.NewGuid(), 1m, Level.Nicht),
+            new GradeInput(Guid.NewGuid(), 3m, Level.Exceeded),
+            new GradeInput(Guid.NewGuid(), 1m, Level.NotMet),
         };
 
         var result = GradeCalculator.Calculate(inputs, Defaults);
@@ -100,7 +100,7 @@ public class GradeCalculatorTests
     {
         var settings = ZeroToThree(decimal.Parse(step, System.Globalization.CultureInfo.InvariantCulture));
         var expected = decimal.Parse(expectedGrade, System.Globalization.CultureInfo.InvariantCulture);
-        var result = GradeCalculator.Calculate(Levels(Level.Erfuellt, Level.Erfuellt, Level.Erfuellt, Level.Erfuellt, Level.Erfuellt, Level.Erfuellt), settings);
+        var result = GradeCalculator.Calculate(Levels(Level.Met, Level.Met, Level.Met, Level.Met, Level.Met, Level.Met), settings);
         Assert.Equal(12m, result.Points);
         Assert.Equal(expected, result.Grade);
     }
@@ -108,7 +108,7 @@ public class GradeCalculatorTests
     [Fact]
     public void Missing_level_gives_no_grade_yet()
     {
-        var result = GradeCalculator.Calculate(Levels(Level.Erfuellt, null, Level.Uebertroffen), Defaults);
+        var result = GradeCalculator.Calculate(Levels(Level.Met, null, Level.Exceeded), Defaults);
 
         Assert.Null(result.Grade);
         Assert.Equal(1, result.MissingCount);
@@ -118,7 +118,7 @@ public class GradeCalculatorTests
     [Fact]
     public void Provisional_grade_uses_only_assessed_criteria()
     {
-        var result = GradeCalculator.Calculate(Levels(Level.Uebertroffen, null, Level.Erfuellt), Defaults);
+        var result = GradeCalculator.Calculate(Levels(Level.Exceeded, null, Level.Met), Defaults);
 
         Assert.Null(result.Grade);
         Assert.Equal(5m, result.Provisional);
@@ -140,8 +140,8 @@ public class GradeCalculatorTests
         exam.Categories.Add(category);
         var submission = new Submission();
         var assessment = submission.AssessmentFor(criterion.Id);
-        assessment.AiLevel = Level.Nicht;
-        assessment.TeacherLevel = Level.Uebertroffen;
+        assessment.AiLevel = Level.NotMet;
+        assessment.TeacherLevel = Level.Exceeded;
 
         Assert.Equal(6m, GradeCalculator.Calculate(exam, submission).Grade);
     }
@@ -150,12 +150,12 @@ public class GradeCalculatorTests
     public void A_level_between_two_levels_gets_the_points_in_the_middle()
     {
         var settings = new GradingSettings();
-        Assert.Equal(5.5m, settings.PointsFor(Level.Erfuellt, between: true));
-        Assert.Equal(3.5m, settings.PointsFor(Level.Nicht, between: true));
-        Assert.Equal(6m, settings.PointsFor(Level.Uebertroffen, between: true));
+        Assert.Equal(5.5m, settings.PointsFor(Level.Met, between: true));
+        Assert.Equal(3.5m, settings.PointsFor(Level.NotMet, between: true));
+        Assert.Equal(6m, settings.PointsFor(Level.Exceeded, between: true));
 
         // 3/2/1/0 points: between «met» and «exceeded» is 2.5 of 3 points, so 1 + 2.5 / 3 * 5 = 5.17 → 5.
-        var result = GradeCalculator.Calculate([new GradeInput(Guid.NewGuid(), 1m, Level.Erfuellt, Between: true)], Defaults);
+        var result = GradeCalculator.Calculate([new GradeInput(Guid.NewGuid(), 1m, Level.Met, Between: true)], Defaults);
         Assert.Equal(2.5m, result.Points);
         Assert.Equal(5m, result.Grade);
     }
@@ -171,21 +171,21 @@ public class GradeCalculatorTests
         exam.Settings = ZeroToThree(0.5m);
         var submission = new Submission();
         var assessment = submission.AssessmentFor(criterion.Id);
-        assessment.AiLevel = Level.Teilweise;
+        assessment.AiLevel = Level.PartlyMet;
 
-        assessment.SetTeacherLevel(Level.Teilweise, between: true);
-        Assert.Equal(Level.Teilweise, assessment.TeacherLevel);
+        assessment.SetTeacherLevel(Level.PartlyMet, between: true);
+        Assert.Equal(Level.PartlyMet, assessment.TeacherLevel);
         Assert.True(assessment.EffectiveBetween);
         Assert.Equal(1.5m, GradeCalculator.Calculate(exam, submission).Points);
 
         // Back to the AI's whole level: the teacher's level is taken back.
-        assessment.SetTeacherLevel(Level.Teilweise);
+        assessment.SetTeacherLevel(Level.PartlyMet);
         Assert.Null(assessment.TeacherLevel);
         Assert.False(assessment.TeacherBetween);
 
         // Nothing lies above «exceeded».
-        assessment.SetTeacherLevel(Level.Uebertroffen, between: true);
-        Assert.Equal(Level.Uebertroffen, assessment.TeacherLevel);
+        assessment.SetTeacherLevel(Level.Exceeded, between: true);
+        Assert.Equal(Level.Exceeded, assessment.TeacherLevel);
         Assert.False(assessment.TeacherBetween);
     }
 
@@ -200,20 +200,20 @@ public class GradeCalculatorTests
         exam.Settings = ZeroToThree(0.5m);
         var submission = new Submission();
         var assessment = submission.AssessmentFor(criterion.Id);
-        assessment.AiLevel = Level.Teilweise;
+        assessment.AiLevel = Level.PartlyMet;
         assessment.AiBetween = true;
 
         Assert.True(assessment.EffectiveBetween);
         Assert.Equal(1.5m, GradeCalculator.Calculate(exam, submission).Points);
 
         // The AI's whole level is not its suggestion: the teacher's level stays.
-        assessment.SetTeacherLevel(Level.Teilweise);
-        Assert.Equal(Level.Teilweise, assessment.TeacherLevel);
+        assessment.SetTeacherLevel(Level.PartlyMet);
+        Assert.Equal(Level.PartlyMet, assessment.TeacherLevel);
         Assert.False(assessment.EffectiveBetween);
         Assert.Equal(1m, GradeCalculator.Calculate(exam, submission).Points);
 
         // Back to the AI's level between two levels: the teacher's level is taken back.
-        assessment.SetTeacherLevel(Level.Teilweise, between: true);
+        assessment.SetTeacherLevel(Level.PartlyMet, between: true);
         Assert.Null(assessment.TeacherLevel);
         Assert.True(assessment.EffectiveBetween);
     }
@@ -221,10 +221,10 @@ public class GradeCalculatorTests
     [Fact]
     public void Nothing_lies_above_exceeded_also_for_the_ai()
     {
-        var assessment = new CriterionAssessment { AiLevel = Level.Uebertroffen, AiBetween = true };
+        var assessment = new CriterionAssessment { AiLevel = Level.Exceeded, AiBetween = true };
 
         Assert.False(assessment.EffectiveBetween);
-        Assert.True(assessment.AiSuggests(Level.Uebertroffen, between: false));
+        Assert.True(assessment.AiSuggests(Level.Exceeded, between: false));
     }
 
     [Fact]
@@ -236,9 +236,9 @@ public class GradeCalculatorTests
         category.Criteria.Add(criterion);
         exam.Categories.Add(category);
         exam.Settings = Defaults;
-        var submission = new Submission { Status = SubmissionStatus.Abgeschlossen };
+        var submission = new Submission { Status = SubmissionStatus.Completed };
         var assessment = submission.AssessmentFor(criterion.Id);
-        assessment.SetTeacherLevel(Level.Erfuellt);
+        assessment.SetTeacherLevel(Level.Met);
         Assert.True(GradeCalculator.StaysComplete(exam, submission));
 
         // Without an AI level, the reset leaves the criterion open.
@@ -250,7 +250,7 @@ public class GradeCalculatorTests
         submission.FinalGradeOverride = 5m;
         Assert.True(GradeCalculator.StaysComplete(exam, submission));
 
-        submission.Status = SubmissionStatus.Vorschlag;
+        submission.Status = SubmissionStatus.Suggested;
         Assert.False(GradeCalculator.StaysComplete(exam, submission));
     }
 }

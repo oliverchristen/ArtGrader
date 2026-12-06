@@ -33,7 +33,7 @@ else
     var nextOpen = NextOpen();
     var result = GradeCalculator.Calculate(exam, submission);
     var grade = submission.FinalGradeOverride ?? result.Grade;
-    var busy = submission.Status is SubmissionStatus.InWarteschlange or SubmissionStatus.WirdBewertet;
+    var busy = submission.Status is SubmissionStatus.Queued or SubmissionStatus.Grading;
 
     <ExamHeader Exam="exam" ActiveStep="2" Work="@submission.StudentName">
         <div class="review-head work-bar">
@@ -62,7 +62,7 @@ else
                 }
                 <MudButton Class="btn-soft" StartIcon="@Icons.Material.Outlined.PictureAsPdf" Target="_blank"
                            Href="@($"/export/{exam.Id}/assessments.pdf?submission={submission.Id}&justifications={Settings.ExportJustifications.ToString().ToLowerInvariant()}&points={Settings.ExportPoints.ToString().ToLowerInvariant()}")">PDF</MudButton>
-                @if (submission.Status == SubmissionStatus.Abgeschlossen)
+                @if (submission.Status == SubmissionStatus.Completed)
                 {
                     <MudButton Class="btn-quiet" OnClick="() => SaveAsync(complete: false)" StartIcon="@Icons.Material.Outlined.LockOpen">@T("Reopen")</MudButton>
                 }
@@ -148,7 +148,7 @@ else
                     {
                         <div class="banner mt-3"><MudProgressCircular Indeterminate="true" Size="Size.Small" Style="color:var(--ink)" /> @T("The AI is looking at the work …")</div>
                     }
-                    @if (submission.Status == SubmissionStatus.Fehler)
+                    @if (submission.Status == SubmissionStatus.Failed)
                     {
                         <div class="banner error mt-3">@submission.ErrorMessage</div>
                     }
@@ -189,7 +189,7 @@ else
                                 {
                                     <span class="tag teacher">@T("Teacher")</span>
                                 }
-                                else if (assessment.AiConfidence == Confidence.Tief && assessment.TeacherLevel is null)
+                                else if (assessment.AiConfidence == Confidence.Low && assessment.TeacherLevel is null)
                                 {
                                     <span class="tag unsure">@T("AI unsure")</span>
                                 }
@@ -199,7 +199,7 @@ else
                                 {
                                     var chosen = assessment.EffectiveLevel == level && !assessment.EffectiveBetween;
                                     var ai = assessment.AiSuggests(level, between: false);
-                                    if (level != Level.Uebertroffen)
+                                    if (level != Level.Exceeded)
                                     {
                                         // Between this level and the next higher one, for a work the teacher cannot place on one level.
                                         var betweenChosen = assessment.EffectiveLevel == level && assessment.EffectiveBetween;
@@ -293,7 +293,7 @@ else
             </section>
 
             <div class="next-step">
-                @if (submission.Status == SubmissionStatus.Abgeschlossen)
+                @if (submission.Status == SubmissionStatus.Completed)
                 {
                     <span class="muted">@T("Completed.")</span>
                     @if (next is not null)
@@ -468,7 +468,7 @@ else
         }
         var criteria = exam.OrderedCriteria().ToList();
         var index = criteria.FindIndex(c => c.Id == currentCriterion);
-        var busy = submission.Status is SubmissionStatus.InWarteschlange or SubmissionStatus.WirdBewertet;
+        var busy = submission.Status is SubmissionStatus.Queued or SubmissionStatus.Grading;
         switch (key)
         {
             case "1" or "2" or "3" or "4" when index >= 0 && !busy:
@@ -493,7 +493,7 @@ else
                 }
                 break;
             case "Enter" when !busy:
-                if (submission.Status == SubmissionStatus.Abgeschlossen)
+                if (submission.Status == SubmissionStatus.Completed)
                 {
                     var next = exam.Submissions.SkipWhile(s => s.Id != submission.Id).Skip(1).FirstOrDefault();
                     if (next is null)
@@ -556,26 +556,26 @@ else
     private async Task SetSelfAssessmentAsync(decimal? value)
     {
         submission!.SelfAssessment = value is null ? null : Math.Clamp(value.Value, 1m, 6m);
-        await SaveAsync(complete: submission.Status == SubmissionStatus.Abgeschlossen);
+        await SaveAsync(complete: submission.Status == SubmissionStatus.Completed);
     }
 
     private async Task SetCommentAsync(string value)
     {
         submission!.TeacherComment = value ?? "";
-        await SaveAsync(complete: submission.Status == SubmissionStatus.Abgeschlossen);
+        await SaveAsync(complete: submission.Status == SubmissionStatus.Completed);
     }
 
     private async Task RenameAsync(string name)
     {
         submission!.StudentName = name;
-        await SaveAsync(complete: submission.Status == SubmissionStatus.Abgeschlossen);
+        await SaveAsync(complete: submission.Status == SubmissionStatus.Completed);
     }
 
     private async Task SaveAsync(bool complete)
     {
         await Repository.SaveReviewAsync(submission!, complete);
-        submission!.Status = complete ? SubmissionStatus.Abgeschlossen
-            : submission.Status == SubmissionStatus.Abgeschlossen ? SubmissionStatus.Vorschlag : submission.Status;
+        submission!.Status = complete ? SubmissionStatus.Completed
+            : submission.Status == SubmissionStatus.Completed ? SubmissionStatus.Suggested : submission.Status;
         saved = true;
         Events.Raise(ExamId, SubmissionId);
     }
@@ -603,7 +603,7 @@ else
     {
         var index = exam!.Submissions.FindIndex(s => s.Id == SubmissionId);
         return exam.Submissions.Skip(index + 1).Concat(exam.Submissions.Take(index))
-            .FirstOrDefault(s => s.Status != SubmissionStatus.Abgeschlossen);
+            .FirstOrDefault(s => s.Status != SubmissionStatus.Completed);
     }
 
     /// <summary>All works are done: open the exam at step 4, «Grades & export».</summary>
@@ -616,7 +616,7 @@ else
     private async Task RegradeAsync()
     {
         await Queue.EnqueueAsync(ExamId, [SubmissionId]);
-        submission!.Status = SubmissionStatus.InWarteschlange;
+        submission!.Status = SubmissionStatus.Queued;
     }
 
     public async ValueTask DisposeAsync()

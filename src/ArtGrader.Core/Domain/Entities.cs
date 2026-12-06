@@ -69,7 +69,7 @@ public sealed class Submission
     public Guid ExamId { get; set; }
     public string StudentName { get; set; } = "";
     public bool HasPlaceholderName { get; set; }
-    public SubmissionStatus Status { get; set; } = SubmissionStatus.Neu;
+    public SubmissionStatus Status { get; set; } = SubmissionStatus.New;
     public string? ErrorMessage { get; set; }
     public List<SubmissionImage> Images { get; set; } = [];
     public List<CriterionAssessment> Assessments { get; set; } = [];
@@ -158,11 +158,11 @@ public sealed class CriterionAssessment
     /// <summary>The effective level lies between <see cref="EffectiveLevel"/> and the next higher level.</summary>
     public bool EffectiveBetween =>
         TeacherLevel is not null
-            ? TeacherBetween && TeacherLevel != Level.Uebertroffen
-            : AiLevel is not null && AiBetween && AiLevel != Level.Uebertroffen;
+            ? TeacherBetween && TeacherLevel != Level.Exceeded
+            : AiLevel is not null && AiBetween && AiLevel != Level.Exceeded;
 
     /// <summary>The AI's suggestion lies between <see cref="AiLevel"/> and the next higher level.</summary>
-    public bool AiSuggestsBetween => AiLevel is not null && AiBetween && AiLevel != Level.Uebertroffen;
+    public bool AiSuggestsBetween => AiLevel is not null && AiBetween && AiLevel != Level.Exceeded;
 
     /// <summary>The AI suggested exactly this level: the whole level, or the one between it and the next higher level.</summary>
     public bool AiSuggests(Level level, bool between) => AiLevel == level && AiSuggestsBetween == between;
@@ -170,7 +170,7 @@ public sealed class CriterionAssessment
     /// <summary>The teacher sets a level: a whole level, or one between it and the next higher level.</summary>
     public void SetTeacherLevel(Level? level, bool between = false)
     {
-        between = between && level is not null && level != Level.Uebertroffen;
+        between = between && level is not null && level != Level.Exceeded;
         // Choosing the AI's own level takes the teacher's level back.
         TeacherLevel = level is not null && AiSuggests(level.Value, between) ? null : level;
         TeacherBetween = TeacherLevel is not null && between;

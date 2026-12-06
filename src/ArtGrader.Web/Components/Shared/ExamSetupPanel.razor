@@ -66,12 +66,12 @@
         }
     </section>
 
-    <DocumentSection Exam="Exam" Kind="DocumentKind.Aufgabe" Title="@T("Task")"
+    <DocumentSection Exam="Exam" Kind="DocumentKind.Task" Title="@T("Task")"
                      Sub="@T("The sheet the class was given. The AI reads it to understand what the assignment is about.")"
                      DropText="@T("Drag Word, PDF or text here")" TextLabel="@T("Text of the task")"
                      Placeholder="@T("Upload the task or type it here")" Changed="OnDocumentChanged" />
 
-    <DocumentSection Exam="Exam" Kind="DocumentKind.Unterricht" Title="@T("Teaching material")" Optional="true" Collapsible="true"
+    <DocumentSection Exam="Exam" Kind="DocumentKind.Lesson" Title="@T("Teaching material")" Optional="true" Collapsible="true"
                      Sub="@T("For example the PowerPoint presentation on the topic. This tells the AI what was covered in class.")"
                      DropText="@T("Drag PowerPoint, PDF or Word here")" TextLabel="@T("Text from the teaching material")" Rows="8"
                      Changed="OnDocumentChanged" />
@@ -151,7 +151,7 @@
 
         @if (showRubric || (categories.Count == 0 && (HasRubricSource || Exam.RubricFile is not null)))
         {
-            <DocumentSection Exam="Exam" Kind="DocumentKind.Beurteilung" Title="@T("Assessment sheet")" AnchorId="rubric-sheet"
+            <DocumentSection Exam="Exam" Kind="DocumentKind.Rubric" Title="@T("Assessment sheet")" AnchorId="rubric-sheet"
                              Sub="@T("Upload, check and redact. Then the AI reads the criteria from it.")"
                              DropText="@T("Drag the assessment sheet here")" TextLabel="@T("Text of the assessment sheet")" Changed="OnDocumentChanged">
                 <Footer>
@@ -473,9 +473,9 @@
         await Next.InvokeAsync();
     }
 
-    private bool HasRubricSource => !string.IsNullOrWhiteSpace(Exam.RubricText) || Exam.PagesOf(DocumentKind.Beurteilung).Any();
+    private bool HasRubricSource => !string.IsNullOrWhiteSpace(Exam.RubricText) || Exam.PagesOf(DocumentKind.Rubric).Any();
 
-    private bool HasTask => !string.IsNullOrWhiteSpace(Exam.ExerciseText) || Exam.PagesOf(DocumentKind.Aufgabe).Any();
+    private bool HasTask => !string.IsNullOrWhiteSpace(Exam.ExerciseText) || Exam.PagesOf(DocumentKind.Task).Any();
 
     private bool generating;
     private bool proposedByItself;
@@ -485,9 +485,9 @@
     // What the teaching material was when the AI proposed the criteria. Material added later is unknown to the AI.
     private string? lessonAtProposal;
 
-    private string LessonState => $"{Exam.LessonFile?.RelativePath}|{Exam.LessonText.Length}|{Exam.PagesOf(DocumentKind.Unterricht).Count()}";
+    private string LessonState => $"{Exam.LessonFile?.RelativePath}|{Exam.LessonText.Length}|{Exam.PagesOf(DocumentKind.Lesson).Count()}";
 
-    private bool HasLesson => Exam.LessonFile is not null || !string.IsNullOrWhiteSpace(Exam.LessonText) || Exam.PagesOf(DocumentKind.Unterricht).Any();
+    private bool HasLesson => Exam.LessonFile is not null || !string.IsNullOrWhiteSpace(Exam.LessonText) || Exam.PagesOf(DocumentKind.Lesson).Any();
 
     private bool LessonIsNewerThanProposal => categories.Count > 0 && HasLesson && lessonAtProposal is not null && lessonAtProposal != LessonState;
 
@@ -507,7 +507,7 @@
             {
             }
         }
-        var uploaded = Exam.ExerciseFile is not null || Exam.PagesOf(DocumentKind.Aufgabe).Any();
+        var uploaded = Exam.ExerciseFile is not null || Exam.PagesOf(DocumentKind.Task).Any();
         if (proposedByItself || generating || importing || categories.Count > 0 || !uploaded
             || !Settings.RunsLocally(grading) || !Settings.CanGrade(grading))
         {
@@ -545,7 +545,7 @@
         try
         {
             var pages = new List<byte[]>();
-            foreach (var page in Exam.PagesOf(DocumentKind.Aufgabe))
+            foreach (var page in Exam.PagesOf(DocumentKind.Task))
             {
                 pages.Add(ImageCover.Apply(await Files.ReadAsync(page.RelativePath), page.Covers, page.Crop));
             }
@@ -608,7 +608,7 @@
         try
         {
             var pages = new List<byte[]>();
-            foreach (var page in Exam.PagesOf(DocumentKind.Beurteilung))
+            foreach (var page in Exam.PagesOf(DocumentKind.Rubric))
             {
                 pages.Add(ImageCover.Apply(await Files.ReadAsync(page.RelativePath), page.Covers, page.Crop));
             }

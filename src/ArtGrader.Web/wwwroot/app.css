@@ -1662,11 +1662,11 @@ html:has(.exam-head.compact) {
     flex: none;
 }
 
-.status.s-Vorschlag .dot { background: var(--ultramarine); }
-.status.s-Abgeschlossen .dot { background: var(--sage); }
-.status.s-Fehler .dot { background: var(--terracotta); }
-.status.s-Fehler { color: var(--terracotta); }
-.status.s-WirdBewertet .dot, .status.s-InWarteschlange .dot { background: var(--ochre); animation: pulse 1.2s ease-in-out infinite; }
+.status.s-Suggested .dot { background: var(--ultramarine); }
+.status.s-Completed .dot { background: var(--sage); }
+.status.s-Failed .dot { background: var(--terracotta); }
+.status.s-Failed { color: var(--terracotta); }
+.status.s-Grading .dot, .status.s-Queued .dot { background: var(--ochre); animation: pulse 1.2s ease-in-out infinite; }
 
 @keyframes pulse {
     50% { transform: scale(1.5); opacity: .5; }

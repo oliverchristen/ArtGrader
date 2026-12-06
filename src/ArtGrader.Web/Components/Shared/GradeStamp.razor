@@ -5,7 +5,7 @@
 }
 @if (grade is not null)
 {
-    <span class="@($"stamp {(Submission.Status == SubmissionStatus.Abgeschlossen ? "final" : "")}")" title="@T("{0:0.##} / {1:0.##} points", result.Points, result.MaxPoints)">
+    <span class="@($"stamp {(Submission.Status == SubmissionStatus.Completed ? "final" : "")}")" title="@T("{0:0.##} / {1:0.##} points", result.Points, result.MaxPoints)">
         @grade.Value.ToString("0.0#")<small>@T("Grade")</small>
     </span>
 }

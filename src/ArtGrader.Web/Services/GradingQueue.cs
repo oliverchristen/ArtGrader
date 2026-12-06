@@ -35,7 +35,7 @@ public sealed class GradingQueue(
     {
         foreach (var id in submissionIds)
         {
-            await repository.SetStatusAsync(id, SubmissionStatus.InWarteschlange);
+            await repository.SetStatusAsync(id, SubmissionStatus.Queued);
             events.Raise(examId, id);
             await channel.Writer.WriteAsync((examId, id));
         }
@@ -64,12 +64,12 @@ public sealed class GradingQueue(
             catch (Exception ex) when (ex is ModelException or UnsupportedImageException or IOException)
             {
                 logger.LogWarning(ex, "Grading of submission {SubmissionId} failed", submissionId);
-                await repository.SetStatusAsync(submissionId, SubmissionStatus.Fehler, ex.Message);
+                await repository.SetStatusAsync(submissionId, SubmissionStatus.Failed, ex.Message);
             }
             catch (Exception ex)
             {
                 logger.LogError(ex, "Unexpected error while grading submission {SubmissionId}", submissionId);
-                await repository.SetStatusAsync(submissionId, SubmissionStatus.Fehler, T("Unexpected error: {0}", ex.Message));
+                await repository.SetStatusAsync(submissionId, SubmissionStatus.Failed, T("Unexpected error: {0}", ex.Message));
             }
             finally
             {
@@ -83,14 +83,14 @@ public sealed class GradingQueue(
     {
         var exam = await repository.GetAsync(examId);
         var submission = exam?.Submissions.FirstOrDefault(s => s.Id == submissionId);
-        if (exam is null || submission is null || submission.Status != SubmissionStatus.InWarteschlange)
+        if (exam is null || submission is null || submission.Status != SubmissionStatus.Queued)
         {
             return;
         }
         if (exam.WithoutAi)
         {
             // Assessed without AI: the teacher assesses every work. The switch may have been turned on while the work waited.
-            await repository.SetStatusAsync(submissionId, SubmissionStatus.Neu);
+            await repository.SetStatusAsync(submissionId, SubmissionStatus.New);
             return;
         }
 
@@ -116,7 +116,7 @@ public sealed class GradingQueue(
     {
         var examId = exam.Id;
         var submissionId = submission.Id;
-        await repository.SetStatusAsync(submissionId, SubmissionStatus.WirdBewertet);
+        await repository.SetStatusAsync(submissionId, SubmissionStatus.Grading);
         events.Raise(examId, submissionId);
 
         var images = new List<byte[]>();
@@ -126,13 +126,13 @@ public sealed class GradingQueue(
         }
 
         var exercisePages = new List<byte[]>();
-        foreach (var page in exam.PagesOf(DocumentKind.Aufgabe))
+        foreach (var page in exam.PagesOf(DocumentKind.Task))
         {
             exercisePages.Add(ImageCover.Apply(await files.ReadAsync(page.RelativePath, cancellationToken), page.Covers, page.Crop));
         }
 
         var lessonPages = new List<byte[]>();
-        foreach (var page in exam.PagesOf(DocumentKind.Unterricht))
+        foreach (var page in exam.PagesOf(DocumentKind.Lesson))
         {
             lessonPages.Add(ImageCover.Apply(await files.ReadAsync(page.RelativePath, cancellationToken), page.Covers, page.Crop));
         }
@@ -145,7 +145,7 @@ public sealed class GradingQueue(
     {
         await using var db = await dbFactory.CreateDbContextAsync();
         var submission = await db.Submissions.Include(s => s.Assessments).FirstOrDefaultAsync(s => s.Id == submissionId);
-        if (submission?.Status != SubmissionStatus.WirdBewertet)
+        if (submission?.Status != SubmissionStatus.Grading)
         {
             // Deleted, or reset because the criteria were replaced while the AI was assessing: the result is for the old criteria.
             return;
@@ -170,7 +170,7 @@ public sealed class GradingQueue(
         submission.ModelId = suggestion.Model;
         submission.ModelProvider = suggestion.Provider;
         submission.GradedAt = DateTimeOffset.Now;
-        submission.Status = SubmissionStatus.Vorschlag;
+        submission.Status = SubmissionStatus.Suggested;
         submission.ErrorMessage = null;
         await db.SaveChangesAsync();
 

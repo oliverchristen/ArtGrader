@@ -116,7 +116,7 @@ public sealed class MacKeychainSecretStore : IUserSecretStore
         var (added, error) = Security("add-generic-password", "-s", Service, "-a", Account, "-U", "-w", Convert.ToBase64String(created));
         if (!added)
         {
-            throw new InvalidOperationException("Der Schlüssel konnte nicht im macOS-Schlüsselbund gespeichert werden: " + error);
+            throw new InvalidOperationException("The key could not be saved in the macOS keychain: " + error);
         }
         return created;
     }

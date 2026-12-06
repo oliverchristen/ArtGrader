@@ -48,8 +48,8 @@ public sealed class DemoAssignmentTests : IAsyncLifetime
         Assert.Equal(new DateOnly(2027, 3, 1), exam.Date);
         Assert.Equal(5, exam.Submissions.Count);
         Assert.All(exam.Submissions, s => Assert.True(s.HasPlaceholderName));
-        Assert.Contains(exam.Submissions, s => s.Status == SubmissionStatus.Vorschlag);
-        Assert.Contains(exam.Submissions, s => s.Status == SubmissionStatus.Abgeschlossen);
+        Assert.Contains(exam.Submissions, s => s.Status == SubmissionStatus.Suggested);
+        Assert.Contains(exam.Submissions, s => s.Status == SubmissionStatus.Completed);
     }
 
     [Fact]
@@ -75,6 +75,6 @@ public sealed class DemoAssignmentTests : IAsyncLifetime
         Assert.Equal("Stadt von oben (Demo)", exam.Title);
         Assert.Equal(5, exam.Submissions.Count);
         Assert.All(exam.Submissions.SelectMany(s => s.Images), i => Assert.NotNull(files.TryResolveExisting(i.RelativePath)));
-        Assert.All(exam.Submissions.Where(s => s.Status == SubmissionStatus.Vorschlag), s => Assert.NotEmpty(s.Assessments));
+        Assert.All(exam.Submissions.Where(s => s.Status == SubmissionStatus.Suggested), s => Assert.NotEmpty(s.Assessments));
     }
 }

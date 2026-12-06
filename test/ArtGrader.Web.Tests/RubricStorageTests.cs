@@ -39,14 +39,14 @@ public sealed class RubricStorageTests : IAsyncLifetime
     {
         var created = await repository.CreateAsync("Ohne KI", "2b", new DateOnly(2026, 12, 5), withoutAi: true);
         var waiting = await repository.AddSubmissionAsync(exam.Id, "Lena", []);
-        await repository.SetStatusAsync(waiting.Id, SubmissionStatus.InWarteschlange);
+        await repository.SetStatusAsync(waiting.Id, SubmissionStatus.Queued);
 
         await repository.SetWithoutAiAsync(exam.Id, true);
 
         Assert.True((await repository.GetAsync(created.Id))!.WithoutAi);
         var stored = (await repository.GetAsync(exam.Id))!;
         Assert.True(stored.WithoutAi);
-        Assert.Equal(SubmissionStatus.Neu, stored.Submissions.Single().Status);
+        Assert.Equal(SubmissionStatus.New, stored.Submissions.Single().Status);
     }
 
     [Fact]
@@ -92,13 +92,13 @@ public sealed class RubricStorageTests : IAsyncLifetime
         await using (var db = await factoryForTests.CreateDbContextAsync(TestContext.Current.CancellationToken))
         {
             var stored = await db.Submissions.SingleAsync(s => s.Id == work.Id, TestContext.Current.CancellationToken);
-            stored.Status = SubmissionStatus.Abgeschlossen;
+            stored.Status = SubmissionStatus.Completed;
             stored.GradedAt = DateTimeOffset.Now;
             stored.AiOverallComment = "Gute Tiefenwirkung.";
             stored.TeacherComment = "Schön!";
             stored.FinalGradeOverride = 5.5m;
             stored.ModelId = "qwen3-vl:30b";
-            db.Assessments.Add(new CriterionAssessment { SubmissionId = work.Id, CriterionId = old.Id, AiLevel = Level.Erfuellt, TeacherLevel = Level.Uebertroffen });
+            db.Assessments.Add(new CriterionAssessment { SubmissionId = work.Id, CriterionId = old.Id, AiLevel = Level.Met, TeacherLevel = Level.Exceeded });
             await db.SaveChangesAsync(TestContext.Current.CancellationToken);
         }
 
@@ -106,7 +106,7 @@ public sealed class RubricStorageTests : IAsyncLifetime
         await repository.ReplaceRubricAsync(exam.Id, [replacement]);
 
         var reset = (await repository.GetAsync(exam.Id))!.Submissions.Single();
-        Assert.Equal(SubmissionStatus.Neu, reset.Status);
+        Assert.Equal(SubmissionStatus.New, reset.Status);
         Assert.Null(reset.GradedAt);
         Assert.Empty(reset.Assessments);
         Assert.Equal("", reset.AiOverallComment);

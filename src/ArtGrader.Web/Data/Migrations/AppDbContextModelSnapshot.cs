@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261205120000_AiBetween";
+    public override string LastMigrationId => "20261206090000_EnglishPointNames";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -461,16 +461,16 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         b1.Property<decimal>("MinGrade")
                             .HasColumnType("TEXT");
 
-                        b1.Property<int>("PointsErfuellt")
+                        b1.Property<int>("PointsMet")
                             .HasColumnType("INTEGER");
 
-                        b1.Property<int>("PointsNicht")
+                        b1.Property<int>("PointsNotMet")
                             .HasColumnType("INTEGER");
 
-                        b1.Property<int>("PointsTeilweise")
+                        b1.Property<int>("PointsPartlyMet")
                             .HasColumnType("INTEGER");
 
-                        b1.Property<int>("PointsUebertroffen")
+                        b1.Property<int>("PointsExceeded")
                             .HasColumnType("INTEGER");
 
                         b1.Property<decimal>("RoundingStep")

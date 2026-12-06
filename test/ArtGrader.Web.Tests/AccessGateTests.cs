@@ -37,7 +37,7 @@ public class AccessGateTests
 
     [Theory]
     [InlineData("GET", "/")]
-    [InlineData("GET", "/files/abc/arbeiten/1.jpg")]
+    [InlineData("GET", "/files/abc/works/1.jpg")]
     [InlineData("GET", "/export/5b0c7f0e-0000-0000-0000-000000000000/grades.xlsx")]
     [InlineData("GET", "/_blazor")]
     [InlineData("POST", "/quit")]
@@ -75,7 +75,7 @@ public class AccessGateTests
     {
         var gate = new AccessGate(Key, new Clock());
 
-        var (_, withCookie) = await SendAsync(gate, "GET", "/files/abc/arbeiten/1.jpg", r => WithCookie(r, Key));
+        var (_, withCookie) = await SendAsync(gate, "GET", "/files/abc/works/1.jpg", r => WithCookie(r, Key));
         var (_, withHeader) = await SendAsync(gate, "POST", "/quit", r => r.Headers[AccessGate.HeaderName] = Key);
 
         Assert.True(withCookie);

@@ -31,9 +31,9 @@ public static class PhoneTargets
     /// <summary>The document the photos become the pages of, or null for works and the class list.</summary>
     public static DocumentKind? DocumentOf(PhoneTarget target) => target switch
     {
-        PhoneTarget.Task => DocumentKind.Aufgabe,
-        PhoneTarget.Lesson => DocumentKind.Unterricht,
-        PhoneTarget.Rubric => DocumentKind.Beurteilung,
+        PhoneTarget.Task => DocumentKind.Task,
+        PhoneTarget.Lesson => DocumentKind.Lesson,
+        PhoneTarget.Rubric => DocumentKind.Rubric,
         _ => null,
     };
 }

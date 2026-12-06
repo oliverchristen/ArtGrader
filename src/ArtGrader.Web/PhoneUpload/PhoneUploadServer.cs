@@ -331,8 +331,8 @@ public sealed class PhoneUploadServer(
                 var exam = await repository.GetAsync(current.ExamId);
                 var file = kind switch
                 {
-                    DocumentKind.Aufgabe => exam?.ExerciseFile,
-                    DocumentKind.Beurteilung => exam?.RubricFile,
+                    DocumentKind.Task => exam?.ExerciseFile,
+                    DocumentKind.Rubric => exam?.RubricFile,
                     _ => exam?.LessonFile,
                 };
                 foreach (var old in await repository.SetDocumentAsync(current.ExamId, kind, null, "", [path]))

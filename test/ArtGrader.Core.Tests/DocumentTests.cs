@@ -44,7 +44,7 @@ public class DocumentTests
     {
         var pptx = Presentation(("Zentralperspektive", "Fluchtpunkt zeigen"), ("Leere Folie ohne Notizen", null));
 
-        var content = DocumentContent.Read("Unterricht.pptx", pptx);
+        var content = DocumentContent.Read("Lesson.pptx", pptx);
 
         Assert.Empty(content.Pages);
         Assert.Equal("Folie 1:\nZentralperspektive\nNotizen: Fluchtpunkt zeigen\n\nFolie 2:\nLeere Folie ohne Notizen", content.Text.Replace("\r\n", "\n"));
@@ -58,7 +58,7 @@ public class DocumentTests
                 + "3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 100]>>endobj\n4 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 100 200]>>endobj\n"
                 + "trailer<</Root 1 0 R>>\n%%EOF");
 
-        var content = DocumentContent.Read("Aufgabe.pdf", pdf);
+        var content = DocumentContent.Read("Task.pdf", pdf);
 
         Assert.Equal("", content.Text);
         Assert.Equal(2, content.Pages.Count);

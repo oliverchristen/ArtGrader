@@ -113,6 +113,31 @@ public sealed class PlaceholderNameTests : IAsyncLifetime
     private const string AddSelfAssessmentColumn = "ALTER TABLE Submissions ADD COLUMN SelfAssessment TEXT";
     private const string DropSelfAssessmentColumn = "ALTER TABLE Submissions DROP COLUMN SelfAssessment";
 
+    private static readonly string[] CurrentPointColumns =
+    [
+        "ALTER TABLE Exams RENAME COLUMN Settings_PointsUebertroffen TO Settings_PointsExceeded",
+        "ALTER TABLE Exams RENAME COLUMN Settings_PointsErfuellt TO Settings_PointsMet",
+        "ALTER TABLE Exams RENAME COLUMN Settings_PointsTeilweise TO Settings_PointsPartlyMet",
+        "ALTER TABLE Exams RENAME COLUMN Settings_PointsNicht TO Settings_PointsNotMet",
+    ];
+
+    private static readonly string[] OldPointColumns =
+    [
+        "ALTER TABLE Exams RENAME COLUMN Settings_PointsExceeded TO Settings_PointsUebertroffen",
+        "ALTER TABLE Exams RENAME COLUMN Settings_PointsMet TO Settings_PointsErfuellt",
+        "ALTER TABLE Exams RENAME COLUMN Settings_PointsPartlyMet TO Settings_PointsTeilweise",
+        "ALTER TABLE Exams RENAME COLUMN Settings_PointsNotMet TO Settings_PointsNicht",
+    ];
+
+    /// <summary>Gives the point columns of an old database the names of the current model, or the old names again.</summary>
+    private static async Task RenamePointColumns(AppDbContext db, bool toCurrent, CancellationToken ct)
+    {
+        foreach (var statement in toCurrent ? CurrentPointColumns : OldPointColumns)
+        {
+            await db.Database.ExecuteSqlRawAsync(statement, ct);
+        }
+    }
+
     [Fact]
     public async Task Quoted_claude_model_ids_are_repaired_and_count_as_claude()
     {
@@ -125,6 +150,7 @@ public sealed class PlaceholderNameTests : IAsyncLifetime
             await db.Database.ExecuteSqlRawAsync(AddClassListColumn, ct);
             await db.Database.ExecuteSqlRawAsync(AddWithoutAiColumn, ct);
             await db.Database.ExecuteSqlRawAsync(AddSelfAssessmentColumn, ct);
+            await RenamePointColumns(db, toCurrent: true, ct);
             db.Exams.Add(exam = new Exam { Title = "Alt" });
             await db.SaveChangesAsync(ct);
         }
@@ -138,6 +164,7 @@ public sealed class PlaceholderNameTests : IAsyncLifetime
             await db.Database.ExecuteSqlRawAsync(DropClassListColumn, ct);
             await db.Database.ExecuteSqlRawAsync(DropWithoutAiColumn, ct);
             await db.Database.ExecuteSqlRawAsync(DropSelfAssessmentColumn, ct);
+            await RenamePointColumns(db, toCurrent: false, ct);
             await db.Database.MigrateAsync(ct);
         }
 
@@ -158,6 +185,7 @@ public sealed class PlaceholderNameTests : IAsyncLifetime
             await db.Database.ExecuteSqlRawAsync(AddClassListColumn, TestContext.Current.CancellationToken);
             await db.Database.ExecuteSqlRawAsync(AddWithoutAiColumn, TestContext.Current.CancellationToken);
             await db.Database.ExecuteSqlRawAsync(AddSelfAssessmentColumn, TestContext.Current.CancellationToken);
+            await RenamePointColumns(db, toCurrent: true, TestContext.Current.CancellationToken);
             db.Exams.Add(exam = new Exam { Title = "Alt" });
             await db.SaveChangesAsync(TestContext.Current.CancellationToken);
             // The current model writes the work, so columns of later migrations must exist for the insert.
@@ -170,6 +198,7 @@ public sealed class PlaceholderNameTests : IAsyncLifetime
             await db.Database.ExecuteSqlRawAsync(DropClassListColumn, TestContext.Current.CancellationToken);
             await db.Database.ExecuteSqlRawAsync(DropWithoutAiColumn, TestContext.Current.CancellationToken);
             await db.Database.ExecuteSqlRawAsync(DropSelfAssessmentColumn, TestContext.Current.CancellationToken);
+            await RenamePointColumns(db, toCurrent: false, TestContext.Current.CancellationToken);
             await db.Database.ExecuteSqlRawAsync("UPDATE Images SET Covers = NULL", TestContext.Current.CancellationToken);
             await db.Database.MigrateAsync(TestContext.Current.CancellationToken);
         }
@@ -227,11 +256,11 @@ public sealed class PlaceholderNameTests : IAsyncLifetime
     [Fact]
     public async Task Points_in_the_wrong_order_are_not_saved()
     {
-        Assert.False(await repository.UpdateGradingSettingsAsync(exam.Id, new GradingSettings { PointsUebertroffen = 1, PointsErfuellt = 5, PointsTeilweise = 4, PointsNicht = 3 }));
-        Assert.Equal(6, (await repository.GetAsync(exam.Id))!.Settings.PointsUebertroffen);
+        Assert.False(await repository.UpdateGradingSettingsAsync(exam.Id, new GradingSettings { PointsExceeded = 1, PointsMet = 5, PointsPartlyMet = 4, PointsNotMet = 3 }));
+        Assert.Equal(6, (await repository.GetAsync(exam.Id))!.Settings.PointsExceeded);
 
-        Assert.True(await repository.UpdateGradingSettingsAsync(exam.Id, new GradingSettings { PointsUebertroffen = 10, PointsErfuellt = 5, PointsTeilweise = 4, PointsNicht = 3 }));
-        Assert.Equal(10, (await repository.GetAsync(exam.Id))!.Settings.PointsUebertroffen);
+        Assert.True(await repository.UpdateGradingSettingsAsync(exam.Id, new GradingSettings { PointsExceeded = 10, PointsMet = 5, PointsPartlyMet = 4, PointsNotMet = 3 }));
+        Assert.Equal(10, (await repository.GetAsync(exam.Id))!.Settings.PointsExceeded);
     }
 
     [Fact]

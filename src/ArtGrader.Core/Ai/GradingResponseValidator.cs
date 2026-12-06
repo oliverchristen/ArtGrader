@@ -42,7 +42,7 @@ public static class GradingResponseValidator
                     ParseLevel(item.Level),
                     (item.Justification ?? "").Trim(),
                     ParseConfidence(item.Confidence),
-                    item.Between == true && ParseLevel(item.Level) != Level.Uebertroffen));
+                    item.Between == true && ParseLevel(item.Level) != Level.Exceeded));
         }
 
         var missing = keys.Keys.Where(k => !seen.Contains(k)).ToList();
@@ -53,7 +53,7 @@ public static class GradingResponseValidator
         }
 
         return new GradingSuggestion(
-            (dto.Beschreibung ?? "").Trim(),
+            (dto.Description ?? "").Trim(),
             suggestions,
             (dto.OverallComment ?? "").Trim(),
             Clean(dto.Strengths),
@@ -65,26 +65,26 @@ public static class GradingResponseValidator
     private static Level ParseLevel(string? level) =>
         level?.Trim().ToLowerInvariant() switch
         {
-            "uebertroffen" => Level.Uebertroffen,
-            "erfuellt" => Level.Erfuellt,
-            "teilweise" => Level.Teilweise,
-            "nicht" => Level.Nicht,
+            "uebertroffen" => Level.Exceeded,
+            "erfuellt" => Level.Met,
+            "teilweise" => Level.PartlyMet,
+            "nicht" => Level.NotMet,
             _ => throw new ModelException(T("The AI returned an invalid level ‘{0}’. Please assess again.", level)),
         };
 
     private static Confidence ParseConfidence(string? confidence) =>
         confidence?.Trim().ToLowerInvariant() switch
         {
-            "hoch" => Confidence.Hoch,
-            "tief" => Confidence.Tief,
-            _ => Confidence.Mittel,
+            "hoch" => Confidence.High,
+            "tief" => Confidence.Low,
+            _ => Confidence.Medium,
         };
 
     private static List<string> Clean(List<string>? items) =>
         (items ?? []).Select(s => s.Trim()).Where(s => s.Length > 0).ToList();
 
     private sealed record GradingDto(
-        string? Beschreibung,
+        string? Description,
         List<CriterionDto>? Criteria,
         string? OverallComment,
         List<string>? Strengths,

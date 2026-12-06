@@ -145,7 +145,7 @@ public sealed class PhoneUploadServerTests : IAsyncLifetime
     public async Task Photos_of_a_document_replace_it_and_become_its_pages()
     {
         var ct = TestContext.Current.CancellationToken;
-        await repository.SetDocumentAsync(exam.Id, DocumentKind.Aufgabe, new StoredFile { OriginalName = "alt.docx", RelativePath = "x/alt.docx" }, "Alter Text", []);
+        await repository.SetDocumentAsync(exam.Id, DocumentKind.Task, new StoredFile { OriginalName = "alt.docx", RelativePath = "x/alt.docx" }, "Alter Text", []);
         var changed = new List<Guid>();
         events.SubmissionChanged += (examId, _) => changed.Add(examId);
         var session = await server.OpenAsync(exam.Id, PhoneTarget.Task, ct);
@@ -160,7 +160,7 @@ public sealed class PhoneUploadServerTests : IAsyncLifetime
         var saved = (await repository.GetAsync(exam.Id))!;
         Assert.Null(saved.ExerciseFile);
         Assert.Equal("", saved.ExerciseText);
-        Assert.Equal([0, 1], saved.PagesOf(DocumentKind.Aufgabe).Select(p => p.Order));
+        Assert.Equal([0, 1], saved.PagesOf(DocumentKind.Task).Select(p => p.Order));
         Assert.Empty(saved.Submissions);
         Assert.Equal(2, changed.Count(id => id == exam.Id));
     }

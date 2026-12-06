@@ -162,13 +162,13 @@ else
             }
             <span class="topbar-spacer"></span>
             <span class="muted" style="font-size:.9rem">
-                @T("{0} of {1} completed", Exam.Submissions.Count(s => s.Status == SubmissionStatus.Abgeschlossen), Exam.Submissions.Count)
+                @T("{0} of {1} completed", Exam.Submissions.Count(s => s.Status == SubmissionStatus.Completed), Exam.Submissions.Count)
             </span>
         </div>
 
         @if (running > 0)
         {
-            var total = Exam.Submissions.Count(s => s.Status is SubmissionStatus.InWarteschlange or SubmissionStatus.WirdBewertet or SubmissionStatus.Vorschlag or SubmissionStatus.Abgeschlossen);
+            var total = Exam.Submissions.Count(s => s.Status is SubmissionStatus.Queued or SubmissionStatus.Grading or SubmissionStatus.Suggested or SubmissionStatus.Completed);
             <div class="banner mb-5">
                 <MudProgressCircular Indeterminate="true" Size="Size.Small" Style="color:var(--ink)" />
                 <span>
@@ -187,7 +187,7 @@ else
             @foreach (var submission in Exam.Submissions)
             {
                 var isSelected = selected.Contains(submission.Id);
-                var busy = submission.Status is SubmissionStatus.InWarteschlange or SubmissionStatus.WirdBewertet;
+                var busy = submission.Status is SubmissionStatus.Queued or SubmissionStatus.Grading;
                 <div class="@($"work {(isSelected ? "selected" : "")}")" @key="submission.Id">
                     <button type="button" class="work-select" aria-pressed="@(isSelected ? "true" : "false")" aria-label="@T("Select {0}", submission.StudentName)" @onclick="e => Toggle(submission.Id, e.ShiftKey)">
                         @if (isSelected)
@@ -211,7 +211,7 @@ else
                             </MudTooltip>
                         }
                     </div>
-                    @if (submission.Status == SubmissionStatus.Fehler && !string.IsNullOrWhiteSpace(submission.ErrorMessage))
+                    @if (submission.Status == SubmissionStatus.Failed && !string.IsNullOrWhiteSpace(submission.ErrorMessage))
                     {
                         <div class="work-error">@submission.ErrorMessage</div>
                     }
@@ -228,7 +228,7 @@ else
         }
         else
         {
-            @if (Exam.Submissions.Any(s => s.Status != SubmissionStatus.Abgeschlossen) && !Exam.WithoutAi)
+            @if (Exam.Submissions.Any(s => s.Status != SubmissionStatus.Completed) && !Exam.WithoutAi)
             {
                 <span class="muted">@T("Have the AI assess the works first.")</span>
             }
@@ -263,8 +263,8 @@ else
 
     protected override void OnParametersSet()
     {
-        ungraded = Exam.Submissions.Where(s => s.Status is SubmissionStatus.Neu or SubmissionStatus.Fehler && s.Images.Count > 0).ToList();
-        running = Exam.Submissions.Count(s => s.Status is SubmissionStatus.InWarteschlange or SubmissionStatus.WirdBewertet);
+        ungraded = Exam.Submissions.Where(s => s.Status is SubmissionStatus.New or SubmissionStatus.Failed && s.Images.Count > 0).ToList();
+        running = Exam.Submissions.Count(s => s.Status is SubmissionStatus.Queued or SubmissionStatus.Grading);
         selected.IntersectWith(Exam.Submissions.Select(s => s.Id));
         classNames = ClassList.Parse(Exam.ClassList);
     }
@@ -283,8 +283,8 @@ else
 
     /// <summary>The next work to check: one with AI suggestions, or when assessed without AI any work not yet completed.</summary>
     private Submission? NextToReview() =>
-        Exam.Submissions.FirstOrDefault(s => s.Status is SubmissionStatus.Vorschlag
-            || (Exam.WithoutAi && s.Status is not (SubmissionStatus.Abgeschlossen or SubmissionStatus.InWarteschlange or SubmissionStatus.WirdBewertet)));
+        Exam.Submissions.FirstOrDefault(s => s.Status is SubmissionStatus.Suggested
+            || (Exam.WithoutAi && s.Status is not (SubmissionStatus.Completed or SubmissionStatus.Queued or SubmissionStatus.Grading)));
 
     private string ReviewUrl(Submission submission) => $"/assignments/{Exam.Id}/works/{submission.Id}";
 
@@ -383,7 +383,7 @@ else
 
     private async Task GradeAsync(IReadOnlyList<Submission> submissions)
     {
-        var finished = submissions.Count(s => s.Status == SubmissionStatus.Abgeschlossen);
+        var finished = submissions.Count(s => s.Status == SubmissionStatus.Completed);
         if (finished > 0)
         {
             var confirmed = await Dialogs.ShowMessageBoxAsync(
@@ -403,7 +403,7 @@ else
     }
 
     private Task GradeSelectedAsync() =>
-        GradeAsync(Exam.Submissions.Where(s => selected.Contains(s.Id) && s.Status is not (SubmissionStatus.InWarteschlange or SubmissionStatus.WirdBewertet)).ToList());
+        GradeAsync(Exam.Submissions.Where(s => selected.Contains(s.Id) && s.Status is not (SubmissionStatus.Queued or SubmissionStatus.Grading)).ToList());
 
     private async Task MergeAsync()
     {

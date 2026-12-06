@@ -55,12 +55,12 @@ public sealed record PdfColors(
 
     public string LevelColor(Level level) => level switch
     {
-        Level.Uebertroffen => Level3,
-        Level.Erfuellt => Level2,
-        Level.Teilweise => Level1,
+        Level.Exceeded => Level3,
+        Level.Met => Level2,
+        Level.PartlyMet => Level1,
         _ => Level0,
     };
 
     /// <summary>The cross on a level: dark on the two light levels, white on the dark ones, as in the app.</summary>
-    public string MarkInk(Level level) => level is Level.Erfuellt or Level.Teilweise ? Ink : "#ffffff";
+    public string MarkInk(Level level) => level is Level.Met or Level.PartlyMet ? Ink : "#ffffff";
 }

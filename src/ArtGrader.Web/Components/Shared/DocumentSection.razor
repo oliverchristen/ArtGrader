@@ -128,15 +128,15 @@ else
 
     private StoredFile? File => Kind switch
     {
-        DocumentKind.Aufgabe => Exam.ExerciseFile,
-        DocumentKind.Beurteilung => Exam.RubricFile,
+        DocumentKind.Task => Exam.ExerciseFile,
+        DocumentKind.Rubric => Exam.RubricFile,
         _ => Exam.LessonFile,
     };
 
     private string Text => Kind switch
     {
-        DocumentKind.Aufgabe => Exam.ExerciseText,
-        DocumentKind.Beurteilung => Exam.RubricText,
+        DocumentKind.Task => Exam.ExerciseText,
+        DocumentKind.Rubric => Exam.RubricText,
         _ => Exam.LessonText,
     };
 
@@ -148,8 +148,8 @@ else
 
     private static ArtGrader.Web.PhoneUpload.PhoneTarget PhoneTargetOf(DocumentKind kind) => kind switch
     {
-        DocumentKind.Aufgabe => ArtGrader.Web.PhoneUpload.PhoneTarget.Task,
-        DocumentKind.Beurteilung => ArtGrader.Web.PhoneUpload.PhoneTarget.Rubric,
+        DocumentKind.Task => ArtGrader.Web.PhoneUpload.PhoneTarget.Task,
+        DocumentKind.Rubric => ArtGrader.Web.PhoneUpload.PhoneTarget.Rubric,
         _ => ArtGrader.Web.PhoneUpload.PhoneTarget.Lesson,
     };
 

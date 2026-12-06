@@ -70,7 +70,7 @@ internal sealed class RecordingGateway : IModelGateway
     public Task<ModelJsonResponse> CompleteJsonAsync(ModelJsonRequest request, CancellationToken cancellationToken)
     {
         LastRequest = request;
-        const string json = """{"beschreibung":"x","criteria":[{"criterionId":"K1","level":"erfuellt","justification":"j","confidence":"hoch"}],"overallComment":"o","strengths":[],"nextSteps":[]}""";
+        const string json = """{"description":"x","criteria":[{"criterionId":"K1","level":"erfuellt","justification":"j","confidence":"hoch"}],"overallComment":"o","strengths":[],"nextSteps":[]}""";
         return Task.FromResult(new ModelJsonResponse(json, "m", new ModelUsage(0, 0, 0, 0)));
     }
 }

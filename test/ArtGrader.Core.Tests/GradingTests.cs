@@ -15,7 +15,7 @@ public class GradingResponseValidatorTests
         JsonSerializer.Serialize(
             new
             {
-                beschreibung = "Eine Stadt.",
+                description = "A city.",
                 criteria,
                 overallComment = "Gut gemacht.",
                 strengths = new[] { "Tiefe", " " },
@@ -35,14 +35,14 @@ public class GradingResponseValidatorTests
             a =>
             {
                 Assert.Equal(A, a.CriterionId);
-                Assert.Equal(Level.Uebertroffen, a.Level);
+                Assert.Equal(Level.Exceeded, a.Level);
                 Assert.Equal("Begründung", a.Justification);
             },
             b =>
             {
                 Assert.Equal(B, b.CriterionId);
-                Assert.Equal(Level.Nicht, b.Level);
-                Assert.Equal(Confidence.Tief, b.Confidence);
+                Assert.Equal(Level.NotMet, b.Level);
+                Assert.Equal(Confidence.Low, b.Confidence);
             });
         Assert.Equal(["Tiefe"], result.Strengths);
     }
@@ -107,7 +107,7 @@ public class SubmissionGradingServiceTests
             var json = JsonSerializer.Serialize(
                 new
                 {
-                    beschreibung = "x",
+                    description = "x",
                     criteria = keys.Select(k => new { criterionId = k, level = "erfuellt", justification = "j", confidence = "mittel" }),
                     overallComment = "o",
                     strengths = Array.Empty<string>(),

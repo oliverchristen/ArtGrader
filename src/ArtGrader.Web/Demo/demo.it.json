@@ -6,10 +6,10 @@
   "LessonText": "",
   "ClassList": "",
   "Settings": {
-    "PointsUebertroffen": 6,
-    "PointsErfuellt": 5,
-    "PointsTeilweise": 4,
-    "PointsNicht": 3,
+    "PointsExceeded": 6,
+    "PointsMet": 5,
+    "PointsPartlyMet": 4,
+    "PointsNotMet": 3,
     "RoundingStep": 0.25,
     "MinGrade": 1.0,
     "MaxGrade": 6.0

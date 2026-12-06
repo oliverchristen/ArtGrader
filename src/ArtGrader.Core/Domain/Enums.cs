@@ -4,10 +4,10 @@ namespace ArtGrader.Core.Domain;
 
 public enum Level
 {
-    Nicht = 0,
-    Teilweise = 1,
-    Erfuellt = 2,
-    Uebertroffen = 3,
+    NotMet = 0,
+    PartlyMet = 1,
+    Met = 2,
+    Exceeded = 3,
 }
 
 public enum AssessedBy
@@ -18,39 +18,39 @@ public enum AssessedBy
 
 public enum Confidence
 {
-    Tief = 0,
-    Mittel = 1,
-    Hoch = 2,
+    Low = 0,
+    Medium = 1,
+    High = 2,
 }
 
 public enum SubmissionStatus
 {
-    Neu = 0,
-    InWarteschlange = 1,
-    WirdBewertet = 2,
-    Vorschlag = 3,
-    Abgeschlossen = 4,
-    Fehler = 5,
+    New = 0,
+    Queued = 1,
+    Grading = 2,
+    Suggested = 3,
+    Completed = 4,
+    Failed = 5,
 }
 
 public static class LevelText
 {
     public static IReadOnlyList<Level> AllDescending { get; } =
-        [Level.Uebertroffen, Level.Erfuellt, Level.Teilweise, Level.Nicht];
+        [Level.Exceeded, Level.Met, Level.PartlyMet, Level.NotMet];
 
     public static string Label(Level level) =>
         level switch
         {
-            Level.Uebertroffen => T("Exceeded"),
-            Level.Erfuellt => T("Met"),
-            Level.Teilweise => T("Partly met"),
-            Level.Nicht => T("Not met"),
+            Level.Exceeded => T("Exceeded"),
+            Level.Met => T("Met"),
+            Level.PartlyMet => T("Partly met"),
+            Level.NotMet => T("Not met"),
             _ => level.ToString(),
         };
 
     /// <summary>The level, or the two levels it lies between.</summary>
     public static string Label(Level level, bool between) =>
-        between && level != Level.Uebertroffen ? T("between {0} and {1}", Label(level), Label(level + 1)) : Label(level);
+        between && level != Level.Exceeded ? T("between {0} and {1}", Label(level), Label(level + 1)) : Label(level);
 
     /// <summary>
     /// The sign of a level, as in the grade list: ++, +, −, −−. With the colour it tells the levels apart without colour
@@ -58,55 +58,55 @@ public static class LevelText
     /// confused the teachers.
     /// </summary>
     public static string Sign(Level level, bool between = false) =>
-        between && level != Level.Uebertroffen
+        between && level != Level.Exceeded
             ? $"{Sign(level + 1)}/{Sign(level)}"
             : level switch
             {
-                Level.Uebertroffen => "++",
-                Level.Erfuellt => "+",
-                Level.Teilweise => "−",
+                Level.Exceeded => "++",
+                Level.Met => "+",
+                Level.PartlyMet => "−",
                 _ => "−−",
             };
 
     /// <summary>The short level, or the two short levels it lies between, such as «good–very good».</summary>
     public static string Short(Level level, bool between) =>
-        between && level != Level.Uebertroffen ? $"{Short(level)}–{Short(level + 1)}" : Short(level);
+        between && level != Level.Exceeded ? $"{Short(level)}–{Short(level + 1)}" : Short(level);
 
     public static string Short(Level level) =>
         level switch
         {
-            Level.Uebertroffen => T("very good"),
-            Level.Erfuellt => T("good"),
-            Level.Teilweise => T("sufficient"),
-            Level.Nicht => T("insufficient"),
+            Level.Exceeded => T("very good"),
+            Level.Met => T("good"),
+            Level.PartlyMet => T("sufficient"),
+            Level.NotMet => T("insufficient"),
             _ => level.ToString(),
         };
 
     public static string Label(Confidence confidence) =>
         confidence switch
         {
-            Confidence.Tief => T("unsure"),
-            Confidence.Mittel => T("fairly sure"),
-            Confidence.Hoch => T("sure"),
+            Confidence.Low => T("unsure"),
+            Confidence.Medium => T("fairly sure"),
+            Confidence.High => T("sure"),
             _ => confidence.ToString(),
         };
 
     public static string Label(SubmissionStatus status) =>
         status switch
         {
-            SubmissionStatus.Neu => T("New"),
-            SubmissionStatus.InWarteschlange => T("Queued"),
-            SubmissionStatus.WirdBewertet => T("Being assessed"),
-            SubmissionStatus.Vorschlag => T("Suggested"),
-            SubmissionStatus.Abgeschlossen => T("Completed"),
-            SubmissionStatus.Fehler => T("Error"),
+            SubmissionStatus.New => T("New"),
+            SubmissionStatus.Queued => T("Queued"),
+            SubmissionStatus.Grading => T("Being assessed"),
+            SubmissionStatus.Suggested => T("Suggested"),
+            SubmissionStatus.Completed => T("Completed"),
+            SubmissionStatus.Failed => T("Error"),
             _ => status.ToString(),
         };
 }
 
 public enum DocumentKind
 {
-    Aufgabe = 0,
-    Beurteilung = 1,
-    Unterricht = 2,
+    Task = 0,
+    Rubric = 1,
+    Lesson = 2,
 }

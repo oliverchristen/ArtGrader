@@ -30,7 +30,7 @@ else
             </div>
             <div class="stat">
                 <div class="k">@T("Completed")</div>
-                <div class="v">@Exam.Submissions.Count(s => s.Status == SubmissionStatus.Abgeschlossen)<span class="faint" style="font-size:1rem"> / @Exam.Submissions.Count</span></div>
+                <div class="v">@Exam.Submissions.Count(s => s.Status == SubmissionStatus.Completed)<span class="faint" style="font-size:1rem"> / @Exam.Submissions.Count</span></div>
             </div>
             <div class="stat">
                 <div class="k">@T("Distribution")</div>
@@ -55,10 +55,10 @@ else
     </summary>
     <p class="sheet-sub mt-3">@T("This is how the levels become a grade. Changes apply straight away to all grades on this page.")</p>
     <div class="points-grid">
-        <div class="point-swatch"><span class="sw" style="background:var(--level-3)"></span><MudNumericField @bind-Value="settings.PointsUebertroffen" @bind-Value:after="SettingsChanged" Immediate="true" Error="@(!settings.HasDescendingPoints)" Label="@T("Exceeded")" Variant="Variant.Text" Min="0" Max="10" /></div>
-        <div class="point-swatch"><span class="sw" style="background:var(--level-2)"></span><MudNumericField @bind-Value="settings.PointsErfuellt" @bind-Value:after="SettingsChanged" Immediate="true" Error="@(!settings.HasDescendingPoints)" Label="@T("Met")" Variant="Variant.Text" Min="0" Max="10" /></div>
-        <div class="point-swatch"><span class="sw" style="background:var(--level-1)"></span><MudNumericField @bind-Value="settings.PointsTeilweise" @bind-Value:after="SettingsChanged" Immediate="true" Error="@(!settings.HasDescendingPoints)" Label="@T("Partly")" Variant="Variant.Text" Min="0" Max="10" /></div>
-        <div class="point-swatch"><span class="sw" style="background:var(--level-0)"></span><MudNumericField @bind-Value="settings.PointsNicht" @bind-Value:after="SettingsChanged" Immediate="true" Error="@(!settings.HasDescendingPoints)" Label="@T("Not met")" Variant="Variant.Text" Min="0" Max="10" /></div>
+        <div class="point-swatch"><span class="sw" style="background:var(--level-3)"></span><MudNumericField @bind-Value="settings.PointsExceeded" @bind-Value:after="SettingsChanged" Immediate="true" Error="@(!settings.HasDescendingPoints)" Label="@T("Exceeded")" Variant="Variant.Text" Min="0" Max="10" /></div>
+        <div class="point-swatch"><span class="sw" style="background:var(--level-2)"></span><MudNumericField @bind-Value="settings.PointsMet" @bind-Value:after="SettingsChanged" Immediate="true" Error="@(!settings.HasDescendingPoints)" Label="@T("Met")" Variant="Variant.Text" Min="0" Max="10" /></div>
+        <div class="point-swatch"><span class="sw" style="background:var(--level-1)"></span><MudNumericField @bind-Value="settings.PointsPartlyMet" @bind-Value:after="SettingsChanged" Immediate="true" Error="@(!settings.HasDescendingPoints)" Label="@T("Partly")" Variant="Variant.Text" Min="0" Max="10" /></div>
+        <div class="point-swatch"><span class="sw" style="background:var(--level-0)"></span><MudNumericField @bind-Value="settings.PointsNotMet" @bind-Value:after="SettingsChanged" Immediate="true" Error="@(!settings.HasDescendingPoints)" Label="@T("Not met")" Variant="Variant.Text" Min="0" Max="10" /></div>
     </div>
     @if (!settings.HasDescendingPoints)
     {
@@ -225,7 +225,7 @@ else
     <section class="sheet export-step">
         <h2 class="sheet-title">@T("Export")</h2>
         <p class="sheet-sub">@T("The grade list for your records and the assessment sheets for the class. Both stay on this computer.")</p>
-        @if (Exam.Submissions.Any(s => s.Status != SubmissionStatus.Abgeschlossen))
+        @if (Exam.Submissions.Any(s => s.Status != SubmissionStatus.Completed))
         {
             <p class="muted mb-3">@T("Not all works are completed yet. Open works appear with a provisional grade.")</p>
         }
@@ -349,10 +349,10 @@ else
 
     private static GradingSettings Copy(GradingSettings source) => new()
     {
-        PointsUebertroffen = source.PointsUebertroffen,
-        PointsErfuellt = source.PointsErfuellt,
-        PointsTeilweise = source.PointsTeilweise,
-        PointsNicht = source.PointsNicht,
+        PointsExceeded = source.PointsExceeded,
+        PointsMet = source.PointsMet,
+        PointsPartlyMet = source.PointsPartlyMet,
+        PointsNotMet = source.PointsNotMet,
         RoundingStep = source.RoundingStep,
         MinGrade = source.MinGrade,
         MaxGrade = source.MaxGrade,
@@ -368,7 +368,7 @@ else
             0.25m => T("Quarter grades (4.25)"),
             _ => T("Tenths (4.3)"),
         };
-        return T("{0} / {1} / {2} / {3} points · {4}", used.PointsUebertroffen, used.PointsErfuellt, used.PointsTeilweise, used.PointsNicht, rounding);
+        return T("{0} / {1} / {2} / {3} points · {4}", used.PointsExceeded, used.PointsMet, used.PointsPartlyMet, used.PointsNotMet, rounding);
     }
 
     private string Example()
@@ -380,7 +380,7 @@ else
         {
             return "";
         }
-        var points = count * used.PointsErfuellt;
+        var points = count * used.PointsMet;
         var grade = GradeCalculator.ToGrade(points, maxPoints, used);
         return T("everything ‘met’ = {0}/{1} points → {2:0.0#}", points, maxPoints, grade);
     }
@@ -418,12 +418,12 @@ else
     /// <summary>The four levels from the top, each with the level between it and the next higher one before it.</summary>
     private static readonly (Level Level, bool Between)[] LevelOptions =
         LevelText.AllDescending
-            .SelectMany(l => l == Level.Uebertroffen ? new[] { (l, false) } : new[] { (l, true), (l, false) })
+            .SelectMany(l => l == Level.Exceeded ? new[] { (l, false) } : new[] { (l, true), (l, false) })
             .ToArray();
 
     /// <summary>While the AI assesses a work, its levels are about to change and cannot be set here.</summary>
     private static bool IsBusy(Submission submission) =>
-        submission.Status is SubmissionStatus.InWarteschlange or SubmissionStatus.WirdBewertet;
+        submission.Status is SubmissionStatus.Queued or SubmissionStatus.Grading;
 
     /// <summary>
     /// The same rule as on the review page: choosing the AI's level takes the teacher's own level back, and a level of
@@ -435,8 +435,8 @@ else
         assessment.SetTeacherLevel(level, between);
         var complete = GradeCalculator.StaysComplete(Exam, submission);
         await Repository.SaveReviewAsync(submission, complete);
-        submission.Status = complete ? SubmissionStatus.Abgeschlossen
-            : submission.Status == SubmissionStatus.Abgeschlossen ? SubmissionStatus.Vorschlag : submission.Status;
+        submission.Status = complete ? SubmissionStatus.Completed
+            : submission.Status == SubmissionStatus.Completed ? SubmissionStatus.Suggested : submission.Status;
         Recalculate();
         Events.Raise(Exam.Id, submission.Id);
     }

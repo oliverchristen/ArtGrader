@@ -18,7 +18,7 @@ public static class FeedbackPdf
     /// <summary>Declares the AI use and names the model; null if no AI assessed the work.</summary>
     public static string? AiNoticeFor(Submission submission) =>
         ModelNames.Describe(submission) is not { } model ? null
-        : submission.Status == SubmissionStatus.Abgeschlossen
+        : submission.Status == SubmissionStatus.Completed
             ? T("This assessment was prepared with AI support ({0}). The teacher checked every criterion and set the grade.", model)
             : T("Draft: this assessment was prepared with AI support ({0}). The teacher has not completed it yet.", model);
 

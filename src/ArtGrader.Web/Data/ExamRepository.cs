@@ -15,7 +15,7 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
                 e.SchoolClass,
                 e.Date,
                 e.Submissions.Count,
-                e.Submissions.Count(s => s.Status == SubmissionStatus.Abgeschlossen),
+                e.Submissions.Count(s => s.Status == SubmissionStatus.Completed),
                 e.Submissions.SelectMany(s => s.Images).Count(),
                 new List<string>()))
             .ToListAsync();
@@ -109,9 +109,9 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
         exam.WithoutAi = withoutAi;
         if (withoutAi)
         {
-            foreach (var submission in exam.Submissions.Where(s => s.Status == SubmissionStatus.InWarteschlange))
+            foreach (var submission in exam.Submissions.Where(s => s.Status == SubmissionStatus.Queued))
             {
-                submission.Status = SubmissionStatus.Neu;
+                submission.Status = SubmissionStatus.New;
             }
         }
         await db.SaveChangesAsync();
@@ -137,10 +137,10 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
         var exam = await db.Exams.FirstAsync(e => e.Id == examId);
         exam.Settings = new GradingSettings
         {
-            PointsUebertroffen = settings.PointsUebertroffen,
-            PointsErfuellt = settings.PointsErfuellt,
-            PointsTeilweise = settings.PointsTeilweise,
-            PointsNicht = settings.PointsNicht,
+            PointsExceeded = settings.PointsExceeded,
+            PointsMet = settings.PointsMet,
+            PointsPartlyMet = settings.PointsPartlyMet,
+            PointsNotMet = settings.PointsNotMet,
             RoundingStep = settings.RoundingStep,
             MinGrade = settings.MinGrade,
             MaxGrade = settings.MaxGrade,
@@ -203,7 +203,7 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
         var submissions = db.Submissions.Where(s => s.ExamId == examId);
         await db.Assessments.Where(a => submissions.Any(s => s.Id == a.SubmissionId)).ExecuteDeleteAsync();
         await submissions.ExecuteUpdateAsync(x => x
-            .SetProperty(s => s.Status, SubmissionStatus.Neu)
+            .SetProperty(s => s.Status, SubmissionStatus.New)
             .SetProperty(s => s.ErrorMessage, (string?)null)
             .SetProperty(s => s.AiDescription, "")
             .SetProperty(s => s.AiOverallComment, "")
@@ -341,11 +341,11 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
         var exam = await db.Exams.FirstAsync(e => e.Id == examId);
         switch (kind)
         {
-            case DocumentKind.Aufgabe:
+            case DocumentKind.Task:
                 exam.ExerciseFile = file;
                 exam.ExerciseText = text;
                 break;
-            case DocumentKind.Beurteilung:
+            case DocumentKind.Rubric:
                 exam.RubricFile = file;
                 exam.RubricText = text;
                 break;
@@ -367,10 +367,10 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
         var exam = await db.Exams.FirstAsync(e => e.Id == examId);
         switch (kind)
         {
-            case DocumentKind.Aufgabe:
+            case DocumentKind.Task:
                 exam.ExerciseText = text;
                 break;
-            case DocumentKind.Beurteilung:
+            case DocumentKind.Rubric:
                 exam.RubricText = text;
                 break;
             default:
@@ -544,11 +544,11 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
         }
         if (complete)
         {
-            submission.Status = SubmissionStatus.Abgeschlossen;
+            submission.Status = SubmissionStatus.Completed;
         }
-        else if (submission.Status == SubmissionStatus.Abgeschlossen)
+        else if (submission.Status == SubmissionStatus.Completed)
         {
-            submission.Status = SubmissionStatus.Vorschlag;
+            submission.Status = SubmissionStatus.Suggested;
         }
         await db.SaveChangesAsync();
     }
@@ -564,10 +564,10 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
     {
         await using var db = await factory.CreateDbContextAsync();
         await db.Submissions
-            .Where(s => s.Status == SubmissionStatus.InWarteschlange || s.Status == SubmissionStatus.WirdBewertet)
+            .Where(s => s.Status == SubmissionStatus.Queued || s.Status == SubmissionStatus.Grading)
             .ExecuteUpdateAsync(s => s.SetProperty(
                 x => x.Status,
-                x => x.GradedAt == null ? SubmissionStatus.Neu : SubmissionStatus.Vorschlag));
+                x => x.GradedAt == null ? SubmissionStatus.New : SubmissionStatus.Suggested));
     }
 }
 

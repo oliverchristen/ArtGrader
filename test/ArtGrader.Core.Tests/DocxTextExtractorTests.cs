@@ -9,7 +9,7 @@ public class DocxTextExtractorTests
     [Fact]
     public void Exercise_text_is_extracted_without_drawing_offsets()
     {
-        using var stream = File.OpenRead(Fixture("aufgabe-stadt-von-oben.docx"));
+        using var stream = File.OpenRead(Fixture("task-city-from-above.docx"));
 
         var text = DocxTextExtractor.Extract(stream);
 
@@ -28,7 +28,7 @@ public class DocxTextExtractorTests
     [InlineData("Die lineare Ausarbeitung wirkt spannend und lebendig.")]
     public void Rubric_table_rows_are_extracted(string expected)
     {
-        using var stream = File.OpenRead(Fixture("beurteilung-stadt-von-oben.docx"));
+        using var stream = File.OpenRead(Fixture("rubric-city-from-above.docx"));
 
         var text = DocxTextExtractor.Extract(stream);
 

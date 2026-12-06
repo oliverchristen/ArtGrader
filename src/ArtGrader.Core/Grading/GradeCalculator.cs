@@ -33,7 +33,7 @@ public static class GradeCalculator
 
     /// <summary>A completed work whose grade a reset level takes away is open again.</summary>
     public static bool StaysComplete(Exam exam, Submission submission) =>
-        submission.Status == SubmissionStatus.Abgeschlossen && FinalGrade(exam, submission) is not null;
+        submission.Status == SubmissionStatus.Completed && FinalGrade(exam, submission) is not null;
 
     public static GradeResult Calculate(Exam exam, Submission submission) =>
         Calculate(

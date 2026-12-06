@@ -16,14 +16,14 @@ public sealed class FileStore(AppPaths paths)
     public async Task<string> SaveSubmissionImageAsync(Guid examId, Stream original, CancellationToken cancellationToken)
     {
         var jpeg = await ImagePreprocessor.ToJpegAsync(original, ImagePreprocessor.StorageMaxSide, cancellationToken);
-        var relative = Path.Combine(examId.ToString("N"), "arbeiten", $"{Guid.NewGuid():N}.jpg");
+        var relative = Path.Combine(examId.ToString("N"), "works", $"{Guid.NewGuid():N}.jpg");
         await WriteAsync(relative, jpeg);
         return ToUrlPath(relative);
     }
 
     public async Task<string> SavePageAsync(Guid examId, byte[] jpeg)
     {
-        var relative = Path.Combine(examId.ToString("N"), "seiten", $"{Guid.NewGuid():N}.jpg");
+        var relative = Path.Combine(examId.ToString("N"), "pages", $"{Guid.NewGuid():N}.jpg");
         await WriteAsync(relative, jpeg);
         return ToUrlPath(relative);
     }

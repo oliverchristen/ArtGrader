@@ -15,8 +15,8 @@ public static class DocumentBackfill
             {
                 continue;
             }
-            await FillAsync(exam, DocumentKind.Aufgabe, exam.ExerciseFile, exam.ExerciseText, repository, files, logger);
-            await FillAsync(exam, DocumentKind.Beurteilung, exam.RubricFile, exam.RubricText, repository, files, logger);
+            await FillAsync(exam, DocumentKind.Task, exam.ExerciseFile, exam.ExerciseText, repository, files, logger);
+            await FillAsync(exam, DocumentKind.Rubric, exam.RubricFile, exam.RubricText, repository, files, logger);
         }
     }
 
