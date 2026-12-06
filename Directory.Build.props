@@ -5,5 +5,10 @@
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
     <TreatWarningsAsErrors Condition="'$(Configuration)' == 'Release'">true</TreatWarningsAsErrors>
+    <!-- CSharpier formats the code on every Debug build; the Release build (also in CI) fails on unformatted code. -->
+    <CSharpier_Check Condition="'$(Configuration)' == 'Release'">true</CSharpier_Check>
   </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="CSharpier.MsBuild" Version="1.4.2" PrivateAssets="all" />
+  </ItemGroup>
 </Project>
