@@ -67,7 +67,20 @@
     "cmd_win_after": "Der Befehl lädt ArtGrader herunter, installiert es in Ihrem Benutzerordner, fügt es dem Startmenü hinzu und startet es. Entfernen können Sie es unter Einstellungen → Apps.",
     "cmd_mac_after": "Der Befehl lädt die Version für Ihren Mac (Apple-Chip oder Intel) herunter, installiert sie unter «Programme» in Ihrem Benutzerordner, fügt sie dem Dock hinzu und startet sie.",
     "or_winget": "Oder mit winget",
-    "or_brew": "Oder mit Homebrew"
+    "or_brew": "Oder mit Homebrew",
+    "policy_title": "Richtlinie zur Code-Signatur und Datenschutzerklärung",
+    "sign_title": "Code-Signatur",
+    "sign_start": "Die Signatur beginnt mit der ersten Windows-Version, nachdem SignPath ArtGrader angenommen hat.",
+    "sign_build": "GitHub Actions baut jede Version aus dem öffentlichen Quellcode. Jede Signatur muss von Hand freigegeben werden.",
+    "sign_committers": "Committer und Reviewer",
+    "sign_approvers": "Freigabe",
+    "pp_title": "Datenschutzerklärung",
+    "pp_text": "ArtGrader sendet nur in diesen Fällen Daten an andere Computer:",
+    "pp_1": "Claude von Anthropic: Wenn Sie eine Beurteilung mit Claude starten, gehen das Foto der Arbeit, die Aufgabe und die Kriterien an Anthropic, mit dem API-Schlüssel, den Sie eingegeben haben. Namen, Noten und Notizen gehen nicht an Anthropic.",
+    "pp_2": "Suche nach Updates: Einmal pro Stunde fragt ArtGrader bei GitHub nach der neusten Version. Wenn Sie das Update starten, lädt ArtGrader es von GitHub herunter. Keine Daten über Sie oder Ihre Schülerinnen und Schüler gehen an GitHub.",
+    "pp_3": "Ollama: Wenn Sie die Adresse eines Ollama-Servers auf einem anderen Computer eingeben, gehen das Foto, die Aufgabe und die Kriterien an diesen Computer.",
+    "pp_4": "Handy: Wenn Sie Fotos mit dem Handy erfassen, verbinden sich das Handy und ArtGrader verschlüsselt in Ihrem lokalen Netzwerk. Dafür kann ArtGrader Windows bitten, das Handy durch die Firewall zu lassen.",
+    "pp_install": "Das Installationsskript legt ArtGrader in Ihren Benutzerordner und fügt es zum Startmenü und zu Einstellungen > Apps (Windows) oder zum Dock (macOS) hinzu. Unter Windows entfernen Sie es in Einstellungen > Apps. Auf dem Mac ziehen Sie ArtGrader aus «Programme» in Ihrem Benutzerordner in den Papierkorb."
   },
   "en": {
     "html_lang": "en",
@@ -137,7 +150,20 @@
     "cmd_win_after": "The command downloads ArtGrader, installs it in your user folder, adds it to the Start menu and starts it. You can remove it under Settings → Apps.",
     "cmd_mac_after": "The command downloads the version for your Mac (Apple chip or Intel), installs it in «Applications» in your home folder, adds it to the Dock and starts it.",
     "or_winget": "Or with winget",
-    "or_brew": "Or with Homebrew"
+    "or_brew": "Or with Homebrew",
+    "policy_title": "Code signing policy and privacy policy",
+    "sign_title": "Code signing",
+    "sign_start": "Signing starts with the first Windows release after SignPath approves ArtGrader.",
+    "sign_build": "GitHub Actions builds each release from the public source code. Each signature must be approved by hand.",
+    "sign_committers": "Committers and reviewers",
+    "sign_approvers": "Approvers",
+    "pp_title": "Privacy policy",
+    "pp_text": "ArtGrader sends data to other computers only in these cases:",
+    "pp_1": "Claude by Anthropic: when you start an assessment with Claude, the photo of the work, the task and the criteria go to Anthropic, with the API key that you entered. Names, grades and notes do not go to Anthropic.",
+    "pp_2": "Update check: once an hour, ArtGrader asks GitHub for the newest version. When you start the update, ArtGrader downloads it from GitHub. No data about you or your pupils goes to GitHub.",
+    "pp_3": "Ollama: if you enter the address of an Ollama server on another computer, the photo, the task and the criteria go to that computer.",
+    "pp_4": "Phone: when you add photos with the phone, the phone and ArtGrader connect encrypted in your local network. For this, ArtGrader can ask Windows to let the phone through the firewall.",
+    "pp_install": "The install script puts ArtGrader into your user folder and adds it to the Start menu and to Settings > Apps (Windows) or to the Dock (macOS). To remove it on Windows, use Settings > Apps. On a Mac, move ArtGrader from Applications in your home folder to the Trash."
   },
   "fr": {
     "html_lang": "fr-CH",
@@ -207,7 +233,20 @@
     "cmd_win_after": "La commande télécharge ArtGrader, l'installe dans votre dossier utilisateur, l'ajoute au menu Démarrer et le démarre. Vous pouvez le supprimer sous Paramètres → Applications.",
     "cmd_mac_after": "La commande télécharge la version pour votre Mac (puce Apple ou Intel), l'installe dans « Applications » de votre dossier de départ, l'ajoute au Dock et la démarre.",
     "or_winget": "Ou avec winget",
-    "or_brew": "Ou avec Homebrew"
+    "or_brew": "Ou avec Homebrew",
+    "policy_title": "Politique de signature du code et politique de confidentialité",
+    "sign_title": "Signature du code",
+    "sign_start": "La signature commence avec la première version Windows après l'acceptation d'ArtGrader par SignPath.",
+    "sign_build": "GitHub Actions construit chaque version à partir du code source public. Chaque signature doit être approuvée à la main.",
+    "sign_committers": "Committers et relecteurs",
+    "sign_approvers": "Approbation",
+    "pp_title": "Politique de confidentialité",
+    "pp_text": "ArtGrader envoie des données à d'autres ordinateurs uniquement dans ces cas :",
+    "pp_1": "Claude d'Anthropic : quand vous lancez une évaluation avec Claude, la photo du travail, la tâche et les critères vont à Anthropic, avec la clé API que vous avez saisie. Les noms, les notes et les remarques ne vont pas à Anthropic.",
+    "pp_2": "Recherche de mises à jour : une fois par heure, ArtGrader demande à GitHub la version la plus récente. Quand vous lancez la mise à jour, ArtGrader la télécharge depuis GitHub. Aucune donnée sur vous ou vos élèves ne va à GitHub.",
+    "pp_3": "Ollama : si vous saisissez l'adresse d'un serveur Ollama sur un autre ordinateur, la photo, la tâche et les critères vont à cet ordinateur.",
+    "pp_4": "Téléphone : quand vous ajoutez des photos avec le téléphone, le téléphone et ArtGrader se connectent de façon chiffrée dans votre réseau local. Pour cela, ArtGrader peut demander à Windows de laisser passer le téléphone à travers le pare-feu.",
+    "pp_install": "Le script d'installation place ArtGrader dans votre dossier utilisateur et l'ajoute au menu Démarrer et à Paramètres > Applications (Windows) ou au Dock (macOS). Sous Windows, supprimez-le dans Paramètres > Applications. Sur Mac, déplacez ArtGrader depuis Applications dans votre dossier personnel vers la corbeille."
   },
   "it": {
     "html_lang": "it-CH",
@@ -277,7 +316,20 @@
     "cmd_win_after": "Il comando scarica ArtGrader, lo installa nella tua cartella utente, lo aggiunge al menu Start e lo avvia. Puoi rimuoverlo in Impostazioni → App.",
     "cmd_mac_after": "Il comando scarica la versione per il tuo Mac (chip Apple o Intel), la installa in «Applicazioni» nella tua cartella Inizio, la aggiunge al Dock e la avvia.",
     "or_winget": "Oppure con winget",
-    "or_brew": "Oppure con Homebrew"
+    "or_brew": "Oppure con Homebrew",
+    "policy_title": "Politica di firma del codice e informativa sulla privacy",
+    "sign_title": "Firma del codice",
+    "sign_start": "La firma inizia con la prima versione per Windows dopo che SignPath ha accettato ArtGrader.",
+    "sign_build": "GitHub Actions costruisce ogni versione dal codice sorgente pubblico. Ogni firma deve essere approvata a mano.",
+    "sign_committers": "Committer e revisori",
+    "sign_approvers": "Approvazione",
+    "pp_title": "Informativa sulla privacy",
+    "pp_text": "ArtGrader invia dati ad altri computer solo in questi casi:",
+    "pp_1": "Claude di Anthropic: quando avvia una valutazione con Claude, la foto del lavoro, il compito e i criteri vanno ad Anthropic, con la chiave API che ha inserito. Nomi, note e appunti non vanno ad Anthropic.",
+    "pp_2": "Ricerca di aggiornamenti: una volta all'ora, ArtGrader chiede a GitHub la versione più recente. Quando avvia l'aggiornamento, ArtGrader lo scarica da GitHub. Nessun dato su di lei o sui suoi allievi va a GitHub.",
+    "pp_3": "Ollama: se inserisce l'indirizzo di un server Ollama su un altro computer, la foto, il compito e i criteri vanno a quel computer.",
+    "pp_4": "Telefono: quando aggiunge foto con il telefono, il telefono e ArtGrader si collegano in modo cifrato nella sua rete locale. Per questo, ArtGrader può chiedere a Windows di lasciar passare il telefono attraverso il firewall.",
+    "pp_install": "Lo script di installazione mette ArtGrader nella sua cartella utente e lo aggiunge al menu Start e a Impostazioni > App (Windows) o al Dock (macOS). Su Windows lo rimuove in Impostazioni > App. Su Mac sposti ArtGrader da Applicazioni nella sua cartella Inizio al Cestino."
   },
   "rm": {
     "html_lang": "rm",
@@ -347,6 +399,19 @@
     "cmd_win_after": "Il cumond telechargia ArtGrader, l'installescha en Voss ordinatur d'utilisader, l'agiunscha al menu da start e l'avra. Allontanar al pudais Vus sut Parameters → Apps.",
     "cmd_mac_after": "Il cumond telechargia la versiun per Voss Mac (chip dad Apple u Intel), l'installescha sut «Programme» en Voss ordinatur d'utilisader, l'agiunscha al Dock e l'avra.",
     "or_winget": "U cun winget",
-    "or_brew": "U cun Homebrew"
+    "or_brew": "U cun Homebrew",
+    "policy_title": "Directiva per la signatura dal code e decleraziun da protecziun da datas",
+    "sign_title": "Signatura dal code",
+    "sign_start": "La signatura cumenza cun l'emprima versiun per Windows, suenter che SignPath ha acceptà ArtGrader.",
+    "sign_build": "GitHub Actions construescha mintga versiun dal code da funtauna public. Mintga signatura sto vegnir approvada a maun.",
+    "sign_committers": "Committers e reviders",
+    "sign_approvers": "Approvaziun",
+    "pp_title": "Decleraziun da protecziun da datas",
+    "pp_text": "ArtGrader trametta datas ad auters computers mo en quests cas:",
+    "pp_1": "Claude dad Anthropic: Sche Vus cumenzais ina valitaziun cun Claude, van la foto da la lavur, l'incumbensa ed ils criteris ad Anthropic, cun la clav API che Vus avais endatà. Nums, notas ed annotaziuns na van betg ad Anthropic.",
+    "pp_2": "Tschertga d'actualisaziuns: Ina giada per ura dumonda ArtGrader GitHub suenter la versiun la pli nova. Sche Vus cumenzais l'actualisaziun, la chargia ArtGrader giu da GitHub. Naginas datas davart Vus u Voss scolars van a GitHub.",
+    "pp_3": "Ollama: Sche Vus endatais l'adressa d'in server Ollama sin in auter computer, van la foto, l'incumbensa ed ils criteris a quel computer.",
+    "pp_4": "Telefonin: Sche Vus agiuntais fotos cun il telefonin, sa collian il telefonin ed ArtGrader en moda criptada en Vossa rait locala. Per quai po ArtGrader dumandar Windows da laschar passar il telefonin tras il firewall.",
+    "pp_install": "Il script d'installaziun metta ArtGrader en Voss ordinatur d'utilisader e l'agiunta al menu da start ed a Configuraziuns > Apps (Windows) u al Dock (macOS). Sin Windows l'allontanais Vus en Configuraziuns > Apps. Sin il Mac stuschais Vus ArtGrader ord «Applicaziuns» en Voss ordinatur da chasa en il chanaster."
   }
 }

@@ -119,11 +119,39 @@ brew install --cask artgrader</code></pre><button type="button" class="copy">{{c
     </div>
     <p>{{install_update}} <a href="https://github.com/oliverchristen/ArtGrader/blob/main/{{readme}}#{{readme_install_anchor}}">{{install_more}}</a></p>
   </section>
+
+  <!-- SignPath Foundation requires this section on the home page and the download page. Its first line stays in
+       English, as SignPath gives it. -->
+  <section id="code-signing" class="policy">
+    <h2>{{policy_title}}</h2>
+    <div class="two">
+      <div>
+        <h3>{{sign_title}}</h3>
+        <p>Free code signing provided by <a href="https://about.signpath.io/">SignPath.io</a>, certificate by <a href="https://signpath.org/">SignPath Foundation</a>.</p>
+        <p>{{sign_start}} {{sign_build}}</p>
+        <ul>
+          <li>{{sign_committers}}: <a href="https://github.com/oliverchristen">Oliver Christen</a></li>
+          <li>{{sign_approvers}}: <a href="https://github.com/oliverchristen">Oliver Christen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>{{pp_title}}</h3>
+        <p>{{pp_text}}</p>
+        <ul>
+          <li>{{pp_1}}</li>
+          <li>{{pp_2}}</li>
+          <li>{{pp_3}}</li>
+          <li>{{pp_4}}</li>
+        </ul>
+        <p>{{pp_install}}</p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
   <p>{{footer_text}}</p>
-  <p><a href="https://github.com/oliverchristen/ArtGrader">GitHub</a> · <a href="https://github.com/oliverchristen/ArtGrader/blob/main/{{readme}}">README</a> · <a href="https://github.com/oliverchristen/ArtGrader/blob/main/LICENSE">AGPL-3.0</a></p>
+  <p><a href="https://github.com/oliverchristen/ArtGrader">GitHub</a> · <a href="https://github.com/oliverchristen/ArtGrader/blob/main/{{readme}}">README</a> · <a href="https://github.com/oliverchristen/ArtGrader/blob/main/LICENSE">AGPL-3.0</a> · <a href="#code-signing">{{policy_title}}</a></p>
   {{translation_note}}
 </footer>
 <script>
