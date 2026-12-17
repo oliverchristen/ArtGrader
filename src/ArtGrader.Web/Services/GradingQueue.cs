@@ -65,9 +65,18 @@ public sealed class GradingQueue(
         }
     }
 
-    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    /// <summary>
+    /// Resets the works that an earlier run left queued or in grading before the host starts, so that the reset cannot
+    /// undo a work that was queued after the start.
+    /// </summary>
+    public override async Task StartAsync(CancellationToken cancellationToken)
     {
         await repository.ResetInterruptedAsync();
+        await base.StartAsync(cancellationToken);
+    }
+
+    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    {
         var workers = Enumerable.Range(0, Parallelism).Select(_ => WorkAsync(stoppingToken));
         await Task.WhenAll(workers);
     }
