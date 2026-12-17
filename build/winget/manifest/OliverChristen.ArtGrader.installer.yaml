@@ -1,16 +1,16 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.28.0.schema.json
 
 PackageIdentifier: OliverChristen.ArtGrader
-PackageVersion: 1.1.3
+PackageVersion: 1.2.0
 InstallerType: zip
 NestedInstallerType: portable
 NestedInstallerFiles:
 - RelativeFilePath: ArtGrader.exe
   PortableCommandAlias: artgrader
-ReleaseDate: 2026-12-07
+ReleaseDate: 2026-12-17
 Installers:
 - Architecture: x64
-  InstallerUrl: https://github.com/oliverchristen/ArtGrader/releases/download/v1.1.3/ArtGrader-win-x64.zip
-  InstallerSha256: A857A2EB1648B622F602989FA3CF7152CBE0FF40016A54C30992C2798AD5C368
+  InstallerUrl: https://github.com/oliverchristen/ArtGrader/releases/download/v1.2.0/ArtGrader-win-x64.zip
+  InstallerSha256: 8F2BC06C6E6C4BB2E6FF868B1C69E504122F5DD44A2F574172D4E27A1D56445A
 ManifestType: installer
 ManifestVersion: 1.28.0
