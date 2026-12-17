@@ -47,15 +47,7 @@ public static class GradingResponseValidator
                     T("The AI assessed criterion {0} twice. Please assess again.", key)
                 );
             }
-            suggestions.Add(
-                new CriterionSuggestion(
-                    criterionId,
-                    ParseLevel(item.Level),
-                    (item.Justification ?? "").Trim(),
-                    ParseConfidence(item.Confidence),
-                    item.Between == true && ParseLevel(item.Level) != Level.Exceeded
-                )
-            );
+            suggestions.Add(ToSuggestion(item, criterionId));
         }
 
         var missing = keys.Keys.Where(k => !seen.Contains(k)).ToList();
@@ -77,6 +69,52 @@ public static class GradingResponseValidator
             Clean(dto.NextSteps),
             "",
             new ModelUsage(0, 0, 0, 0)
+        );
+    }
+
+    /// <summary>The answer for one criterion, asked for with its key, for example «K3».</summary>
+    public static CriterionSuggestion ParseCriterion(string json, string key, Guid criterionId)
+    {
+        CriterionDto? dto;
+        try
+        {
+            dto = JsonSerializer.Deserialize<CriterionDto>(json, JsonOptions.Web);
+        }
+        catch (JsonException ex)
+        {
+            throw new ModelException(
+                T("The AI's answer could not be read. Please assess again."),
+                ex
+            );
+        }
+        if (
+            dto is null
+            || !string.Equals(
+                (dto.CriterionId ?? "").Trim(),
+                key,
+                StringComparison.OrdinalIgnoreCase
+            )
+        )
+        {
+            throw new ModelException(
+                T(
+                    "The AI assessed an unknown criterion ‘{0}’. Please assess again.",
+                    dto?.CriterionId
+                )
+            );
+        }
+        return ToSuggestion(dto, criterionId);
+    }
+
+    private static CriterionSuggestion ToSuggestion(CriterionDto item, Guid criterionId)
+    {
+        var level = ParseLevel(item.Level);
+        return new CriterionSuggestion(
+            criterionId,
+            level,
+            (item.Justification ?? "").Trim(),
+            ParseConfidence(item.Confidence),
+            item.Between == true && level != Level.Exceeded
         );
     }
 

@@ -122,8 +122,7 @@
   "Not all works were assessed by the same model.": "Les travaux n'ont pas tous été évalués par le même modèle.",
   "{0} × {1}": "{0} × {1}",
   "Different models assess differently. For comparable grades, reassess the works with one model: select them in step 3 and click ‘Reassess selection’.": "Des modèles différents évaluent différemment. Pour des notes comparables, réévaluez les travaux avec un seul modèle : sélectionnez-les à l'étape 3 et cliquez sur « Réévaluer la sélection ».",
-  "This assessment was prepared with AI support ({0}). The teacher checked every criterion and set the grade.": "Cette évaluation a été préparée avec l'aide d'une IA ({0}). L'enseignant ou l'enseignante a vérifié chaque critère et fixé la note.",
-  "Draft: this assessment was prepared with AI support ({0}). The teacher has not completed it yet.": "Brouillon : cette évaluation a été préparée avec l'aide d'une IA ({0}). L'enseignant ou l'enseignante ne l'a pas encore terminée.",
+  "This assessment was prepared with AI support ({0}). The teacher decides on the levels and the grade.": "Cette évaluation a été préparée avec l'aide d'une IA ({0}). L'enseignant ou l'enseignante décide des niveaux et de la note.",
   "AI": "IA",
   "Suggested by the AI: texts marked like this and levels with a blue ring.": "Proposé par l'IA : textes marqués ainsi et niveaux avec un anneau bleu.",
   "Zoom in": "Agrandir",
@@ -168,5 +167,14 @@
   "The student's own grade. Not part of any grade.": "La note que l'élève se donne. Ne compte dans aucune note.",
   "‘Your feedback’ appears on the assessment sheet (PDF) for the student.": "« Votre retour » apparaît sur la grille d'évaluation (PDF) pour l'élève.",
   "Prepare the works: enter names and merge photos of the same work.": "Préparez les travaux : saisissez les noms et fusionnez les photos d'un même travail.",
-  "Assessed without AI: open each work and set the levels yourself.": "Évalué sans IA : ouvrez chaque travail et fixez vous-même les niveaux."
+  "Assessed without AI: open each work and set the levels yourself.": "Évalué sans IA : ouvrez chaque travail et fixez vous-même les niveaux.",
+  "Have the AI assess {0} for all works": "Faire évaluer {0} par l'IA pour tous les travaux",
+  "There is no work with a photo that the AI could assess.": "Il n'y a aucun travail avec photo que l'IA pourrait évaluer.",
+  "Replace your levels?": "Remplacer vos niveaux ?",
+  "You have already set the level of {0} for 1 work.": "Vous avez déjà fixé vous-même le niveau de {0} pour 1 travail.",
+  "You have already set the level of {0} for {1} works.": "Vous avez déjà fixé vous-même le niveau de {0} pour {1} travaux.",
+  "The AI assesses {0} again for all works with a photo. Its levels replace yours.": "L'IA évalue à nouveau {0} pour tous les travaux avec photo. Ses niveaux remplacent les vôtres.",
+  "Replace levels": "Remplacer les niveaux",
+  "The AI assesses {0} for 1 work.": "L'IA évalue {0} pour 1 travail.",
+  "The AI assesses {0} for {1} works.": "L'IA évalue {0} pour {1} travaux."
 }

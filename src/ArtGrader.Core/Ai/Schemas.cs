@@ -32,30 +32,39 @@ internal static class Schemas
             }
         );
 
-    public static JsonObject Grading() =>
+    /// <summary>The answer for a whole work; without feedback the AI only assesses and describes.</summary>
+    public static JsonObject Grading(bool withFeedback = true)
+    {
+        var properties = new JsonObject
+        {
+            ["description"] = Str(
+                "A short, factual description of what the photos show (2 to 4 sentences)."
+            ),
+            ["criteria"] = Arr(Criterion()),
+        };
+        if (withFeedback)
+        {
+            properties["overallComment"] = Str("Overall feedback to the pupil, 2 to 4 sentences.");
+            properties["strengths"] = Arr(Str());
+            properties["nextSteps"] = Arr(Str());
+        }
+        return Obj(properties);
+    }
+
+    /// <summary>The answer for one criterion of a work.</summary>
+    public static JsonObject CriterionGrading() => Criterion();
+
+    private static JsonObject Criterion() =>
         Obj(
             new JsonObject
             {
-                ["description"] = Str(
-                    "A short, factual description of what the photos show (2 to 4 sentences)."
+                ["criterionId"] = Str(),
+                ["level"] = Enum("exceeded", "met", "partly", "not"),
+                ["between"] = Bool(
+                    "true: the work is between \"level\" and the next higher level."
                 ),
-                ["criteria"] = Arr(
-                    Obj(
-                        new JsonObject
-                        {
-                            ["criterionId"] = Str(),
-                            ["level"] = Enum("exceeded", "met", "partly", "not"),
-                            ["between"] = Bool(
-                                "true: the work is between \"level\" and the next higher level."
-                            ),
-                            ["justification"] = Str(),
-                            ["confidence"] = Enum("high", "medium", "low"),
-                        }
-                    )
-                ),
-                ["overallComment"] = Str("Overall feedback to the pupil, 2 to 4 sentences."),
-                ["strengths"] = Arr(Str()),
-                ["nextSteps"] = Arr(Str()),
+                ["justification"] = Str(),
+                ["confidence"] = Enum("high", "medium", "low"),
             }
         );
 

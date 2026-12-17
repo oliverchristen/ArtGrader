@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using ArtGrader.Core.Ai;
 using ArtGrader.Core.Storage;
 using ArtGrader.Web.Components;
@@ -70,6 +70,7 @@ builder.Services.AddDbContextFactory<AppDbContext>(options =>
 );
 builder.Services.AddSingleton<ExamRepository>();
 builder.Services.AddSingleton<FileStore>();
+builder.Services.AddTransient<ExamDuplicator>();
 builder.Services.AddSingleton<SettingsStore>();
 builder.Services.AddSingleton<IAiSettingsSource>(sp => sp.GetRequiredService<SettingsStore>());
 builder.Services.AddSingleton<AnthropicClaudeGateway>();

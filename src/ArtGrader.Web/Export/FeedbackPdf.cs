@@ -15,18 +15,27 @@ public static class FeedbackPdf
     /// <summary>The page margin: 1.2 cm.</summary>
     private const float Margin = 1.2f * 72 / 2.54f;
 
-    /// <summary>Declares the AI use and names the model; null if no AI assessed the work.</summary>
+    /// <summary>
+    /// Declares the AI use and names the model; null if no AI assessed the work. It never says whether the teacher has
+    /// completed the assessment: the sheet is for the student.
+    /// </summary>
     public static string? AiNoticeFor(Submission submission) =>
-        ModelNames.Describe(submission) is not { } model ? null
-        : submission.Status == SubmissionStatus.Completed
-            ? T(
-                "This assessment was prepared with AI support ({0}). The teacher checked every criterion and set the grade.",
+        ModelNames.Describe(submission) is not { } model
+            ? null
+            : T(
+                "This assessment was prepared with AI support ({0}). The teacher decides on the levels and the grade.",
                 model
-            )
-        : T(
-            "Draft: this assessment was prepared with AI support ({0}). The teacher has not completed it yet.",
-            model
-        );
+            );
+
+    /// <summary>
+    /// The feedback on the sheet: the teacher's; while that is empty, the AI's, if the AI may write feedback. Null when
+    /// there is none.
+    /// </summary>
+    public static (string Text, bool FromAi)? FeedbackFor(Exam exam, Submission submission) =>
+        !string.IsNullOrWhiteSpace(submission.TeacherComment) ? (submission.TeacherComment, false)
+        : exam.AiWritesFeedback && !string.IsNullOrWhiteSpace(submission.AiOverallComment)
+            ? (submission.AiOverallComment, true)
+        : null;
 
     /// <summary>The line «13 of 18 points» below the name, or null when the teacher leaves the points out.</summary>
     public static string? PointsLine(Exam exam, Submission submission, bool includePoints) =>
@@ -268,7 +277,7 @@ public static class FeedbackPdf
                     own.Item().PaddingTop(4).Height(90).Border(0.75f, c.Line, radius: 6);
                 });
         }
-        else if (ShowsAiLegend(submission, includeJustifications))
+        else if (ShowsAiLegend(exam, submission, includeJustifications))
         {
             sheet
                 .Item()
@@ -402,9 +411,7 @@ public static class FeedbackPdf
                     });
             });
 
-        var fromAi = string.IsNullOrWhiteSpace(submission.TeacherComment);
-        var comment = fromAi ? submission.AiOverallComment : submission.TeacherComment;
-        if (!string.IsNullOrWhiteSpace(comment))
+        if (FeedbackFor(exam, submission) is var (comment, fromAi))
         {
             column
                 .Item()
@@ -801,13 +808,21 @@ public static class FeedbackPdf
     /// The line that explains the AI marks. Only with the AI's justifications: without them the teacher wants a sheet
     /// without AI details; the notice in the footer still says that AI helped.
     /// </summary>
-    public static bool ShowsAiLegend(Submission submission, bool includeJustifications) =>
-        includeJustifications && HasAiContent(submission, includeJustifications);
+    public static bool ShowsAiLegend(
+        Exam exam,
+        Submission submission,
+        bool includeJustifications
+    ) => includeJustifications && HasAiContent(exam, submission, includeJustifications);
 
-    private static bool HasAiContent(Submission submission, bool includeJustifications) =>
+    private static bool HasAiContent(
+        Exam exam,
+        Submission submission,
+        bool includeJustifications
+    ) =>
         submission.Assessments.Any(FromAi)
         || (
-            string.IsNullOrWhiteSpace(submission.TeacherComment)
+            exam.AiWritesFeedback
+            && string.IsNullOrWhiteSpace(submission.TeacherComment)
             && !string.IsNullOrWhiteSpace(submission.AiOverallComment)
         )
         || (

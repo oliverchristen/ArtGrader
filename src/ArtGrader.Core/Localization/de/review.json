@@ -122,8 +122,7 @@
   "Not all works were assessed by the same model.": "Nicht alle Arbeiten wurden vom selben Modell bewertet.",
   "{0} × {1}": "{0} × {1}",
   "Different models assess differently. For comparable grades, reassess the works with one model: select them in step 3 and click ‘Reassess selection’.": "Verschiedene Modelle bewerten unterschiedlich. Für vergleichbare Noten die Arbeiten mit einem Modell neu bewerten: in Schritt 3 auswählen und «Auswahl neu bewerten» klicken.",
-  "This assessment was prepared with AI support ({0}). The teacher checked every criterion and set the grade.": "Die Einschätzung wurde mit Unterstützung einer KI vorbereitet ({0}). Die Lehrperson hat jedes Kriterium geprüft und die Note festgelegt.",
-  "Draft: this assessment was prepared with AI support ({0}). The teacher has not completed it yet.": "Entwurf: Die Einschätzung wurde mit Unterstützung einer KI vorbereitet ({0}). Die Lehrperson hat sie noch nicht abgeschlossen.",
+  "This assessment was prepared with AI support ({0}). The teacher decides on the levels and the grade.": "Die Einschätzung wurde mit Unterstützung einer KI vorbereitet ({0}). Die Lehrperson entscheidet über die Stufen und die Note.",
   "AI": "KI",
   "Suggested by the AI: texts marked like this and levels with a blue ring.": "Vorschlag der KI: so markierte Texte und Stufen mit blauem Ring.",
   "Zoom in": "Vergrössern",
@@ -168,5 +167,14 @@
   "The student's own grade. Not part of any grade.": "Die Note, die sich die Schülerin oder der Schüler selbst gibt. Zählt für keine Note.",
   "‘Your feedback’ appears on the assessment sheet (PDF) for the student.": "«Deine Rückmeldung» erscheint auf dem Beurteilungsbogen (PDF) für die Schülerin oder den Schüler.",
   "Prepare the works: enter names and merge photos of the same work.": "Bereite die Arbeiten vor: Namen eintragen und Fotos derselben Arbeit zusammenführen.",
-  "Assessed without AI: open each work and set the levels yourself.": "Ohne KI bewertet: Öffne jede Arbeit und setze die Stufen selbst."
+  "Assessed without AI: open each work and set the levels yourself.": "Ohne KI bewertet: Öffne jede Arbeit und setze die Stufen selbst.",
+  "Have the AI assess {0} for all works": "{0} für alle Arbeiten von der KI bewerten lassen",
+  "There is no work with a photo that the AI could assess.": "Es gibt keine Arbeit mit Foto, die die KI bewerten könnte.",
+  "Replace your levels?": "Deine Stufen ersetzen?",
+  "You have already set the level of {0} for 1 work.": "Du hast die Stufe von {0} bei 1 Arbeit schon selbst gesetzt.",
+  "You have already set the level of {0} for {1} works.": "Du hast die Stufe von {0} bei {1} Arbeiten schon selbst gesetzt.",
+  "The AI assesses {0} again for all works with a photo. Its levels replace yours.": "Die KI bewertet {0} für alle Arbeiten mit Foto neu. Ihre Stufen ersetzen deine.",
+  "Replace levels": "Stufen ersetzen",
+  "The AI assesses {0} for 1 work.": "Die KI bewertet {0} für 1 Arbeit.",
+  "The AI assesses {0} for {1} works.": "Die KI bewertet {0} für {1} Arbeiten."
 }

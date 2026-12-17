@@ -1,0 +1,26 @@
+@* Asks how to duplicate an assignment: with or without the photos and names of the works. Returns true for «with works». *@
+
+<MudDialog>
+    <DialogContent>
+        <p class="mb-3">@T("The copy gets the task, the teaching material, the assessment sheet, the criteria, the class list and the settings of ‘{0}’.", ExamTitle)</p>
+        <MudSwitch @bind-Value="withWorks" Color="Color.Primary" Label="@T("With the works")" />
+        <p class="faint" style="font-size:.85rem">
+            @(withWorks
+                ? T("The photos and names of the works are copied. Levels, feedback and grades are not: the works are assessed anew.")
+                : T("The copy has no works yet."))
+        </p>
+    </DialogContent>
+    <DialogActions>
+        <MudButton Class="btn-quiet" OnClick="() => Dialog.Cancel()">@T("Cancel")</MudButton>
+        <MudButton Class="btn-ink" StartIcon="@Icons.Material.Outlined.ContentCopy" OnClick="() => Dialog.Close(DialogResult.Ok(withWorks))">@T("Duplicate")</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter] private IMudDialogInstance Dialog { get; set; } = null!;
+
+    /// <summary>The title of the assignment to duplicate.</summary>
+    [Parameter] public string ExamTitle { get; set; } = "";
+
+    private bool withWorks;
+}

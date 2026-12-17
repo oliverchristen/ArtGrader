@@ -164,5 +164,13 @@
   "The AI links each criterion to a competence of this curriculum. Criteria that already have a competence keep it.": "L'IA collega ogni criterio a una competenza di questo piano di studio. I criteri che hanno già una competenza la mantengono.",
   "German-speaking cantons, and Graubünden also in Romansh and Italian": "Cantoni germanofoni, e i Grigioni anche in romancio e in italiano",
   "French-speaking cantons and the French-speaking parts of Bern, Fribourg and Valais": "Cantoni francofoni e parti francofone di Berna, Friborgo e Vallese",
-  "Ticino": "Ticino"
+  "Ticino": "Ticino",
+  "{0} (copy)": "{0} (copia)",
+  "More for ‘{0}’": "Altro per «{0}»",
+  "Duplicate assignment": "Duplica prova",
+  "Duplicate": "Duplica",
+  "The copy gets the task, the teaching material, the assessment sheet, the criteria, the class list and the settings of ‘{0}’.": "La copia riceve il compito, il materiale didattico, la griglia di valutazione, i criteri, l'elenco della classe e le impostazioni di «{0}».",
+  "With the works": "Con i lavori",
+  "The photos and names of the works are copied. Levels, feedback and grades are not: the works are assessed anew.": "Le foto e i nomi dei lavori vengono copiati. Livelli, feedback e note no: i lavori vengono valutati di nuovo.",
+  "The copy has no works yet.": "La copia non ha ancora lavori."
 }

@@ -172,5 +172,12 @@
   "The AI does not assess the works: you set every level yourself. It only reads data: criteria from a sheet, names from a class list, and it can propose criteria. Where it runs is set below.": "L'IA non valuta i lavori: imposti tu ogni livello. Legge solo dati: criteri da una griglia, nomi da un elenco della classe, e può proporre criteri. Dove gira lo stabilisci qui sotto.",
   "Turn on to assess the works without AI. The AI then only reads data such as criteria and class lists. Where it runs is set below.": "Attiva per valutare i lavori senza IA. L'IA legge allora solo dati come criteri ed elenchi della classe. Dove gira lo stabilisci qui sotto.",
   "Assessing without AI: you set every level yourself.": "Valutare senza IA è attivo: imposti tu ogni livello.",
-  "The AI may suggest levels again.": "L'IA può di nuovo proporre livelli."
+  "The AI may suggest levels again.": "L'IA può di nuovo proporre livelli.",
+  "Do not generate feedback with AI": "Non generare il feedback con l'IA",
+  "Without AI there is no AI feedback. You write the feedback for the students yourself.": "Senza IA non c'è feedback dell'IA. Scrivi tu il feedback per le allieve e gli allievi.",
+  "The AI only suggests the levels. You write the feedback for the students yourself.": "L'IA propone solo i livelli. Scrivi tu il feedback per le allieve e gli allievi.",
+  "The AI also writes feedback for each student. You can always change it. Turn on if the AI should only suggest the levels.": "L'IA scrive anche un feedback per ogni allieva e allievo. Puoi sempre modificarlo. Attiva se l'IA deve solo proporre i livelli.",
+  "The AI no longer writes feedback. You write it yourself.": "L'IA non scrive più il feedback. Lo scrivi tu.",
+  "The AI writes feedback again.": "L'IA scrive di nuovo il feedback.",
+  "Always on the assessment sheet: photo, levels, grade and your feedback. Justifications only appear for criteria where you accepted the AI's level.": "Sempre nella griglia di valutazione: foto, livelli, nota e il tuo feedback. Le motivazioni compaiono solo per i criteri in cui hai adottato il livello dell'IA."
 }

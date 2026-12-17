@@ -4,6 +4,7 @@
 @inject SettingsStore Settings
 @inject FileStore Files
 @inject IDialogService Dialogs
+@inject ExamDuplicator Duplicator
 
 <PageTitle>@T("Assignments") · ArtGrader</PageTitle>
 
@@ -66,6 +67,7 @@
                 @foreach (var exam in exams)
                 {
                     var share = exam.SubmissionCount == 0 ? 0 : 100.0 * exam.CompletedCount / exam.SubmissionCount;
+                    <div class="exam-card-wrap">
                     <a class="exam-card" href="@($"/assignments/{exam.Id}")">
                         <div class="exam-cover">
                             @if (exam.Covers.Count == 0)
@@ -92,6 +94,13 @@
                             </div>
                         </div>
                     </a>
+                    @* Outside the link, so that opening the menu does not open the assignment. *@
+                    <MudMenu Icon="@Icons.Material.Outlined.MoreVert" AriaLabel="@T("More for ‘{0}’", exam.Title)" Class="exam-card-menu"
+                             AnchorOrigin="Origin.BottomRight" TransformOrigin="Origin.TopRight">
+                        <MudMenuItem Icon="@Icons.Material.Outlined.ContentCopy" OnClick="() => DuplicateAsync(exam)">@T("Duplicate assignment")</MudMenuItem>
+                        <MudMenuItem Icon="@Icons.Material.Outlined.Delete" Class="danger" OnClick="() => DeleteAsync(exam)">@T("Delete assignment")</MudMenuItem>
+                    </MudMenu>
+                    </div>
                 }
             </div>
         }
@@ -174,6 +183,37 @@
         openingDemo = true;
         var id = await DemoAssignment.CreateAsync(Settings.Language, Repository, Files, DateOnly.FromDateTime(DateTime.Today), CancellationToken.None);
         Navigation.NavigateTo($"/assignments/{id}");
+    }
+
+    private async Task DeleteAsync(ExamSummary exam)
+    {
+        var confirmed = await Dialogs.ShowMessageBoxAsync(
+            T("Delete assignment?"),
+            T("‘{0}’ and all its {1} works, photos and assessments will be permanently deleted.", exam.Title, exam.SubmissionCount),
+            yesText: T("Delete"),
+            cancelText: T("Cancel"));
+        if (confirmed != true)
+        {
+            return;
+        }
+        await Repository.DeleteExamAsync(exam.Id);
+        Files.DeleteExamFolder(exam.Id);
+        await LoadAsync();
+    }
+
+    private async Task DuplicateAsync(ExamSummary exam)
+    {
+        var dialog = await Dialogs.ShowAsync<DuplicateExamDialog>(
+            T("Duplicate assignment"),
+            new DialogParameters<DuplicateExamDialog> { { d => d.ExamTitle, exam.Title } },
+            new DialogOptions { MaxWidth = MaxWidth.ExtraSmall, FullWidth = true });
+        var result = await dialog.Result;
+        if (result is not { Canceled: false, Data: bool withWorks })
+        {
+            return;
+        }
+        await Duplicator.DuplicateAsync(exam.Id, withWorks);
+        await LoadAsync();
     }
 
     private async Task CreateAsync()

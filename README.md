@@ -27,7 +27,9 @@ leadership and the ICT officers can read it without ArtGrader.
 
 ## How it works
 
-1. **Create an assignment** – title, class, date.
+1. **Create an assignment** – title, class, date. On the start page, ⋮ on an assignment duplicates it, or
+   deletes it after a confirmation. The copy gets the task, the documents, the criteria, the class list and the
+   settings; if you choose, also the photos and names of the works, which are then assessed anew.
 2. **Task & criteria**
    - Upload the task sheet (Word, PowerPoint, PDF or text) or type it. Optionally add the teaching material, for
      example the PowerPoint presentation on the topic; this tells the AI what was covered. As long as it is empty, it
@@ -71,7 +73,7 @@ leadership and the ICT officers can read it without ArtGrader.
    ![Capturing works: drag in photos, each work gets a random name](docs/screenshots/en/capture.webp)
 4. **Assess works** – with «Assess … works» the AI suggests a level with a reason for each criterion (Claude: about
    30–60 s per work, three at a time). Then check each work: photo on the left, criteria on the right. Everything
-   from the AI is marked blue with «✦ AI», filled with colour = counts. A click overrides the suggestion. If a work lies between two levels, click the narrow button between them: it counts the points in the middle of both levels. The AI also suggests a level between two levels where neither level fits. With **Assess without AI** (a switch when you create the assignment and in step 1) the AI does not assess the works: you set every level yourself, and the AI only reads data such as criteria and class lists; where it runs is set under «AI» in step 1. Under «Self-assessment» you can enter the grade the student gives themselves; it never counts for the grade. Uncertain
+   from the AI is marked blue with «✦ AI», filled with colour = counts. A click overrides the suggestion. If a work lies between two levels, click the narrow button between them: it counts the points in the middle of both levels. The AI also suggests a level between two levels where neither level fits. With **Assess without AI** (a switch when you create the assignment and in step 1) the AI does not assess the works: you set every level yourself, and the AI only reads data such as criteria and class lists; where it runs is set under «AI» in step 1. With **Do not generate feedback with AI** (a switch in step 1) the AI only suggests the levels and writes no feedback: you write it yourself, and you can always change it. Without AI this switch is always on. Under «Self-assessment» you can enter the grade the student gives themselves; it never counts for the grade. Uncertain
    assessments are marked yellow. The main button says what it does: «Accept 5 AI levels & next» completes the work and so accepts every AI
    level you did not change, then jumps to the next open work; while a criterion is still open, it reads «Rate the
    open criterion» and leads there. Keys: 1–4 set the level, ↑ ↓ choose the criterion, ← → the work, Enter
@@ -84,9 +86,12 @@ leadership and the ICT officers can read it without ArtGrader.
    sign (++, +, −, −−), so it can be told apart without colour vision. Below, the grade calculation: points per level
    and rounding; every change applies to all grades at once. Export: grade list as Excel, assessment sheets as PDF with
    a photo of the work, grade and feedback (one by one or for the whole class). If you did not write any feedback, the
-   PDF shows the AI's feedback; ArtGrader does not copy it into your feedback. The PDF notes that the assessment was
-   made with AI support, with which model, and whether the teacher finished it.
-   Name and self-assessment can also be changed in the grade list. A level between two levels is a dot in both
+   PDF shows the AI's feedback, if the AI may write feedback; ArtGrader does not copy it into your feedback. The PDF
+   notes that the assessment was made with AI support and with which model. Neither the PDF nor the Excel list says
+   whether an assessment is completed.
+   Name and self-assessment can also be changed in the grade list. «✦ AI» below a criterion in the head of the grade
+   list has the AI assess this criterion again for all works with a photo, with a new justification. If you have
+   already set levels for it, ArtGrader asks first: the levels of the AI replace yours. A level between two levels is a dot in both
    colours, the higher level on the left, as in the PDF; the Excel export shows both signs, for example ++/+. For the self-assessment, export the assessment sheet without levels and grade:
    one blank sheet, or one per work with name and photo.
 

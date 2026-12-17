@@ -13,7 +13,8 @@ public sealed record GradingContext(
     IReadOnlyList<GradingCriterion> Criteria,
     bool LocalOnly = false,
     string LessonText = "",
-    IReadOnlyList<byte[]>? LessonPages = null
+    IReadOnlyList<byte[]>? LessonPages = null,
+    bool WithFeedback = true
 )
 {
     public const int MaxLessonCharacters = 20000;
@@ -37,7 +38,8 @@ public sealed record GradingContext(
             ],
             exam.LocalOnly,
             exam.LessonText,
-            lessonPages
+            lessonPages,
+            exam.AiWritesFeedback
         );
 }
 
@@ -60,6 +62,13 @@ public sealed record GradingSuggestion(
     AiProvider Provider = AiProvider.Anthropic
 );
 
+public sealed record CriterionGradingSuggestion(
+    CriterionSuggestion Criterion,
+    string Model,
+    ModelUsage Usage,
+    AiProvider Provider
+);
+
 public sealed class SubmissionGradingService(IModelGateway claude)
 {
     public async Task<GradingSuggestion> GradeAsync(
@@ -78,25 +87,15 @@ public sealed class SubmissionGradingService(IModelGateway claude)
         }
 
         var keys = CriterionKeys(context.Criteria);
-        var content = new List<ContentPart>();
-        for (var i = 0; i < images.Count; i++)
-        {
-            var jpeg = await ImagePreprocessor.ToJpegAsync(
-                new MemoryStream(images[i]),
-                ImagePreprocessor.ModelMaxSide,
-                cancellationToken
-            );
-            content.Add(new TextPart($"Image {i + 1} of {images.Count}:"));
-            content.Add(new ImagePart(jpeg));
-        }
-        content.Add(new TextPart(Prompts.GradingInstruction(images.Count)));
+        var content = await PhotosAsync(images, cancellationToken);
+        content.Add(new TextPart(Prompts.GradingInstruction(images.Count, context.WithFeedback)));
 
         var response = await claude.CompleteJsonAsync(
             new ModelJsonRequest(
                 Prompts.GradingSystem,
                 SharedContext(context, keys),
                 content,
-                Schemas.Grading(),
+                Schemas.Grading(context.WithFeedback),
                 LocalOnly: context.LocalOnly
             ),
             cancellationToken
@@ -109,6 +108,66 @@ public sealed class SubmissionGradingService(IModelGateway claude)
             Usage = response.Usage,
             Provider = response.Provider,
         };
+    }
+
+    /// <summary>
+    /// Assesses the work against one criterion only. The task and all criteria go along as for a whole work, so that the
+    /// AI understands the criterion in its context and the shared part of the request stays the same.
+    /// </summary>
+    public async Task<CriterionGradingSuggestion> GradeCriterionAsync(
+        GradingContext context,
+        Guid criterionId,
+        IReadOnlyList<byte[]> images,
+        CancellationToken cancellationToken
+    )
+    {
+        if (images.Count == 0)
+        {
+            throw new ModelException(T("There is no photo for this work."));
+        }
+        var keys = CriterionKeys(context.Criteria);
+        var key = keys.Where(k => k.Value == criterionId).Select(k => k.Key).FirstOrDefault()
+            ?? throw new ModelException(T("The AI does not assess this criterion."));
+
+        var content = await PhotosAsync(images, cancellationToken);
+        content.Add(new TextPart(Prompts.CriterionGradingInstruction(images.Count, key)));
+
+        var response = await claude.CompleteJsonAsync(
+            new ModelJsonRequest(
+                Prompts.GradingSystem,
+                SharedContext(context, keys),
+                content,
+                Schemas.CriterionGrading(),
+                LocalOnly: context.LocalOnly
+            ),
+            cancellationToken
+        );
+
+        return new CriterionGradingSuggestion(
+            GradingResponseValidator.ParseCriterion(response.Json, key, criterionId),
+            response.Model,
+            response.Usage,
+            response.Provider
+        );
+    }
+
+    private static async Task<List<ContentPart>> PhotosAsync(
+        IReadOnlyList<byte[]> images,
+        CancellationToken cancellationToken
+    )
+    {
+        var content = new List<ContentPart>();
+        for (var i = 0; i < images.Count; i++)
+        {
+            var jpeg = await ImagePreprocessor.ToJpegAsync(
+                new MemoryStream(images[i]),
+                ImagePreprocessor.ModelMaxSide,
+                cancellationToken
+            );
+            content.Add(new TextPart($"Image {i + 1} of {images.Count}:"));
+            content.Add(new ImagePart(jpeg));
+        }
+        return content;
     }
 
     private const string LessonNote =

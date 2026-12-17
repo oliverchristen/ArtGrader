@@ -27,7 +27,9 @@ Schulleitung und ICT-Verantwortliche sie ohne ArtGrader lesen können.
 
 ## So funktioniert es
 
-1. **Prüfung erstellen** – Titel, Klasse, Datum.
+1. **Prüfung erstellen** – Titel, Klasse, Datum. Auf der Startseite dupliziert ⋮ bei einer Prüfung diese oder
+   löscht sie nach einer Bestätigung. Die Kopie erhält Aufgabe, Dokumente, Kriterien, Klassenliste und
+   Einstellungen; auf Wunsch auch Fotos und Namen der Arbeiten, die dann neu bewertet werden.
 2. **Aufgabe & Kriterien**
    - Aufgabenblatt hochladen (Word, PowerPoint, PDF oder Text) oder eintippen. Optional das Unterrichtsmaterial
      dazu, zum Beispiel die PowerPoint-Präsentation zum Thema; so weiss die KI, was behandelt wurde. Solange es leer
@@ -72,7 +74,7 @@ Schulleitung und ICT-Verantwortliche sie ohne ArtGrader lesen können.
    ![Arbeiten erfassen: Fotos hineinziehen, jede Arbeit bekommt einen Zufallsnamen](docs/screenshots/de/capture.webp)
 4. **Arbeiten bewerten** – Mit «… Arbeiten bewerten» schlägt die KI pro Kriterium eine Stufe mit Begründung vor
    (Claude: ca. 30–60 s pro Arbeit, drei gleichzeitig). Dann jede Arbeit prüfen: Foto links, Kriterien rechts. Alles
-   von der KI ist blau mit «✦ KI» markiert, farbig gefüllt = gilt. Ein Klick übersteuert den Vorschlag. Liegt eine Arbeit zwischen zwei Stufen, den schmalen Knopf dazwischen klicken: er zählt die Punkte in der Mitte beider Stufen. Auch die KI schlägt eine Stufe dazwischen vor, wenn keine der beiden Stufen passt. Mit **Ohne KI bewerten** (ein Schalter beim Erstellen der Prüfung und in Schritt 1) bewertet die KI die Arbeiten nicht: Du setzt jede Stufe selbst, und die KI liest nur Daten wie Kriterien und Klassenlisten; wo sie läuft, legst du in Schritt 1 unter «KI» fest. Unter «Selbsteinschätzung» trägst du die Note ein, die sich die Schülerin oder der Schüler selbst gibt; sie zählt nie für die Note. Unsichere
+   von der KI ist blau mit «✦ KI» markiert, farbig gefüllt = gilt. Ein Klick übersteuert den Vorschlag. Liegt eine Arbeit zwischen zwei Stufen, den schmalen Knopf dazwischen klicken: er zählt die Punkte in der Mitte beider Stufen. Auch die KI schlägt eine Stufe dazwischen vor, wenn keine der beiden Stufen passt. Mit **Ohne KI bewerten** (ein Schalter beim Erstellen der Prüfung und in Schritt 1) bewertet die KI die Arbeiten nicht: Du setzt jede Stufe selbst, und die KI liest nur Daten wie Kriterien und Klassenlisten; wo sie läuft, legst du in Schritt 1 unter «KI» fest. Mit **Rückmeldung nicht mit KI generieren** (ein Schalter in Schritt 1) schlägt die KI nur die Stufen vor und schreibt keine Rückmeldung: Du schreibst sie selbst und kannst sie immer anpassen. Ohne KI ist dieser Schalter immer eingeschaltet. Unter «Selbsteinschätzung» trägst du die Note ein, die sich die Schülerin oder der Schüler selbst gibt; sie zählt nie für die Note. Unsichere
    Einschätzungen sind gelb markiert. Der Hauptknopf sagt, was er tut: «5 KI-Stufen übernehmen & weiter» schliesst die Arbeit ab und übernimmt so
    jede KI-Stufe, die du nicht geändert hast, dann springt er zur nächsten offenen Arbeit; ist noch ein Kriterium
    offen, heisst er «Offenes Kriterium bewerten» und führt dorthin. Tasten: 1–4 setzen die Stufe, ↑ ↓ wählen das
@@ -85,10 +87,12 @@ Schulleitung und ICT-Verantwortliche sie ohne ArtGrader lesen können.
    ein Zeichen (++, +, −, −−), so ist sie auch ohne Farbsehen erkennbar. Darunter die Notenberechnung: Punkte pro
    Stufe und Rundung; jede Änderung gilt sofort für alle Noten. Export: Notenliste als Excel, Beurteilungsbögen als
    PDF mit Foto der Arbeit, Note und Rückmeldung (einzeln oder für die ganze Klasse). Hast du keine Rückmeldung
-   geschrieben, zeigt das PDF die Rückmeldung der KI; ArtGrader kopiert sie nicht in deine Rückmeldung. Das PDF
-   vermerkt, dass die Einschätzung mit KI-Unterstützung entstand, mit welchem Modell, und ob die Lehrperson sie
-   abgeschlossen hat.
-   Name und Selbsteinschätzung lassen sich auch in der Notenliste ändern. Eine Stufe zwischen zwei Stufen ist ein Punkt in
+   geschrieben, zeigt das PDF die Rückmeldung der KI, wenn die KI Rückmeldungen schreiben darf; ArtGrader kopiert
+   sie nicht in deine Rückmeldung. Das PDF vermerkt, dass die Einschätzung mit KI-Unterstützung entstand, und mit
+   welchem Modell. Weder PDF noch Excel-Liste zeigen, ob eine Beurteilung abgeschlossen ist.
+   Name und Selbsteinschätzung lassen sich auch in der Notenliste ändern. «✦ KI» unter einem Kriterium im Kopf der
+   Notenliste lässt die KI dieses Kriterium für alle Arbeiten mit Foto neu bewerten, mit neuer Begründung. Hast du
+   dafür schon Stufen gesetzt, fragt ArtGrader zuerst nach: Die Stufen der KI ersetzen deine. Eine Stufe zwischen zwei Stufen ist ein Punkt in
    beiden Farben, die höhere Stufe links, wie im PDF; der Excel-Export zeigt beide Zeichen, zum Beispiel ++/+. Für die Selbsteinschätzung den Beurteilungsbogen ohne Stufen und
    Note exportieren: ein leerer Bogen, oder einer pro Arbeit mit Name und Foto.
 

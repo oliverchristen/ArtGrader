@@ -172,5 +172,12 @@
   "The AI does not assess the works: you set every level yourself. It only reads data: criteria from a sheet, names from a class list, and it can propose criteria. Where it runs is set below.": "L'IA na valitescha betg las lavurs: ti fixeschas mintga nivel sez. Ella legia mo datas: criteris d'in fegl, nums d'ina glista da la classa, ed ella po proponer criteris. Nua ch'ella lavura, fixeschas ti sutvart.",
   "Turn on to assess the works without AI. The AI then only reads data such as criteria and class lists. Where it runs is set below.": "Activar per valitar las lavurs senza IA. L'IA legia lura mo datas sco criteris e glistas da la classa. Nua ch'ella lavura, fixeschas ti sutvart.",
   "Assessing without AI: you set every level yourself.": "Valitar senza IA è activ: ti fixeschas mintga nivel sez.",
-  "The AI may suggest levels again.": "L'IA dastga puspè proponer nivels."
+  "The AI may suggest levels again.": "L'IA dastga puspè proponer nivels.",
+  "Do not generate feedback with AI": "Betg generar il feedback cun IA",
+  "Without AI there is no AI feedback. You write the feedback for the students yourself.": "Senza IA na datti nagin feedback da l'IA. Ti scrivas sez il feedback per las scolaras ed ils scolars.",
+  "The AI only suggests the levels. You write the feedback for the students yourself.": "L'IA propona mo ils nivels. Ti scrivas sez il feedback per las scolaras ed ils scolars.",
+  "The AI also writes feedback for each student. You can always change it. Turn on if the AI should only suggest the levels.": "L'IA scriva era in feedback per mintga scolara e mintga scolar. Ti pos adina l'adattar. Activar, sche l'IA duai mo proponer ils nivels.",
+  "The AI no longer writes feedback. You write it yourself.": "L'IA na scriva betg pli in feedback. Ti al scrivas sez.",
+  "The AI writes feedback again.": "L'IA scriva puspè feedbacks.",
+  "Always on the assessment sheet: photo, levels, grade and your feedback. Justifications only appear for criteria where you accepted the AI's level.": "Adina sin il fegl da valitaziun: foto, nivels, nota e tes feedback. Motivaziuns cumparan mo tar criteris, tar ils quals ti has surpiglià il nivel da l'IA."
 }

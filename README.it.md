@@ -29,7 +29,9 @@ perché la direzione scolastica e i responsabili ICT la possano leggere senza Ar
 
 ## Come funziona
 
-1. **Crea prova** – titolo, classe, data.
+1. **Crea prova** – titolo, classe, data. Nella pagina iniziale, ⋮ su una prova la duplica, o la elimina dopo
+   una conferma. La copia riceve il compito, i documenti, i criteri, l'elenco della classe e le impostazioni; se
+   vuoi, anche le foto e i nomi dei lavori, che vengono poi valutati di nuovo.
 2. **Consegna e criteri**
    - Carica il foglio della consegna (Word, PowerPoint, PDF o testo) oppure scrivilo. Se vuoi, aggiungi il materiale
      didattico, per esempio la presentazione PowerPoint sul tema; così l'IA sa che cosa è stato trattato. Finché è
@@ -73,7 +75,7 @@ perché la direzione scolastica e i responsabili ICT la possano leggere senza Ar
    ![Aggiungere lavori: trascinare dentro le foto, ogni lavoro riceve un nome casuale](docs/screenshots/it/capture.webp)
 4. **Valuta lavori** – con «Valuta … lavori» l'IA propone per ogni criterio un livello con una motivazione (Claude:
    circa 30–60 s per lavoro, tre alla volta). Poi controlla ogni lavoro: foto a sinistra, criteri a destra. Tutto ciò
-   che viene dall'IA è segnato in blu con «✦ IA», riempito di colore = vale. Un clic sostituisce la proposta. Se un lavoro sta tra due livelli, clicca il pulsante stretto tra di essi: conta i punti a metà dei due livelli. Anche l’IA propone un livello intermedio quando nessuno dei due livelli è adatto. Con **Valutare senza IA** (un interruttore alla creazione della prova e al passo 1) l'IA non valuta i lavori: imposti tu ogni livello, e l'IA legge solo dati come criteri ed elenchi della classe; dove gira lo stabilisci al passo 1 sotto «IA». Sotto «Autovalutazione» inserisci il voto che l'allievo si dà; non conta mai per il voto. Le
+   che viene dall'IA è segnato in blu con «✦ IA», riempito di colore = vale. Un clic sostituisce la proposta. Se un lavoro sta tra due livelli, clicca il pulsante stretto tra di essi: conta i punti a metà dei due livelli. Anche l’IA propone un livello intermedio quando nessuno dei due livelli è adatto. Con **Valutare senza IA** (un interruttore alla creazione della prova e al passo 1) l'IA non valuta i lavori: imposti tu ogni livello, e l'IA legge solo dati come criteri ed elenchi della classe; dove gira lo stabilisci al passo 1 sotto «IA». Con **Non generare il feedback con l'IA** (un interruttore al passo 1) l'IA propone solo i livelli e non scrive feedback: lo scrivi tu e puoi sempre modificarlo. Senza IA questo interruttore è sempre attivo. Sotto «Autovalutazione» inserisci il voto che l'allievo si dà; non conta mai per il voto. Le
    valutazioni incerte sono segnate in giallo. Il pulsante principale dice cosa fa: «Accetta 5 livelli dell'IA e avanti» conclude il lavoro e accetta così ogni
    livello dell'IA che non hai modificato, poi passa al prossimo lavoro aperto; finché un criterio è aperto si
    chiama «Valuta il criterio aperto» e porta lì. Tasti: 1–4 impostano il livello, ↑ ↓ scelgono il criterio, ← →
@@ -86,9 +88,13 @@ perché la direzione scolastica e i responsabili ICT la possano leggere senza Ar
    colore e un segno (++, +, −, −−), così si riconosce anche senza vedere i colori. Sotto, il calcolo delle note: punti
    per livello e arrotondamento; ogni modifica vale subito per tutte le note. Esportazione: elenco delle note in Excel,
    griglie di valutazione in PDF con una foto del lavoro, nota e feedback (una per una o per tutta la classe). Se non
-   hai scritto un feedback, il PDF mostra quello dell'IA; ArtGrader non lo copia nel tuo feedback. Il PDF indica che
-   la valutazione è stata fatta con il supporto dell'IA, con quale modello, e se il/la docente l'ha conclusa.
-   Nome e autovalutazione si possono cambiare anche nell'elenco delle note. Un livello tra due livelli è un punto nei due
+   hai scritto un feedback, il PDF mostra quello dell'IA, se l'IA può scrivere feedback; ArtGrader non lo copia nel
+   tuo feedback. Il PDF indica che la valutazione è stata fatta con il supporto dell'IA, e con quale modello. Né il
+   PDF né l'elenco Excel indicano se una valutazione è conclusa.
+   Nome e autovalutazione si possono cambiare anche nell'elenco delle note. «✦ IA» sotto un criterio nell'intestazione
+   dell'elenco delle note fa valutare di nuovo dall'IA questo criterio per tutti i lavori con foto, con una nuova
+   motivazione. Se hai già impostato dei livelli per esso, ArtGrader chiede prima: i livelli dell'IA sostituiscono
+   i tuoi. Un livello tra due livelli è un punto nei due
    colori, il livello superiore a sinistra, come nel PDF; l'esportazione Excel mostra i due segni, per esempio ++/+. Per l'autovalutazione esporta la griglia senza livelli né
    voto: una griglia vuota, o una per lavoro con nome e foto.
 

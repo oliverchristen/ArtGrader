@@ -21,6 +21,17 @@
                     : T("Turn on to assess the works without AI. The AI then only reads data such as criteria and class lists. Where it runs is set below."))
             </p>
         </div>
+        @* Without AI there is no AI feedback either: the switch then stays on and cannot be changed. *@
+        <div class="@($"privacy-choice mb-3 {(!grading.AiWritesFeedback ? "on" : "")}")">
+            <MudSwitch T="bool" Value="!grading.AiWritesFeedback" ValueChanged="SetWithoutAiFeedbackAsync" Disabled="grading.WithoutAi" Color="Color.Primary" Label="@T("Do not generate feedback with AI")" />
+            <p>
+                @(grading.WithoutAi
+                    ? T("Without AI there is no AI feedback. You write the feedback for the students yourself.")
+                    : grading.WithoutAiFeedback
+                        ? T("The AI only suggests the levels. You write the feedback for the students yourself.")
+                        : T("The AI also writes feedback for each student. You can always change it. Turn on if the AI should only suggest the levels."))
+            </p>
+        </div>
         @if (Settings.Provider == AiProvider.Ollama)
         {
             @* With the local model in Settings every assignment stays local; the switch only matters after a change to Claude. *@
@@ -308,7 +319,7 @@
             return;
         }
         loadedFor = Exam.Id;
-        grading = new Exam { Id = Exam.Id, LocalOnly = Exam.LocalOnly, WithoutAi = Exam.WithoutAi };
+        grading = new Exam { Id = Exam.Id, LocalOnly = Exam.LocalOnly, WithoutAi = Exam.WithoutAi, WithoutAiFeedback = Exam.WithoutAiFeedback };
         categories = CopyOf(Exam.Categories);
     }
 
@@ -464,6 +475,14 @@
         await Repository.SetWithoutAiAsync(Exam.Id, value);
         await Changed.InvokeAsync();
         Snackbar.Add(value ? T("Assessing without AI: you set every level yourself.") : T("The AI may suggest levels again."), Severity.Success);
+    }
+
+    private async Task SetWithoutAiFeedbackAsync(bool value)
+    {
+        grading.WithoutAiFeedback = value;
+        await Repository.SetWithoutAiFeedbackAsync(Exam.Id, value);
+        await Changed.InvokeAsync();
+        Snackbar.Add(value ? T("The AI no longer writes feedback. You write it yourself.") : T("The AI writes feedback again."), Severity.Success);
     }
 
     private async Task GoNextAsync()

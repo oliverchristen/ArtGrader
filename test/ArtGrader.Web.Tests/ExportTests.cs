@@ -76,7 +76,7 @@ public partial class ExportTests
     }
 
     [Fact]
-    public void Pdf_states_that_ai_helped_which_model_it_was_and_whether_the_teacher_has_completed_it()
+    public void Pdf_states_that_ai_helped_and_which_model_it_was_but_never_whether_the_teacher_has_completed_it()
     {
         var done = new Submission
         {
@@ -84,7 +84,7 @@ public partial class ExportTests
             ModelProvider = AiProvider.Anthropic,
             Status = SubmissionStatus.Completed,
         };
-        var draft = new Submission
+        var open = new Submission
         {
             ModelId = "qwen3.8:27b",
             ModelProvider = AiProvider.Ollama,
@@ -92,12 +92,12 @@ public partial class ExportTests
         };
 
         Assert.Equal(
-            "Die Einschätzung wurde mit Unterstützung einer KI vorbereitet (Claude, Modell claude-opus-5-5). Die Lehrperson hat jedes Kriterium geprüft und die Note festgelegt.",
+            "Die Einschätzung wurde mit Unterstützung einer KI vorbereitet (Claude, Modell claude-opus-5-5). Die Lehrperson entscheidet über die Stufen und die Note.",
             FeedbackPdf.AiNoticeFor(done)
         );
         Assert.Equal(
-            "Entwurf: Die Einschätzung wurde mit Unterstützung einer KI vorbereitet (lokales Modell qwen3.8:27b). Die Lehrperson hat sie noch nicht abgeschlossen.",
-            FeedbackPdf.AiNoticeFor(draft)
+            "Die Einschätzung wurde mit Unterstützung einer KI vorbereitet (lokales Modell qwen3.8:27b). Die Lehrperson entscheidet über die Stufen und die Note.",
+            FeedbackPdf.AiNoticeFor(open)
         );
         Assert.Null(
             FeedbackPdf.AiNoticeFor(new Submission { Status = SubmissionStatus.Completed })
@@ -117,10 +117,45 @@ public partial class ExportTests
     [Fact]
     public void Pdf_explains_the_ai_marks_only_together_with_the_ai_justifications()
     {
-        var work = ExampleExam().Submissions[0];
+        var exam = ExampleExam();
+        var work = exam.Submissions[0];
 
-        Assert.True(FeedbackPdf.ShowsAiLegend(work, includeJustifications: true));
-        Assert.False(FeedbackPdf.ShowsAiLegend(work, includeJustifications: false));
+        Assert.True(FeedbackPdf.ShowsAiLegend(exam, work, includeJustifications: true));
+        Assert.False(FeedbackPdf.ShowsAiLegend(exam, work, includeJustifications: false));
+    }
+
+    [Fact]
+    public void Pdf_leaves_out_the_ai_feedback_when_the_ai_may_not_write_feedback()
+    {
+        var exam = ExampleExam();
+        var noah = exam.Submissions[1];
+        noah.Assessments.Single().SetTeacherLevel(Level.Met);
+        noah.AiOverallComment = "Die Häuser wirken plastisch.";
+
+        Assert.True(FeedbackPdf.ShowsAiLegend(exam, noah, includeJustifications: true));
+        Assert.Equal((noah.AiOverallComment, true), FeedbackPdf.FeedbackFor(exam, noah));
+
+        exam.WithoutAiFeedback = true;
+
+        Assert.False(FeedbackPdf.ShowsAiLegend(exam, noah, includeJustifications: true));
+        Assert.Null(FeedbackPdf.FeedbackFor(exam, noah));
+        var zoe = exam.Submissions[0];
+        Assert.Equal((zoe.TeacherComment, false), FeedbackPdf.FeedbackFor(exam, zoe));
+    }
+
+    [Fact]
+    public void Excel_does_not_say_whether_a_work_is_completed()
+    {
+        var exam = ExampleExam();
+        exam.Submissions[0].Status = SubmissionStatus.Completed;
+
+        using var workbook = new XLWorkbook(new MemoryStream(ExcelExporter.Create(exam)));
+        var sheet = workbook.Worksheet("Noten");
+
+        Assert.DoesNotContain(sheet.CellsUsed(), c =>
+            c.GetString() is "Status"
+            || c.GetString() == LevelText.Label(SubmissionStatus.Completed)
+        );
     }
 
     [Fact]

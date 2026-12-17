@@ -17,6 +17,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     {
         modelBuilder.Entity<Exam>(exam =>
         {
+            exam.Ignore(e => e.AiWritesFeedback);
             exam.OwnsOne(e => e.Settings);
             exam.OwnsOne(e => e.ExerciseFile);
             exam.OwnsOne(e => e.RubricFile);

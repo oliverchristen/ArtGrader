@@ -164,5 +164,13 @@
   "The AI links each criterion to a competence of this curriculum. Criteria that already have a competence keep it.": "L'IA attribuescha a mintga criteri ina cumpetenza da quest plan d'instrucziun. Criteris che han gia ina cumpetenza la tegnan.",
   "German-speaking cantons, and Graubünden also in Romansh and Italian": "Chantuns da lingua tudestga, ed il Grischun er en rumantsch ed en talian",
   "French-speaking cantons and the French-speaking parts of Bern, Fribourg and Valais": "Chantuns da lingua franzosa e las parts da lingua franzosa da Berna, Friburg e Vallais",
-  "Ticino": "Tessin"
+  "Ticino": "Tessin",
+  "{0} (copy)": "{0} (copia)",
+  "More for ‘{0}’": "Dapli per «{0}»",
+  "Duplicate assignment": "Duplitgar la prova",
+  "Duplicate": "Duplitgar",
+  "The copy gets the task, the teaching material, the assessment sheet, the criteria, the class list and the settings of ‘{0}’.": "La copia survegn l'incumbensa, il material d'instrucziun, il fegl da valitaziun, ils criteris, la glista da la classa ed ils parameters da «{0}».",
+  "With the works": "Cun las lavurs",
+  "The photos and names of the works are copied. Levels, feedback and grades are not: the works are assessed anew.": "Las fotos ed ils nums da las lavurs vegnan copiads. Nivels, feedbacks e notas betg: las lavurs vegnan valitadas da nov.",
+  "The copy has no works yet.": "La copia n'ha anc naginas lavurs."
 }

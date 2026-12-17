@@ -176,6 +176,18 @@ public sealed class ExamRepository(IDbContextFactory<AppDbContext> factory)
         await db.SaveChangesAsync();
     }
 
+    /// <summary>
+    /// Turns «Do not generate feedback with AI» on or off. The AI feedback that is already there stays stored: it is only
+    /// hidden while the switch is on.
+    /// </summary>
+    public async Task SetWithoutAiFeedbackAsync(Guid examId, bool withoutAiFeedback)
+    {
+        await using var db = await factory.CreateDbContextAsync();
+        await db
+            .Exams.Where(e => e.Id == examId)
+            .ExecuteUpdateAsync(s => s.SetProperty(e => e.WithoutAiFeedback, withoutAiFeedback));
+    }
+
     /// <summary>The student's own grade; null removes it.</summary>
     public async Task SetSelfAssessmentAsync(Guid submissionId, decimal? grade)
     {

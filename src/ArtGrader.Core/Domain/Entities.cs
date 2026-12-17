@@ -19,6 +19,16 @@ public sealed class Exam
     /// read data: criteria from a sheet, names from a class list, or propose criteria.
     /// </summary>
     public bool WithoutAi { get; set; }
+
+    /// <summary>
+    /// The AI assesses the works but writes no feedback for the student; the teacher writes it. Without AI there is no AI
+    /// feedback either, see <see cref="AiWritesFeedback"/>.
+    /// </summary>
+    public bool WithoutAiFeedback { get; set; }
+
+    /// <summary>The AI writes feedback for the student: only when it assesses the works and the teacher allows it.</summary>
+    public bool AiWritesFeedback => !WithoutAi && !WithoutAiFeedback;
+
     public string RubricText { get; set; } = "";
     public StoredFile? LessonFile { get; set; }
     public string LessonText { get; set; } = "";

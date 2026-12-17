@@ -56,6 +56,25 @@ public sealed class FileStore(AppPaths paths)
         return ToUrlPath(relative);
     }
 
+    /// <summary>
+    /// Copies a file of one assignment into the folder of another one, in the same subfolder, and returns the path of the
+    /// copy; null if the file is missing.
+    /// </summary>
+    public async Task<string?> CopyToExamAsync(string relativePath, Guid examId)
+    {
+        if (TryResolveExisting(relativePath) is null)
+        {
+            return null;
+        }
+        var parts = relativePath.Split('/');
+        var relative = Path.Combine([
+            examId.ToString("N"),
+            .. parts.Length > 1 ? parts[1..] : parts,
+        ]);
+        await WriteAsync(relative, await ReadAsync(relativePath));
+        return ToUrlPath(relative);
+    }
+
     public Task<byte[]> ReadAsync(
         string relativePath,
         CancellationToken cancellationToken = default

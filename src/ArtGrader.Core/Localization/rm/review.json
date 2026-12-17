@@ -122,8 +122,7 @@
   "Not all works were assessed by the same model.": "Betg tut las lavurs èn vegnidas valitadas dal medem model.",
   "{0} × {1}": "{0} × {1}",
   "Different models assess differently. For comparable grades, reassess the works with one model: select them in step 3 and click ‘Reassess selection’.": "Differents models valiteschan differentamain. Per notas cumparegliablas, valitar danovamain las lavurs cun in model: tscherner ellas en il pass 3 e cliccar «Valitar danovamain la selecziun».",
-  "This assessment was prepared with AI support ({0}). The teacher checked every criterion and set the grade.": "Questa valitaziun è vegnida preparada cun il sustegn d'in'IA ({0}). La persuna d'instrucziun ha controllà mintga criteri e fixà la nota.",
-  "Draft: this assessment was prepared with AI support ({0}). The teacher has not completed it yet.": "Sboz: Questa valitaziun è vegnida preparada cun il sustegn d'in'IA ({0}). La persuna d'instrucziun n'ha anc betg terminà ella.",
+  "This assessment was prepared with AI support ({0}). The teacher decides on the levels and the grade.": "Questa valitaziun è vegnida preparada cun il sustegn d'in'IA ({0}). La persuna d'instrucziun decida davart ils nivels e la nota.",
   "AI": "IA",
   "Suggested by the AI: texts marked like this and levels with a blue ring.": "Proposta da l'IA: texts marcads uschia e nivels cun in rintg blau.",
   "Zoom in": "Engrondir",
@@ -168,5 +167,14 @@
   "The student's own grade. Not part of any grade.": "La nota che l'scolar u la scolara sa dat sez. Na quinta per nagina nota.",
   "‘Your feedback’ appears on the assessment sheet (PDF) for the student.": "«Tes feedback» cumpara sin il fegl da valitaziun (PDF) per l'scolar u la scolara.",
   "Prepare the works: enter names and merge photos of the same work.": "Preparar las lavurs: endatar ils nums ed unir las fotos da la medema lavur.",
-  "Assessed without AI: open each work and set the levels yourself.": "Valità senza IA: avra mintga lavur e fixescha ils nivels sez."
+  "Assessed without AI: open each work and set the levels yourself.": "Valità senza IA: avra mintga lavur e fixescha ils nivels sez.",
+  "Have the AI assess {0} for all works": "Laschar valitar {0} da l'IA per tut las lavurs",
+  "There is no work with a photo that the AI could assess.": "I na dat nagina lavur cun foto che l'IA pudess valitar.",
+  "Replace your levels?": "Remplazzar tes nivels?",
+  "You have already set the level of {0} for 1 work.": "Ti has gia fixà sez il nivel da {0} tar 1 lavur.",
+  "You have already set the level of {0} for {1} works.": "Ti has gia fixà sez il nivel da {0} tar {1} lavurs.",
+  "The AI assesses {0} again for all works with a photo. Its levels replace yours.": "L'IA valitescha danovamain {0} per tut las lavurs cun foto. Ses nivels remplazzan ils tes.",
+  "Replace levels": "Remplazzar ils nivels",
+  "The AI assesses {0} for 1 work.": "L'IA valitescha {0} per 1 lavur.",
+  "The AI assesses {0} for {1} works.": "L'IA valitescha {0} per {1} lavurs."
 }

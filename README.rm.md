@@ -30,7 +30,9 @@ per che la direcziun da scola e las persunas responsablas per l'ICT la possian l
 
 ## Co che quai funcziuna
 
-1. **Crear la prova** – titel, classa, data.
+1. **Crear la prova** – titel, classa, data. Sin la pagina iniziala duplitgescha ⋮ tar ina prova questa, u la
+   stizza suenter ina confirmaziun. La copia survegn l'incumbensa, ils documents, ils criteris, la glista da la
+   classa ed ils parameters; sin giavisch er las fotos ed ils nums da las lavurs, che vegnan lura valitadas da nov.
 2. **Incumbensa & criteris**
    - Chargiar si il fegl d'incumbensa (Word, PowerPoint, PDF u text) u al tippar. Facultativamain il material
      d'instrucziun, per exempel la preschentaziun PowerPoint davart il tema; uschia sa l'IA tge ch'è vegnì tractà.
@@ -77,7 +79,7 @@ per che la direcziun da scola e las persunas responsablas per l'ICT la possian l
    ![Registrar lavurs: trair las fotos en la fanestra, mintga lavur survegn in num casual](docs/screenshots/rm/capture.webp)
 4. **Valitar lavurs** – cun «Valitar … lavurs» propona l'IA per mintga criteri in nivel cun motivaziun (Claude: circa
    30–60 s per lavur, trais a la giada). Lura controllar mintga lavur: foto a sanestra, criteris a dretga. Tut quai che
-   vegn da l'IA è marcà blau cun «✦ IA», emplenì cun colur = vala. In clic remplazza la proposta. Sche ina lavur è tranter dus nivels, cliccar il buttun stretg tranter els: el quinta ils puncts en il mez dals dus nivels. Er la IA propona in nivel tranteren, sche nagin dals dus nivels na cunvegn. Cun **Valitar senza IA** (in cumutader cun crear la prova ed en il pass 1) na valitescha l'IA betg las lavurs: ti fixeschas mintga nivel sez, e l'IA legia mo datas sco criteris e glistas da la classa; nua ch'ella lavura, fixeschas ti en il pass 1 sut «IA». Sut «Autovalitaziun» endatas ti la nota che l'scolar u la scolara sa dat sez; ella na quinta mai per la nota. Valitaziuns
+   vegn da l'IA è marcà blau cun «✦ IA», emplenì cun colur = vala. In clic remplazza la proposta. Sche ina lavur è tranter dus nivels, cliccar il buttun stretg tranter els: el quinta ils puncts en il mez dals dus nivels. Er la IA propona in nivel tranteren, sche nagin dals dus nivels na cunvegn. Cun **Valitar senza IA** (in cumutader cun crear la prova ed en il pass 1) na valitescha l'IA betg las lavurs: ti fixeschas mintga nivel sez, e l'IA legia mo datas sco criteris e glistas da la classa; nua ch'ella lavura, fixeschas ti en il pass 1 sut «IA». Cun **Betg generar il feedback cun IA** (in cumutader en il pass 1) propona l'IA mo ils nivels e na scriva nagin feedback: ti al scrivas sez e pos adina l'adattar. Senza IA è quest cumutader adina activà. Sut «Autovalitaziun» endatas ti la nota che l'scolar u la scolara sa dat sez; ella na quinta mai per la nota. Valitaziuns
    malseguras èn marcadas mellen. Il buttun principal di tge ch'el fa:
    «Acceptar 5 nivels da l'IA & vinavant» termina la lavur ed accepta uschia mintga nivel da l'IA che ti n'has betg
    midà, lura siglia el a la proxima lavur averta; uschè ditg ch'in criteri è avert, ha el num «Valitar il criteri
@@ -91,10 +93,12 @@ per che la direcziun da scola e las persunas responsablas per l'ICT la possian l
    in segn (++, +, −, −−), uschia è el er renconuschibel senza vesair las colurs. Sutvart la calculaziun da la nota:
    puncts per nivel ed arrundaziun; mintga midada vala immediatamain per tut las notas. Export: glista da notas sco
    Excel, fegls da valitaziun sco PDF cun foto da la lavur, nota e feedback (singulamain u per l'entira classa). Sche
-   ti n'has scrit nagin feedback, mussa il PDF il feedback da l'IA; ArtGrader na copiescha betg quel en tes feedback.
-   Il PDF nota che la valitaziun è vegnida fatga cun il sustegn d'in'IA, cun tge model e sche la persuna
-   d'instrucziun l'ha terminada.
-   Num ed autovalitaziun sa laschan er midar en la glista da notas. In nivel tranter dus nivels è in punct en omaduas
+   ti n'has scrit nagin feedback, mussa il PDF il feedback da l'IA, sche l'IA dastga scriver feedbacks; ArtGrader
+   na copiescha betg quel en tes feedback. Il PDF nota che la valitaziun è vegnida fatga cun il sustegn d'in'IA, e
+   cun tge model. Ni il PDF ni la glista Excel na mussan, sch'ina valitaziun è terminada.
+   Num ed autovalitaziun sa laschan er midar en la glista da notas. «✦ IA» sut in criteri en il chau da la glista da
+   notas lascha valitar danovamain quest criteri da l'IA per tut las lavurs cun foto, cun ina nova motivaziun. Sche
+   ti has gia fixà nivels per el, dumonda ArtGrader avant: ils nivels da l'IA remplazzan ils tes. In nivel tranter dus nivels è in punct en omaduas
    colurs, il nivel pli aut a sanestra, sco en il PDF; l'export Excel mussa omadus segns, per exempel ++/+. Per l'autovalitaziun exportar il fegl da valitaziun senza nivels e nota: in
    fegl vid, u in per lavur cun num e foto.
 

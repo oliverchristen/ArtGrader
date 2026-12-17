@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using ArtGrader.Core.Ai;
 using ArtGrader.Core.Domain;
 using SkiaSharp;
@@ -143,6 +144,26 @@ public class SubmissionGradingServiceTests
         )
         {
             Requests.Add(request);
+            if (request.Schema["properties"]!.AsObject().ContainsKey("level"))
+            {
+                var key = Regex
+                    .Match(((TextPart)request.Content[^1]).Text, @"criterion (K\d+)")
+                    .Groups[1]
+                    .Value;
+                var answer = JsonSerializer.Serialize(
+                    new
+                    {
+                        criterionId = key,
+                        level = "partly",
+                        between = true,
+                        justification = "j",
+                        confidence = "low",
+                    }
+                );
+                return Task.FromResult(
+                    new ModelJsonResponse(answer, "claude-opus-5-5", new ModelUsage(1, 2, 3, 4))
+                );
+            }
             var text = string.Join(
                 "\n",
                 request.SharedContext.OfType<TextPart>().Select(p => p.Text)
@@ -225,6 +246,90 @@ public class SubmissionGradingServiceTests
         );
         Assert.Equal("claude-opus-5-5", result.Model);
     }
+
+    [Fact]
+    public async Task Without_ai_feedback_the_ai_is_asked_for_levels_only()
+    {
+        var claude = new FakeClaude();
+        var exam = ExampleExam();
+        var service = new SubmissionGradingService(claude);
+
+        await service.GradeAsync(
+            GradingContext.From(exam, null),
+            [Photo()],
+            TestContext.Current.CancellationToken
+        );
+        exam.WithoutAiFeedback = true;
+        var result = await service.GradeAsync(
+            GradingContext.From(exam, null),
+            [Photo()],
+            TestContext.Current.CancellationToken
+        );
+
+        Assert.Contains("overallComment", Properties(claude.Requests[0]));
+        Assert.DoesNotContain("overallComment", Properties(claude.Requests[1]));
+        Assert.DoesNotContain("strengths", Properties(claude.Requests[1]));
+        Assert.DoesNotContain("nextSteps", Properties(claude.Requests[1]));
+        Assert.Contains(
+            "write no overall comment",
+            ((TextPart)claude.Requests[1].Content[^1]).Text
+        );
+        Assert.Equal(2, result.Criteria.Count);
+    }
+
+    [Fact]
+    public async Task One_criterion_is_assessed_alone_with_the_same_shared_context_as_a_whole_work()
+    {
+        var claude = new FakeClaude();
+        var exam = ExampleExam();
+        var second = exam.OrderedCriteria().ElementAt(1);
+        var service = new SubmissionGradingService(claude);
+
+        await service.GradeAsync(
+            GradingContext.From(exam, null),
+            [Photo()],
+            TestContext.Current.CancellationToken
+        );
+        var result = await service.GradeCriterionAsync(
+            GradingContext.From(exam, null),
+            second.Id,
+            [Photo()],
+            TestContext.Current.CancellationToken
+        );
+
+        Assert.Equal(second.Id, result.Criterion.CriterionId);
+        Assert.Equal(Level.PartlyMet, result.Criterion.Level);
+        Assert.True(result.Criterion.Between);
+        Assert.Equal(Confidence.Low, result.Criterion.Confidence);
+        Assert.Equal("claude-opus-5-5", result.Model);
+        Assert.Contains(
+            "only against criterion K2",
+            ((TextPart)claude.Requests[1].Content[^1]).Text
+        );
+        Assert.Equal(
+            claude.Requests[0].SharedContext.Select(Describe),
+            claude.Requests[1].SharedContext.Select(Describe)
+        );
+    }
+
+    [Fact]
+    public async Task A_teacher_only_criterion_is_not_assessed_by_the_ai()
+    {
+        var exam = ExampleExam();
+        var teacherOnly = exam.OrderedCriteria().Single(c => c.AssessedBy == AssessedBy.Teacher);
+
+        await Assert.ThrowsAsync<ModelException>(() =>
+            new SubmissionGradingService(new FakeClaude()).GradeCriterionAsync(
+                GradingContext.From(exam, null),
+                teacherOnly.Id,
+                [Photo()],
+                TestContext.Current.CancellationToken
+            )
+        );
+    }
+
+    private static IEnumerable<string> Properties(ModelJsonRequest request) =>
+        request.Schema["properties"]!.AsObject().Select(p => p.Key);
 
     [Fact]
     public async Task Student_name_is_never_sent_and_shared_prefix_is_identical_across_students()

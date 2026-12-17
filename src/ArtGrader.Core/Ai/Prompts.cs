@@ -135,9 +135,26 @@ public static class Prompts
                 : "The task, for context:\n<task>\n" + exerciseText.Trim() + "\n</task>\n\n"
         ) + "Copy the assessment sheet above into the requested JSON structure.";
 
-    public static string GradingInstruction(int imageCount) =>
-        imageCount == 1
-            ? "Above is the photo of the pupil's work. Assess it against each criterion and answer in the requested JSON structure."
-            : $"Above are {imageCount} photos of the same pupil's work (for example the whole work and details). "
-                + "Assess the work as a whole against each criterion and answer in the requested JSON structure.";
+    public static string GradingInstruction(int imageCount, bool withFeedback = true) =>
+        (
+            imageCount == 1
+                ? "Above is the photo of the pupil's work. Assess it against each criterion and answer in the requested JSON structure."
+                : $"Above are {imageCount} photos of the same pupil's work (for example the whole work and details). "
+                    + "Assess the work as a whole against each criterion and answer in the requested JSON structure."
+        )
+        + (
+            withFeedback
+                ? ""
+                : " The teacher writes the feedback to the pupil: write no overall comment, strengths or next steps."
+        );
+
+    /// <summary>The instruction to assess the work against one criterion only, for example «K3».</summary>
+    public static string CriterionGradingInstruction(int imageCount, string criterionKey) =>
+        (
+            imageCount == 1
+                ? "Above is the photo of the pupil's work. "
+                : $"Above are {imageCount} photos of the same pupil's work (for example the whole work and details). "
+        )
+        + $"Assess the work only against criterion {criterionKey}. Use {criterionKey} as criterionId and answer in "
+        + "the requested JSON structure.";
 }

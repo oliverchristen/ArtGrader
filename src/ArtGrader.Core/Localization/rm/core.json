@@ -73,5 +73,6 @@
   "So that nobody else can get to your exams, ArtGrader only opens through the app itself.": "Per che nagin auter na possia acceder a tias provas, s'avra ArtGrader mo tras il program sez.",
   "Double-click the ArtGrader icon. The browser then opens by itself.": "Fa in clic dubel sin il simbol dad ArtGrader. Il navigatur s'avra lura sez.",
   "between {0} and {1}": "tranter {0} e {1}",
-  "[redacted]": "[zuppentà]"
+  "[redacted]": "[zuppentà]",
+  "The AI does not assess this criterion.": "Quest criteri na valitescha betg l'IA."
 }

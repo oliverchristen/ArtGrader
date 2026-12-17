@@ -42,8 +42,7 @@ public static class ExcelExporter
         }
         var pointsColumn = column++;
         var gradeColumn = column++;
-        var selfColumn = column++;
-        var statusColumn = column;
+        var selfColumn = column;
         sheet.Cell(headerRow, pointsColumn).Value = T("Points");
         sheet.Cell(headerRow, gradeColumn).Value = T("Grade");
         sheet.Cell(headerRow, selfColumn).Value = T("Self-assessment");
@@ -51,7 +50,6 @@ public static class ExcelExporter
             .Cell(headerRow, selfColumn)
             .GetComment()
             .AddText(T("The student's own grade. Not part of any grade."));
-        sheet.Cell(headerRow, statusColumn).Value = T("Status");
         sheet.Row(headerRow).Style.Font.Bold = true;
 
         var row = headerRow + 1;
@@ -81,11 +79,10 @@ public static class ExcelExporter
                 sheet.Cell(row, selfColumn).Value = self;
                 sheet.Cell(row, selfColumn).Style.NumberFormat.Format = "0.0#";
             }
-            sheet.Cell(row, statusColumn).Value = LevelText.Label(submission.Status);
             row++;
         }
 
-        var table = sheet.Range(headerRow, 1, Math.Max(headerRow + 1, row - 1), statusColumn);
+        var table = sheet.Range(headerRow, 1, Math.Max(headerRow + 1, row - 1), selfColumn);
         table.Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
         table.Style.Border.InsideBorder = XLBorderStyleValues.Thin;
         sheet.Columns().AdjustToContents();

@@ -73,5 +73,6 @@
   "So that nobody else can get to your exams, ArtGrader only opens through the app itself.": "Damit niemand sonst an deine Prüfungen kommt, öffnet sich ArtGrader nur über das Programm selbst.",
   "Double-click the ArtGrader icon. The browser then opens by itself.": "Doppelklicke das ArtGrader-Symbol. Der Browser öffnet sich dann von selbst.",
   "between {0} and {1}": "zwischen {0} und {1}",
-  "[redacted]": "[geschwärzt]"
+  "[redacted]": "[geschwärzt]",
+  "The AI does not assess this criterion.": "Dieses Kriterium bewertet nicht die KI."
 }

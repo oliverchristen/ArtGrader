@@ -3,6 +3,10 @@
 @inject SettingsStore Settings
 @inject GradingEvents Events
 @inject IJSRuntime Js
+@inject GradingQueue Queue
+@inject IDialogService Dialogs
+@inject ISnackbar Snackbar
+@using ArtGrader.Core.Ai
 @implements IAsyncDisposable
 
 @if (Exam.Submissions.Count == 0)
@@ -92,9 +96,16 @@ else
                         @foreach (var (criterion, number) in criteria.Select((c, i) => (c, i + 1)))
                         {
                             <th>
-                                <MudTooltip Text="@criterion.Text" Placement="Placement.Top">
-                                    <span class="crit-head-label" tabindex="0" aria-label="@($"{T("C{0}", number)}: {criterion.Text}")">@T("C{0}", number)@(criterion.AssessedBy == AssessedBy.Teacher ? "*" : "")</span>
-                                </MudTooltip>
+                                <span class="crit-head">
+                                    <MudTooltip Text="@criterion.Text" Placement="Placement.Top">
+                                        <span class="crit-head-label" tabindex="0" aria-label="@($"{T("C{0}", number)}: {criterion.Text}")">@T("C{0}", number)@(criterion.AssessedBy == AssessedBy.Teacher ? "*" : "")</span>
+                                    </MudTooltip>
+                                    @if (!Exam.WithoutAi && criterion.AssessedBy == AssessedBy.Ai)
+                                    {
+                                        <button type="button" class="crit-ai" title="@T("Have the AI assess {0} for all works", T("C{0}", number))"
+                                                aria-label="@T("Have the AI assess {0} for all works", T("C{0}", number))" @onclick="() => AssessCriterionAsync(criterion, number)">@T("✦ AI")</button>
+                                    }
+                                </span>
                             </th>
                         }
                         <th>@T("Points")</th>
@@ -237,6 +248,8 @@ else
         <p class="faint" style="font-size:.85rem">
             @(Exam.WithoutAi
                 ? T("Always on the assessment sheet: photo, levels, grade, your feedback and the self-assessment.")
+                : Exam.WithoutAiFeedback
+                ? T("Always on the assessment sheet: photo, levels, grade and your feedback. Justifications only appear for criteria where you accepted the AI's level.")
                 : T("Always on the assessment sheet: photo, levels, grade and your feedback. If you have not written any, the AI's feedback is shown instead. Justifications only appear for criteria where you accepted the AI's level."))
         </p>
         <div class="next-step">
@@ -437,6 +450,47 @@ else
             : submission.Status == SubmissionStatus.Completed ? SubmissionStatus.Suggested : submission.Status;
         Recalculate();
         Events.Raise(Exam.Id, submission.Id);
+    }
+
+    /// <summary>
+    /// Has the AI assess one criterion again for every work with a photo, with a new justification. Its level replaces
+    /// the teacher's level, so the teacher confirms first when they have already set one.
+    /// </summary>
+    private async Task AssessCriterionAsync(RubricCriterion criterion, int number)
+    {
+        if (!Settings.CanGrade(Exam))
+        {
+            Snackbar.Add(Exam.LocalOnly
+                ? RoutingModelGateway.LocalOnlyWithoutModel
+                : T("Please first set up Claude or a local model under ‘Settings’."), Severity.Warning);
+            return;
+        }
+        var works = Exam.Submissions.Where(s => s.Images.Count > 0 && !IsBusy(s)).ToList();
+        if (works.Count == 0)
+        {
+            Snackbar.Add(T("There is no work with a photo that the AI could assess."), Severity.Info);
+            return;
+        }
+        var code = T("C{0}", number);
+        var own = works.Count(s => s.Assessments.Any(a => a.CriterionId == criterion.Id && a.TeacherLevel is not null));
+        if (own > 0)
+        {
+            var confirmed = await Dialogs.ShowMessageBoxAsync(
+                T("Replace your levels?"),
+                (own == 1
+                    ? T("You have already set the level of {0} for 1 work.", code)
+                    : T("You have already set the level of {0} for {1} works.", code, own))
+                    + " " + T("The AI assesses {0} again for all works with a photo. Its levels replace yours.", code),
+                yesText: T("Replace levels"),
+                cancelText: T("Cancel"));
+            if (confirmed != true)
+            {
+                return;
+            }
+        }
+        await Queue.EnqueueCriterionAsync(Exam.Id, criterion.Id, works.Select(s => s.Id));
+        Snackbar.Add(works.Count == 1 ? T("The AI assesses {0} for 1 work.", code) : T("The AI assesses {0} for {1} works.", code, works.Count), Severity.Info);
+        await Changed.InvokeAsync();
     }
 
     private void SettingsChanged()

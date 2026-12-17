@@ -152,6 +152,10 @@ public sealed class PlaceholderNameTests : IAsyncLifetime
     private const string AddWithoutAiColumn =
         "ALTER TABLE Exams ADD COLUMN WithoutAi INTEGER NOT NULL DEFAULT 0";
     private const string DropWithoutAiColumn = "ALTER TABLE Exams DROP COLUMN WithoutAi";
+    private const string AddWithoutAiFeedbackColumn =
+        "ALTER TABLE Exams ADD COLUMN WithoutAiFeedback INTEGER NOT NULL DEFAULT 0";
+    private const string DropWithoutAiFeedbackColumn =
+        "ALTER TABLE Exams DROP COLUMN WithoutAiFeedback";
     private const string AddSelfAssessmentColumn =
         "ALTER TABLE Submissions ADD COLUMN SelfAssessment TEXT";
     private const string DropSelfAssessmentColumn =
@@ -199,6 +203,7 @@ public sealed class PlaceholderNameTests : IAsyncLifetime
             // The current model writes the assignment, so columns of later migrations must exist for the insert.
             await db.Database.ExecuteSqlRawAsync(AddClassListColumn, ct);
             await db.Database.ExecuteSqlRawAsync(AddWithoutAiColumn, ct);
+            await db.Database.ExecuteSqlRawAsync(AddWithoutAiFeedbackColumn, ct);
             await db.Database.ExecuteSqlRawAsync(AddSelfAssessmentColumn, ct);
             await RenamePointColumns(db, toCurrent: true, ct);
             db.Exams.Add(exam = new Exam { Title = "Alt" });
@@ -219,6 +224,7 @@ public sealed class PlaceholderNameTests : IAsyncLifetime
             );
             await db.Database.ExecuteSqlRawAsync(DropClassListColumn, ct);
             await db.Database.ExecuteSqlRawAsync(DropWithoutAiColumn, ct);
+            await db.Database.ExecuteSqlRawAsync(DropWithoutAiFeedbackColumn, ct);
             await db.Database.ExecuteSqlRawAsync(DropSelfAssessmentColumn, ct);
             await RenamePointColumns(db, toCurrent: false, ct);
             await db.Database.MigrateAsync(ct);
@@ -255,6 +261,10 @@ public sealed class PlaceholderNameTests : IAsyncLifetime
                 TestContext.Current.CancellationToken
             );
             await db.Database.ExecuteSqlRawAsync(
+                AddWithoutAiFeedbackColumn,
+                TestContext.Current.CancellationToken
+            );
+            await db.Database.ExecuteSqlRawAsync(
                 AddSelfAssessmentColumn,
                 TestContext.Current.CancellationToken
             );
@@ -280,6 +290,10 @@ public sealed class PlaceholderNameTests : IAsyncLifetime
             );
             await db.Database.ExecuteSqlRawAsync(
                 DropWithoutAiColumn,
+                TestContext.Current.CancellationToken
+            );
+            await db.Database.ExecuteSqlRawAsync(
+                DropWithoutAiFeedbackColumn,
                 TestContext.Current.CancellationToken
             );
             await db.Database.ExecuteSqlRawAsync(

@@ -1,4 +1,4 @@
-﻿@page "/assignments/{ExamId:guid}/works/{SubmissionId:guid}"
+@page "/assignments/{ExamId:guid}/works/{SubmissionId:guid}"
 @using ArtGrader.Core.Ai
 @inject ExamRepository Repository
 @inject GradingEvents Events
@@ -259,8 +259,8 @@ else
 
             <section class="sheet">
                 <h2 class="sheet-title">@T("Feedback")</h2>
-                <p class="sheet-sub">@(exam.WithoutAi ? T("‘Your feedback’ appears on the assessment sheet (PDF) for the student.") : T("‘Your feedback’ appears on the assessment sheet (PDF) for the student. If it stays empty, the AI's feedback appears there instead."))</p>
-                @if (!string.IsNullOrWhiteSpace(submission.AiStrengths) || !string.IsNullOrWhiteSpace(submission.AiNextSteps))
+                <p class="sheet-sub">@(!exam.AiWritesFeedback ? T("‘Your feedback’ appears on the assessment sheet (PDF) for the student.") : T("‘Your feedback’ appears on the assessment sheet (PDF) for the student. If it stays empty, the AI's feedback appears there instead."))</p>
+                @if (exam.AiWritesFeedback && (!string.IsNullOrWhiteSpace(submission.AiStrengths) || !string.IsNullOrWhiteSpace(submission.AiNextSteps)))
                 {
                     <div class="ai-box mb-4">
                     <div class="ai-label"><span class="ai-mark">@T("✦ AI")</span> @T("AI suggestion · only for you, not in the PDF")</div>
@@ -278,7 +278,7 @@ else
                 }
                 <MudTextField T="string" Value="submission.TeacherComment" ValueChanged="SetCommentAsync" Variant="Variant.Outlined" Lines="4" Sizing="InputSizing.Auto"
                               Label="@T("Your feedback")" DebounceInterval="1000" />
-                @if (!string.IsNullOrWhiteSpace(submission.AiOverallComment) && submission.TeacherComment != submission.AiOverallComment)
+                @if (exam.AiWritesFeedback && !string.IsNullOrWhiteSpace(submission.AiOverallComment) && submission.TeacherComment != submission.AiOverallComment)
                 {
                     <div class="ai-box mt-3">
                         <div class="ai-label"><span class="ai-mark">@T("✦ AI")</span> @T("Feedback as the AI suggests it · appears in the PDF as long as ‘Your feedback’ is empty")</div>

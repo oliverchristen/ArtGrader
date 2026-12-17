@@ -919,24 +919,51 @@ html:has(.exam-head.compact) {
     gap: 22px;
 }
 
+/* The card and its menu move together; the menu sits outside the link of the card. */
+.exam-card-wrap {
+    position: relative;
+    transition: transform .18s ease;
+}
+
+.exam-card-wrap:hover {
+    transform: translate(-3px, -3px);
+}
+
 .exam-card {
     display: block;
+    height: 100%;
     text-decoration: none;
     color: inherit;
     background: var(--card);
     border: 2px solid var(--stroke);
     border-radius: var(--radius);
     overflow: hidden;
-    transition: transform .18s ease, box-shadow .18s ease;
+    transition: box-shadow .18s ease;
 }
 
-.exam-card:hover {
-    transform: translate(-3px, -3px);
+.exam-card-wrap:hover .exam-card {
     box-shadow: var(--shadow-lift);
 }
 
-.exam-card:nth-child(3n+2):hover { box-shadow: 6px 6px 0 var(--ultramarine); }
-.exam-card:nth-child(3n):hover { box-shadow: 6px 6px 0 var(--terracotta); }
+.exam-card-wrap:nth-child(3n+2):hover .exam-card { box-shadow: 6px 6px 0 var(--ultramarine); }
+.exam-card-wrap:nth-child(3n):hover .exam-card { box-shadow: 6px 6px 0 var(--terracotta); }
+
+.exam-card-menu {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 3;
+}
+
+.exam-card-menu .mud-icon-button {
+    background: var(--card);
+    border: 2px solid var(--stroke);
+    padding: 4px;
+}
+
+.exam-card-menu .mud-icon-button:hover {
+    background: var(--card);
+}
 
 .exam-cover {
     position: relative;
@@ -946,8 +973,8 @@ html:has(.exam-head.compact) {
     overflow: hidden;
 }
 
-.exam-card:nth-child(3n+2) .exam-cover { background: var(--ultramarine-wash); }
-.exam-card:nth-child(3n) .exam-cover { background: var(--terracotta-wash); }
+.exam-card-wrap:nth-child(3n+2) .exam-cover { background: var(--ultramarine-wash); }
+.exam-card-wrap:nth-child(3n) .exam-cover { background: var(--terracotta-wash); }
 
 .exam-cover img {
     position: absolute;
@@ -2670,6 +2697,34 @@ table.grades td.self-cell input:focus {
     cursor: help;
     text-decoration: underline dotted;
     text-underline-offset: 3px;
+}
+
+/* The criterion code with, below it, the button that has the AI assess this criterion for all works. */
+.crit-head {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.crit-ai {
+    font: inherit;
+    font-size: .64rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+    white-space: nowrap;
+    color: var(--ultramarine);
+    background: transparent;
+    border: 1.5px solid var(--ultramarine);
+    border-radius: 999px;
+    padding: 0 6px;
+    cursor: pointer;
+}
+
+.crit-ai:hover,
+.crit-ai:focus-visible {
+    color: #fff;
+    background: var(--ultramarine);
 }
 
 .criteria-key {

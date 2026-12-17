@@ -29,7 +29,9 @@ pour que la direction d'école et les responsables ICT puissent le lire sans Art
 
 ## Comment ça marche
 
-1. **Créer une épreuve** – titre, classe, date.
+1. **Créer une épreuve** – titre, classe, date. Sur la page d'accueil, ⋮ sur une épreuve la duplique, ou la
+   supprime après une confirmation. La copie reçoit la consigne, les documents, les critères, la liste de classe et
+   les réglages ; si vous le souhaitez, aussi les photos et les noms des travaux, qui sont alors évalués à nouveau.
 2. **Consigne & critères**
    - Importez la consigne (Word, PowerPoint, PDF ou texte) ou saisissez-la. Vous pouvez ajouter le matériel
      pédagogique, par exemple la présentation PowerPoint sur le thème ; ainsi l'IA sait ce qui a été traité. Tant
@@ -77,7 +79,7 @@ pour que la direction d'école et les responsables ICT puissent le lire sans Art
 4. **Évaluer les travaux** – avec « Évaluer … travaux », l'IA propose pour chaque critère un niveau avec une
    justification (Claude : environ 30–60 s par travail, trois à la fois). Vérifiez ensuite chaque travail : photo à
    gauche, critères à droite. Tout ce qui vient de l'IA est marqué en bleu avec « ✦ IA », rempli de couleur = compte.
-   Un clic remplace la proposition. Si un travail se situe entre deux niveaux, cliquez sur le bouton étroit entre eux : il compte les points au milieu des deux niveaux. L’IA propose aussi un niveau intermédiaire quand aucun des deux niveaux ne convient. Avec **Évaluer sans IA** (un interrupteur à la création de l'épreuve et à l'étape 1), l'IA n'évalue pas les travaux : vous fixez vous-même chaque niveau, et l'IA lit seulement des données comme les critères et les listes de classe ; l'endroit où elle tourne se règle à l'étape 1 sous « IA ». Sous « Auto-évaluation », vous saisissez la note que l'élève se donne ; elle ne compte jamais pour la note. Les évaluations incertaines sont marquées en jaune. Le bouton principal dit ce
+   Un clic remplace la proposition. Si un travail se situe entre deux niveaux, cliquez sur le bouton étroit entre eux : il compte les points au milieu des deux niveaux. L’IA propose aussi un niveau intermédiaire quand aucun des deux niveaux ne convient. Avec **Évaluer sans IA** (un interrupteur à la création de l'épreuve et à l'étape 1), l'IA n'évalue pas les travaux : vous fixez vous-même chaque niveau, et l'IA lit seulement des données comme les critères et les listes de classe ; l'endroit où elle tourne se règle à l'étape 1 sous « IA ». Avec **Ne pas générer le retour avec l'IA** (un interrupteur à l'étape 1), l'IA propose seulement les niveaux et ne rédige pas de retour : vous le rédigez vous-même et pouvez toujours l'adapter. Sans IA, cet interrupteur est toujours activé. Sous « Auto-évaluation », vous saisissez la note que l'élève se donne ; elle ne compte jamais pour la note. Les évaluations incertaines sont marquées en jaune. Le bouton principal dit ce
    qu'il fait : « Accepter 5 niveaux de l'IA & suivant » termine le travail et accepte ainsi chaque niveau de l'IA
    que vous n'avez pas modifié, puis passe au prochain travail ouvert ; tant qu'un critère est ouvert, il s'appelle
    « Évaluer le critère ouvert » et y mène. Touches : 1–4 fixent le niveau, ↑ ↓ choisissent le critère, ← → le
@@ -90,10 +92,13 @@ pour que la direction d'école et les responsables ICT puissent le lire sans Art
    et un signe (++, +, −, −−), on le reconnaît donc aussi sans voir les couleurs. En dessous, le calcul de la note :
    points par niveau et arrondi ; chaque modification s'applique immédiatement à toutes les notes. Export : liste de
    notes en Excel, grilles d'évaluation en PDF avec une photo du travail, la note et un retour (une par une ou pour
-   toute la classe). Si vous n'avez pas écrit de retour, le PDF montre celui de l'IA ; ArtGrader ne le copie pas dans
-   votre retour. Le PDF indique que l'évaluation a été faite avec l'aide de l'IA, avec quel modèle, et si
-   l'enseignant·e l'a terminée.
-   Le nom et l'auto-évaluation se modifient aussi dans la liste de notes. Un niveau entre deux niveaux est un point des
+   toute la classe). Si vous n'avez pas écrit de retour, le PDF montre celui de l'IA, si l'IA peut rédiger des retours ;
+   ArtGrader ne le copie pas dans votre retour. Le PDF indique que l'évaluation a été faite avec l'aide de l'IA, et
+   avec quel modèle. Ni le PDF ni la liste Excel n'indiquent si une évaluation est terminée.
+   Le nom et l'auto-évaluation se modifient aussi dans la liste de notes. « ✦ IA » sous un critère dans l'en-tête de
+   la liste de notes fait évaluer à nouveau ce critère par l'IA pour tous les travaux avec photo, avec une nouvelle
+   justification. Si vous avez déjà fixé des niveaux pour ce critère, ArtGrader demande d'abord : les niveaux de
+   l'IA remplacent les vôtres. Un niveau entre deux niveaux est un point des
    deux couleurs, le niveau supérieur à gauche, comme dans le PDF ; l'export Excel montre les deux signes, par exemple ++/+. Pour l'auto-évaluation, exportez la grille sans niveaux
    ni note : une grille vierge, ou une par travail avec nom et photo.
 

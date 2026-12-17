@@ -172,5 +172,12 @@
   "The AI does not assess the works: you set every level yourself. It only reads data: criteria from a sheet, names from a class list, and it can propose criteria. Where it runs is set below.": "L'IA n'évalue pas les travaux : vous fixez vous-même chaque niveau. Elle lit seulement des données : les critères d'une grille, les noms d'une liste de classe, et elle peut proposer des critères. L'endroit où elle tourne se règle ci-dessous.",
   "Turn on to assess the works without AI. The AI then only reads data such as criteria and class lists. Where it runs is set below.": "Activez pour évaluer les travaux sans IA. L'IA lit alors seulement des données comme les critères et les listes de classe. L'endroit où elle tourne se règle ci-dessous.",
   "Assessing without AI: you set every level yourself.": "Évaluer sans IA est activé : vous fixez vous-même chaque niveau.",
-  "The AI may suggest levels again.": "L'IA peut à nouveau proposer des niveaux."
+  "The AI may suggest levels again.": "L'IA peut à nouveau proposer des niveaux.",
+  "Do not generate feedback with AI": "Ne pas générer le retour avec l'IA",
+  "Without AI there is no AI feedback. You write the feedback for the students yourself.": "Sans IA, il n'y a pas de retour de l'IA. Vous rédigez vous-même le retour pour les élèves.",
+  "The AI only suggests the levels. You write the feedback for the students yourself.": "L'IA propose seulement les niveaux. Vous rédigez vous-même le retour pour les élèves.",
+  "The AI also writes feedback for each student. You can always change it. Turn on if the AI should only suggest the levels.": "L'IA rédige aussi un retour pour chaque élève. Vous pouvez toujours l'adapter. Activez si l'IA doit seulement proposer les niveaux.",
+  "The AI no longer writes feedback. You write it yourself.": "L'IA ne rédige plus de retour. Vous le rédigez vous-même.",
+  "The AI writes feedback again.": "L'IA rédige à nouveau des retours.",
+  "Always on the assessment sheet: photo, levels, grade and your feedback. Justifications only appear for criteria where you accepted the AI's level.": "Toujours sur la grille d'évaluation : photo, niveaux, note et votre retour. Les justifications n'apparaissent que pour les critères où vous avez repris le niveau proposé par l'IA."
 }
