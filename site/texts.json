@@ -74,7 +74,11 @@
     "pp_2": "Suche nach Updates: Einmal pro Stunde fragt ArtGrader bei GitHub nach der neusten Version. Wenn Sie das Update starten, lädt ArtGrader es von GitHub herunter. Keine Daten über Sie oder Ihre Schülerinnen und Schüler gehen an GitHub.",
     "pp_3": "Ollama: Wenn Sie die Adresse eines Ollama-Servers auf einem anderen Computer eingeben, gehen das Foto, die Aufgabe und die Kriterien an diesen Computer.",
     "pp_4": "Handy: Wenn Sie Fotos mit dem Handy erfassen, verbinden sich das Handy und ArtGrader verschlüsselt in Ihrem lokalen Netzwerk. Dafür kann ArtGrader Windows bitten, das Handy durch die Firewall zu lassen.",
-    "pp_install": "Das Installationsskript legt ArtGrader in Ihren Benutzerordner und fügt es zum Startmenü und zu Einstellungen > Apps (Windows) oder zum Dock (macOS) hinzu. Unter Windows entfernen Sie es in Einstellungen > Apps. Auf dem Mac ziehen Sie ArtGrader aus «Programme» in Ihrem Benutzerordner in den Papierkorb."
+    "pp_install": "Das Installationsskript legt ArtGrader in Ihren Benutzerordner und fügt es zum Startmenü und zu Einstellungen > Apps (Windows) oder zum Dock (macOS) hinzu. Unter Windows entfernen Sie es in Einstellungen > Apps. Auf dem Mac ziehen Sie ArtGrader aus «Programme» in Ihrem Benutzerordner in den Papierkorb.",
+    "more_tools": "Weitere Tools von mir:",
+    "more_albumize": "Die besten Fotos fürs Fotoalbum auswählen",
+    "more_lesenest": "Bücher finden, sammeln und gemütlich lesen",
+    "albumize_path": ""
   },
   "en": {
     "html_lang": "en",
@@ -151,7 +155,11 @@
     "pp_2": "Update check: once an hour, ArtGrader asks GitHub for the newest version. When you start the update, ArtGrader downloads it from GitHub. No data about you or your pupils goes to GitHub.",
     "pp_3": "Ollama: if you enter the address of an Ollama server on another computer, the photo, the task and the criteria go to that computer.",
     "pp_4": "Phone: when you add photos with the phone, the phone and ArtGrader connect encrypted in your local network. For this, ArtGrader can ask Windows to let the phone through the firewall.",
-    "pp_install": "The install script puts ArtGrader into your user folder and adds it to the Start menu and to Settings > Apps (Windows) or to the Dock (macOS). To remove it on Windows, use Settings > Apps. On a Mac, move ArtGrader from Applications in your home folder to the Trash."
+    "pp_install": "The install script puts ArtGrader into your user folder and adds it to the Start menu and to Settings > Apps (Windows) or to the Dock (macOS). To remove it on Windows, use Settings > Apps. On a Mac, move ArtGrader from Applications in your home folder to the Trash.",
+    "more_tools": "More tools by me:",
+    "more_albumize": "pick the best photos for a photo album",
+    "more_lesenest": "find books, collect them and read in comfort",
+    "albumize_path": "en/"
   },
   "fr": {
     "html_lang": "fr-CH",
@@ -228,7 +236,11 @@
     "pp_2": "Recherche de mises à jour : une fois par heure, ArtGrader demande à GitHub la version la plus récente. Quand vous lancez la mise à jour, ArtGrader la télécharge depuis GitHub. Aucune donnée sur vous ou vos élèves ne va à GitHub.",
     "pp_3": "Ollama : si vous saisissez l'adresse d'un serveur Ollama sur un autre ordinateur, la photo, la tâche et les critères vont à cet ordinateur.",
     "pp_4": "Téléphone : quand vous ajoutez des photos avec le téléphone, le téléphone et ArtGrader se connectent de façon chiffrée dans votre réseau local. Pour cela, ArtGrader peut demander à Windows de laisser passer le téléphone à travers le pare-feu.",
-    "pp_install": "Le script d'installation place ArtGrader dans votre dossier utilisateur et l'ajoute au menu Démarrer et à Paramètres > Applications (Windows) ou au Dock (macOS). Sous Windows, supprimez-le dans Paramètres > Applications. Sur Mac, déplacez ArtGrader depuis Applications dans votre dossier personnel vers la corbeille."
+    "pp_install": "Le script d'installation place ArtGrader dans votre dossier utilisateur et l'ajoute au menu Démarrer et à Paramètres > Applications (Windows) ou au Dock (macOS). Sous Windows, supprimez-le dans Paramètres > Applications. Sur Mac, déplacez ArtGrader depuis Applications dans votre dossier personnel vers la corbeille.",
+    "more_tools": "Mes autres outils :",
+    "more_albumize": "choisir les meilleures photos pour l'album photo",
+    "more_lesenest": "trouver des livres, les collectionner et lire bien au chaud",
+    "albumize_path": ""
   },
   "it": {
     "html_lang": "it-CH",
@@ -305,7 +317,11 @@
     "pp_2": "Ricerca di aggiornamenti: una volta all'ora, ArtGrader chiede a GitHub la versione più recente. Quando avvia l'aggiornamento, ArtGrader lo scarica da GitHub. Nessun dato su di lei o sui suoi allievi va a GitHub.",
     "pp_3": "Ollama: se inserisce l'indirizzo di un server Ollama su un altro computer, la foto, il compito e i criteri vanno a quel computer.",
     "pp_4": "Telefono: quando aggiunge foto con il telefono, il telefono e ArtGrader si collegano in modo cifrato nella sua rete locale. Per questo, ArtGrader può chiedere a Windows di lasciar passare il telefono attraverso il firewall.",
-    "pp_install": "Lo script di installazione mette ArtGrader nella sua cartella utente e lo aggiunge al menu Start e a Impostazioni > App (Windows) o al Dock (macOS). Su Windows lo rimuove in Impostazioni > App. Su Mac sposti ArtGrader da Applicazioni nella sua cartella Inizio al Cestino."
+    "pp_install": "Lo script di installazione mette ArtGrader nella sua cartella utente e lo aggiunge al menu Start e a Impostazioni > App (Windows) o al Dock (macOS). Su Windows lo rimuove in Impostazioni > App. Su Mac sposti ArtGrader da Applicazioni nella sua cartella Inizio al Cestino.",
+    "more_tools": "Altri miei strumenti:",
+    "more_albumize": "scegliere le foto migliori per l'album fotografico",
+    "more_lesenest": "trova libri, collezionali e leggi in tutta comodità",
+    "albumize_path": ""
   },
   "rm": {
     "html_lang": "rm",
@@ -382,6 +398,10 @@
     "pp_2": "Tschertga d'actualisaziuns: Ina giada per ura dumonda ArtGrader GitHub suenter la versiun la pli nova. Sche Vus cumenzais l'actualisaziun, la chargia ArtGrader giu da GitHub. Naginas datas davart Vus u Voss scolars van a GitHub.",
     "pp_3": "Ollama: Sche Vus endatais l'adressa d'in server Ollama sin in auter computer, van la foto, l'incumbensa ed ils criteris a quel computer.",
     "pp_4": "Telefonin: Sche Vus agiuntais fotos cun il telefonin, sa collian il telefonin ed ArtGrader en moda criptada en Vossa rait locala. Per quai po ArtGrader dumandar Windows da laschar passar il telefonin tras il firewall.",
-    "pp_install": "Il script d'installaziun metta ArtGrader en Voss ordinatur d'utilisader e l'agiunta al menu da start ed a Configuraziuns > Apps (Windows) u al Dock (macOS). Sin Windows l'allontanais Vus en Configuraziuns > Apps. Sin il Mac stuschais Vus ArtGrader ord «Applicaziuns» en Voss ordinatur da chasa en il chanaster."
+    "pp_install": "Il script d'installaziun metta ArtGrader en Voss ordinatur d'utilisader e l'agiunta al menu da start ed a Configuraziuns > Apps (Windows) u al Dock (macOS). Sin Windows l'allontanais Vus en Configuraziuns > Apps. Sin il Mac stuschais Vus ArtGrader ord «Applicaziuns» en Voss ordinatur da chasa en il chanaster.",
+    "more_tools": "Mes auters instruments:",
+    "more_albumize": "tscherner las meglras fotos per l'album da fotos",
+    "more_lesenest": "chattar cudeschs, als rimnar e leger cumadaivlamain",
+    "albumize_path": ""
   }
 }
