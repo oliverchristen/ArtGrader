@@ -43,6 +43,9 @@ def main(out: Path) -> None:
     shutil.copy(SITE / "site.css", out / "site.css")
     for script in ("install.sh", "install.ps1"):
         shutil.copy(SITE / script, out / script)
+    # Google Search Console checks this file to confirm the owner, also later: it must stay.
+    for proof in SITE.glob("google*.html"):
+        shutil.copy(proof, out / proof.name)
     shutil.copy(ROOT / "src/ArtGrader.Web/wwwroot/favicon.svg", out / "favicon.svg")
     fonts = out / "fonts"
     fonts.mkdir()
