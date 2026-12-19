@@ -31,6 +31,25 @@ def render(template: str, values: dict[str, str]) -> str:
     return re.sub(r"\{\{(\w+)\}\}", value, template)
 
 
+def sitemap(languages: dict[str, str]) -> str:
+    """The pages for search engines: each language page and each overview for school management, with its translations."""
+    entries = []
+    for path in ("{lang}/", "school-management.{lang}.html"):
+        translations = "".join(
+            f'    <xhtml:link rel="alternate" hreflang="{code}" href="{BASE_URL}{path.format(lang=lang)}"/>\n'
+            for lang, code in languages.items()
+        )
+        entries += [
+            f"  <url>\n    <loc>{BASE_URL}{path.format(lang=lang)}</loc>\n{translations}  </url>\n" for lang in languages
+        ]
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+        + "".join(entries)
+        + "</urlset>\n"
+    )
+
+
 def main(out: Path) -> None:
     texts = json.loads((SITE / "texts.json").read_text(encoding="utf-8"))
     template = (SITE / "template.html").read_text(encoding="utf-8")
@@ -76,6 +95,10 @@ def main(out: Path) -> None:
         page = out / lang / "index.html"
         page.parent.mkdir()
         page.write_text(render(template, values), encoding="utf-8")
+
+    (out / "sitemap.xml").write_text(
+        sitemap({lang: t["html_lang"] for lang, t in texts.items()}), encoding="utf-8"
+    )
 
     links = "\n".join(
         f'    <li><a class="btn other" href="{lang}/" lang="{t["html_lang"]}">{html.escape(t["name"])}</a></li>'
