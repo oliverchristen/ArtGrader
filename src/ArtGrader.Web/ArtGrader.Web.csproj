@@ -44,8 +44,8 @@
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.0.1" />
-    <PackageReference Include="MudBlazor" Version="9.15.0" />
-    <PackageReference Include="QRCoder" Version="1.9.0" />
+    <PackageReference Include="MudBlazor" Version="9.17.0" />
+    <PackageReference Include="QRCoder" Version="1.10.0" />
     <PackageReference Include="SkiaSharp.HarfBuzz" Version="4.159.0" />
   </ItemGroup>
 
