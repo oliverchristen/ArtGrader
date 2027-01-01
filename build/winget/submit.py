@@ -15,6 +15,7 @@ so that the moderators review only the newest version. Otherwise it opens a new 
 fork <login>/winget-pkgs. It does not clone winget-pkgs (several GB): it writes the commit through the GitHub API.
 """
 
+import base64
 import json
 import re
 import subprocess
@@ -95,6 +96,17 @@ def open_pull_request(login: str) -> dict | None:
     return mine[0] if mine else None
 
 
+def has_same_manifests(fork: str, branch: str, version: str) -> bool:
+    """Whether the branch already has exactly the local manifests for this version."""
+    for path in MANIFESTS.glob("*.yaml"):
+        file = api(f"repos/{fork}/contents/{PACKAGE_FOLDER}/{version}/{path.name}?ref={branch}", allow_missing=True)
+        if file is None:
+            return False
+        if base64.b64decode(file["content"]) != path.read_bytes().replace(b"\r\n", b"\n"):
+            return False
+    return True
+
+
 def commit_manifests(fork: str, branch: str, parent: str, version: str, remove: list[str], dry_run: bool) -> None:
     tree = [
         {
@@ -164,8 +176,8 @@ def main() -> None:
         files = gh("pr", "view", str(number), "--repo", UPSTREAM, "--json", "files")["files"]
         old = sorted({f["path"] for f in files} - {f"{PACKAGE_FOLDER}/{version}/{p.name}" for p in MANIFESTS.glob("*.yaml")})
         old_versions = sorted({p.split("/")[-2] for p in old})
-        if not old:
-            print(f"Pull request #{number} already has version {version}.")
+        if not old and has_same_manifests(fork, branch, version):
+            print(f"Pull request #{number} already has version {version} with the same manifests.")
             return
         print(f"Open pull request #{number} ({existing['title']}): change it to {version}")
         head = api(f"repos/{fork}/git/ref/heads/{branch}")["object"]["sha"]
